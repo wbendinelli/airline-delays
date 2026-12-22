@@ -39,9 +39,20 @@ Seven entries are the methods of appendix E, resolved in the same way on the
 same date. The Crossref record of Newey and West (1987) gives the first page
 only, and the List follows it.
 
+Seven entries are the works on difference-in-differences and inference that the
+extension `docs/extensions/low-cost-entry-as-an-event.md` cites. Their DOIs were
+resolved directly at Crossref on 2026-12-22, and the titles, authors, volumes
+and pages are the ones that record returns. The abstracts of Borusyak, Jaravel
+and Spiess, of de Chaisemartin and D'Haultfoeuille, of Goodman-Bacon and of
+Roth were read on the same date (OpenAlex and Semantic Scholar). None was
+available there or at Crossref for Sun and Abraham or for Callaway and
+Sant'Anna, and the extension says of those two only what their titles state.
+
 ## List
 
 Anderson, T. W.; Rubin, H. (1949). Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations. *The Annals of Mathematical Statistics*, 20(1), 46-63. DOI `10.1214/aoms/1177730090`.
+
+Aronow, P. M.; Samii, C.; Assenova, V. A. (2015). Cluster-Robust Variance Estimation for Dyadic Data. *Political Analysis*, 23(4), 564-577. DOI `10.1093/pan/mpv018`.
 
 Ater, I. (2012). Internalization of congestion at US hub airports. *Journal of Urban Economics*, 72(2-3), 196-209. DOI `10.1016/j.jue.2012.05.004`.
 
@@ -59,6 +70,8 @@ Bilotkach, V.; Lakew, P. A. (2014). Causes and Effects of Air Traffic Delays: Ev
 
 Boguslaski, C.; Ito, H.; Lee, D. (2004). Entry Patterns in the Southwest Airlines Route System. *Review of Industrial Organization*, 25(3), 317-350. DOI `10.1007/s11151-004-1970-5`.
 
+Borusyak, K.; Jaravel, X.; Spiess, J. (2024). Revisiting Event-Study Designs: Robust and Efficient Estimation. *Review of Economic Studies*, 91(6), 3253-3285. DOI `10.1093/restud/rdae007`.
+
 Brueckner, J. K. (2002). Airport Congestion When Carriers Have Market Power. *American Economic Review*, 92(5), 1357-1375. DOI `10.1257/000282802762024548`.
 
 Brueckner, J. K. (2009). Price vs. Quantity-Based Approaches to Airport Congestion. *Journal of Public Economics*, 93(5-6), 681-690. DOI `10.1016/j.jpubeco.2009.02.009`.
@@ -71,11 +84,15 @@ Bubalo, B.; Gaggero, A. A. (2015). Low-cost carrier competition and airline serv
 
 Button, K. (2012). Low-Cost Airlines: A Failed Business Model? *Transportation Journal*, 51(2), 197-219. DOI `10.5325/transportationj.51.2.0197`.
 
+Callaway, B.; Sant'Anna, P. H. C. (2021). Difference-in-Differences with multiple time periods. *Journal of Econometrics*, 225(2), 200-230. DOI `10.1016/j.jeconom.2020.12.001`.
+
 Calzada, J.; Fageda, X. (2023). Airport dominance, route network design and flight delays. *Transportation Research Part E: Logistics and Transportation Review*, 170, 103000. DOI `10.1016/j.tre.2022.103000`.
 
 Cameron, A. C.; Gelbach, J. B.; Miller, D. L. (2011). Robust Inference With Multiway Clustering. *Journal of Business & Economic Statistics*, 29(2), 238-249. DOI `10.1198/jbes.2010.07136`.
 
 Castillo-Manzano, J. I.; Lopez-Valpuesta, L. (2014). Can LCCs' economic efficiency create negative externalities for air transport? An analysis of passenger waiting time. *Applied Economics Letters*, 21(13), 878-881. DOI `10.1080/13504851.2014.896972`.
+
+de Chaisemartin, C.; D'Haultfoeuille, X. (2020). Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects. *American Economic Review*, 110(9), 2964-2996. DOI `10.1257/aer.20181169`.
 
 Chen, Y.-H.; Lin, J.-J. (2021). Determinants of flight delays at East Asian airports from an airport, route and network perspective. *Journal of Air Transport Management*, 94, 102064. DOI `10.1016/j.jairtraman.2021.102064`.
 
@@ -108,6 +125,8 @@ Forbes, S. J. (2008). The effect of air traffic delays on airline prices. *Inter
 Francis, G.; Fidato, A.; Humphreys, I. (2003). Airport-airline interaction: the impact of low-cost carriers on two European airports. *Journal of Air Transport Management*, 9(4), 267-273. DOI `10.1016/s0969-6997(03)00004-8`.
 
 Gil, R.; Kim, M. (2021). Does competition increase quality? Evidence from the US airline industry. *International Journal of Industrial Organization*, 77, 102742. DOI `10.1016/j.ijindorg.2021.102742`.
+
+Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*, 225(2), 254-277. DOI `10.1016/j.jeconom.2021.03.014`.
 
 Goolsbee, A.; Syverson, C. (2008). How do Incumbents Respond to the Threat of Entry? Evidence from the Major Airlines. *Quarterly Journal of Economics*, 123(4), 1611-1633. DOI `10.1162/qjec.2008.123.4.1611`.
 
@@ -157,6 +176,8 @@ Pitfield, D. E. (2008). The Southwest effect: A time-series analysis on passenge
 
 Prince, J. T.; Simon, D. H. (2015). Do Incumbents Improve Service Quality in Response to Entry? Evidence from Airlines' On-Time Performance. *Management Science*, 61(2), 372-390. DOI `10.1287/mnsc.2014.1918`.
 
+Roth, J. (2022). Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends. *American Economic Review: Insights*, 4(3), 305-322. DOI `10.1257/aeri.20210236`.
+
 Roucolle, C.; Seregina, T.; Urdanoz, M. (2020). Network development and excess travel time. *Transport Policy*, 94, 139-152. DOI `10.1016/j.tranpol.2020.04.013`.
 
 Rupp, N. G. (2009). Do carriers internalize congestion costs? Empirical evidence on the internalization question. *Journal of Urban Economics*, 65(1), 24-37. DOI `10.1016/j.jue.2008.07.003`.
@@ -168,6 +189,8 @@ Rupp, N. G.; Sayanak, T. (2008). Do low cost carriers provide low service qualit
 Santos, G.; Robin, M. (2010). Determinants of delays at European airports. *Transportation Research Part B: Methodological*, 44(3), 392-403. DOI `10.1016/j.trb.2009.10.007`.
 
 Schank, J. L. (2005). Solving airside airport congestion: Why peak runway pricing is not working. *Journal of Air Transport Management*, 11(6), 417-425. DOI `10.1016/j.jairtraman.2005.05.007`.
+
+Sun, L.; Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics*, 225(2), 175-199. DOI `10.1016/j.jeconom.2020.09.006`.
 
 Suzuki, Y. (2000). The relationship between on-time performance and airline market share: a new approach. *Transportation Research Part E: Logistics and Transportation Review*, 36(2), 139-154. DOI `10.1016/S1366-5545(99)00026-5`.
 
@@ -215,6 +238,7 @@ reading, without discussing them.
 | Work | Where it is cited |
 |---|---|
 | Anderson and Rubin (1949) | appendix E |
+| Aronow, Samii and Assenova (2015) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Ater (2012) | 01, 03, 04, 08 |
 | Basso and Zhang (2008) | 01 |
 | Baum, Schaffer and Stillman (2007) | 04 |
@@ -223,15 +247,18 @@ reading, without discussing them.
 | Besanko et al. (2012) | 02 |
 | Bilotkach and Lakew (2014) | 04 |
 | Boguslaski, Ito and Lee (2004) | 04 |
+| Borusyak, Jaravel and Spiess (2024) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Brueckner (2002) | 01, 02, 03, 04, 09 |
 | Brueckner (2009) | 01 |
 | Brueckner, Lee and Singer (2014) | 04 |
 | Brueckner and Van Dender (2008) | 01, 02, 03, 09 |
 | Bubalo and Gaggero (2015) | 04, 09 |
 | Button (2012) | 01 |
+| Callaway and Sant'Anna (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Calzada and Fageda (2023) | 08 |
 | Cameron, Gelbach and Miller (2011) | appendix E |
 | Castillo-Manzano and Lopez-Valpuesta (2014) | 04 |
+| de Chaisemartin and D'Haultfoeuille (2020) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Chen and Lin (2021) | 08 |
 | Chernozhukov and Hansen (2008) | appendix E |
 | Cohen and Coughlin (2003) | 01 |
@@ -248,7 +275,8 @@ reading, without discussing them.
 | Forbes (2008) | appendix D |
 | Francis, Fidato and Humphreys (2003) | 01 |
 | Gil and Kim (2021) | 08 |
-| Goolsbee and Syverson (2008) | 08 |
+| Goodman-Bacon (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
+| Goolsbee and Syverson (2008) | 08; extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Greenfield (2014) | 04 |
 | Gudmundsson, Paleari and Redondi (2014) | 01, 03, 08 |
 | Guo, Jiang and Wan (2018) | 01, 03, 04, 08; appendix D |
@@ -271,13 +299,15 @@ reading, without discussing them.
 | Pels and Verhoef (2004) | 01; `docs/extensions/efficient-concentration-and-the-toll.md` |
 | Piga and Bachis (2006) | 04 |
 | Pitfield (2008) | 01 |
-| Prince and Simon (2015) | 04, 07, 09 |
+| Prince and Simon (2015) | 04, 07, 09; extension `docs/extensions/low-cost-entry-as-an-event.md` |
+| Roth (2022) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Roucolle, Seregina and Urdanoz (2020) | 08 |
 | Rupp (2009) | 01, 04 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |
 | Santos and Robin (2010) | 01, supporting reading; 04 |
 | Schank (2005) | 01, supporting reading |
+| Sun and Abraham (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Suzuki (2000) | 04, 09 |
 | Villemeur et al. (2014) | 04 |
 | Weitzman (1974) | 01, observation of this repository |

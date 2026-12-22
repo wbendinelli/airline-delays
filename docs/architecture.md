@@ -42,6 +42,10 @@ flowchart TD
   EST --> REP[("reports/replication, prediction, theory")]
   PRE --> REP
   THE --> REP
+  RECON --> EVT["event study<br/>just event-study"]
+  FACT --> EVT
+  EVT --> EXT[("reports/extensions")]
+  EXT --> SUM
   REP --> EXH["exhibits<br/>just exhibits"]
   FACT --> EXH
   ART --> EXH
@@ -75,10 +79,10 @@ checkout.
 | `staging` | Raw files to typed flight legs, one year at a time; the DuckDB connection and the provenance helpers | everything above |
 | `fact` | The fact table at airline group x route x month and every projection of it; the Parquet writer | everything above |
 | `panel` | The reconstruction panel at route x month | everything above |
-| `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices | everything above |
+| `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices; the event study of low-cost entry on the reconstruction panel | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
 | `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks | everything above |
-| `reporting` | The numbers manifest that the entry pages quote, and the evidence exhibits drawn from the tables and reports | everything above |
+| `reporting` | The numbers manifest that the entry pages quote, the evidence exhibits drawn from the tables and reports, and the command and figure of the event study | everything above |
 
 `src/airline_delays/cli.py` sits on top and may import all of them. Nothing
 imports it except the `python -m airline_delays` entry point.
@@ -117,6 +121,7 @@ its declared types before writing it. A reader who depends on the width of a col
 | panel | the fact table, the context tables, `data/external/distances_km.csv` | `data/analysis/panel_route_month.parquet`, `data/analysis/panel_route_month.csv.gz`, `data/analysis/panel_manifest.json` |
 | curation | the authors' base, on the owner's machine | `data/analysis/article_panel_route_month.parquet`, `data/analysis/article_panel_route_month.csv.gz`, `data/analysis/article_panel_manifest.json` |
 | estimation | the article's estimation panel, `src/airline_delays/estimation/published.json` | `reports/replication/` |
+| event study | the reconstruction panel, the fact table | `reports/extensions/` |
 | prediction | `data/staged/`, the fact table, `data/external/` | `data/derived/ml/`, then `reports/prediction/` |
 | theory | `src/airline_delays/estimation/published.json`, `reports/replication/results.json` | `reports/theory/` |
 | schema | the registry and the tables of `data/analysis/` | `docs/dictionary.md`, `datapackage.json`, `.zenodo.json` |

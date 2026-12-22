@@ -17,6 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports" / "theory"
 CHAPTER = ROOT / "docs" / "study" / "09-one-game-for-two-literatures.md"
 EXTENSIONS = sorted((ROOT / "docs" / "extensions").glob("[!R]*.md"))
+# The extensions derived from the game of chapter 9; the others name no check of it.
+GAME_EXTENSIONS = [
+    ROOT / "docs" / "extensions" / "efficient-concentration-and-the-toll.md",
+    ROOT / "docs" / "extensions" / "internalisation-and-the-level-of-congestion.md",
+]
 
 
 @pytest.fixture(scope="module")
@@ -126,7 +131,7 @@ class TestPages:
 
     def test_every_check_named_in_a_page_exists(self) -> None:
         known = {item.id for item in unified.CHECKS}
-        for page in (CHAPTER, *EXTENSIONS):
+        for page in (CHAPTER, *GAME_EXTENSIONS):
             named = re.findall(
                 r"`((?:H1|H2|H3a|H3b|S23|S5|X|E1|E2|V)-[a-zA-Z-]+)`",
                 page.read_text(encoding="utf-8"),

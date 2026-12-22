@@ -453,6 +453,24 @@ def _exhibits() -> dict[str, Any]:
     }
 
 
+def _entry_event_study() -> dict[str, Any]:
+    """[Extension] The low-cost carrier's arrival as an event: headline cells only."""
+    report = _json(paths.EXTENSION_REPORTS / "entry_event_study.json")
+    out: dict[str, Any] = {"variation": report["variation"]}
+    for event in ("threat", "entry"):
+        block = report[event]
+        out[event] = {
+            "routes": block["sample"]["routes"],
+            "treated_routes": block["sample"]["treated_routes_headline"],
+            "b": block["headline"]["b"],
+            "ci": block["headline"]["ci"],
+            "ci_dyadic": block["headline_by_cluster"]["dyadic"]["ci"],
+            "pre_trend_p": block["pre_trend"]["p"],
+            "verdict": block["verdict"],
+        }
+    return out
+
+
 def _registry() -> dict[str, Any]:
     from airline_delays.schema import built_layers
 
@@ -504,6 +522,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
         "prediction": _prediction(),
         "theory": _theory(),
         "exhibits": _exhibits(),
+        "entry_event_study": _entry_event_study(),
         "registry": _registry(),
         "external": _external(),
         "fixture": _fixture(),
@@ -524,6 +543,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "reports/prediction/{dataset,rolling,fixed,leakage}.json",
             "reports/theory/{model,figures}.json",
             "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
+            "reports/extensions/entry_event_study.json",
             "data/external/*.csv",
             "tests/fixtures/vra_sample.parquet",
             "DECISIONS.md",

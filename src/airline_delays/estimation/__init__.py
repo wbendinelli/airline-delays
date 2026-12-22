@@ -19,6 +19,9 @@ the article's own panel and compared with the published values (`airline-delays 
 ``compare`` / ``report`` / ``sensitivity`` / ``run``
     The comparison with the published values, the Markdown report, the seasonality grid and
     the orchestrator that writes ``reports/replication/``.
+``event_study``
+    [Extension] The low-cost carrier's arrival as a staggered event, on the reconstruction
+    panel (`airline-delays event-study`); it goes beyond the article.
 
 Every re-estimated coefficient is compared with the published one and the comparison is
 written down in ``reports/replication/`` and ``docs/notes/replication.md``.
@@ -28,6 +31,7 @@ from __future__ import annotations
 
 __all__ = [
     "common",
+    "event_study",
     "kp",
     "published",
     "run",
