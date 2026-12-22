@@ -56,6 +56,19 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Chapter 8 says what later work found, for and against.** A new section 3
+  reads seven works by their abstracts (2026-12-22): Miranda and Oliveira
+  (2018) and Calzada and Fageda (2023) find internalisation at the airport
+  again, the second for network airlines only; Chen and Lin (2021) do not
+  find it in East Asia; Gil and Kim (2021) find incumbents improving quality
+  under a threat of entry, of which Goolsbee and Syverson (2008) is the price
+  counterpart; Roucolle, Seregina and Urdanoz (2020) find a nonlinear effect
+  of route competition; Eufrásio, Eller and Oliveira (2021) study schedule
+  padding in Brazil. Six of the seven cite the article, checked in OpenAlex
+  and in Crossref. The bibliography gains the seven entries, with DOI. The
+  section counts no citations: the chapter leaves the counted reception to
+  the sister project, and that is unchanged. "What remains open" is now
+  section 4.
 - **The replication scoreboard is read at the 5% verdict too.** Equal signs
   are a generous ruler: a coefficient can keep its sign and lose its star.
   `estimation.compare.verdicts` compares the stars the article prints with the
@@ -99,6 +112,12 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- Chapter 8, section 1, said that the separation of route and airport
+  concentration is "the piece that later works reuse the most", in a chapter
+  that counts no citations; it now names the work that builds on it
+  explicitly. The same section said that a low-cost carrier in an endpoint
+  city "reduces the delay of the incumbents"; it now carries the article's
+  caution, as the README, the overview and chapter 7 do.
 - **The result on the low-cost carrier is stated as the article states it.**
   The README, the overview and chapter 7 said that a low-cost carrier in an
   endpoint city reduces the delay of the incumbents. The article is more
