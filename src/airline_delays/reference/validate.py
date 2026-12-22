@@ -33,7 +33,7 @@ def check_provenance(path: Path) -> list[str]:
             continue
         blank = int((frame[column].fillna("").str.strip() == "").sum())
         # `url` is allowed to be blank when `source` is a computation rather than
-        # a document -- observances.csv computes Easter and cites the algorithm.
+        # a document: observances.csv computes Easter and cites the algorithm.
         if blank and column != "url":
             problems.append(f"{path.name}: {blank} rows without `{column}`")
     if "confidence" in frame.columns:

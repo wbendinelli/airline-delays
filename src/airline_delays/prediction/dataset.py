@@ -112,12 +112,12 @@ SHUTTLE_ROUTES: frozenset[str] = frozenset({"MRSP-MRRJ", "MRRJ-MRSP"})
 SUSPECT_DELAY_MIN = delays_mod.SUSPECT_DELAY_MIN
 """A delay of a whole day or more marks the timestamp as suspect (ADR-0015).
 
-The raw files carry month typos in the actual times -- VSP 4374 in December 2003
+The raw files carry month typos in the actual times: VSP 4374 in December 2003
 has an actual arrival dated November, giving -43,170 minutes. ADR-0015 says the
 prediction dataset excludes those flights **from the targets**, counted per
 year. The rule now lives in `airline_delays.definitions.delays` and is written once, at staging, as
 the staged column `actual_time_suspect`; this module reads that column instead
-of recomputing it. The feature columns are untouched -- a suspect timestamp is
+of recomputing it. The feature columns are untouched: a suspect timestamp is
 still a real scheduled flight and still occupies its slot in the day-hour
 movement count.
 """
@@ -136,8 +136,8 @@ conservative direction.
 BAV_CLASSES: tuple[str, ...] = ("FSC", "LCC", "regional")
 """Carrier classes reading B applies to (ADR-0017, scope amendment).
 
-`other` and unlabelled carriers -- foreign operators and the non-operating side
-of a code-share -- keep the null and stay out of every delay target. IAC 1504
+`other` and unlabelled carriers (foreign operators and the non-operating side
+of a code-share) keep the null and stay out of every delay target. IAC 1504
 §6.6: in code-share only the operating carrier reports, and the non-operator's
 leg has no effect on the indices.
 """
@@ -274,8 +274,8 @@ DIAGNOSTICS: tuple[str, ...] = (
 )
 """Carried for the per-year accounting and the leakage checks; never features.
 
-`on_time_no_bav` in particular is a fact about the *outcome* -- whether an
-alteration was reported -- and handing it to a model would be leakage of the
+`on_time_no_bav` in particular is a fact about the *outcome* (whether an
+alteration was reported), and handing it to a model would be leakage of the
 plainest kind. `prediction.leakage.check_targets_are_not_features` enforces that.
 """
 
@@ -391,7 +391,7 @@ def bav_denominator(fact: pd.DataFrame, side: str) -> pd.Series:
 
     The fact table is convention-free: it carries the strict observation count
     and, separately, the realised flights the legacy files left without an
-    actual time. Reading B puts the second group back into the denominator —
+    actual time. Reading B puts the second group back into the denominator,
     but only for the cells in scope, which the fact table's own `class` and
     `year` keys decide. The numerator never moves: a flight imputed at 0 minutes
     is not more than 15 minutes late.
@@ -676,8 +676,8 @@ FROM ml_year
 """
 """How many universe rows the year has, and how many carry no usable schedule.
 
-A flight with no scheduled departure cannot be predicted the day before -- there
-is no day before -- so it is dropped, and the count is reported rather than
+A flight with no scheduled departure cannot be predicted the day before (there
+is no day before), so it is dropped, and the count is reported rather than
 absorbed into the row total.
 """
 
@@ -715,7 +715,7 @@ HAVING count(*) >= {congestion_mod.MIN_DAY_HOURS}
 calendar year; here it is computed on the *previous* year, because a threshold
 that reads the rest of the current year is a window that has not closed
 (ADR-0009). Same percentile, same minimum number of observed day-hours, one
-year earlier -- and at the airport rather than the node, because a runway is
+year earlier, and at the airport rather than the node, because a runway is
 not shared between Congonhas and Guarulhos.
 """
 
@@ -1058,7 +1058,7 @@ def _register_flight_number_lags(con: Any, carry: pd.DataFrame | None) -> pd.Dat
     The window for month t is t-3, t-2, t-1. Two of those months can belong to
     the year being built, so the year's own monthly counts are computed from the
     materialised scan and appended to the tail carried over from the previous
-    iteration -- never by re-reading last year's parquet.
+    iteration, never by re-reading last year's parquet.
     """
     import pandas as pd
 
@@ -1248,8 +1248,8 @@ def _read_year(path: Path, columns: list[str] | None) -> pd.DataFrame:
 def align_categories(frames: list[pd.DataFrame]) -> list[pd.DataFrame]:
     """Give every frame one shared dictionary per categorical column.
 
-    Without this ``pd.concat`` falls back to ``object`` -- 5 million Python
-    strings per column -- and, worse, a frame built from one year and scored by
+    Without this ``pd.concat`` falls back to ``object`` (5 million Python
+    strings per column) and, worse, a frame built from one year and scored by
     a model trained on another would compare category *codes* that mean
     different airlines. Unioning the categories first is both the cheap path and
     the correct one.

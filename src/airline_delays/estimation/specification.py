@@ -56,7 +56,7 @@ INSTRUMENTS_ODDS: tuple[str, ...] = (
 )
 #: `gregins` for the MINS/MINSD blocks (3 excluded instruments, J with 1 df).
 #: The two lists differ, the article does not say why, and they are not unified
-#: here -- see `docs/notes/replication.md`.
+#: here: see `docs/notes/replication.md`.
 INSTRUMENTS_MINS: tuple[str, ...] = ("h1_maxcthhi", "h2_maxcthhi", "h3_maxcthhi")
 
 ARRIVAL_REGRESSANDS: tuple[str, ...] = ("fsc_oddsarr", "fsc_minsarr", "fsc_minsp15arr")

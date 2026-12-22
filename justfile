@@ -1,4 +1,4 @@
-# airline-delays -- task runner. `just` lists the recipes by pipeline stage.
+# airline-delays: task runner. `just` lists the recipes by pipeline stage.
 # `just pipeline` runs stages 3-9 from data/staged/ (no network, nothing
 # refitted, about two minutes); `just pipeline-full` adds the download, the
 # parse and the 39-minute prediction step. Every recipe is a thin wrapper over

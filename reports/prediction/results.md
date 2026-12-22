@@ -347,12 +347,12 @@ table the models are fitted on and written by `src/airline_delays/prediction/run
 this block and computes nothing of its own.
 
 `targets available` are the realised flights whose arrival outcome is
-readable: an actual arrival time, or — before 2010, for a carrier whose
-`groups.csv` class is FSC, LCC or regional — an empty one, which under IAC
+readable: an actual arrival time or (before 2010, for a carrier whose
+`groups.csv` class is FSC, LCC or regional) an empty one, which under IAC
 1504 means no alteration was reported. `realised out of scope` are *all*
 realised flights the rule does not cover (`other` and unlabelled carriers,
 mostly foreign operators and the non-operating side of a code-share),
-whether or not their actual time is empty — the column that used to be
+whether or not their actual time is empty: the column that used to be
 mislabelled. `no alteration` is the `on_time_no_bav` flag, which is wider
 than a missing *arrival*: it flags a missing actual arrival **or**
 departure. `suspect` is the ADR-0015 exclusion, an actual timestamp a whole
@@ -375,7 +375,7 @@ day or more from the schedule.
 | 2012 | 1,023,977 | 942,587 | n/a | n/a | 0 | 370 | 942,102 | 115 |
 | 2013 | 984,956 | 894,671 | n/a | n/a | 0 | 990 | 893,670 | 11 |
 
-**2000-2009, the legacy layout.** 5,419,466 realised flights: 5,106,100 in scope and 313,366 out of it. The share with no actual arrival time is 72.9% in scope against 83.0% out of it (3,720,742 and 260,188 flights) — the asymmetry ADR-0017 rests on. Reading B reads that empty field as a reported zero on 3,720,757 in-scope flights (the `on_time_no_bav` flag, arrival **or** departure missing) and leaves the 260,188 out-of-scope ones unknown.
+**2000-2009, the legacy layout.** 5,419,466 realised flights: 5,106,100 in scope and 313,366 out of it. The share with no actual arrival time is 72.9% in scope against 83.0% out of it (3,720,742 and 260,188 flights), the asymmetry ADR-0017 rests on. Reading B reads that empty field as a reported zero on 3,720,757 in-scope flights (the `on_time_no_bav` flag, arrival **or** departure missing) and leaves the 260,188 out-of-scope ones unknown.
 
 Against `reports/prediction/null_actual_by_carrier.csv`: null_actual_by_carrier.csv counts the *staged* universe; this block counts the flight table built from it, which drops the flights whose schedule is unusable (a pre-departure feature set needs a scheduled departure and arrival). That is the whole difference: the CSV reports 24 more realised flights over 2000-2009. `on_time_no_bav` is also wider than the null-arrival counts beside it -- it flags a missing actual arrival *or* departure -- so the two are printed separately rather than reconciled.
 

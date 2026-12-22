@@ -4,7 +4,7 @@
 Scope is deliberately narrow: the READMEs, the study and the notes under
 ``docs/`` and the other entry pages are what a reader follows literally, step by
 step, so a stale path or a renamed target there is the most expensive kind of
-error -- it strands someone mid-exercise. This script scans them for three
+error: it strands someone mid-exercise. This script scans them for three
 things and fails on
 any miss:
 
@@ -18,7 +18,7 @@ any miss:
    the module or script resolves to.
 
 Markdown link targets (``[text](path)``) are also checked, resolved relative
-to the file that contains them -- a link written in ``docs/study/05-x.md``
+to the file that contains them: a link written in ``docs/study/05-x.md``
 as ``../dictionary.md`` is checked against ``docs/dictionary.md``, not
 ``dictionary.md`` at the repository root.
 
@@ -32,7 +32,7 @@ are pipeline *output*: git-ignored (see ``.gitignore`` and
 ``CLAUDE.md`` rule 4), so a fresh clone or CI checkout never has them beyond
 the tracked ``README.md`` (and, for ``data/raw/``, ``manifest.json``). This
 script does not require the generated content under those directories to
-exist -- only that the directory name itself is one of the four real ones,
+exist, only that the directory name itself is one of the four real ones,
 which still catches a typo like ``data/stage/`` or a renamed layer.
 
 Usage: ``uv run python scripts/check_docs_paths.py`` from the repository
@@ -146,7 +146,7 @@ class Problem:
 
     def __str__(self) -> str:
         rel = self.file.relative_to(ROOT)
-        return f"{rel}:{self.line}: [{self.kind}] `{self.token}` -- {self.detail}"
+        return f"{rel}:{self.line}: [{self.kind}] `{self.token}`: {self.detail}"
 
 
 def justfile_recipes() -> set[str]:
@@ -382,7 +382,7 @@ def main() -> int:
     recipes = justfile_recipes()
     try:
         subcommands = cli_subcommands()
-    except Exception as exc:  # noqa: BLE001 -- CLI introspection can fail in many ways; degrade, don't crash
+    except Exception as exc:  # noqa: BLE001 (CLI introspection can fail in many ways; degrade, don't crash)
         print(
             f"warning: could not introspect the CLI ({exc}); skipping `airline-delays` command checks",
             file=sys.stderr,

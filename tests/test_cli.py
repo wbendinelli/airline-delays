@@ -62,7 +62,7 @@ def test_the_docs_checker_sees_the_same_commands() -> None:
     assert spec.loader is not None
     spec.loader.exec_module(module)
     assert module.cli_subcommands() == set(_commands())
-    # The top-level directories the checker treats as paths must exist -- a stale
+    # The top-level directories the checker treats as paths must exist: a stale
     # entry would silently stop checking a whole subtree.
     assert module.KNOWN_TOP <= {p.name for p in ROOT.iterdir() if p.is_dir()}
     recipes = module.justfile_recipes() if hasattr(module, "justfile_recipes") else None

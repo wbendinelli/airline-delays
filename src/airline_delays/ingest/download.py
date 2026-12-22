@@ -4,7 +4,7 @@ The raw files live on an IIS directory listing at
 ``https://siros.anac.gov.br/siros/registros/diversos/vra/{year}/``. The listing
 is the authority on which files exist: file names follow two known patterns
 (``VRA_{year}{month}.csv`` with an unpadded month up to 2009 and
-``VRA_{year}_{MM}.csv`` from 2010), but the fetcher never guesses — it parses
+``VRA_{year}_{MM}.csv`` from 2010), but the fetcher never guesses; it parses
 the listing and falls back to the patterns only when the listing is
 unreachable.
 

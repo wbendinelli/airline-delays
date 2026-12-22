@@ -17,9 +17,9 @@ fixes. There is no long-term-support branch.
 Do not open a public issue and do not describe the flaw in a pull request.
 Report privately through one of:
 
-- **GitHub Security Advisories** -- this repository's *Security -> Report a
+- **GitHub Security Advisories**: this repository's *Security -> Report a
   vulnerability* tab (preferred).
-- **E-mail** -- wbendinelli@gmail.com -- with a description, reproduction
+- **E-mail**: wbendinelli@gmail.com, with a description, reproduction
   steps, impact and the affected commit.
 
 Expect a response within 72 hours. We ask for a reasonable
@@ -31,7 +31,7 @@ given to the reporter on request.
 - **Secrets never in git.** `gitleaks` runs in CI (`.github/workflows/security.yml`)
   over the full git history; push protection and secret scanning are enabled.
 - **Least privilege.** Every workflow job declares a minimal `permissions:`
-  block -- `contents: read` throughout.
+  block, `contents: read` throughout.
 - **Third-party actions pinned by commit SHA**, the tag kept as a comment,
   never `@main` or `@latest`; Dependabot proposes the bumps.
 
@@ -47,7 +47,7 @@ data that is not this repository's to redistribute, or data about people.
   which records the sha256 of the source and of the files, never a path. Do
   not add a source without the same treatment.
 - **The VRA carries no personal data.** Its unit is the scheduled flight leg
-  -- carrier, flight number, airports, times, a justification code -- and
+  (carrier, flight number, airports, times, a justification code) and
   nothing here joins it to a person.
 - **Regenerated layers are never committed.** `data/raw/`, `data/staged/` and
   `data/derived/` are rebuilt from ANAC's public files by the documented

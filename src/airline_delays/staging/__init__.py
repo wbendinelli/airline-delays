@@ -1,4 +1,4 @@
-"""Stage 2 -- staging: parse and clean the raw CSVs into the canonical flight table
+"""Stage 2, staging: parse and clean the raw CSVs into the canonical flight table
 (`airline-delays stage`; `data/staged/year=YYYY/part-0.parquet`)."""
 
 from __future__ import annotations

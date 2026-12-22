@@ -13,7 +13,7 @@ movements per day-hour, and call congested every day-hour at or above that
 distribution's 90th percentile. Two properties matter. It is relative to the
 airport's own scale, so Congonhas is not congested merely for being large; and
 the threshold is fixed per year, so a month can have more or fewer congested
-hours than the 10% the percentile suggests — which is the point, because that
+hours than the 10% the percentile suggests. That is the point, because that
 variation is the signal.
 
 The unit is the **movement**: a departure counted at the origin node plus an
@@ -132,7 +132,7 @@ def monthly_congestion(day_hours: pd.DataFrame) -> pd.DataFrame:
     ``congested_movements``
         Movements inside those day-hours.
     ``sh_movements_congested``
-        Their share of the month's movements — the proxy for `prcongested`.
+        Their share of the month's movements: the proxy for `prcongested`.
     """
     import pandas as pd
 

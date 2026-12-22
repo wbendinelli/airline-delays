@@ -1,4 +1,4 @@
-"""Comparing the re-estimated tables with the published ones -- the replication result."""
+"""Comparing the re-estimated tables with the published ones: the replication result."""
 
 from __future__ import annotations
 
@@ -181,13 +181,13 @@ def hhi_sign_inversions(results: dict[str, Any]) -> dict[str, Any]:
     The article's central argument is that instrumenting flips the sign of the
     concentration terms: OLS says concentration reduces delay, 2SGMM says the
     opposite. Table 6 is the OLS specification, Table 3 the 2SGMM one, six
-    columns each, two HHI variables per column -- twelve comparisons. Three
+    columns each, two HHI variables per column: twelve comparisons. Three
     statements can be made about them:
 
     ``n_inverted_published`` / ``n_inverted_replicated``
         comparisons where an inversion actually occurs.
     ``n_pattern_agrees``
-        comparisons where the replication reproduces the published *pattern* --
+        comparisons where the replication reproduces the published *pattern*:
         an inversion where the article has one, none where it has none.
     ``n_inversion_replicates``
         comparisons where the article inverts **and** the replication inverts:

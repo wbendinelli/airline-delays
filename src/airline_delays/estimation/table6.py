@@ -1,9 +1,9 @@
-"""Table 6 -- Estimation results, OLS.
+"""Table 6: Estimation results, OLS.
 
 `r2-results-v9-_tab5.do` lists `rthhi` and `maxcthhi` as endogenous and then
 calls `gregrun, opt(ols)`: the HHIs enter as ordinary regressors and the
 instruments are ignored. It is the article's own demonstration that ignoring
-endogeneity flips the sign of both concentration coefficients -- the sharpest
+endogeneity flips the sign of both concentration coefficients, the sharpest
 single claim in the paper, and the cheapest one to check.
 
 Because no instrument is needed, every column runs on the full filtered sample,

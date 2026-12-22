@@ -1,14 +1,14 @@
-"""Table 5 -- Estimation results, LIML.
+"""Table 5: Estimation results, LIML.
 
 `r2-results-v9-_tab4.do` is Table 3 with `gregest liml bw(5) rob`: same sample,
 same regressors, same instruments, limited-information maximum likelihood
 instead of two-step GMM. The article uses it to show the baseline does not
-depend on the GMM weighting, and the published numbers bear that out -- the
+depend on the GMM weighting, and the published numbers bear that out: the
 coefficients move in the third decimal.
 
 `linearmodels.iv.IVLIML` exposes Sargan, not Hansen's J, so the J statistic
 here comes from `common.hansen_j`, which evaluates the HAC optimal weight
-matrix at the LIML residuals -- what `ivreg2` prints for any robust estimator.
+matrix at the LIML residuals, which is what `ivreg2` prints for any robust estimator.
 """
 
 from __future__ import annotations

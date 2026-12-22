@@ -1,11 +1,11 @@
-"""`datapackage.json` -- a Frictionless Data Package (v2) describing every table this repository
+"""`datapackage.json`: a Frictionless Data Package (v2) describing every table this repository
 publishes, generated from the registry and the files on disk (`airline-delays datapackage`).
 Never edited by hand.
 
 Each resource carries its schema (from the registry), its size and sha256 (from the file; the
 size of a parquet file travels under ``x-bytes`` because frictionless cannot measure it), its
 row count, its licence and its upstream sources. The two heavy layers that are regenerated rather
-than distributed -- the staged flight table and the flight-level modelling table -- are described
+than distributed (the staged flight table and the flight-level modelling table) are described
 under ``x-regenerated`` with the command that rebuilds them, because a ``resources[].path`` is a
 promise that the bytes are in the package.
 """
@@ -33,7 +33,7 @@ RESOURCE_NOTES: dict[str, str] = {
     ),
     "panel": (
         "The open reconstruction panel: one row per directional route x month over the 27 nodes "
-        "of ADR-0001, rebuilt from ANAC's VRA by this repository -- the article's variables under "
+        "of ADR-0001, rebuilt from ANAC's VRA by this repository: the article's variables under "
         "the article's own names where the VRA can compute them, plus the new feature set. The "
         "csv.gz prints floats with six significant digits."
     ),
@@ -438,7 +438,7 @@ def built_layers(root: Path) -> dict[str, list[Column]]:
         if (analysis / filename).exists():
             layers[layer] = layer_columns(layer)
     # The flight-level modelling table is 313 MB and never enters git (ADR-0004),
-    # so its entry is the registry's declared list rather than a built file --
+    # so its entry is the registry's declared list rather than a built file:
     # a reader of the dictionary must be able to see the columns of a table they
     # will rebuild, not only of the tables that ship.
     layers["ml"] = list(ML)

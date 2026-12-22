@@ -4,7 +4,7 @@ Every quantity here is a plain float computed from :mod:`theory.families`
 primitives: the social optimum, the Stackelberg equilibrium (follower's
 reaction by bracketed root-finding, then the leader's condition), the Cournot,
 atomistic and monopoly benchmarks, the tolls of equations (10)-(11), and this
-repository's extension -- a Cournot game with a lower-cost entrant, which is
+repository's extension, a Cournot game with a lower-cost entrant, which is
 what makes "Pressuposição 3" of the monograph a printable statement rather
 than a verbal one. Root-finding is ``scipy.optimize.brentq`` on a bracket, so
 the numbers are deterministic and carry no starting-point sensitivity;

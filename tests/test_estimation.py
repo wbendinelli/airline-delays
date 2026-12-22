@@ -8,8 +8,8 @@ route-month panel that carries the estimation contract. Four things are checked:
    that builds it, not with a ``KeyError`` deep inside pandas;
 2. a panel that lacks contract columns is refused, naming every missing column;
 3. Table 2 and Table 3 column 1 run end to end on a synthetic panel built to the
-   contract -- sample filters, route and time dummies, seasonality dummies,
-   collinearity pruning, 2SGMM with the HAC kernel, Hansen J, Kleibergen-Paap;
+   contract (sample filters, route and time dummies, seasonality dummies,
+   collinearity pruning, 2SGMM with the HAC kernel, Hansen J, Kleibergen-Paap);
 4. on the committed article panel the do-files' filters give the sample the
    published tables were estimated on, and Table 2 computes all 13 variables.
 """
@@ -41,7 +41,7 @@ def _clear_panel_cache() -> None:
 def make_panel(n_routes: int = 40, n_months: int = 36, *, seed: int = 20260905) -> pd.DataFrame:
     """A synthetic route-month panel that satisfies :data:`REQUIRED_COLUMNS`.
 
-    Not realistic data -- realistic *shape*: a panel of directed city pairs over
+    Not realistic data but realistic *shape*: a panel of directed city pairs over
     consecutive months inside the article's 2002-2013 window, with a first stage
     strong enough that the IV columns identify.
     """

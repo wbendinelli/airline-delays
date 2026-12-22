@@ -1,4 +1,4 @@
-"""Stage 5 -- panel: the route-month panel of the 27 nodes, the article's columns plus the new
+"""Stage 5, panel: the route-month panel of the 27 nodes, the article's columns plus the new
 feature set (`airline-delays panel`)."""
 
 from __future__ import annotations

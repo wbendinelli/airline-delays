@@ -115,7 +115,7 @@ class TestTheMissingActualConvention:
 
     def test_the_flag_does_not_move_a_single_delayed_count(self, built) -> None:
         # A missing actual time becomes 0 minutes, which is not "> 0", so no
-        # threshold count changes -- only what they are divided by.
+        # threshold count changes, only what they are divided by.
         strict = fact_mod.aggregate(built["fact"], "route_month", empty_actual_means_on_time=False)
         legacy = fact_mod.aggregate(built["fact"], "route_month", empty_actual_means_on_time=True)
         for column in ("arr_delayed_gt15", "dep_delayed_gt0", "sum_arr_delay_min"):

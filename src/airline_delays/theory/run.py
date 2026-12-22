@@ -4,7 +4,7 @@ Everything the chapters under ``docs/study/`` quote about the
 model comes out of this script. It is deterministic and offline: no
 timestamp, no git commit and no wall time reaches the files (the elapsed
 time goes to stdout only), so a second run on an unchanged tree changes
-nothing under ``reports/theory/`` -- which is what lets
+nothing under ``reports/theory/``, which is what lets
 ``tests/test_theory.py`` fail when the committed report is stale.
 
 Usage::

@@ -24,7 +24,7 @@ matplotlib in the SAPIANS figure style
 
 ## What each directory holds
 
-- `replication/` -- `results.json` (every re-estimated cell of Tables 2-7 next
+- `replication/`: `results.json` (every re-estimated cell of Tables 2-7 next
   to its published value), `summary.json` (the scorecard: sign agreement,
   gaps in published standard errors, the HHI sign-inversion count),
   `sensitivity.json` (the main coefficients across the seasonality cells) and
@@ -37,7 +37,7 @@ matplotlib in the SAPIANS figure style
   does not reject, the instruments left out one at a time, the route-months the
   log-odds drops), `specification_curve.json`, and the figure of the sets and the
   two of the curve under `replication/figures/`, all written by `airline-delays robustness`.
-- `prediction/` -- `rolling.json` (the headline: one entry per test year
+- `prediction/`: `rolling.json` (the headline: one entry per test year
   2006-2013, both horizons), `fixed.json` (the illustrative split, four
   targets), `calibration.json`, `importance.json`, `dataset.json` (the
   per-year accounting of the modelling table), `leakage.json` (the nine
@@ -46,7 +46,7 @@ matplotlib in the SAPIANS figure style
   `null_actual_by_carrier.csv` and `results.md`. Written by
   `airline-delays predict`, except the CSV, which `just null-actual-by-carrier`
   writes from `data/staged/`.
-- `theory/` -- `model.json` (every identity of the congestion model with
+- `theory/`: `model.json` (every identity of the congestion model with
   whether it holds, the reaction-slope bounds, the tolls, numeric examples,
   comparative statics, the low-cost entrant extension, the primer's discrete
   game and the bridge to the article's published signs), `figures.json` (the
@@ -57,7 +57,7 @@ matplotlib in the SAPIANS figure style
   `unified.md` and one more figure; and, for three pages of `docs/extensions/`,
   `extensions.json`, `extensions.md` and three figures. Written by `airline-delays theory` without a
   timestamp, so a second run on an unchanged tree changes nothing.
-- `exhibits/` -- five figures of the evidence and the numbers they draw:
+- `exhibits/`: five figures of the evidence and the numbers they draw:
   `delay_by_year.json` (late arrivals by year and the recorded events),
   `magnitudes.json` (the two concentration coefficients of Table 3, column (2),
   read in percentage points, with the definitions used),
@@ -67,10 +67,10 @@ matplotlib in the SAPIANS figure style
   column as published, re-estimated, clustered by route and by least squares), with
   `figures/*.svg` and `results.md`. Written by `airline-delays exhibits` from
   committed files only, without a timestamp.
-- `requirements.json` -- time and peak memory of the offline recipes, the
+- `requirements.json`: time and peak memory of the offline recipes, the
   machine and the software versions. Written by
   `scripts/measure_requirements.py`.
-- `summary.json` -- every headline number the two READMEs, `data/README.md`
+- `summary.json`: every headline number the two READMEs, `data/README.md`
   and `CONTRIBUTING.md` quote, read from the manifests, the tables and the
   report files above by `airline-delays summary`; `scripts/check_prose_numbers.py`
   accepts no other number on those pages, and `tests/test_summary.py` fails

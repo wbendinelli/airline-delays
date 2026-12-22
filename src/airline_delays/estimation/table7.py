@@ -1,4 +1,4 @@
-"""Table 7 -- Estimation results, departures.
+"""Table 7: Estimation results, departures.
 
 `r2-results-v9-_tab6.do` is Table 3 with the three departure regressands
 (`fsc_oddsdep`, `fsc_minsdep`, `fsc_minsp15dep`) in place of the arrival ones.

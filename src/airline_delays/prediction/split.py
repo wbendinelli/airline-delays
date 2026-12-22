@@ -4,7 +4,7 @@ ADR-0009 fixes both. **Rolling origin** trains on everything up to ``y-2``,
 early-stops on ``y-1`` and tests on ``y``, for every ``y`` from 2006 to 2013;
 it is the headline because a single split cannot show what 2007 (43.6% of
 arrivals late) and 2013 (15.7%) do to a model trained on the other. The **fixed
-split** — train 2002-2010, validate 2011, test 2012-2013 — is reported next to
+split** (train 2002-2010, validate 2011, test 2012-2013) is reported next to
 it because it is the design the literature uses, not because it is the better
 answer.
 
@@ -134,7 +134,7 @@ def route_bucket(routes: pd.Series, buckets: int = HASH_BUCKETS) -> np.ndarray:
     """A stable bucket in ``[0, buckets)`` for each route string.
 
     Hashed with blake2b over the distinct route values, so the answer does not
-    depend on the pandas version, the row order or the years being read — the
+    depend on the pandas version, the row order or the years being read: the
     same route is in the same bucket in 2002 and in 2013.
     """
     import numpy as np

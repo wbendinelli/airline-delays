@@ -4,8 +4,8 @@ Chapter 2 of ``docs/study/`` teaches dominant strategies, Nash equilibrium,
 best responses, backward induction and the Pigouvian toll before chapter 3
 derives the continuous Stackelberg model. So that every number it quotes agrees
 with the rest of the study, everything here is built from the linear example
-of :mod:`airline_delays.theory.equilibrium` -- ``p = 300``, ``tau = 200``,
-``s = 100``, ``c(F) = 1000 + 100 F`` -- and from the closed forms of
+of :mod:`airline_delays.theory.equilibrium` (``p = 300``, ``tau = 200``,
+``s = 100``, ``c(F) = 1000 + 100 F``) and from the closed forms of
 :func:`airline_delays.theory.model.linear_closed_forms`:
 
 * a **2 x 2 game** in which each airline chooses between the efficient

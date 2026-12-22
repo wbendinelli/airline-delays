@@ -15,8 +15,8 @@ total traffic ``F = f1 + f2``; the monograph folds them into one function
 ``c(F) = s t(F) + g(F)`` with ``c' > 0`` and ``c'' >= 0`` (equation 5).
 
 Everything here is a sympy expression. :data:`IDENTITIES` lists the algebraic
-statements the monograph makes -- and the ones this repository adds, labelled
-``[here]`` -- each with a callable that checks it; :func:`verify_identities`
+statements the monograph makes (and the ones this repository adds, labelled
+``[here]``), each with a callable that checks it; :func:`verify_identities`
 runs them all and is what ``src/airline_delays/theory/run.py`` prints. :data:`ASSUMPTIONS` lists
 what is assumed rather than proved. sympy checks that the algebra follows from
 the assumptions; it says nothing about whether the assumptions hold.

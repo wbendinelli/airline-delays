@@ -84,7 +84,7 @@ def drop_collinear(
 
     ``ivreg2`` does this silently; NumPy does not. The first `n_protected`
     columns (constant and the regressors of interest) are never dropped. In
-    these samples the cut is clean -- the null ``|R_jj|`` sit around 1e-10 and
+    these samples the cut is clean: the null ``|R_jj|`` sit around 1e-10 and
     the smallest surviving one around 1e2.
     """
     scale = matrix.std(axis=0)

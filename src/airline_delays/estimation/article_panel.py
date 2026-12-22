@@ -10,8 +10,8 @@ committed; CI never runs the curation.
 
 What ships, and what does not
 -----------------------------
-The 52 columns of :data:`COLUMNS` -- the registry layer ``article_panel`` in
-:mod:`airline_delays.schema.columns` -- are an explicit allowlist: keys and
+The 52 columns of :data:`COLUMNS` (the registry layer ``article_panel`` in
+:mod:`airline_delays.schema.columns`) are an explicit allowlist: keys and
 geography, the flight counts every share is built on, the six regressands, the
 nine exogenous regressors, the two concentration terms and the two the
 reconstruction cannot compute, the seven instruments, and the components of the
@@ -23,8 +23,8 @@ prices and revenues), and the base's own bookkeeping.
 
 Curation is not transformation: values are never rounded, imputed or clipped.
 Dtypes are tightened only where the cast is proven lossless on every non-null
-value, and the invariants of the panel -- unique ``(od, ym)``, ``od == o-d``,
-the composite low-cost dummies -- are asserted, not assumed.
+value, and the invariants of the panel (unique ``(od, ym)``, ``od == o-d``,
+the composite low-cost dummies) are asserted, not assumed.
 """
 
 from __future__ import annotations

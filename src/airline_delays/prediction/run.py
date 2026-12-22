@@ -316,7 +316,7 @@ def report_only(dataset_dir: Path, out_dir: Path) -> dict[str, Any]:
     the committed `rolling.json` / `fixed.json` / `importance.json`, so the
     accounting block and the report can be regenerated without refitting 24
     models. The runtime is read back from the run that produced the artefacts,
-    not re-measured -- a rewrite of the report must not restate the wall time of
+    not re-measured: a rewrite of the report must not restate the wall time of
     the rewrite.
     """
     out_dir = Path(out_dir)
@@ -343,7 +343,7 @@ def report_only(dataset_dir: Path, out_dir: Path) -> dict[str, Any]:
         else previous.get("runtime", {}).get("total_seconds"),
         "measured_by": (
             "the run that produced rolling.json and fixed.json, read back from the "
-            "last `meta.seconds` those artefacts carry -- not re-measured here"
+            "last `meta.seconds` those artefacts carry, not re-measured here"
         ),
     }
     _write(out_dir / "dataset.json", manifest)
@@ -420,7 +420,7 @@ def accounting(dataset_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     Before this block the same 2000-2013 universe was counted in two artefacts
     that disagreed by 24 flights, and `results.md` printed a column headed
     "out of scope" that actually held *out-of-scope flights with no actual
-    arrival time* -- so a reader following the README's own citation found a
+    arrival time*, so a reader following the README's own citation found a
     53,180-flight contradiction that was really two different quantities with
     one label. Every count below comes from the dataset the models are fitted
     on, read here and nowhere else; `results.md` and `README.md` quote this
@@ -523,8 +523,8 @@ def accounting(dataset_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
                 "schedule is unusable (a pre-departure feature set needs a scheduled "
                 "departure and arrival). That is the whole difference: the CSV reports "
                 "24 more realised flights over 2000-2009. `on_time_no_bav` is also "
-                "wider than the null-arrival counts beside it -- it flags a missing "
-                "actual arrival *or* departure -- so the two are printed separately "
+                "wider than the null-arrival counts beside it (it flags a missing "
+                "actual arrival *or* departure), so the two are printed separately "
                 "rather than reconciled."
             ),
         },
@@ -826,12 +826,12 @@ def _accounting_block(manifest: dict[str, Any]) -> list[str]:
         "this block and computes nothing of its own.",
         "",
         "`targets available` are the realised flights whose arrival outcome is",
-        "readable: an actual arrival time, or — before 2010, for a carrier whose",
-        "`groups.csv` class is FSC, LCC or regional — an empty one, which under IAC",
+        "readable: an actual arrival time or (before 2010, for a carrier whose",
+        "`groups.csv` class is FSC, LCC or regional) an empty one, which under IAC",
         "1504 means no alteration was reported. `realised out of scope` are *all*",
         "realised flights the rule does not cover (`other` and unlabelled carriers,",
         "mostly foreign operators and the non-operating side of a code-share),",
-        "whether or not their actual time is empty — the column that used to be",
+        "whether or not their actual time is empty: the column that used to be",
         "mislabelled. `no alteration` is the `on_time_no_bav` flag, which is wider",
         "than a missing *arrival*: it flags a missing actual arrival **or**",
         "departure. `suspect` is the ADR-0015 exclusion, an actual timestamp a whole",
@@ -868,7 +868,7 @@ def _accounting_block(manifest: dict[str, Any]) -> list[str]:
             f"{_percent(window['null_arrival_rate_in_scope'])} in scope against "
             f"{_percent(window['null_arrival_rate_out_of_scope'])} out of it "
             f"({window['realised_no_arr_actual_in_scope']:,d} and "
-            f"{window['realised_no_arr_actual_out_of_scope']:,d} flights) — the asymmetry "
+            f"{window['realised_no_arr_actual_out_of_scope']:,d} flights), the asymmetry "
             "ADR-0017 rests on. Reading B reads that empty field as a reported zero on "
             f"{window['on_time_no_bav']:,d} in-scope flights (the `on_time_no_bav` flag, "
             "arrival **or** departure missing) and leaves the "
@@ -1074,7 +1074,7 @@ def _reading_sensitivity(rolling: dict[str, Any], out_dir: Path) -> list[str]:
     Reading A is read from the preserved `rolling_reading_A.json`; nothing is
     retrained. The comparison is only *like for like* from 2010 on, where the
     layout writes an actual time on every realised flight and the two readings
-    are the same data — which is exactly what makes the 2006-2009 rows worth
+    are the same data, which is exactly what makes the 2006-2009 rows worth
     printing: the base rate falls from 88-94% to 18-30% because the population
     changes, not because a model improved.
     """

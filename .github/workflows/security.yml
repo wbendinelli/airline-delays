@@ -1,6 +1,6 @@
 name: Security
 
-# Secret scanning (gitleaks) via the shared reusable workflow -- least
+# Secret scanning (gitleaks) via the shared reusable workflow: least
 # privilege (contents: read only), no gitleaks-action GitHub API calls. See
 # SECURITY.md. No cron: this repository's tier C trigger contract runs
 # security on push/PR/dispatch only.

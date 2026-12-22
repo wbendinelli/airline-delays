@@ -1,4 +1,4 @@
-"""Stage 4 -- fact: the canonical `group x route x month` fact table and its projections
+"""Stage 4, fact: the canonical `group x route x month` fact table and its projections
 (`airline-delays fact`; ADR-0004, ADR-0016)."""
 
 from __future__ import annotations

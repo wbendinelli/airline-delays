@@ -8,7 +8,7 @@ file* while `year` and `ym` come from `flight_date`, so a December file carries
 legs scheduled for 1 January and a few rows carry an outright typo. Grouping
 inside each directory and concatenating emitted the same cell twice: 844 rows
 over 422 keys in the fact table, and, through the route-month context join, 866
-rows over 433 keys in the panel — with equal flight counts and different
+rows over 433 keys in the panel, with equal flight counts and different
 medians, because each copy's median was taken over half of its flights.
 `airline_delays.fact.build_fact` now selects each *calendar year* across the whole
 tree. The first class below rebuilds from a deliberately mis-partitioned tree,
@@ -57,7 +57,7 @@ def scrambled_tree(tmp_path_factory: pytest.TempPathFactory, staged_sample: Path
 
     A worst case of the real defect: *every* row of year Y sits in directory
     ``year=Y-1``, so a build that trusts the directory name splits nothing (it
-    simply mislabels) — but a build that trusts it *and* concatenates across
+    simply mislabels), but a build that trusts it *and* concatenates across
     directories that overlap produces duplicates. Overlap is what the extra
     copy in ``year=<min-1>`` creates: two directories that both contain rows of
     the same calendar year.
@@ -126,7 +126,7 @@ class TestAMisPartitionedTreeStillBuildsUniqueKeys:
         assert not day_hour.duplicated(["node", "day", "hour"]).any()
 
     def test_every_year_column_matches_its_own_partition_pass(self, built_from_scrambled) -> None:
-        """The cell's `year` is `ym // 100` — the pass is a calendar year, not a file."""
+        """The cell's `year` is `ym // 100`: the pass is a calendar year, not a file."""
         fact = built_from_scrambled["fact"]
         assert (fact["year"] == fact["ym"] // 100).all()
 

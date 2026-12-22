@@ -256,7 +256,7 @@ def save(fig: Figure, path: Path) -> None:
     """Write an SVG with no date, no creator and a fixed hash salt, normalised line by line.
 
     matplotlib emits no final newline and some trailing spaces; the repository's
-    pre-commit hooks would rewrite both, so the file is normalised here instead --
+    pre-commit hooks would rewrite both, so the file is normalised here instead:
     a second ``just theory`` must leave the tree untouched.
     """
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -11,7 +11,7 @@ it from being nonsense. Measured on 2012 (the rule is in
 `docs/notes/features.md`, section 5): the raw ratio alone promotes a regional carrier with four monthly movements in a
 small city above Gol in Rio de Janeiro, because four out of five movements is a
 share of 0.8 against a system share near zero. With the floor, the same
-computation returns what the sector recognises — TAM at 40% or more of
+computation returns what the sector recognises: TAM at 40% or more of
 movements in Boa Vista, João Pessoa, Fortaleza, São Luís, Teresina and
 Brasília; Gol at 41% or more in Rio de Janeiro, Salvador, Curitiba and
 Florianópolis.

@@ -1,7 +1,7 @@
 # Style guide for the prose of this repository
 
-Every human-read page of this repository -- the README, the entry pages,
-the governance files, the notes and the study -- follows
+Every human-read page of this repository (the README, the entry pages,
+the governance files, the notes and the study) follows
 these rules. ADR-0023 and ADR-0024 make Markdown the only format and English
 the only language. They are checked by `scripts/check_docs_paths.py` (paths and
 commands and relative links), `scripts/check_markdown_math.py` (math
@@ -16,7 +16,7 @@ review a change.
    paragraphs of three to five sentences. Anything with more than three numbers
    is a table.
 3. **A path only where the reader must go.** A file path or an ADR appears in
-   backticks once per section, when the reader is expected to open it -- never
+   backticks once per section, when the reader is expected to open it, never
    as a citation after every clause. The README body names ADRs only in the
    sections that send the reader to `DECISIONS.md`.
 4. **Every number is printed by a script.** A number in the entry pages is a
@@ -64,7 +64,7 @@ review a change.
    author is "the first author of the article". Co-authors are named in every
    citation of the article and in the dataset citation of the estimation panel.
 10. **ANAC and the other holders.** Raw data: "ANAC, Voo Regular Ativo (VRA),
-    via dados.gov.br" -- that exact string in every licence statement. Other
+    via dados.gov.br": that exact string in every licence statement. Other
     sources by their holder's name, as in `docs/data-availability.md`.
 11. **The monograph.** "The author's 2013 undergraduate monograph (USP)": an outside document,
     cited, not redistributed; the institution is USP alone, and nothing about
@@ -75,8 +75,9 @@ review a change.
     placeholder `[DOI-MONOGRAFIA]` stays verbatim until the Zenodo deposit.
 12. **Number and name conventions.** `13,652,322`, `0.715`, `-0.423` (an ASCII
     hyphen for the minus sign), `2000-2013`, "route x month", "2SGMM",
-    "ADR-0001". Dates `YYYY-MM-DD`. No em-dash and no en-dash as punctuation in
-    a new page. The one Portuguese page, `README.pt-BR.md`, writes `13.652.322`
+    "ADR-0001". Dates `YYYY-MM-DD`. No em-dash, no en-dash and no double hyphen
+    as punctuation, on any page; an empty table cell may hold `--`. The one
+    Portuguese page, `README.pt-BR.md`, writes `13.652.322`
     and `0,715`; column names, CLI commands and file paths are the same there.
 13. **Limits are scope, not confession.** "Use and limits" and each module's
     closing section say what the product covers and what the next step is.

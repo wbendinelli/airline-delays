@@ -2,7 +2,7 @@
 
 `data/external/groups.csv` is the source of truth (ADR-0003): one row per
 ``airline, group, start, end, class``, with ``start``/``end`` written as
-``YYYY-MM`` and compared as ``YYYYMM`` integers, never as dates — a
+``YYYY-MM`` and compared as ``YYYYMM`` integers, never as dates: a
 ``TRY_CAST`` to ``DATE`` nulls every ``"2007-03"`` and turns the interval test
 into "always true", duplicating every flight of an airline that changed group.
 
@@ -137,7 +137,7 @@ class GroupTable:
             raise ValueError("overlapping airline periods:\n  " + "\n  ".join(problems))
 
     def assert_known_classes(self) -> None:
-        """Fail on a class outside `CLASSES` — a typo must not become a category."""
+        """Fail on a class outside `CLASSES`: a typo must not become a category."""
         unknown = sorted({p.klass for p in self.periods} - set(CLASSES))
         if unknown:
             raise ValueError(f"unknown classes {unknown}; allowed: {list(CLASSES)}")
@@ -197,8 +197,8 @@ def label_sql(
 ) -> str:
     """The LEFT JOIN that dates the group/class labels onto a flight table.
 
-    Written as a join rather than a per-row lookup because the alternative —
-    a CASE tree — is exactly the hard-coded merger rule that ADR-0003 replaced
+    Written as a join rather than a per-row lookup because the alternative,
+    a CASE tree, is exactly the hard-coded merger rule that ADR-0003 replaced
     with a reviewable CSV.
     """
     return (

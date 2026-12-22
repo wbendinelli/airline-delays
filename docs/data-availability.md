@@ -4,16 +4,16 @@ Data Availability Statement for `airline-delays`, source by source: who
 holds each source, how to obtain it, what restricts its use, and what it
 costs in money and time. The README's "Data availability" section is the
 short version of this page. `data/external/*.csv` is the machine-readable
-version -- every row there carries its own `source`, `url`, `retrieved_at`
-and `confidence`, validated by `uv run airline-delays reference` -- and
+version (every row there carries its own `source`, `url`, `retrieved_at`
+and `confidence`, validated by `uv run airline-delays reference`), and
 `datapackage.json` describes every published table with its hashes, licence
 and sources.
 
 Two data products come out of these sources, and this page says which source
-feeds which. The **article's estimation panel** -- the final base of Bendinelli, Bettini &
+feeds which. The **article's estimation panel** (the final base of Bendinelli, Bettini &
 Oliveira (2016, *Transportation Research Part A* 85, 39-52, doi
 10.1016/j.tra.2016.01.001), from which Tables 2-7 were estimated, curated to
-52 columns and published here as source 12 -- carries the authors' own variables, among them terms
+52 columns and published here as source 12) carries the authors' own variables, among them terms
 built from sources this repository does not collect. The **open
 reconstruction panel** is built from source 1 and the reference tables
 alone. The two panels share the universe, the node map and the carrier sets recorded
@@ -26,7 +26,7 @@ on this page is a value of `reports/summary.json`.
 
 | # | Source | Holder | Redistributed here | Cost / time |
 |---|---|---|---|---|
-| 1 | VRA -- Voo Regular Ativo (flight-leg CSVs, 2000-2013) | ANAC | Derived tables, CC BY with attribution; the raw files are refetched, not redistributed | Free; about 17 minutes and 2.17 GB for the 168 monthly files |
+| 1 | VRA, Voo Regular Ativo (flight-leg CSVs, 2000-2013) | ANAC | Derived tables, CC BY with attribution; the raw files are refetched, not redistributed | Free; about 17 minutes and 2.17 GB for the 168 monthly files |
 | 2 | IAC 1504 (delay-cause code taxonomy) | ANAC | Derived code tables, not the instrument's text | Free |
 | 3 | ANAC statistical data (paid passengers by airline-route-month) | ANAC | Not collected here; the article panel carries the authors' concentration terms and instruments built from it | Free; not spent |
 | 4 | ANAC tariff microdata (tickets sold by airline and route) | ANAC | Not collected here; the article panel carries the authors' low-cost presence dummies built from it | Free; not spent |
@@ -35,14 +35,14 @@ on this page is a value of `reports/summary.json`.
 | 7 | ANAC slot-coordination acts (Relatórios de Atividades) | ANAC | Two transcribed rows (Guarulhos, Santos Dumont) | Free; PDF-reading time |
 | 8 | CADE/ANAC merger and grouping decisions | CADE / ANAC | Cited per row of `data/external/groups.csv`, not the decisions themselves | Free |
 | 9 | METAR weather (REDEMET/DECEA) | DECEA | Not integrated; the authors' weather columns are excluded from the published panel | Free; not spent |
-| 10 | OurAirports (airport geography) | OurAirports (community) | Yes -- filtered table, public domain / CC0 | Free |
-| 11 | Federal holiday laws | Diário Oficial da União | Yes -- derived calendar tables | Free |
-| 12 | The article's estimation panel (route x month, 2002-2013) | The article's authors; released by the first author | **Yes** -- `data/analysis/article_panel_route_month.parquet` and `.csv.gz`, CC BY 4.0 | Free |
+| 10 | OurAirports (airport geography) | OurAirports (community) | Yes: filtered table, public domain / CC0 | Free |
+| 11 | Federal holiday laws | Diário Oficial da União | Yes: derived calendar tables | Free |
+| 12 | The article's estimation panel (route x month, 2002-2013) | The article's authors; released by the first author | **Yes**: `data/analysis/article_panel_route_month.parquet` and `.csv.gz`, CC BY 4.0 | Free |
 | 13 | Infraero connections report | Infraero | Not public; feeds no published column | Not applicable |
 | 14 | Published article (Elsevier) | Elsevier Ltd | DOI only | Not applicable |
 | 15 | The author's 2013 undergraduate monograph (USP) | The author | One derived table and quoted passages; Zenodo deposit pending | Not applicable |
 
-## 1. VRA -- Voo Regular Ativo
+## 1. VRA: Voo Regular Ativo
 
 **Holder.** ANAC (Agência Nacional de Aviação Civil), published through
 `https://siros.anac.gov.br/siros/registros/diversos/vra/{year}/` and
@@ -56,8 +56,8 @@ source URL and the retrieval timestamp of every file. No authentication. All
 for 2,166,489,628 bytes (2.17 GB), and `just stage` parses them into
 13,652,322 flight legs over the 14 years.
 
-**Composition.** The VRA is built from the HOTRAN -- the approved schedule
-document, normed by IAC 1223 and Portaria DGAC nº 33/2000 -- plus the
+**Composition.** The VRA is built from the HOTRAN (the approved schedule
+document, normed by IAC 1223 and Portaria DGAC nº 33/2000) plus the
 Boletins de Alteração de Voo the airlines file under IAC 1504 (source 2).
 ANAC's own delay and cancellation percentages are computed from it under
 Resolução ANAC nº 218 in two cuts, 30 minutes or more and 60 minutes or
@@ -77,14 +77,14 @@ as "ANAC, Voo Regular Ativo (VRA), via dados.gov.br" (`DECISIONS.md`
 ADR-0000). A written confirmation has been drafted for ANAC's e-SIC channel
 (`docs/notes/esic-vra-licence.md`); nothing here blocks on that reply.
 
-**Redistributed here.** The derived tables under `data/analysis/` -- the
+**Redistributed here.** The derived tables under `data/analysis/` (the
 fact table, the reconstruction panel and its two city projections, with their
-manifests -- and the description of the staged layer in `datapackage.json`.
+manifests) and the description of the staged layer in `datapackage.json`.
 The raw files themselves are not in git and not in the Zenodo record: a
 reader refetches them from ANAC with the command above, and the committed
 hashes prove the files are the same.
 
-## 2. IAC 1504 -- delay-cause code taxonomy
+## 2. IAC 1504: delay-cause code taxonomy
 
 **Holder.** ANAC. The instrument (Instrução de Aviação Civil 1504, 30 Apr
 2000) is public regulatory text, PDF at
@@ -100,16 +100,16 @@ limits any extension past 2020.
 **Redistributed here.** The derived taxonomy tables
 (`data/external/cause_codes.csv`, 49 rows; `data/external/di_codes.csv`, 12
 rows; `data/external/line_types.csv`, 8 rows), transcribed from the
-instrument's Annex 2 and body text -- not the instrument's own PDF.
+instrument's Annex 2 and body text, not the instrument's own PDF.
 
-## 3. ANAC statistical data -- paid passengers by airline-route-month
+## 3. ANAC statistical data: paid passengers by airline-route-month
 
 **Holder.** ANAC ("Dados Estatísticos do Transporte Aéreo"), a public
 download from the ANAC statistics portal; free; not collected in this
 repository, no restriction known.
 
 **What depends on it.** The article's passenger-weighted concentration
-terms -- `rthhi`, `maxcthhi` and the alternative city term `gmchhi` -- and
+terms (`rthhi`, `maxcthhi` and the alternative city term `gmchhi`) and
 the seven Hausman-type instruments the authors built from neighbouring
 city-pairs (`h1_maxcthhi`, `h2_maxcthhi`, `h3_maxcthhi`, `lnh1_maxcthhi`,
 `l1h1_maxcthhi`, `l1h2_maxcthhi`, `h2_rthhi`). The article's estimation
@@ -135,7 +135,7 @@ not operations, and is therefore a different source from the VRA.
 components `olccfu` and `dlccfu`. The article's estimation panel carries the
 authors' values of all of them; the prices, yields, revenues and ticket
 counts of the authors' base do not ship. The reconstruction panel's own
-`lcc` and `pres_*` columns are read from VRA operation instead -- a different
+`lcc` and `pres_*` columns are read from VRA operation instead: a different
 measure under the same name, documented in `docs/notes/features.md`.
 
 **Redistributed here.** Nothing from the source itself; the derived dummies
@@ -197,7 +197,7 @@ public regulatory decisions and press coverage of record; free.
 
 **Redistributed here.** Cited per row of `data/external/groups.csv` (50
 rows) and `data/external/events.csv` (29 rows), with a source, a URL and a
-confidence grade each -- not the decisions themselves. Most merger-date rows
+confidence grade each, not the decisions themselves. Most merger-date rows
 are grade B; `docs/notes/references.md` lists which dates are grade A.
 
 ## 9. METAR weather (REDEMET/DECEA)
@@ -247,8 +247,8 @@ Christi, computed from Easter Sunday, not looked up).
 2015-12-03, 24,589 route-months and 1,829 variables) is held by the first
 author of the article, who is the author of this repository, curated it and
 releases the panel on their own responsibility (`DECISIONS.md` ADR-0020). The
-article's three authors -- W. E. Bendinelli, H. F. A. J. Bettini and
-A. V. M. Oliveira -- are credited in every citation of the panel as the authors
+article's three authors (W. E. Bendinelli, H. F. A. J. Bettini and
+A. V. M. Oliveira) are credited in every citation of the panel as the authors
 of the underlying research.
 
 **How to obtain.** This repository:
@@ -275,15 +275,15 @@ rounded, imputed or clipped by the curation
 
 **What it excludes.** The generated route, time and region x month
 seasonality dummies, rebuilt exactly by `src/airline_delays/estimation/loader.py`
-when `airline-delays estimate` runs; every variable from a non-open source --
-the weather cession (source 9), the airport-operator report (source 13), the
-prices and revenues of the tariff microdata (source 4); and the base's own
+when `airline-delays estimate` runs; every variable from a non-open source
+(the weather cession (source 9), the airport-operator report (source 13), the
+prices and revenues of the tariff microdata (source 4)); and the base's own
 bookkeeping.
 
 **Provenance.** `data/analysis/article_panel_manifest.json` records the
 sha256 and the header timestamp of the source base, its number of rows and
 variables, the sha256 and size of both published files and the per-column
-null counts -- never a path. `airline-delays estimate` records the panel's
+null counts, never a path. `airline-delays estimate` records the panel's
 path, row count and sha256 in `reports/replication/results.json`.
 
 **Citation.** Bendinelli, W. E.; Bettini, H. F. A. J.; Oliveira, A. V. M.
@@ -388,7 +388,7 @@ as tagged; the heavy layers are described in `datapackage.json` under
 
 MIT for code (`src/`, `scripts/`, `tests/`, `sql/`, `.github/`; `LICENSE`).
 CC BY 4.0 for this repository's own text and for the curated data it
-publishes -- the article's estimation panel (credited to its three authors,
+publishes: the article's estimation panel (credited to its three authors,
 curated and published by W. E. Bendinelli), the reconstruction panel, the
 fact table, the projections and `data/external/*.csv`
 (`LICENSE-CC-BY-4.0.md`). VRA-derived tables are attributed as "ANAC, Voo

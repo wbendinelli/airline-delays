@@ -46,8 +46,8 @@ BAV_CLASSES: tuple[str, ...] = ("FSC", "LCC", "regional")
 def measure(staged_dir: Path, groups_path: Path) -> pd.DataFrame:
     """One row per airline x year: realised flights, nulls, share and class.
 
-    An airline can change group and class *inside* a year -- `VRN` becomes Gol
-    in 2007-04, `TTL` becomes Trip in 2007-11 -- so one label per airline-year
+    An airline can change group and class *inside* a year (`VRN` becomes Gol
+    in 2007-04, `TTL` becomes Trip in 2007-11), so one label per airline-year
     is a choice, not a fact. It used to be `any_value()`, which DuckDB is free
     to answer differently on each parallel scan, and a tracked artefact was
     therefore not byte-reproducible across runs. The stated convention now is

@@ -2,7 +2,7 @@
 
 `data/analysis/*.parquet` and `*.csv.gz` are tracked so a reviewer can run the
 public replication without rebuilding. The risk of tracking a generated table
-is that it goes stale -- someone edits the `schema` or the `panel` package (an ADR-0013
+is that it goes stale: someone edits the `schema` or the `panel` package (an ADR-0013
 rename, say) and forgets to run `just panel` before committing. This module
 rebuilds the panel from the *committed* fact table, in memory, and diffs it
 against the *committed* panel: a stale commit fails it.
@@ -61,7 +61,7 @@ class TestTheCommittedPanelIsNotStale:
         if missing:
             pytest.skip(
                 "data/analysis/ or data/derived/ is incomplete for the ADR-0014 staleness "
-                "check -- run `just fact && just panel` first: missing "
+                "check. Run `just fact && just panel` first; missing: "
                 + ", ".join(str(path.relative_to(ROOT)) for path in missing)
             )
         import pandas as pd
@@ -91,7 +91,7 @@ class TestTheCommittedPanelIsNotStale:
         rebuilt, committed = rebuilt_and_committed
         assert list(rebuilt.columns) == list(committed.columns), (
             "panel_route_month.parquet's columns have drifted from what the current "
-            "schema.py/panel.py build from the committed fact table -- run `just panel` "
+            "schema.py/panel.py build from the committed fact table: run `just panel` "
             "and commit the result."
         )
 
@@ -101,7 +101,7 @@ class TestTheCommittedPanelIsNotStale:
         rebuilt, committed = rebuilt_and_committed
         assert _checksum(rebuilt) == _checksum(committed), (
             "panel_route_month.parquet's values have drifted from what the current code "
-            "builds from the committed fact table -- run `just panel` and commit the result."
+            "builds from the committed fact table: run `just panel` and commit the result."
         )
 
 

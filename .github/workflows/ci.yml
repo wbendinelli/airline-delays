@@ -1,9 +1,9 @@
 # Five checks: lint (ruff, mypy), test (pytest against the committed fixture and the
 # committed tables, no network), citation (CITATION.cff stays schema-valid),
 # docs-paths (every backticked path and `just`/`airline-delays` command in the
-# READMEs, docs/ and the data guides resolves to something real --
-# scripts/check_docs_paths.py -- and the Markdown renders on GitHub: math
-# delimiters, tables, fences -- scripts/check_markdown_math.py),
+# READMEs, docs/ and the data guides resolves to something real, by
+# scripts/check_docs_paths.py, and the Markdown renders on GitHub: math
+# delimiters, tables, fences, by scripts/check_markdown_math.py),
 # metadata (datapackage.json, docs/dictionary.md,
 # .zenodo.json and reports/summary.json are rebuilds of the registry and the
 # tables, and the Data Package validates with frictionless).

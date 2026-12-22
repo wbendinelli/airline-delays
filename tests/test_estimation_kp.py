@@ -15,7 +15,7 @@ the identity, so at the underidentification null ``q = k2 - 1``
 with ``lambda`` the smallest squared canonical correlation between the
 endogenous regressors and the excluded instruments. Both targets come from
 :func:`airline_delays.estimation.kp.cragg_donald`, which shares no code with
-:func:`airline_delays.estimation.kp.kp_rk` -- it goes through a QR of each block and an SVD of
+:func:`airline_delays.estimation.kp.kp_rk`: it goes through a QR of each block and an SVD of
 the projection, while ``kp_rk`` goes through a symmetric square root, a
 Kronecker product and a pseudo-inverse. If the normalisation of ``Theta`` were
 wrong, neither identity would hold; both do, to machine precision.
@@ -197,7 +197,7 @@ def test_kp_rejects_an_empty_block() -> None:
 # replicated sample is 5.3% larger than the one behind the published tables (see
 # `docs/notes/replication.md`), which moves every identification statistic.
 # What these assertions guard against is a change in `kp.py` that breaks the
-# statistic outright -- the observed gaps today are +3.3% (ODDS rk LM),
+# statistic outright. The observed gaps today are +3.3% (ODDS rk LM),
 # +30.7% (MINS rk LM), +4.4% (ODDS Weak KP), +32.9% (MINS Weak KP), +10.9% (ODDS
 # Weak CD) and +43.6% (MINS Weak CD), and the near-exact identification of the ODDS columns is
 # what says the LM/Wald distinction sits on the right side.
