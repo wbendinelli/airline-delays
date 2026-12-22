@@ -48,6 +48,23 @@ def _year_window(first: int | None, last: int | None) -> tuple[int, ...] | None:
     return _years(YEARS[0] if first is None else first, YEARS[-1] if last is None else last)
 
 
+def _fact_window(
+    first: int | None, last: int | None, out_dir: Path | None
+) -> tuple[int, ...] | None:
+    """The fact build's years; a partial window needs a destination of its own.
+
+    `data/analysis/` holds the tracked full-sample tables, so a slice written
+    there would replace them.
+    """
+    years = _year_window(first, last)
+    if years is not None and years != YEARS and out_dir is None:
+        raise typer.BadParameter(
+            f"{years[0]}-{years[-1]} is part of the sample, and data/analysis/ holds the "
+            "tracked full-sample tables; pass --out-dir to write a partial build elsewhere"
+        )
+    return years
+
+
 @app.command()
 def fetch(
     year_from: Annotated[int, typer.Option("--from", help="First year to download.")] = YEARS[0],
@@ -251,12 +268,7 @@ def fact(
     from airline_delays import panel as panel_mod
 
     root = repo_root()
-    years = _year_window(year_from, year_to)
-    if years is not None and years != YEARS and out_dir is None:
-        raise typer.BadParameter(
-            f"{years[0]}-{years[-1]} is part of the sample, and data/analysis/ holds the "
-            "tracked full-sample tables; pass --out-dir to write a partial build elsewhere"
-        )
+    years = _fact_window(year_from, year_to, out_dir)
     analysis = out_dir or root / "data" / "analysis"
     result = fact_mod.build_fact(
         staged_dir or root / "data" / "staged",

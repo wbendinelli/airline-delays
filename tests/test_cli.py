@@ -97,8 +97,20 @@ class TestTheYearWindow:
         assert _year_window(None, 2003) == tuple(range(YEARS[0], 2004))
         assert _year_window(YEARS[0], YEARS[-1]) == YEARS
 
+    def test_a_partial_window_needs_a_destination_of_its_own(self, tmp_path: Path) -> None:
+        import typer
+
+        from airline_delays.cli import _fact_window
+        from airline_delays.ingest import YEARS
+
+        with pytest.raises(typer.BadParameter, match="--out-dir"):
+            _fact_window(2010, None, None)
+        assert _fact_window(2010, None, tmp_path) == tuple(range(2010, YEARS[-1] + 1))
+        assert _fact_window(YEARS[0], YEARS[-1], None) == YEARS
+        assert _fact_window(None, None, None) is None
+
     @pytest.mark.parametrize("window", [["--from", "2010"], ["--to", "2003"]])
-    def test_a_partial_build_is_refused_on_the_tracked_directory(self, window: list[str]) -> None:
-        result = CliRunner().invoke(app, ["fact", *window])
-        assert result.exit_code != 0
-        assert "--out-dir" in result.output
+    def test_the_command_refuses_it_as_a_usage_error(self, window: list[str]) -> None:
+        # The exit code, not the rendered text: the error panel is coloured and
+        # wrapped differently from one terminal to the next.
+        assert CliRunner().invoke(app, ["fact", *window]).exit_code == 2
