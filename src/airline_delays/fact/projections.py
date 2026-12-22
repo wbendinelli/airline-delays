@@ -1,4 +1,4 @@
-"""Projections of the fact table onto coarser grains -- route-month, city-month, airline-city-month --
+"""Projections of the fact table onto coarser grains (route-month, city-month, airline-city-month)
 with the denominators of ADR-0012, the congestion and hub extensions, and the city-month table."""
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ def delay_denominator(
     denominator and not in the numerator; under this repository's own rule it is
     an absence and belongs in neither. In 2000-2009 that is the difference
     between a denominator of every realised flight and a denominator of the
-    45-20% of them that had an occurrence — which is why the strict reading
+    45-20% of them that had an occurrence, which is why the strict reading
     reports arrival-delay rates far above the published ones.
     """
     observed = frame[f"{side}_delay_obs"].astype("float64")

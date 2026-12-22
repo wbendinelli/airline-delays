@@ -3,7 +3,7 @@
 Two partitions of the same 49 codes live side by side and must not be merged:
 
 **The article's three sets** (`prwheather`, `princident`, `pr_connc`) are kept
-exactly as published, because they are what the replication has to reproduce —
+exactly as published, because they are what the replication has to reproduce,
 including the fact that `prwheather` is not only weather: its dominant code is
 ``AR``, "aeroporto com restrições operacionais", and it also carries the
 aircraft-rotation codes ``RI``/``RM``. Renaming or trimming it would improve

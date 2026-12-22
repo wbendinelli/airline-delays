@@ -94,7 +94,7 @@ DTYPE_ALIASES: dict[str, tuple[str, ...]] = {
     "float32": ("float", "float32", "real"),
     "float64": ("double", "float64"),
     # `category` and `dictionary<...>` are how a *string* column arrives once it
-    # has been dictionary-encoded -- which is what the flight-level table does to
+    # has been dictionary-encoded, which is what the flight-level table does to
     # every label, because ten million repetitions of "MRSP-MRRJ" as Python
     # objects is a gigabyte and as codes is ten megabytes. Same logical type.
     "string": ("string", "large_string", "varchar", "object", "category", "dictionary"),

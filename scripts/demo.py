@@ -3,10 +3,10 @@
 
 Runs the same code path as the full pipeline (`just stage`, `just fact`,
 `just panel`, `just estimate`) over the committed fixture
-``tests/fixtures/vra_sample.parquet`` -- three routes (SBAR-SBBR, MRSP-MRRJ,
+``tests/fixtures/vra_sample.parquet``: three routes (SBAR-SBBR, MRSP-MRRJ,
 SBCT-MRSP) cut from the 2004, 2009 and 2012 files, about 20,000 staged flight
 legs, a few of them dated in the following January because the raw file month
-and the scheduled date disagree (the ADR-0016 case, kept on purpose) -- so a
+and the scheduled date disagree (the ADR-0016 case, kept on purpose). A
 fresh clone can watch raw legs become the route-month panel and Table 2
 without the network or ``data/raw/``.
 
@@ -21,7 +21,7 @@ Steps (they mirror the ``staged_tree`` and ``built`` fixtures of
 4. ``estimation.run`` on the committed article panel
    (``data/analysis/article_panel_route_month.parquet``, Table 2 only, no
    sensitivity grid) -> ``<out>/replication/{results,summary}.json`` and
-   ``tables.md`` -- the replication's own code path, in about a second.
+   ``tables.md``: the replication's own code path, in about a second.
 
 Everything lands under ``data/derived/demo/`` by default, a git-ignored
 directory (``.gitignore``), and a ``summary.json`` with the counts and the

@@ -56,7 +56,7 @@ _ARTICLE_PANEL_DOCS: dict[str, _Doc] = {
     "f": _Doc(
         "int32",
         "flights",
-        "Flights scheduled on the route-month, realised plus cancelled -- the article's `f` (ADR-0002).",
+        "Flights scheduled on the route-month, realised plus cancelled: the article's `f` (ADR-0002).",
         "sum",
     ),
     "fl_can": _Doc("int32", "flights", "Cancelled flights.", "sum"),
@@ -156,7 +156,7 @@ _ARTICLE_PANEL_DOCS: dict[str, _Doc] = {
     "pr_connc": _Doc(
         "float32",
         "share",
-        "Prop flights held for late connections: share of flights coded RA -- aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005).",
+        "Prop flights held for late connections: share of flights coded RA, aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005).",
         "recompute",
     ),
     "dailyflcong": _Doc(

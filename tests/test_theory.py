@@ -6,8 +6,8 @@ Four things are checked, none of which needs data or the network:
    tutorial quotes by name;
 2. the numeric examples agree with the closed forms (linear cost) and with an
    independent ``sympy.nsolve`` solution (quadratic cost), and the orderings the
-   monograph states -- ``f1 > f2``, ``1/2 <= lambda < 1``, the leader's toll
-   between the Cournot and the atomistic toll -- come out of the numbers;
+   monograph states (``f1 > f2``, ``1/2 <= lambda < 1``, the leader's toll
+   between the Cournot and the atomistic toll) come out of the numbers;
 3. the five SVG figures parse, carry the monograph's labels, and every labelled
    point lies on the curves that define it;
 4. ``reports/theory/`` is what today's code produces: ``model.json`` (meta
@@ -486,7 +486,7 @@ class TestRunWritesTheReport:
 
 
 class TestTheCommittedReportIsNotStale:
-    """`just theory` and commit the result -- a theory/ edit without it fails here."""
+    """`just theory` and commit the result: a theory/ edit without it fails here."""
 
     def test_model_json(self) -> None:
         committed = json.loads((REPORT / "model.json").read_text(encoding="utf-8"))

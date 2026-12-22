@@ -3,7 +3,7 @@
 Four numbers per model, and they answer different questions. **AUC** is
 ranking: can the model put the late flight above the punctual one, whatever the
 base rate. **PR-AUC** is the same ranking read on the positive class only, and
-it is the number that moves when the base rate does — comparing PR-AUC between
+it is the number that moves when the base rate does: comparing PR-AUC between
 2007 (94% of the *observed* arrivals late) and 2013 (16%) without also reading
 the base rate is meaningless, so both are always reported together.
 **Brier** is squared error on the probability itself: it punishes a model that
@@ -13,8 +13,8 @@ sample, not the world). The **calibration table** is Brier read bin by bin.
 
 Two naive baselines, both from ADR-0009 and both already columns of the
 dataset: the route's late rate in the previous month, and the airline group's.
-They are not strawmen — a route's own recent prevalence is what an operations
-desk would guess — and they are the reason the model's AUC has to be read as a
+They are not strawmen (a route's own recent prevalence is what an operations
+desk would guess), and they are the reason the model's AUC has to be read as a
 gain over about 0.60, not over 0.50.
 
 `permutation_importance` measures the drop in AUC when one column is shuffled.

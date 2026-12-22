@@ -159,7 +159,7 @@ _ML_DOCS: dict[str, _Doc] = {
     "sched_dep_hour": _Doc(
         "int8",
         "hour",
-        "Hour of the scheduled departure, 0-23, computed from sched_dep alone -- unlike the staged dep_hour, which falls back to the actual departure.",
+        "Hour of the scheduled departure, 0-23, computed from sched_dep alone, unlike the staged dep_hour, which falls back to the actual departure.",
         "none",
     ),
     "sched_arr_hour": _Doc(
@@ -243,7 +243,7 @@ _ML_DOCS: dict[str, _Doc] = {
     "origin_movements_hour": _Doc(
         "int16",
         "movements",
-        "Movements scheduled at the origin airport in the flight's own scheduled departure hour, counted over every staged row of the year -- extras, international and cargo included, because they occupy the same runway.",
+        "Movements scheduled at the origin airport in the flight's own scheduled departure hour, counted over every staged row of the year, extras, international and cargo included, because they occupy the same runway.",
         "recompute",
     ),
     "dest_movements_hour": _Doc(
@@ -393,7 +393,7 @@ _ML_DOCS: dict[str, _Doc] = {
     "prev_arr_delay_min": _Doc(
         "float32",
         "minutes",
-        "H-1 only. Signed arrival delay of the inbound leg, in minutes. Known at the gate, never the day before.",
+        "H-1 only. Signed arrival delay of the inbound leg, in minutes. Its actual outcome, whether or not it had landed an hour before departure; never known the day before.",
         "mean",
     ),
     "prev_late15": _Doc(
@@ -471,7 +471,7 @@ _ML_DOCS: dict[str, _Doc] = {
     "cancelled": _Doc(
         "int8",
         "flag",
-        "TARGET. 1 when the flight was cancelled. Defined on every row, because the table is the SCHEDULED universe, not the realised one -- this is the only target with no ADR-0012 exclusion.",
+        "TARGET. 1 when the flight was cancelled. Defined on every row, because the table is the SCHEDULED universe, not the realised one: this is the only target with no ADR-0012 exclusion.",
         "sum",
     ),
 }

@@ -3,7 +3,7 @@
 
 Numeric tokens are read from the prose of the entry pages (fenced code and
 inline code are skipped, as are URLs); each must equal, in one of the accepted
-renderings, a numeric leaf of `reports/summary.json` -- or sit on a line that
+renderings, a numeric leaf of `reports/summary.json`, or sit on a line that
 marks an outside document ("(article, Table 1)", "documento externo"), or be
 listed in `docs/editorial/number-allowlist.txt` with a reason. Years, DOIs,
 versions, ADR, table, chapter, list-item and footnote numbers, and the levels a

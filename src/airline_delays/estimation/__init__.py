@@ -1,4 +1,4 @@
-"""Stage 6 -- estimation: Tables 2-7 of Bendinelli, Bettini & Oliveira (2016), re-estimated on
+"""Stage 6, estimation: Tables 2-7 of Bendinelli, Bettini & Oliveira (2016), re-estimated on
 the article's own panel and compared with the published values (`airline-delays estimate`).
 
 ``article_panel``

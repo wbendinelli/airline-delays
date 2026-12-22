@@ -2,7 +2,7 @@
 
 ADR-0004 fixes one fact table and makes every other table a *projection* of it,
 because a second hand-built table at a different grain is a second source of
-truth — exactly what `src/airline_delays/schema/columns.py` exists to prevent. So:
+truth, exactly what `src/airline_delays/schema/columns.py` exists to prevent. So:
 
 * `build_fact` makes one pass per year over `data/staged/`, groups the
   replication universe to ``group x route x month`` and writes
@@ -18,7 +18,7 @@ and the top-up the 2019 vintage implied (`arr_missing_actual`: realised, no
 actual time, schedule known). Nothing is imputed here, and no sum changes:
 under the vintage's rule those flights contribute exactly 0 minutes. What the
 rule changes is the **denominator** of every proportion and mean, and that is
-where `empty_actual_means_on_time` acts — in `delay_denominator`, used by
+where `empty_actual_means_on_time` acts: in `delay_denominator`, used by
 `aggregate` and by `panel` (ADR-0012). `True` is the article's convention; `False`
 is the honest small-sample reading of 2000-2009 and what the prediction layer
 uses.
@@ -33,7 +33,7 @@ is the scheduled departure, so a December file carries a few legs scheduled for
 1 January and a handful of rows carry an outright typo: 3,723 rows over the
 series whose ``year`` differs from the directory they sit in
 (`docs/notes/staging.md` section 5). Grouping inside each directory and
-concatenating therefore emitted the same ``group x route x month`` cell twice —
+concatenating therefore emitted the same ``group x route x month`` cell twice:
 844 rows over 422 keys in the first public fact table, and, through the
 route-month context join, 866 duplicated rows over 433 keys in the panel. Each
 pass now selects ``WHERE year = <target>`` across the whole staged tree (parquet
@@ -83,7 +83,7 @@ class BuildResult:
     empty_actual_means_on_time: bool
     missing_actual_by_year: pd.DataFrame
     out_of_window: pd.DataFrame
-    """Staged rows dated outside `years`, by year — declared, never absorbed."""
+    """Staged rows dated outside `years`, by year: declared, never absorbed."""
 
 
 def _select_fact(source: str, threshold: float) -> str:
@@ -115,8 +115,8 @@ def _select_context(source: str, threshold: float, legacy: bool) -> str:
 
     Order statistics are the one thing a fact table cannot carry, because a
     median does not add up (ADR-0004). They are computed here, at the
-    route-month grain, over the *effective* delay of `delays.effective_delay_sql`
-    — so the convention the caller declares is the convention they describe.
+    route-month grain, over the *effective* delay of `delays.effective_delay_sql`,
+    so the convention the caller declares is the convention they describe.
     """
     projected = ",\n    ".join(f'{sql} AS "{name}"' for name, sql in CONTEXT_MEASURES.items())
     dep = delays_mod.effective_delay_sql(
@@ -208,7 +208,7 @@ def assert_unique(frame: pd.DataFrame, keys: tuple[str, ...] | list[str], what: 
 
     An assertion rather than a repair on purpose. A duplicate here always means
     a grain was assembled from parts that did not partition the key, and
-    de-duplicating after the fact would hide which part was wrong — the
+    de-duplicating after the fact would hide which part was wrong: the
     route-month medians of the first public panel were each computed over half
     their flights, and summing the copies would not have fixed that.
     """
@@ -241,7 +241,7 @@ def build_fact(
     Written year by year on purpose (rule 3 of the build brief): the machine has
     16 GB, and a single scan of all fourteen partitions with a wide GROUP BY is
     the one shape that makes it swap. The unit of the pass is the **calendar
-    year of the flight**, not the staged directory — see `year_source_sql` and
+    year of the flight**, not the staged directory: see `year_source_sql` and
     ADR-0016.
     """
     import pandas as pd

@@ -139,7 +139,7 @@ def hac_moment_cov(
     order**, which is what ``linearmodels`` does; autocovariances then cross
     panel-unit boundaries. With both given the lag is measured in **periods
     within a unit**, so only pairs from the same route separated by exactly `j`
-    months enter and gaps in the unbalanced panel are respected -- what Stata's
+    months enter and gaps in the unbalanced panel are respected, as Stata's
     ``tsset`` would do. Both are offered because the difference is a measured
     quantity, not a matter of taste (see ``docs/notes/replication.md``).
     """
@@ -242,7 +242,7 @@ def kp_rk(
     errors
         ``"hac"`` for the Bartlett covariance of the moments; ``"iid"`` for the
         classical ``Svv (x) (Z'Z/N)^-1``, under which the Wald form collapses
-        to the Cragg-Donald Wald statistic -- the identity the fixture test
+        to the Cragg-Donald Wald statistic, the identity the fixture test
         asserts.
     ranks
         Null ranks to test; defaults to ``0 .. k2-1``. The published "KP

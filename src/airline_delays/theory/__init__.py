@@ -28,7 +28,7 @@ Layout
     Concrete primitives for the numeric examples: linear and quadratic
     congestion cost, linear inverse demand.
 ``equilibrium``
-    Numeric solutions -- social optimum, Stackelberg, Cournot, atomistic,
+    Numeric solutions: social optimum, Stackelberg, Cournot, atomistic,
     monopoly, and this repository's low-cost entrant extension.
 ``figures``
     The five diagrams as hand-written SVG from fixed geometry, plus the
@@ -37,9 +37,9 @@ Layout
     Theory object -> article variable -> published sign, joined with
     ``src/airline_delays/estimation/published.json``.
 ``primer``
-    The didactic games of the study's game-theory chapter -- a 2 x 2
+    The didactic games of the study's game-theory chapter (a 2 x 2
     peak-flight game with and without a toll, the reaction function and the
-    leader's profit along it -- cut out of the linear example.
+    leader's profit along it), cut out of the linear example.
 ``unified``
     One game for the article's two literatures: an airport stage (H1), a route
     stage (H2) and the entrant (H3), written from the article's words, each

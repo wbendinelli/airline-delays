@@ -9,7 +9,7 @@ passenger-weighted version has a function with the right signature that returns
 exists, is documented, and is honestly empty rather than silently substituted
 by the flight-based one.
 
-An HHI is never averaged when a table is rolled up to a coarser grain — it is
+An HHI is never averaged when a table is rolled up to a coarser grain: it is
 recomputed from the group shares at that grain (ADR-0004). The registry marks
 every index here ``recompute`` and `fact.aggregate` honours it.
 

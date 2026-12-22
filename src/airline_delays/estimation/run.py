@@ -8,8 +8,8 @@ Outputs, all under ``reports/replication/``:
     values, the re-estimated values and the difference, expressed both as a raw
     difference and in published standard errors.
 ``summary.json``
-    The scorecard per table -- share of coefficients within half a published
-    standard error, sign agreement, N published against N re-estimated -- and
+    The scorecard per table (share of coefficients within half a published
+    standard error, sign agreement, N published against N re-estimated) and
     the HHI sign-inversion count.
 ``sensitivity.json``
     The seasonality grid.

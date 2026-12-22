@@ -81,8 +81,8 @@ uv run python scripts/check_prose_numbers.py
 
 Every page is English (`DECISIONS.md`, ADR-0024). Portuguese appears only in
 `README.pt-BR.md` and in literal quotations of a source written in Portuguese.
-Mathematics in Markdown is written for GitHub's renderer -- inline as $`...`$,
-display inside a ```math fence -- and `scripts/check_markdown_math.py` rejects
+Mathematics in Markdown is written for GitHub's renderer (inline as $`...`$,
+display inside a ```math fence) and `scripts/check_markdown_math.py` rejects
 anything else.
 
 ## Style

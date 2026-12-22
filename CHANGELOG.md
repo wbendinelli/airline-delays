@@ -11,6 +11,18 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Changed
 
+- **No dash is used as punctuation, in the pages or in the code.** The style
+  guide's rule now reaches the comments, docstrings and messages of `src/`,
+  `tests/`, `scripts/`, the `justfile`, the workflows and the configuration
+  files, and the guides under `data/`, `docs/`, `reports/` and `sql/`: a
+  comma, a colon, a semicolon or parentheses stand where a dash stood, in 89
+  files. In the Python files only strings and comments changed, checked
+  token by token, and no number moved in a generated report. What is left is
+  data or quotation: ANAC's own strings in the fixture and in
+  `staging/clean.py`, three captions of the article in
+  `estimation/published.json`, the legal text of the licence, and the empty
+  cells of tables. The note stored in `reports/prediction/dataset.json` keeps
+  its dashes until the predictor runs again.
 - **The Weak KP and Weak CD statistics carry the small-sample factor of
   `ivreg2`,** `(N - K1 - L)/N`, the program the published rows come from. The
   factor was read in the program's code on 2026-12-22; the docstring of

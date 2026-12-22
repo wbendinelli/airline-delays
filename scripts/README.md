@@ -3,27 +3,27 @@
 Entry points that sit outside the `airline_delays` package because they are
 tools around it, not stages of it:
 
-- `demo.py` -- the smallest end-to-end reproduction: the committed fixture
+- `demo.py`: the smallest end-to-end reproduction: the committed fixture
   through the fact table and the reconstruction panel, then Table 2 on the
   article's estimation panel, offline, into the git-ignored
   `data/derived/demo/` (`just demo`).
-- `make_fixture.py` -- cuts the deterministic slices committed under
+- `make_fixture.py`: cuts the deterministic slices committed under
   `tests/fixtures/` from `data/raw/` and `data/staged/`
   (`uv run airline-delays fixture`).
-- `null_actual_by_carrier.py` -- the null actual-arrival rate by carrier and
+- `null_actual_by_carrier.py`: the null actual-arrival rate by carrier and
   year behind the scope of ADR-0017, written to
   `reports/prediction/null_actual_by_carrier.csv`; it reads `data/staged/` and
   `data/external/groups.csv` (`just null-actual-by-carrier`).
-- `monograph_airports.py` -- joins `data/external/monograph_airports.csv`
+- `monograph_airports.py`: joins `data/external/monograph_airports.csv`
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that
   `docs/notes/monograph-2013.md` quotes.
-- `measure_requirements.py` -- wall time and peak memory of `just demo`,
+- `measure_requirements.py`: wall time and peak memory of `just demo`,
   `just estimate`, `just robustness`, `just event-study`, `just theory` and
   `just test`, the machine described
   generically and the version of every direct dependency, written to
   `reports/requirements.json`, which Appendix B of the study quotes.
-- `check_docs_paths.py` -- the CI guard: every path and every `just` or
+- `check_docs_paths.py`: the CI guard: every path and every `just` or
   `airline-delays` command quoted in the READMEs and under `docs/` exists,
   and so does every path or bare `.md` or `.py` name a docstring or a comment
   of `src/` quotes

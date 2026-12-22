@@ -74,7 +74,7 @@ def sample_staged(staged_dir: Path, target: Path) -> int:
     Stratified by (year, route): each of the nine cells contributes at most
     ``FIXTURE_ROW_CAP / 9`` rows, taken at a fixed stride through the cell
     ordered by scheduled departure. A plain ``LIMIT`` would have filled the
-    whole cap with the first year and left 2012 — the only wide-layout year —
+    whole cap with the first year and left 2012 (the only wide-layout year)
     out of the fixture entirely.
     """
     per_cell = FIXTURE_ROW_CAP // (len(FIXTURE_YEARS) * len(FIXTURE_ROUTES))

@@ -1,4 +1,4 @@
-"""Stage 1 -- ingest: discover and download the raw ANAC VRA monthly files (`airline-delays fetch`).
+"""Stage 1, ingest: discover and download the raw ANAC VRA monthly files (`airline-delays fetch`).
 
 `layouts` declares the two raw layouts (2000-2009 and 2010-2013), `manifest` records
 what was downloaded and `download` talks to ANAC's server."""

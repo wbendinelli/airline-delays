@@ -5,7 +5,7 @@ one carries the universe in its name, and `assert_single_universe` is the guard
 the test suite uses.
 
 Replication universe (``universe_repl``)
-    Line types N, R and E — domestic scheduled, regional and special — with DI
+    Line types N, R and E (domestic scheduled, regional and special) with DI
     ``0``, the regular flight authorisation code. Realised **and** cancelled
     flights both count, because the article panel's flight count includes
     cancellations (its cancellation rate is ``fl_can / f``).

@@ -2,7 +2,7 @@
 
 One row per flight leg, one parquet part per year, zstd level 9, tight types.
 DuckDB streams each year straight from CSV to parquet, so peak memory stays
-bounded and no more than one year is ever in flight — the machine has 16 GB and
+bounded and no more than one year is ever in flight: the machine has 16 GB and
 the full series is about 1.2 GB of CSV.
 
 Reading the raw files positionally, not by header name, is deliberate. The two
@@ -28,7 +28,7 @@ Cleaning decisions, all counted and reported in ``docs/notes/staging.md``:
 * Timestamps that do not parse become null; the delay built on them is null
   too, never zero.
 * ``actual_time_suspect`` (ADR-0015) marks a row whose departure *or* arrival
-  delay is a whole calendar day or more in absolute value — a month typo in the
+  delay is a whole calendar day or more in absolute value: a month typo in the
   raw file, not an operation. Written here so that every consumer reads one
   definition instead of recomputing the rule.
 
@@ -39,7 +39,7 @@ their file: 2,100 carry no date at all, and most of the other 1,623 lie across
 a 31 December / 1 January boundary, a few being outright typos (``2099``,
 ``2088``). ``airline_delays.fact.build_fact`` therefore selects each calendar year by
 its ``year`` column across the whole staged tree rather than trusting the
-directory name — reading a partition as if it were a year is what produced the
+directory name: reading a partition as if it were a year is what produced the
 duplicated route-months of ADR-0016.
 """
 
@@ -224,7 +224,7 @@ def tool_versions() -> dict[str, str]:
 def git_commit(root: Path, *, short: bool = False) -> str:
     """The current commit, or the placeholder the brief asks for when there is none.
 
-    ``short=True`` runs ``git rev-parse --short HEAD`` instead -- what
+    ``short=True`` runs ``git rev-parse --short HEAD`` instead, which is what
     `data/analysis/manifest.json` and `panel_manifest.json` embed (ADR-0014),
     against the full hash this module's own staged-layer manifest carries.
     """

@@ -1,4 +1,4 @@
-"""Table 3 -- Estimation results (2SGMM), the article's baseline.
+"""Table 3: Estimation results (2SGMM), the article's baseline.
 
 Six columns from `r2-results-v9-_tab2.do`: three regressands (ODDS, MINS,
 MINS > 15) times two specifications (without and with the two LCC dummies).

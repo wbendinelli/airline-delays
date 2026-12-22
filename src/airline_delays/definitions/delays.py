@@ -4,8 +4,8 @@ Sign convention, which is the whole point of ADR-0008: a delay is
 ``actual - scheduled`` in minutes and **keeps its sign**. An aircraft that
 arrives eight minutes early carries ``arr_delay_min = -8.0``, not ``0``. Code
 that wants the truncated quantity asks for it explicitly with
-`positive_delay`. When the actual timestamp is missing — every cancelled
-flight, and some realised ones — the delay is null, never zero.
+`positive_delay`. When the actual timestamp is missing (every cancelled
+flight, and some realised ones) the delay is null, never zero.
 
 The outlier threshold is a named parameter with default 313.25 minutes. The
 laboratory used 313.25 in one script and 117.10 (arrival) with 111.75

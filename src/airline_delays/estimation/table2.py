@@ -1,9 +1,9 @@
-"""Table 2 -- Descriptive statistics.
+"""Table 2: Descriptive statistics.
 
 `r2-results-v9-_base.do` is a plain ``corr`` plus ``summ`` over 13 variables,
 run on the sample the regression tables use: the panel after
 ``drop if fsc_oddsarr==.`` and the singleton cut. Reproducing it is what proves
-that the variables named in the code are the variables printed in the article --
+that the variables named in the code are the variables printed in the article:
 the minima and maxima are distinctive enough to identify each column.
 """
 

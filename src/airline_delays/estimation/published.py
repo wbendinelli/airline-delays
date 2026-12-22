@@ -276,7 +276,7 @@ def load(path: Path = PUBLISHED_JSON) -> dict[str, Any]:
     """The committed published numbers. Raises with a usable message if absent."""
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} does not exist -- regenerate it with "
+            f"{path} does not exist: regenerate it with "
             f"`uv run python -m airline_delays.estimation.published --source-text <airline.txt>`"
         )
     return json.loads(path.read_text(encoding="utf-8"))
@@ -306,7 +306,7 @@ def main(argv: list[str] | None = None) -> int:
     counts = {
         name: len(block.get("columns", {})) for name, block in parsed.items() if name != "source"
     }
-    print(f"wrote {out} -- columns per table: {counts}")
+    print(f"wrote {out} (columns per table: {counts})")
     return 0
 
 

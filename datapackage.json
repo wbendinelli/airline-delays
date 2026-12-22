@@ -2425,7 +2425,7 @@
       "path": "data/analysis/panel_route_month.parquet",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
-      "description": "The open reconstruction panel: one row per directional route x month over the 27 nodes of ADR-0001, rebuilt from ANAC's VRA by this repository -- the article's variables under the article's own names where the VRA can compute them, plus the new feature set. The csv.gz prints floats with six significant digits.",
+      "description": "The open reconstruction panel: one row per directional route x month over the 27 nodes of ADR-0001, rebuilt from ANAC's VRA by this repository: the article's variables under the article's own names where the VRA can compute them, plus the new feature set. The csv.gz prints floats with six significant digits.",
       "x-bytes": 9941210,
       "hash": "sha256:b05e167ed01114c310fd63e93de2a5766c22820d9064f5768287339f83a9017f",
       "x-rows": 31313,
@@ -4540,7 +4540,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "x-compression": "gz",
-      "description": "The open reconstruction panel: one row per directional route x month over the 27 nodes of ADR-0001, rebuilt from ANAC's VRA by this repository -- the article's variables under the article's own names where the VRA can compute them, plus the new feature set. The csv.gz prints floats with six significant digits.",
+      "description": "The open reconstruction panel: one row per directional route x month over the 27 nodes of ADR-0001, rebuilt from ANAC's VRA by this repository: the article's variables under the article's own names where the VRA can compute them, plus the new feature set. The csv.gz prints floats with six significant digits.",
       "bytes": 11788959,
       "hash": "sha256:ec8c1af5138822159e63c7091070c0236304cf6270e918854fcdf5b1f9b6844d",
       "x-rows": 31313,
@@ -6804,7 +6804,7 @@
             "name": "f",
             "type": "integer",
             "title": "flights",
-            "description": "Flights scheduled on the route-month, realised plus cancelled -- the article's `f` (ADR-0002).",
+            "description": "Flights scheduled on the route-month, realised plus cancelled: the article's `f` (ADR-0002).",
             "x-aggregation": "sum",
             "x-source": "the article's estimation panel: curated from the authors' final base (Dec 2015) by airline_delays.estimation.article_panel; upstream ANAC VRA, ANAC tariff microdata, ANAC statistical data and the authors' construction (ADR-0020)"
           },
@@ -6956,7 +6956,7 @@
             "name": "pr_connc",
             "type": "number",
             "title": "share",
-            "description": "Prop flights held for late connections: share of flights coded RA -- aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005).",
+            "description": "Prop flights held for late connections: share of flights coded RA, aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005).",
             "x-aggregation": "recompute",
             "x-source": "the article's estimation panel: curated from the authors' final base (Dec 2015) by airline_delays.estimation.article_panel; upstream ANAC VRA, ANAC tariff microdata, ANAC statistical data and the authors' construction (ADR-0020)",
             "constraints": {
@@ -7377,7 +7377,7 @@
             "name": "f",
             "type": "integer",
             "title": "flights",
-            "description": "Flights scheduled on the route-month, realised plus cancelled -- the article's `f` (ADR-0002).",
+            "description": "Flights scheduled on the route-month, realised plus cancelled: the article's `f` (ADR-0002).",
             "x-aggregation": "sum",
             "x-source": "the article's estimation panel: curated from the authors' final base (Dec 2015) by airline_delays.estimation.article_panel; upstream ANAC VRA, ANAC tariff microdata, ANAC statistical data and the authors' construction (ADR-0020)"
           },
@@ -7529,7 +7529,7 @@
             "name": "pr_connc",
             "type": "number",
             "title": "share",
-            "description": "Prop flights held for late connections: share of flights coded RA -- aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005).",
+            "description": "Prop flights held for late connections: share of flights coded RA, aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005).",
             "x-aggregation": "recompute",
             "x-source": "the article's estimation panel: curated from the authors' final base (Dec 2015) by airline_delays.estimation.article_panel; upstream ANAC VRA, ANAC tariff microdata, ANAC statistical data and the authors' construction (ADR-0020)",
             "constraints": {
@@ -9219,7 +9219,7 @@
             "name": "sched_dep_hour",
             "type": "integer",
             "title": "hour",
-            "description": "Hour of the scheduled departure, 0-23, computed from sched_dep alone -- unlike the staged dep_hour, which falls back to the actual departure.",
+            "description": "Hour of the scheduled departure, 0-23, computed from sched_dep alone, unlike the staged dep_hour, which falls back to the actual departure.",
             "x-aggregation": "none",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           },
@@ -9331,7 +9331,7 @@
             "name": "origin_movements_hour",
             "type": "integer",
             "title": "movements",
-            "description": "Movements scheduled at the origin airport in the flight's own scheduled departure hour, counted over every staged row of the year -- extras, international and cargo included, because they occupy the same runway.",
+            "description": "Movements scheduled at the origin airport in the flight's own scheduled departure hour, counted over every staged row of the year, extras, international and cargo included, because they occupy the same runway.",
             "x-aggregation": "recompute",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           },
@@ -9531,7 +9531,7 @@
             "name": "prev_arr_delay_min",
             "type": "number",
             "title": "minutes",
-            "description": "H-1 only. Signed arrival delay of the inbound leg, in minutes. Known at the gate, never the day before.",
+            "description": "H-1 only. Signed arrival delay of the inbound leg, in minutes. Its actual outcome, whether or not it had landed an hour before departure; never known the day before.",
             "x-aggregation": "mean",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           },
@@ -9635,7 +9635,7 @@
             "name": "cancelled",
             "type": "integer",
             "title": "flag",
-            "description": "TARGET. 1 when the flight was cancelled. Defined on every row, because the table is the SCHEDULED universe, not the realised one -- this is the only target with no ADR-0012 exclusion.",
+            "description": "TARGET. 1 when the flight was cancelled. Defined on every row, because the table is the SCHEDULED universe, not the realised one: this is the only target with no ADR-0012 exclusion.",
             "x-aggregation": "sum",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           }

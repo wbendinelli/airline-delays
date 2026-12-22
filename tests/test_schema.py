@@ -2,7 +2,7 @@
 
 Rule 5 of the build brief in executable form. The registry is generated from a
 description resolver rather than typed out column by column, so the risk is not
-a typo — it is a column that quietly ships undocumented, or an entry that
+a typo. It is a column that quietly ships undocumented, or an entry that
 outlives the column it described. Both directions are checked here against the
 tables actually built from the fixture.
 """

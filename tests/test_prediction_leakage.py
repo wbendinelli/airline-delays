@@ -5,7 +5,7 @@ modelling table from `tests/fixtures/vra_sample.parquet` once and then asks the
 questions of `prediction.leakage` of them. Nothing here reads `data/staged/`, `data/derived/` or the
 network, so it runs in CI exactly as it runs locally.
 
-The checks themselves live in `src/airline_delays/prediction/leakage.py` -- they are part of the
+The checks themselves live in `src/airline_delays/prediction/leakage.py`: they are part of the
 pipeline, not of the test suite, because `src/airline_delays/prediction/run.py` runs the same ones against
 the *real* dataset and writes the answers to `reports/prediction/leakage.json`.
 This module is the guarantee that they keep passing on data small enough to
@@ -200,8 +200,8 @@ class TestDatasetShape:
     def test_the_registry_declares_the_same_columns_in_the_same_order(self) -> None:
         """Rule 5 of the build brief, closed in both directions for the `ml` layer.
 
-        `airline_delays.schema` cannot import `airline_delays.prediction` -- the dependency runs the
-        other way -- so the two lists are written twice and this is what keeps
+        `airline_delays.schema` cannot import `airline_delays.prediction` (the dependency runs the
+        other way), so the two lists are written twice and this is what keeps
         them one list.
         """
         assert list(schema.ML_NAMES) == list(ds.DATASET_COLUMNS)

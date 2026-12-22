@@ -1,4 +1,4 @@
-# Pre-commit -- mirrors what CI's `lint` job runs, so a red CI is rare.
+# Pre-commit: mirrors what CI's `lint` job runs, so a red CI is rare.
 # Install:   uv run pre-commit install
 # Run all:   uv run pre-commit run --all-files
 repos:
@@ -7,8 +7,8 @@ repos:
     hooks:
       - id: end-of-file-fixer
       - id: trailing-whitespace
-        # .md: a trailing double space is a forced Markdown line break --
-        # see .editorconfig -- not something to "fix".
+        # .md: a trailing double space is a forced Markdown line break
+        # (see .editorconfig), not something to "fix".
         exclude: '\.md$'
       - id: check-added-large-files
         # 50 MB (DECISIONS.md ADR-0014): data/analysis/*.parquet and *.csv.gz

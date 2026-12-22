@@ -3,7 +3,7 @@
 The analysis tables of `airline-delays`, **tracked in full** (`DECISIONS.md`
 ADR-0014): the fact table, the reconstruction panel and its two city
 projections built from `data/staged/` by `just fact` and `just panel`, and the
-article's estimation panel -- the panel the authors of Bendinelli, Bettini &
+article's estimation panel, the panel the authors of Bendinelli, Bettini &
 Oliveira (2016, *Transportation Research Part A* 85, 39-52, doi
 10.1016/j.tra.2016.01.001) estimated Tables 2-7 on, curated once into this
 directory (ADR-0020). A reader runs `just estimate` on a fresh clone without

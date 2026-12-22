@@ -578,7 +578,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `d_region` | string | region | none | IBGE macro-region of the destination node. |
 | `km` | int16 | km | none | Distance between the two nodes, in kilometres. |
 | `ndays` | int8 | days | none | Days in the month. |
-| `f` | int32 | flights | sum | Flights scheduled on the route-month, realised plus cancelled -- the article's `f` (ADR-0002). |
+| `f` | int32 | flights | sum | Flights scheduled on the route-month, realised plus cancelled: the article's `f` (ADR-0002). |
 | `fl_can` | int32 | flights | sum | Cancelled flights. |
 | `fl_odel` | int32 | flights | sum | Realised flights that departed more than 0 minutes late. |
 | `fl_ddel` | int32 | flights | sum | Realised flights that arrived more than 0 minutes late. |
@@ -595,7 +595,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `maxprdel` | float32 | share | recompute | Max prop city delayed flights: the larger of the two endpoint cities' proportions of delayed flights in the month, all carriers. |
 | `prwheather` | float32 | share | recompute | Prop flights with bad weather: share of the route-month's flights whose IAC 1504 justification code is in the article's weather-and-restricted-airport set (`cause_codes.ARTICLE_SETS`; the dominant code is AR, ADR-0005). The spelling is the article's. |
 | `princident` | float32 | share | recompute | Prop flights with incidents: share of flights coded DF, DG, HB, MA or TD (ADR-0005). |
-| `pr_connc` | float32 | share | recompute | Prop flights held for late connections: share of flights coded RA -- aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005). |
+| `pr_connc` | float32 | share | recompute | Prop flights held for late connections: share of flights coded RA, aircraft rotation in IAC 1504, which the article reads as waiting for connecting passengers (ADR-0005). |
 | `dailyflcong` | float32 | flights/day | recompute | Nr flights in congested hours: scheduled flights per day of the route in the hours the article classifies as congested at the endpoint airports (a declared-capacity rule, ADR-0007); the classification is the authors'. |
 | `dailyflncong` | float32 | flights/day | recompute | Nr flights in uncongested hours: the complement of `dailyflcong`. |
 | `cshare` | int8 | flag | recompute | Codeshare agreement: 1 while a codeshare agreement covered the route (TAM-Varig, 2003-2005), else 0. |
@@ -637,7 +637,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `is_observance` | int8 | flag | sum | 1 on Carnival Monday/Tuesday, Good Friday or Corpus Christi (data/external/observances.csv): days that move schedules without being holidays by law. |
 | `is_holiday_window` | int8 | flag | sum | 1 on a holiday or observance and on the day before and after it. |
 | `is_high_season` | int8 | flag | sum | 1 in January, July and December, the Brazilian school-holiday months. A declared convention, not a measurement. |
-| `sched_dep_hour` | int8 | hour | none | Hour of the scheduled departure, 0-23, computed from sched_dep alone -- unlike the staged dep_hour, which falls back to the actual departure. |
+| `sched_dep_hour` | int8 | hour | none | Hour of the scheduled departure, 0-23, computed from sched_dep alone, unlike the staged dep_hour, which falls back to the actual departure. |
 | `sched_arr_hour` | int8 | hour | none | Hour of the scheduled arrival, 0-23, computed from sched_arr alone. |
 | `sched_block_min` | int16 | minutes | mean | Scheduled block time: minutes between the scheduled departure and the scheduled arrival. |
 | `leg_index` | int8 | count | mean | Position of this leg in the day's chain for the same airline and flight number, 1 for the first. |
@@ -651,7 +651,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `dest_metro` | int8 | flag | sum | 1 when the destination airport belongs to one of the three metropolitan nodes. |
 | `origin_slot_coordinated` | int8 | flag | sum | 1 when the origin airport was slot-coordinated at this month (data/external/slots.csv: SBGR from 2009-01, SBRJ from 2009-03). Congonhas is absent because no act or date was found for it. |
 | `dest_slot_coordinated` | int8 | flag | sum | 1 when the destination airport was slot-coordinated at this month. |
-| `origin_movements_hour` | int16 | movements | recompute | Movements scheduled at the origin airport in the flight's own scheduled departure hour, counted over every staged row of the year -- extras, international and cargo included, because they occupy the same runway. |
+| `origin_movements_hour` | int16 | movements | recompute | Movements scheduled at the origin airport in the flight's own scheduled departure hour, counted over every staged row of the year, extras, international and cargo included, because they occupy the same runway. |
 | `dest_movements_hour` | int16 | movements | recompute | Movements scheduled at the destination airport in the flight's scheduled arrival hour, on the same rule. |
 | `origin_movements_day` | int16 | movements | recompute | Movements scheduled at the origin airport on the whole day. |
 | `dest_movements_day` | int16 | movements | recompute | Movements scheduled at the destination airport on the arrival day. |
@@ -676,7 +676,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `dest_weather_l1` | float32 | share | recompute | The same weather-code share among arrivals at the destination node. |
 | `prev_leg` | int8 | flag | sum | 1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs. |
 | `prev_turnaround_min` | float32 | minutes | mean | Scheduled turnaround: minutes between the inbound leg's scheduled arrival and this flight's scheduled departure. Null without a linked leg. |
-| `prev_arr_delay_min` | float32 | minutes | mean | H-1 only. Signed arrival delay of the inbound leg, in minutes. Known at the gate, never the day before. |
+| `prev_arr_delay_min` | float32 | minutes | mean | H-1 only. Signed arrival delay of the inbound leg, in minutes. Its actual outcome, whether or not it had landed an hour before departure; never known the day before. |
 | `prev_late15` | float32 | flag | sum | H-1 only. 1 when the inbound leg arrived more than 15 minutes late. |
 | `prev_cancelled` | float32 | flag | sum | H-1 only. 1 when the inbound leg was cancelled. |
 | `is_realized` | bool | flag | sum | Whether the flight operated. A diagnostic, never a feature: it is known only after the fact. |
@@ -689,4 +689,4 @@ must be rebuilt from the flights, `none` is a key or label).
 | `late30_arr` | float32 | flag | sum | TARGET. 1 when the arrival delay exceeds 30 minutes, ANAC's own second band. |
 | `arr_delay_min` | float32 | minutes | mean | TARGET, regression. Signed arrival delay in minutes, actual minus scheduled, early arrivals negative (ADR-0008). Suspect timestamps are already out (ADR-0015); the symmetric outlier threshold of ADR-0015 is not applied here, because trimming a regression target is the consumer's decision. |
 | `late15_dep` | float32 | flag | sum | TARGET. 1 when the departure delay exceeds 15 minutes. |
-| `cancelled` | int8 | flag | sum | TARGET. 1 when the flight was cancelled. Defined on every row, because the table is the SCHEDULED universe, not the realised one -- this is the only target with no ADR-0012 exclusion. |
+| `cancelled` | int8 | flag | sum | TARGET. 1 when the flight was cancelled. Defined on every row, because the table is the SCHEDULED universe, not the realised one: this is the only target with no ADR-0012 exclusion. |

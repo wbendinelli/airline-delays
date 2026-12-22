@@ -8,7 +8,7 @@ one-hot block wider than the rest of the table put together.
 
 **Early stopping reads the validation year and nothing else.** Every fold has
 one: ``y-1`` for the rolling origin, 2011 for the fixed split. The number of
-trees is therefore chosen on data the model never fitted and never scores —
+trees is therefore chosen on data the model never fitted and never scores,
 which is the only reason a 1,200-tree ceiling is safe to set.
 
 **Both horizons train on every row of the fold.** The H-1 columns are null for

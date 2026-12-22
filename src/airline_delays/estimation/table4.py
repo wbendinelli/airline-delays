@@ -1,8 +1,8 @@
-"""Table 4 -- Robustness checks (2SGMM), all seven columns on ODDS.
+"""Table 4: Robustness checks (2SGMM), all seven columns on ODDS.
 
 `r2-results-v9-_tab3.do` keeps the regressand and the instrument list fixed and
 drops one block of regressors per column. The omission map below is read off
-the do-file and matches the published table cell for cell -- including the two
+the do-file and matches the published table cell for cell, including the two
 columns that drop one HHI and therefore have a single endogenous regressor (J
 with 4 df instead of 3), and column 4, which drops both HHIs *and* switches to
 OLS, so it is the only column of the table with no identification statistics

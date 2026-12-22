@@ -6,7 +6,7 @@ Three blocks live side by side in one table, and the names say which is which.
 `fsc_prdelarr`, `prwheather`, `maxalccfu`, ...) computed from the public VRA
 under the article's own definitions (ADR-0001, 0002, 0005, 0008, 0012, 0013;
 `docs/notes/features.md`). They are here to be *compared*, so they keep the
-article's spelling — including `prwheather`, which is misspelled in the source
+article's spelling, including `prwheather`, which is misspelled in the source
 and is not renamed.
 
 **The variant block** exists wherever this repository offers a second,
@@ -114,7 +114,7 @@ def build_panel(
 ) -> tuple[pd.DataFrame, PanelResult | None]:
     """Assemble the route-month panel from the fact table and its projections.
 
-    Reads only what `build_fact` wrote — no second scan of the staged flights,
+    Reads only what `build_fact` wrote, with no second scan of the staged flights,
     which is what keeps `just panel` in seconds after `just fact`.
     """
     import pandas as pd
@@ -128,7 +128,7 @@ def build_panel(
     day_hour = pd.read_parquet(derived_dir / "node_day_hour.parquet")
     # ADR-0016, checked on the way in rather than only on the way out: a
     # duplicated context row multiplies the panel row it joins onto, and the
-    # copies differ in exactly the columns the join brings — which is how 866
+    # copies differ in exactly the columns the join brings, which is how 866
     # duplicated route-months reached the first public panel with equal flight
     # counts and different medians.
     fact_mod.assert_unique(fact, fact_mod.FACT_UNIQUE_KEY, "committed fact table")
@@ -302,8 +302,8 @@ def assemble(
 def _presence(fact: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
     """Operation-based presence dummies: `lcc`, `pres_glo`, `pres_azu`, `pres_tam`.
 
-    The article's `lcc` comes from the tariff base — who *sold tickets* on the
-    route — and this one comes from the VRA — who *flew* it. Both are right
+    The article's `lcc` comes from the tariff base (who *sold tickets* on the
+    route) and this one comes from the VRA (who *flew* it). Both are right
     about different questions; the name stays so the two panels can be read
     side by side.
     """

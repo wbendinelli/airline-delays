@@ -382,8 +382,8 @@ def check_targets_null_without_actual(frame: pd.DataFrame) -> Check:
 
     A target exists exactly where the flight was realised, its timestamps are
     not suspect, and either an actual arrival was written or reading B applies
-    (`on_time_no_bav`). Everything else — a cancelled flight, a month typo, a
-    realised flight of an `other` carrier with no actual time — has none.
+    (`on_time_no_bav`). Everything else (a cancelled flight, a month typo, a
+    realised flight of an `other` carrier with no actual time) has none.
     """
     has_target = frame["late15_arr"].notna()
     usable = frame["has_arr_actual"] | frame["on_time_no_bav"]
