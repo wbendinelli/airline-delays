@@ -560,6 +560,6 @@ The key of each number in the text, in order. All are in
   `reports/theory/figures/`; Figure 7 and its key `fig7` are in chapter 3,
   section 7.
 - `uv run airline-delays theory` (or `just theory`) regenerates everything in
-  about twelve seconds, offline; `uv run pytest -q tests/test_theory.py` runs the
+  about twenty seconds, offline; `uv run pytest -q tests/test_theory.py` runs the
   theory suite.
 - Full references in [bibliography.md](bibliography.md).
