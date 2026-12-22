@@ -52,6 +52,12 @@ Layout
     Three extensions beyond the article: a fringe at the airport, entry in two
     stages, and tolls against slots. Written to ``extensions.json``,
     ``extensions.md`` and three figures.
+``discussions``, ``discussions_report``
+    Three things the game leaves out, added one at a time: airlines that are
+    not alike, a schedule that can be padded, the game played again. The
+    statements were first written by a language model and are kept because
+    their checks prove them (``DECISIONS.md`` ADR-0029). Written to
+    ``discussions.json``, ``discussions.md`` and three figures.
 ``run``
     Writes ``reports/theory/`` (``model.json``, ``figures.json``, the SVG
     files and ``results.md``). Deterministic and offline: a second run on an

@@ -81,7 +81,7 @@ null-actual-by-carrier:
     uv run python scripts/null_actual_by_carrier.py
 
 [group('8-theory')]
-[doc('The congestion model, the game of chapter 9 and its three extensions, derived and checked, with their figures -> reports/theory/')]
+[doc('The congestion model, the game of chapter 9, its three extensions and three discussions, derived and checked, with their figures -> reports/theory/')]
 theory:
     uv run airline-delays theory
 

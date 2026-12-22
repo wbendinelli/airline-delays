@@ -95,7 +95,9 @@ the totals sentence (`estimation.totals.*`, `estimation.hhi.*`). (b) Theory:
 the three layers and their checks (`theory.n_identities`, `theory.n_figures`,
 `theory.unified.n_checks`, `theory.extensions.n_checks`), the leader flies at
 least twice the follower's flights, the leader's toll
-(`theory.leader_toll_share_linear`) and the single toll of two thirds.
+(`theory.leader_toll_share_linear`) and the single toll of two thirds; then,
+labelled **[Extension]**, the three discussions of Appendix G
+(`theory.discussions.n_checks`, ADR-0029).
 (c) Prediction: horizon · AUC range over the rolling folds
 (`prediction.rolling.horizons.D-1/H-1.auc_min/auc_max`) · route-prevalence
 baseline (`prediction.rolling.baselines.route_prevalence_l1.*`); the linked
@@ -115,7 +117,7 @@ ANAC attribution string; TIER Protocol in four lines.
 
 ## Learn more
 
-`docs/study/` (the study: an overview, nine chapters in four parts, six
+`docs/study/` (the study: an overview, nine chapters in four parts, seven
 appendices), `docs/extensions/`, `docs/notes/`, `DECISIONS.md`, `reports/` (the
 generated results of each stage). The sibling repositories `citation-audit`
 and `sapians-research`.

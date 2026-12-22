@@ -452,7 +452,7 @@ def predict(ctx: typer.Context) -> None:
     name="theory", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
 )
 def theory(ctx: typer.Context) -> None:
-    """The model, the game and its extensions, derived and checked -> reports/theory/ (about 12 s)."""
+    """The model, the game, its extensions and discussions, checked -> reports/theory/ (about 17 s)."""
     from airline_delays.theory import run as theory_run
 
     _passthrough(theory_run.main, ctx)

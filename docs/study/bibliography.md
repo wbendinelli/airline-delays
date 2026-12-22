@@ -57,6 +57,18 @@ Tirole (1984), Salant, Switzer and Reynolds (1983) and Singh and Vives (1984).
 They were looked up on 2026-12-22. The Crossref records of the last two give the
 first page only, and the List follows them.
 
+Nine entries are the works that appendix G cites. Their DOIs were resolved
+directly at Crossref on 2026-12-22, and the titles, authors, volumes and pages
+are the ones that record returns. Crossref lists 51 authors for Gottweis et al.
+(2026) and 12 for Romera-Paredes et al. (2023), and the List names the first
+three of each. It dates Romera-Paredes et al. to its online publication, in
+December 2023, and the issue to January 2024; the List follows the first. The
+two works of Brueckner, Czerny and Gaggero carry an article number where the
+others carry pages. The abstracts of eight of the nine were read on the same
+date (OpenAlex), and appendix G says of each only what its abstract states.
+The public record holds no abstract of Brueckner (2005), and the appendix says
+of it only that it was not read in full.
+
 ## List
 
 Anderson, T. W.; Rubin, H. (1949). Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations. *The Annals of Mathematical Statistics*, 20(1), 46-63. DOI `10.1214/aoms/1177730090`.
@@ -83,7 +95,13 @@ Borusyak, K.; Jaravel, X.; Spiess, J. (2024). Revisiting Event-Study Designs: Ro
 
 Brueckner, J. K. (2002). Airport Congestion When Carriers Have Market Power. *American Economic Review*, 92(5), 1357-1375. DOI `10.1257/000282802762024548`.
 
+Brueckner, J. K. (2005). Internalization of airport congestion: A network analysis. *International Journal of Industrial Organization*, 23(7-8), 599-614. DOI `10.1016/j.ijindorg.2005.03.007`.
+
 Brueckner, J. K. (2009). Price vs. Quantity-Based Approaches to Airport Congestion. *Journal of Public Economics*, 93(5-6), 681-690. DOI `10.1016/j.jpubeco.2009.02.009`.
+
+Brueckner, J. K.; Czerny, A. I.; Gaggero, A. A. (2021a). Airline mitigation of propagated delays via schedule buffers: Theory and empirics. *Transportation Research Part E: Logistics and Transportation Review*, 150, 102333. DOI `10.1016/j.tre.2021.102333`.
+
+Brueckner, J. K.; Czerny, A. I.; Gaggero, A. A. (2021b). Airline schedule buffers and flight delays: A discrete model. *Economics of Transportation*, 26-27, 100218. DOI `10.1016/j.ecotra.2021.100218`.
 
 Brueckner, J. K.; Lee, D.; Singer, E. (2014). City-Pairs Versus Airport-Pairs: A Market-Definition Methodology for the Airline Industry. *Review of Industrial Organization*, 44(1), 1-25. DOI `10.1007/s11151-012-9371-7`.
 
@@ -106,6 +124,8 @@ de Chaisemartin, C.; D'Haultfoeuille, X. (2020). Two-Way Fixed Effects Estimator
 Chen, Y.-H.; Lin, J.-J. (2021). Determinants of flight delays at East Asian airports from an airport, route and network perspective. *Journal of Air Transport Management*, 94, 102064. DOI `10.1016/j.jairtraman.2021.102064`.
 
 Chernozhukov, V.; Hansen, C. (2008). The reduced form: A simple approach to inference with weak instruments. *Economics Letters*, 100(1), 68-71. DOI `10.1016/j.econlet.2007.11.012`.
+
+Ciliberto, F.; Williams, J. W. (2014). Does multimarket contact facilitate tacit collusion? Inference on conduct parameters in the airline industry. *The RAND Journal of Economics*, 45(4), 764-791. DOI `10.1111/1756-2171.12070`.
 
 Cohen, J. P.; Coughlin, C. C. (2003). Congestion at Airports: The Economics of Airport Expansions. *Federal Reserve Bank of St. Louis Review*, 85(3), 9-25. DOI `10.20955/r.85.9-26`.
 
@@ -131,6 +151,8 @@ Dufour, J.-M.; Taamouti, M. (2005). Projection-Based Statistical Inference in Li
 
 Eufrásio, A. B. R.; Eller, R. A. G.; Oliveira, A. V. M. (2021). Are on-time performance statistics worthless? An empirical study of the flight scheduling strategies of Brazilian airlines. *Transportation Research Part E: Logistics and Transportation Review*, 145, 102186. DOI `10.1016/j.tre.2020.102186`.
 
+Evans, W. N.; Kessides, I. N. (1994). Living by the "Golden Rule": Multimarket Contact in the U. S. Airline Industry. *The Quarterly Journal of Economics*, 109(2), 341-366. DOI `10.2307/2118466`.
+
 Forbes, S. J. (2008). The effect of air traffic delays on airline prices. *International Journal of Industrial Organization*, 26(5), 1218-1232. DOI `10.1016/j.ijindorg.2007.12.004`.
 
 Francis, G.; Fidato, A.; Humphreys, I. (2003). Airport-airline interaction: the impact of low-cost carriers on two European airports. *Journal of Air Transport Management*, 9(4), 267-273. DOI `10.1016/s0969-6997(03)00004-8`.
@@ -142,6 +164,8 @@ Gil, R.; Kim, M. (2021). Does competition increase quality? Evidence from the US
 Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*, 225(2), 254-277. DOI `10.1016/j.jeconom.2021.03.014`.
 
 Goolsbee, A.; Syverson, C. (2008). How do Incumbents Respond to the Threat of Entry? Evidence from the Major Airlines. *Quarterly Journal of Economics*, 123(4), 1611-1633. DOI `10.1162/qjec.2008.123.4.1611`.
+
+Gottweis, J.; Weng, W.-H.; Daryin, A.; et al. (2026). Accelerating scientific discovery with Co-Scientist. *Nature*, 655(8122), 487-496. DOI `10.1038/s41586-026-10644-y`.
 
 Greenfield, D. (2014). Competition and service quality: New evidence from the airline industry. *Economics of Transportation*, 3(1), 80-89. DOI `10.1016/j.ecotra.2013.12.005`.
 
@@ -187,7 +211,11 @@ Piga, C.; Bachis, E. (2006). Hub premium, airport dominance and market power in 
 
 Pitfield, D. E. (2008). The Southwest effect: A time-series analysis on passengers carried by selected routes and a market share comparison. *Journal of Air Transport Management*, 14(3), 113-122. DOI `10.1016/j.jairtraman.2008.02.006`.
 
+Prince, J. T.; Simon, D. H. (2009). Multimarket Contact and Service Quality: Evidence From On-Time Performance In the U.S. Airline Industry. *Academy of Management Journal*, 52(2), 336-354. DOI `10.5465/amj.2009.37308251`.
+
 Prince, J. T.; Simon, D. H. (2015). Do Incumbents Improve Service Quality in Response to Entry? Evidence from Airlines' On-Time Performance. *Management Science*, 61(2), 372-390. DOI `10.1287/mnsc.2014.1918`.
+
+Romera-Paredes, B.; Barekatain, M.; Novikov, A.; et al. (2023). Mathematical discoveries from program search with large language models. *Nature*, 625(7995), 468-475. DOI `10.1038/s41586-023-06924-6`.
 
 Roth, J. (2022). Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends. *American Economic Review: Insights*, 4(3), 305-322. DOI `10.1257/aeri.20210236`.
 
@@ -212,6 +240,8 @@ Singh, N.; Vives, X. (1984). Price and Quantity Competition in a Differentiated 
 Sun, L.; Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics*, 225(2), 175-199. DOI `10.1016/j.jeconom.2020.09.006`.
 
 Suzuki, Y. (2000). The relationship between on-time performance and airline market share: a new approach. *Transportation Research Part E: Logistics and Transportation Review*, 36(2), 139-154. DOI `10.1016/S1366-5545(99)00026-5`.
+
+Trinh, T. H.; Wu, Y.; Le, Q. V.; He, H.; Luong, T. (2024). Solving olympiad geometry without human demonstrations. *Nature*, 625(7995), 476-482. DOI `10.1038/s41586-023-06747-5`.
 
 Villemeur, E.; Billette, D.; Ivaldi, M.; Quinet, E.; Urdanoz, M. (2014). The Social Cost of Air Traffic Delays. Toulouse School of Economics Working Paper, 14-545.
 
@@ -271,10 +301,13 @@ reading, without discussing them.
 | Bilotkach and Lakew (2014) | 04 |
 | Boguslaski, Ito and Lee (2004) | 04 |
 | Borusyak, Jaravel and Spiess (2024) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
-| Brueckner (2002) | 01, 02, 03, 04, 09; extension `docs/extensions/implications-for-policy.md` |
+| Brueckner (2002) | 01, 02, 03, 04, 09; appendix G; extension `docs/extensions/implications-for-policy.md` |
+| Brueckner (2005) | appendix G; note `docs/notes/discussions-2026-12-22.md` |
 | Brueckner (2009) | 01; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/one-toll-a-toll-per-carrier-or-slots.md` |
+| Brueckner, Czerny and Gaggero (2021a) | appendix G |
+| Brueckner, Czerny and Gaggero (2021b) | appendix G |
 | Brueckner, Lee and Singer (2014) | 04 |
-| Brueckner and Van Dender (2008) | 01, 02, 03, 09; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/carriers-and-a-fringe.md` |
+| Brueckner and Van Dender (2008) | 01, 02, 03, 09; appendix G; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/carriers-and-a-fringe.md` |
 | Bubalo and Gaggero (2015) | 04, 09; extension `docs/extensions/entry-in-two-stages.md` |
 | Button (2012) | 01 |
 | Callaway and Sant'Anna (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
@@ -284,6 +317,7 @@ reading, without discussing them.
 | de Chaisemartin and D'Haultfoeuille (2020) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Chen and Lin (2021) | 08; extension `docs/extensions/implications-for-policy.md` |
 | Chernozhukov and Hansen (2008) | appendix E |
+| Ciliberto and Williams (2014) | appendix G |
 | Cohen and Coughlin (2003) | 01 |
 | Cohen, Coughlin and Ott (2009) | 01 |
 | Conley, Hansen and Rossi (2012) | appendix E |
@@ -295,13 +329,15 @@ reading, without discussing them.
 | Dresner, Lin and Windle (1996) | 01 |
 | Driscoll and Kraay (1998) | appendix E |
 | Dufour and Taamouti (2005) | appendix E |
-| Eufrásio, Eller and Oliveira (2021) | 08 |
+| Eufrásio, Eller and Oliveira (2021) | 08; appendix G |
+| Evans and Kessides (1994) | appendix G |
 | Forbes (2008) | appendix D |
 | Francis, Fidato and Humphreys (2003) | 01 |
 | Fudenberg and Tirole (1984) | extension `docs/extensions/entry-in-two-stages.md` |
 | Gil and Kim (2021) | 08 |
 | Goodman-Bacon (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Goolsbee and Syverson (2008) | 08; extension `docs/extensions/low-cost-entry-as-an-event.md` |
+| Gottweis et al. (2026) | appendix G; note `docs/notes/discussions-2026-12-22.md` |
 | Greenfield (2014) | 04; extension `docs/extensions/implications-for-policy.md` |
 | Gudmundsson, Paleari and Redondi (2014) | 01, 03, 08 |
 | Guo, Jiang and Wan (2018) | 01, 03, 04, 08; appendix D |
@@ -324,19 +360,22 @@ reading, without discussing them.
 | Pels and Verhoef (2004) | 01; `docs/extensions/efficient-concentration-and-the-toll.md` |
 | Piga and Bachis (2006) | 04 |
 | Pitfield (2008) | 01 |
+| Prince and Simon (2009) | appendix G |
 | Prince and Simon (2015) | 04, 07, 09; extension `docs/extensions/low-cost-entry-as-an-event.md`; extension `docs/extensions/entry-in-two-stages.md` |
+| Romera-Paredes et al. (2023) | appendix G |
 | Roth (2022) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Roucolle, Seregina and Urdanoz (2020) | 08 |
 | Rupp (2009) | 01, 04 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |
-| Salant, Switzer and Reynolds (1983) | extension `docs/extensions/carriers-and-a-fringe.md` |
+| Salant, Switzer and Reynolds (1983) | appendix G; extension `docs/extensions/carriers-and-a-fringe.md` |
 | Santos and Robin (2010) | 01, supporting reading; 04 |
 | Schank (2005) | 01, supporting reading |
 | Simonsohn, Simmons and Nelson (2020) | appendix E |
 | Singh and Vives (1984) | extension `docs/extensions/entry-in-two-stages.md` |
 | Sun and Abraham (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Suzuki (2000) | 04, 09 |
+| Trinh et al. (2024) | appendix G |
 | Villemeur et al. (2014) | 04 |
 | Weitzman (1974) | 01, observation of this repository |
 | Wooldridge (2010) | 06; note `docs/notes/monograph-2013.md` |

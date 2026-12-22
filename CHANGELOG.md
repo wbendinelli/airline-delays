@@ -9,6 +9,29 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ## [Unreleased]
 
+### Added
+
+- **Appendix G of the study, three discussions of what the game leaves out**
+  (`docs/study/appendix-g-three-discussions.md`, ADR-0029), marked
+  **[Extension]**. It takes three items of chapter 9's list (airlines that are
+  not alike, a schedule that can be padded, the game played again), adds each
+  to the game and follows the two effects of concentration. Language models
+  wrote its statements first, in sessions of 2026-12-22, and each enters only
+  as a check: `src/airline_delays/theory/discussions.py` has 12, each with a
+  false neighbour that the same test rejects. `just theory` writes them to
+  `reports/theory/discussions.json`, `discussions.md` and three figures, and
+  `reports/summary.json` counts them under `theory.discussions`. Nothing in it
+  is estimated, and none of it is a test of the article.
+- **The record of those sessions**, `docs/notes/discussions-2026-12-22.md`: the
+  protocol as fixed before the first run, the 45 statements of the five
+  sessions with the label algebra gave each, what departed from the protocol,
+  which statement became which check, and the texts given to the models.
+- **ADR-0029**: a statement first written by a language model enters only as
+  an extension and only with a check and a control; the page names the models
+  and says what the first author wrote and what he did not.
+- **Nine works in the bibliography**, the ones Appendix G cites, each from its
+  Crossref record.
+
 ### Fixed
 
 - **Sixteen statements of the theory modules now say where they hold.** Each

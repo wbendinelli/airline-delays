@@ -82,7 +82,7 @@ checkout.
 | `panel` | The reconstruction panel at route x month | everything above |
 | `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices, with instruments that are only nearly excluded, with confidence sets for weak instruments and across every combination of the choices; the event study of low-cost entry on the reconstruction panel | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
-| `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks; three extensions of that game, derived and checked the same way | everything above |
+| `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks; three extensions of that game, derived and checked the same way; three discussions of what that game leaves out, first written by language models and kept as checks | everything above |
 | `reporting` | The numbers manifest that the entry pages quote, the evidence exhibits drawn from the tables and reports, the command and figure of the event study, and the command and figures of the specification curve and of the weak-instrument sets | everything above |
 
 `src/airline_delays/cli.py` sits on top and may import all of them. Nothing
@@ -177,5 +177,6 @@ force" means that no later record changes the decision.
 | 0024 | English is the language of the repository | in force; supersedes the language clause of 0006 and 0021 (3) |
 | 0025 | Retired material stays in the history | in force |
 | 0026 | The second prediction horizon is named for what it knows | in force; amends the naming in 0009 |
-| 0027 | A synthesis chapter, an inference appendix and an extensions area | in force; amends 0022 (1); item (2) amended by 0028 |
+| 0027 | A synthesis chapter, an inference appendix and an extensions area | in force; amends 0022 (1); item (2) amended by 0028; item (3) amended by 0029 |
 | 0028 | The front page is led by the unification, Appendix E widens, the edition is tagged 2.0.0 | in force; amends 0027 (2) and the context of 0019, applies 0024 to the registry |
+| 0029 | A statement first written by a language model enters as an extension with a check; the study gains Appendix G | in force; amends 0027 (3) |
