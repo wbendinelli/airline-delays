@@ -98,6 +98,21 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Appendix E, sections 8 and 9 [Extension]: how far the two concentration
+  coefficients depend on the exclusion of the instruments and on the
+  analyst's choices** (`just robustness`). Section 8 lets each instrument have
+  a small effect of its own on delay, after Conley, Hansen and Rossi (2012),
+  and reports the smallest such effect at which the 95% interval includes
+  zero, in a normal and in a bounded version, under each of the seven
+  inference choices (`reports/replication/exclusion.json`). Section 9 is a
+  specification curve after Simonsohn, Simmons and Nelson (2020): 504
+  combinations of outcome, estimator, errors, sample and controls, fixed
+  before the run, with two figures
+  (`reports/replication/specification_curve.json`). Both concentrations have
+  the article's sign in all 336 instrumented specifications; how many are
+  distinguishable from zero depends on the errors more than on any other
+  choice. The permutation test of the curve was not run and the page says
+  why.
 - **Appendix F of the study, the supporting figures**
   (`docs/study/appendix-f-supporting-figures.md`): Figures 2, 3, 4, 5 and 8,
   each with what to look for and the section it supports. The figures keep

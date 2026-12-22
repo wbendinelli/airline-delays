@@ -141,7 +141,7 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | 9. One game for two literatures | `reports/theory/unified.json`, rendered in `unified.md`; `reports/theory/figures/unified_two_concentrations.svg` | `just theory` |
 | Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`) | `just predict-dataset`, `just predict`, `just summary` |
 | Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
-| Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md` and in the tables of the appendix | `just robustness` |
+| Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8) and `specification_curve.json` (section 9) in the same directory; all three rendered in the tables of the appendix | `just robustness` |
 | Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
 
 The numbers marked "(article, Table N)" are transcriptions of the published
@@ -212,6 +212,8 @@ report, give another directory:
 | `reports/replication/summary.json`, the scorecard and the sign reversals | `src/airline_delays/estimation/compare.py` | `just estimate` | yes |
 | `reports/replication/sensitivity.json`, the seasonal dummies | `src/airline_delays/estimation/sensitivity.py` | `just estimate` | yes |
 | `reports/replication/robustness.json` and `robustness.md`, the estimates under other inference choices (Appendix E) | `src/airline_delays/estimation/robustness.py`, written by `robustness_report.py` | `just robustness` | yes |
+| `reports/replication/exclusion.json`, the intervals when the instruments are only nearly excluded (Appendix E, section 8) | `src/airline_delays/estimation/exclusion.py`, written by `robustness_report.py` | `just robustness` | yes |
+| `reports/replication/specification_curve.json` and `figures/specification_curve_rthhi.svg` and `specification_curve_maxcthhi.svg`, every combination of the choices (Appendix E, section 9) | `src/airline_delays/estimation/specification_curve.py`, drawn by `src/airline_delays/reporting/specification_curve_report.py` | `just robustness` | yes |
 | `reports/theory/model.json` and `reports/theory/results.md`, the model | `src/airline_delays/theory/model.py`, `equilibrium.py`, `families.py`, `primer.py`, `bridge.py`, gathered by `run.py` | `just theory` | yes |
 | `reports/theory/figures.json` and `reports/theory/figures/*.svg`, Figures 1 to 11 of this study | `src/airline_delays/theory/figures.py`, functions `fig1` to `fig11` | `just theory` | yes |
 | `reports/theory/unified.json`, `unified.md` and `figures/unified_two_concentrations.svg`, the game of chapter 9 | `src/airline_delays/theory/unified.py`, written by `unified_report.py` | `just theory` | yes |

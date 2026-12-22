@@ -30,7 +30,9 @@ matplotlib in the SAPIANS figure style
   `tables.md`, the same tables rendered for reading. Written by
   `airline-delays estimate` from the article's estimation panel. Beside them,
   `robustness.json` and `robustness.md`: the 2SGMM columns under inference
-  choices the article did not make, written by `airline-delays robustness`.
+  choices the article did not make, `exclusion.json` (the same columns with nearly
+  excluded instruments), `specification_curve.json` and the two figures of the
+  curve under `replication/figures/`, all written by `airline-delays robustness`.
 - `prediction/` -- `rolling.json` (the headline: one entry per test year
   2006-2013, both horizons), `fixed.json` (the illustrative split, four
   targets), `calibration.json`, `importance.json`, `dataset.json` (the

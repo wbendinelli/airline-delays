@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import csv
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from functools import cache
 from typing import Any
 
@@ -320,9 +320,11 @@ PAGE_TABLES: dict[str, Callable[[Payload], str]] = {
 }
 
 
-def fill_page(text: str, payload: Payload) -> str:
-    """The page with every marked table replaced by the one the payload gives."""
-    for name, render in PAGE_TABLES.items():
+def fill_page(
+    text: str, payload: Payload, tables: Mapping[str, Callable[[Payload], str]] = PAGE_TABLES
+) -> str:
+    """The page with every marked table of `tables` replaced by the one the payload gives."""
+    for name, render in tables.items():
         start, end = f"<!-- table:{name} -->", f"<!-- /table:{name} -->"
         pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
         found = list(pattern.finditer(text))

@@ -645,6 +645,437 @@
    "ruler": 0.2254,
    "beyond_twice": 63,
    "beyond_twice_share": 0.2059
+  },
+  "exclusion_smallest_delta": {
+   "table3_col2": {
+    "hac_4": {
+     "rthhi": {
+      "normal": 0.007,
+      "bounded": 0.0025
+     },
+     "maxcthhi": {
+      "normal": 0.0092,
+      "bounded": 0.0039
+     }
+    },
+    "hac_4_within_route": {
+     "rthhi": {
+      "normal": 0.0073,
+      "bounded": 0.0028
+     },
+     "maxcthhi": {
+      "normal": 0.0094,
+      "bounded": 0.004
+     }
+    },
+    "hac_13_within_route": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0072,
+      "bounded": 0.0022
+     }
+    },
+    "route": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     }
+    },
+    "city_pair": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     }
+    },
+    "route_and_month": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     }
+    },
+    "driscoll_kraay": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0073,
+      "bounded": 0.0022
+     }
+    }
+   },
+   "table3_col4": {
+    "hac_4": {
+     "rthhi": {
+      "normal": 0.0197,
+      "bounded": 0.0118
+     },
+     "maxcthhi": {
+      "normal": 0.0103,
+      "bounded": 0.005
+     }
+    },
+    "hac_4_within_route": {
+     "rthhi": {
+      "normal": 0.0199,
+      "bounded": 0.012
+     },
+     "maxcthhi": {
+      "normal": 0.0104,
+      "bounded": 0.0051
+     }
+    },
+    "hac_13_within_route": {
+     "rthhi": {
+      "normal": 0.0168,
+      "bounded": 0.0079
+     },
+     "maxcthhi": {
+      "normal": 0.0071,
+      "bounded": 0.0022
+     }
+    },
+    "route": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     }
+    },
+    "city_pair": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     }
+    },
+    "route_and_month": {
+     "rthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     },
+     "maxcthhi": {
+      "normal": 0.0,
+      "bounded": 0.0
+     }
+    },
+    "driscoll_kraay": {
+     "rthhi": {
+      "normal": 0.0149,
+      "bounded": 0.0059
+     },
+     "maxcthhi": {
+      "normal": 0.0112,
+      "bounded": 0.0056
+     }
+    }
+   }
+  },
+  "specification_curve": {
+   "n_specifications": 504,
+   "rthhi": {
+    "all": {
+     "n": 504,
+     "not_estimated": 0,
+     "positive": 420,
+     "negative": 84,
+     "positive_5pct": 211,
+     "negative_5pct": 63
+    },
+    "by_estimator": {
+     "gmm2s": {
+      "n": 168,
+      "not_estimated": 0,
+      "positive": 168,
+      "negative": 0,
+      "positive_5pct": 65,
+      "negative_5pct": 0
+     },
+     "liml": {
+      "n": 168,
+      "not_estimated": 0,
+      "positive": 168,
+      "negative": 0,
+      "positive_5pct": 68,
+      "negative_5pct": 0
+     },
+     "ols": {
+      "n": 168,
+      "not_estimated": 0,
+      "positive": 84,
+      "negative": 84,
+      "positive_5pct": 78,
+      "negative_5pct": 63
+     }
+    },
+    "by_variance": {
+     "hac_4": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 60,
+      "negative": 12,
+      "positive_5pct": 54,
+      "negative_5pct": 11
+     },
+     "hac_4_within_route": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 60,
+      "negative": 12,
+      "positive_5pct": 57,
+      "negative_5pct": 11
+     },
+     "hac_13_within_route": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 60,
+      "negative": 12,
+      "positive_5pct": 36,
+      "negative_5pct": 10
+     },
+     "route": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 60,
+      "negative": 12,
+      "positive_5pct": 12,
+      "negative_5pct": 8
+     },
+     "city_pair": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 60,
+      "negative": 12,
+      "positive_5pct": 10,
+      "negative_5pct": 4
+     },
+     "route_and_month": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 60,
+      "negative": 12,
+      "positive_5pct": 10,
+      "negative_5pct": 8
+     },
+     "driscoll_kraay": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 60,
+      "negative": 12,
+      "positive_5pct": 32,
+      "negative_5pct": 11
+     }
+    }
+   },
+   "maxcthhi": {
+    "all": {
+     "n": 504,
+     "not_estimated": 0,
+     "positive": 28,
+     "negative": 476,
+     "positive_5pct": 0,
+     "negative_5pct": 268
+    },
+    "by_estimator": {
+     "gmm2s": {
+      "n": 168,
+      "not_estimated": 0,
+      "positive": 0,
+      "negative": 168,
+      "positive_5pct": 0,
+      "negative_5pct": 118
+     },
+     "liml": {
+      "n": 168,
+      "not_estimated": 0,
+      "positive": 0,
+      "negative": 168,
+      "positive_5pct": 0,
+      "negative_5pct": 114
+     },
+     "ols": {
+      "n": 168,
+      "not_estimated": 0,
+      "positive": 28,
+      "negative": 140,
+      "positive_5pct": 0,
+      "negative_5pct": 36
+     }
+    },
+    "by_variance": {
+     "hac_4": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 4,
+      "negative": 68,
+      "positive_5pct": 0,
+      "negative_5pct": 60
+     },
+     "hac_4_within_route": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 4,
+      "negative": 68,
+      "positive_5pct": 0,
+      "negative_5pct": 60
+     },
+     "hac_13_within_route": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 4,
+      "negative": 68,
+      "positive_5pct": 0,
+      "negative_5pct": 56
+     },
+     "route": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 4,
+      "negative": 68,
+      "positive_5pct": 0,
+      "negative_5pct": 18
+     },
+     "city_pair": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 4,
+      "negative": 68,
+      "positive_5pct": 0,
+      "negative_5pct": 12
+     },
+     "route_and_month": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 4,
+      "negative": 68,
+      "positive_5pct": 0,
+      "negative_5pct": 16
+     },
+     "driscoll_kraay": {
+      "n": 72,
+      "not_estimated": 0,
+      "positive": 4,
+      "negative": 68,
+      "positive_5pct": 0,
+      "negative_5pct": 46
+     }
+    }
+   },
+   "lcc": {
+    "all": {
+     "n": 252,
+     "not_estimated": 0,
+     "positive": 89,
+     "negative": 163,
+     "positive_5pct": 2,
+     "negative_5pct": 76
+    },
+    "by_estimator": {
+     "gmm2s": {
+      "n": 84,
+      "not_estimated": 0,
+      "positive": 40,
+      "negative": 44,
+      "positive_5pct": 2,
+      "negative_5pct": 0
+     },
+     "liml": {
+      "n": 84,
+      "not_estimated": 0,
+      "positive": 49,
+      "negative": 35,
+      "positive_5pct": 0,
+      "negative_5pct": 0
+     },
+     "ols": {
+      "n": 84,
+      "not_estimated": 0,
+      "positive": 0,
+      "negative": 84,
+      "positive_5pct": 0,
+      "negative_5pct": 76
+     }
+    },
+    "by_variance": {
+     "hac_4": {
+      "n": 36,
+      "not_estimated": 0,
+      "positive": 13,
+      "negative": 23,
+      "positive_5pct": 1,
+      "negative_5pct": 12
+     },
+     "hac_4_within_route": {
+      "n": 36,
+      "not_estimated": 0,
+      "positive": 13,
+      "negative": 23,
+      "positive_5pct": 1,
+      "negative_5pct": 12
+     },
+     "hac_13_within_route": {
+      "n": 36,
+      "not_estimated": 0,
+      "positive": 13,
+      "negative": 23,
+      "positive_5pct": 0,
+      "negative_5pct": 12
+     },
+     "route": {
+      "n": 36,
+      "not_estimated": 0,
+      "positive": 12,
+      "negative": 24,
+      "positive_5pct": 0,
+      "negative_5pct": 10
+     },
+     "city_pair": {
+      "n": 36,
+      "not_estimated": 0,
+      "positive": 12,
+      "negative": 24,
+      "positive_5pct": 0,
+      "negative_5pct": 8
+     },
+     "route_and_month": {
+      "n": 36,
+      "not_estimated": 0,
+      "positive": 13,
+      "negative": 23,
+      "positive_5pct": 0,
+      "negative_5pct": 10
+     },
+     "driscoll_kraay": {
+      "n": 36,
+      "not_estimated": 0,
+      "positive": 13,
+      "negative": 23,
+      "positive_5pct": 0,
+      "negative_5pct": 12
+     }
+    }
+   }
   }
  },
  "prediction": {
@@ -937,7 +1368,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "ea0dd3b",
+  "git_commit": "f311fe2",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -946,7 +1377,7 @@
    "data/analysis/article_panel_manifest.json",
    "data/analysis/*.parquet",
    "src/airline_delays/estimation/published.json",
-   "reports/replication/{summary,results,robustness}.json",
+   "reports/replication/{summary,results,robustness,exclusion,specification_curve}.json",
    "reports/prediction/{dataset,rolling,fixed,leakage}.json",
    "reports/theory/{model,figures}.json",
    "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",

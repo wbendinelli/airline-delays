@@ -57,7 +57,7 @@ estimate *args:
     uv run airline-delays estimate {{args}}
 
 [group('6-estimation')]
-[doc('Extension: the 2SGMM columns under other inference choices (about a minute and a half) -> reports/replication/robustness.*')]
+[doc('Extension: the columns under other inference choices, nearly excluded instruments, the specification curve (about two minutes) -> reports/replication/')]
 robustness *args:
     uv run airline-delays robustness {{args}}
 

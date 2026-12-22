@@ -39,6 +39,10 @@ Seven entries are the methods of appendix E, resolved in the same way on the
 same date. The Crossref record of Newey and West (1987) gives the first page
 only, and the List follows it.
 
+Two more entries belong to appendix E, sections 8 and 9: Conley, Hansen and Rossi
+(2012) and Simonsohn, Simmons and Nelson (2020), resolved in the same way on the
+same date.
+
 Seven entries are the works on difference-in-differences and inference that the
 extension `docs/extensions/low-cost-entry-as-an-event.md` cites. Their DOIs were
 resolved directly at Crossref on 2026-12-22, and the titles, authors, volumes
@@ -101,6 +105,8 @@ Chernozhukov, V.; Hansen, C. (2008). The reduced form: A simple approach to infe
 Cohen, J. P.; Coughlin, C. C. (2003). Congestion at Airports: The Economics of Airport Expansions. *Federal Reserve Bank of St. Louis Review*, 85(3), 9-25. DOI `10.20955/r.85.9-26`.
 
 Cohen, J. P.; Coughlin, C. C.; Ott, L. O. (2009). Auctions as a Vehicle to Reduce Airport Delays and Achieve Value Capture. *Federal Reserve Bank of St. Louis Review*, 91(6), 569-587. DOI `10.20955/r.91.569-588`.
+
+Conley, T. G.; Hansen, C. B.; Rossi, P. E. (2012). Plausibly Exogenous. *Review of Economics and Statistics*, 94(1), 260-272. DOI `10.1162/REST_a_00139`.
 
 Czerny, A. I. (2006). Congestion pricing vs. slot constraints to airport networks. CNI Working Paper. Berlin: Berlin University of Technology.
 
@@ -190,6 +196,8 @@ Santos, G.; Robin, M. (2010). Determinants of delays at European airports. *Tran
 
 Schank, J. L. (2005). Solving airside airport congestion: Why peak runway pricing is not working. *Journal of Air Transport Management*, 11(6), 417-425. DOI `10.1016/j.jairtraman.2005.05.007`.
 
+Simonsohn, U.; Simmons, J. P.; Nelson, L. D. (2020). Specification curve analysis. *Nature Human Behaviour*, 4(11), 1208-1214. DOI `10.1038/s41562-020-0912-z`.
+
 Sun, L.; Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics*, 225(2), 175-199. DOI `10.1016/j.jeconom.2020.09.006`.
 
 Suzuki, Y. (2000). The relationship between on-time performance and airline market share: a new approach. *Transportation Research Part E: Logistics and Transportation Review*, 36(2), 139-154. DOI `10.1016/S1366-5545(99)00026-5`.
@@ -263,6 +271,7 @@ reading, without discussing them.
 | Chernozhukov and Hansen (2008) | appendix E |
 | Cohen and Coughlin (2003) | 01 |
 | Cohen, Coughlin and Ott (2009) | 01 |
+| Conley, Hansen and Rossi (2012) | appendix E |
 | Czerny (2006) | 01 |
 | Czerny (2010) | 01, supporting reading |
 | Czerny and Zhang (2011) | 01 |
@@ -307,6 +316,7 @@ reading, without discussing them.
 | Rupp and Sayanak (2008) | 04 |
 | Santos and Robin (2010) | 01, supporting reading; 04 |
 | Schank (2005) | 01, supporting reading |
+| Simonsohn, Simmons and Nelson (2020) | appendix E |
 | Sun and Abraham (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Suzuki (2000) | 04, 09 |
 | Villemeur et al. (2014) | 04 |
