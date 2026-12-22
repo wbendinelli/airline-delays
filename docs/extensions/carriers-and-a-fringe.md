@@ -99,10 +99,11 @@ proportional to $`1 - r`$ (`X1-number`). With a perfectly elastic fringe it does
 not move.
 
 **More unequal airlines: no.** Spread the dominant airlines around the same
-average value, and the index rises while traffic stays where it was
-(`X1-unequal`). If one airline becomes better and the other does not change, the
-index and traffic rise together (`X1-stronger`). There concentration comes with
-more delay, because what raised it also raised the flights.
+average value, and the index rises while traffic stays where it was, as long as
+all of them still fly (`X1-unequal`). If one of two equal airlines becomes
+better, or the stronger of two, and the other does not change, the index and
+traffic rise together (`X1-stronger`). There concentration comes with more
+delay, because what raised it also raised the flights.
 
 **A merger: it depends on what it saves.** Two of the $`m`$ dominant airlines
 become one, and each flight of the merged airline is worth $`\Sigma`$ more.
@@ -112,8 +113,9 @@ Traffic falls if
 \Sigma < \frac{M(1 - r)}{m + 1} \tag{5}
 ```
 
-and rises if the saving is larger (`X1-merger`). The right side is what a flight
-earned before the merger. An elastic fringe brings it near zero, so there a small
+and rises if the saving is larger (`X1-merger`). The comparison holds up to a
+saving of $`M(1 - r)`$: below it the other airlines and the fringe still fly. The
+right side of (5) is what a flight earned before the merger. An elastic fringe brings it near zero, so there a small
 saving is enough for the merger to raise traffic. At the threshold itself the
 index rises by twice the square of a partner's share and no flight moves
 (`X1-merger-index`).
@@ -167,8 +169,9 @@ fringe as given, traffic is lower than in (3), and the two limits are the same
 (`X1-simultaneous`). One difference is worth keeping. Suppose fringe flights
 cost $`z`$ more, and supply is perfectly elastic. Each dominant airline then
 keeps the share $`z/(M - z)`$ of traffic and takes it into account in full, but
-traffic is $`(M - z)/(\beta + \theta)`$ for any number of them (`X1-pinned`).
-Internalisation is there, and delay does not respond to it.
+traffic is $`(M - z)/(\beta + \theta)`$ for any number of them with which the
+fringe still flies, $`z < M/(m + 1)`$ (`X1-pinned`). Internalisation is there, and
+delay does not respond to it.
 
 ## What the page cannot claim
 
@@ -184,7 +187,8 @@ spread flights (Section 2.1, p. 41, note 4), a margin that is absent here.
 
 The dominant airlines are alike except where a check says otherwise, the results
 on unequal airlines are checked for two and for three of them, and demand,
-congestion and the fringe's supply are linear.
+congestion and the fringe's supply are linear. Every result is for an equilibrium
+in which all the dominant airlines and the fringe fly.
 
 ## Where to check
 

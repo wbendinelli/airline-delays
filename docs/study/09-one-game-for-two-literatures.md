@@ -172,7 +172,8 @@ is a straight line, as in equation (1) of the article (p. 44).
 **[Extension]** H2 does not follow from H1, nor from market power alone. Take
 the channel away and pay for effort per station instead of per passenger: the
 airline with more passengers spreads the cost over more of them, and
-concentration then **raises** effort (`X-reference-station`). This is a
+concentration then **raises** effort, provided effort is costly enough for the
+airline's problem to have a maximum (`X-reference-station`). This is a
 reference case, not a claim about airlines. It shows that H2 rests on
 passengers who can leave, which is the article's own ground for it, and that
 the second hypothesis has to come from the second literature.

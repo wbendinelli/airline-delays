@@ -85,8 +85,9 @@ t < \frac{g\,(8 - g^2)}{8} \tag{2}
 sells a close substitute raises the incumbent's punctuality. A strong one lowers
 it.** An entrant as strong as the incumbent always lowers it, however close a
 substitute it is and whichever way they compete (`X2-equal-rival`). The direction
-requires effort to be costly enough for the problem to have one solution
-(`X2-direction`).
+requires effort to be costly enough for the incumbent's problem to have one
+solution, alone and against the entrant. The bound is not the same in quantities
+and in prices (`X2-direction`).
 
 ## The threat
 
@@ -167,6 +168,10 @@ any row of the table.
 The prediction is not tested. A test needs a measure of the entrant's strength
 and of substitution on each route, before the entry. Neither is in the
 repository, which has no fares.
+
+Under a threat the checks give the sign of the marginal value of effort, at the
+effort kept without a rival. That effort then moves the same way is assumed, not
+derived. The example searches the maximum numerically.
 
 The threat works only if effort is a commitment. If the incumbent can revise it
 the day the rival arrives, and the rival knows, deterrence disappears and so does
