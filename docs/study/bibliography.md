@@ -43,6 +43,10 @@ Two more entries belong to appendix E, sections 8 and 9: Conley, Hansen and Ross
 (2012) and Simonsohn, Simmons and Nelson (2020), resolved in the same way on the
 same date.
 
+One entry belongs to appendix E, section 13: Chernozhukov et al. (2018), resolved
+at Crossref on 2026-12-22. Its abstract was read on the same date (OpenAlex), and
+the appendix says of it only what the abstract states.
+
 Seven entries are the works on difference-in-differences and inference that the
 extension `docs/extensions/low-cost-entry-as-an-event.md` cites. Their DOIs were
 resolved directly at Crossref on 2026-12-22, and the titles, authors, volumes
@@ -128,6 +132,8 @@ Castillo-Manzano, J. I.; Lopez-Valpuesta, L. (2014). Can LCCs' economic efficien
 de Chaisemartin, C.; D'Haultfoeuille, X. (2020). Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects. *American Economic Review*, 110(9), 2964-2996. DOI `10.1257/aer.20181169`.
 
 Chen, Y.-H.; Lin, J.-J. (2021). Determinants of flight delays at East Asian airports from an airport, route and network perspective. *Journal of Air Transport Management*, 94, 102064. DOI `10.1016/j.jairtraman.2021.102064`.
+
+Chernozhukov, V.; Chetverikov, D.; Demirer, M.; Duflo, E.; Hansen, C.; Newey, W.; Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1-C68. DOI `10.1111/ectj.12097`.
 
 Chernozhukov, V.; Hansen, C. (2008). The reduced form: A simple approach to inference with weak instruments. *Economics Letters*, 100(1), 68-71. DOI `10.1016/j.econlet.2007.11.012`.
 
@@ -323,6 +329,7 @@ reading, without discussing them.
 | de Chaisemartin and D'Haultfoeuille (2020) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Chen and Lin (2021) | 08; extension `docs/extensions/implications-for-policy.md` |
 | Chernozhukov and Hansen (2008) | appendix E |
+| Chernozhukov et al. (2018) | appendix E; note `docs/notes/flexible-controls-2026-12-22.md` |
 | Ciliberto and Williams (2014) | appendix G |
 | Cohen and Coughlin (2003) | 01 |
 | Cohen, Coughlin and Ott (2009) | 01 |

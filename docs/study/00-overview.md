@@ -80,7 +80,9 @@ Beyond the article:
 
 - [Appendix E](appendix-e-other-inference-choices.md): its estimates under other
   inference choices. The two concentrations have the article's sign under all
-  seven; their level of significance depends on the choice.
+  seven; their level of significance depends on the choice. Its last section
+  is a pilot with the controls entered through a learned function, which a
+  protocol fixed in advance stopped at the first stage.
 - [The exhibits](../../reports/exhibits/results.md): delay by year, the
   coefficients in percentage points and the delay predictor.
 - [The extensions](../extensions/README.md): pages that start where the article

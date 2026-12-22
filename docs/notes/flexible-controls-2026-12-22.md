@@ -299,26 +299,25 @@ learners have to pass each gate.
   of a city pair move together (Appendix E, section 1), so the coverage there says
   nothing about that dependence.
 
-## Draft for Appendix E
+## In the study
 
-*A proposal, in the manner of that appendix. It is not part of the study.*
+The paragraph that this note proposed entered the study on 2026-12-22 as section 13
+of [Appendix E](../study/appendix-e-other-inference-choices.md). It was rewritten
+there around a table of the first stage of column (2), written from the report
+(ADR-0031).
 
-> **The controls entered flexibly: a first stage, and no estimate**
->
-> **[Extension]** The article enters its control variables linearly, beside the
-> route fixed effects and the seasonality controls. Its column (2), re-estimated here,
-> gives 0.903 [0.399] for `rthhi` and -1.484 [0.521] for `maxcthhi`, with the
-> article's Newey-West errors. A question that the article did not ask is what
-> the coefficients would be if the controls entered through a function learned from
-> the data. The outcome, the two regressors and the instruments would each be
-> predicted from the controls, out of fold, and the article's 2SGMM would run on what
-> is left. A protocol fixed in advance asked first that the first stage be no weaker
-> than the linear one. It is weaker. Clustered by route, the Weak KP F of column (2)
-> is 9.21 with linear controls, 6.58 with boosted trees and 7.33 with a random
-> forest. The coefficients were therefore not estimated. A learner of the controls
-> does not add strength to the instruments, and here it leaves them with less. The
-> protocol, the simulated panels and the settings are in
-> `docs/notes/flexible-controls-2026-12-22.md`.
+## Where the procedure comes from
+
+*Added when the note entered the main line. The protocol above names no work.*
+
+The steps of the design, residuals predicted out of fold and a second step on them,
+are those of a partially linear model with instruments. Chernozhukov, Chetverikov,
+Demirer, Duflo, Hansen, Newey & Robins (2018, *The Econometrics Journal* 21(1),
+C1-C68, doi 10.1111/ectj.12097) list that model among the uses of their orthogonal
+scores with cross-fitting. The work was read in abstract only, on 2026-12-22. Its
+journal is in the first quartile of Economics and Econometrics in SCImago's 2025
+list. Nothing else is taken from it: step 6 of the design states the rule over the
+draws as the code applies it.
 
 ## Where to check
 
@@ -326,3 +325,5 @@ learners have to pass each gate.
   `gate_0_levels`, `gate_1`, and `meta` for the seeds and the settings.
 - `src/airline_delays/estimation/flexible_controls.py`, the estimator and the
   simulated panels; `tests/test_flexible_controls.py`, the switch-off check.
+- `just flexible-controls` runs the whole pilot again. With `--render` it only
+  rewrites the tables of this note and of Appendix E from the committed report.

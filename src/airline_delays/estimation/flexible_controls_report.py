@@ -1,7 +1,7 @@
-"""`flexible_controls.md` and the tables of the pilot's note, from `flexible_controls.json`.
+"""`flexible_controls.md` and the tables of the pilot's pages, from `flexible_controls.json`.
 
-Every table is a function of the payload, so the report and the note print the
-same digits.
+Every table is a function of the payload, so the report, the note and section 13
+of Appendix E print the same digits.
 """
 
 from __future__ import annotations
@@ -118,27 +118,40 @@ def gate_zero_levels(d: Payload) -> str:
     return _simulation(d["gate_0_levels"])
 
 
+STRENGTH_HEADER = [
+    "Controls",
+    "Weak KP F, by route",
+    "over the draws",
+    "Weak KP F, Newey-West",
+    "over the draws",
+]
+
+
+def _strength(block: Payload, learner: str) -> list[str]:
+    """The first-stage F of one learner: clustered by route, then the article's choice."""
+    cells = [LEARNER[learner]]
+    for key in ("route", "hac_4"):
+        if learner == "linear":
+            cells += [f"{block[learner][key]:.2f}", "--"]
+        else:
+            cell = block[learner][key]
+            cells += [f"{cell['median']:.2f}", f"{cell['min']:.2f} to {cell['max']:.2f}"]
+    return cells
+
+
 def gate_one(d: Payload) -> str:
-    rows = []
-    for number, block in d["gate_1"]["columns"].items():
-        for learner, label in LEARNER.items():
-            row = [_column(number, block), label]
-            for key in ("route", "hac_4"):
-                if learner == "linear":
-                    row += [f"{block[learner][key]:.2f}", "--"]
-                else:
-                    cell = block[learner][key]
-                    row += [f"{cell['median']:.2f}", f"{cell['min']:.2f} to {cell['max']:.2f}"]
-            rows.append(row)
-    header = [
-        "Column",
-        "Controls",
-        "Weak KP F, by route",
-        "over the draws",
-        "Weak KP F, Newey-West",
-        "over the draws",
+    rows = [
+        [_column(number, block), *_strength(block, learner)]
+        for number, block in d["gate_1"]["columns"].items()
+        for learner in LEARNER
     ]
-    return _table(header, rows, left=2)
+    return _table(["Column", *STRENGTH_HEADER], rows, left=2)
+
+
+def first_stage(d: Payload) -> str:
+    """The first stage of the column the gate reads: the table of Appendix E, section 13."""
+    block = d["gate_1"]["columns"][str(d["gate_1"]["read_on"]["column"])]
+    return _table(STRENGTH_HEADER, [_strength(block, learner) for learner in LEARNER])
 
 
 def estimates(d: Payload) -> str:
@@ -197,9 +210,17 @@ NOTE_TABLES: dict[str, Callable[[Payload], str]] = {
 }
 
 
+APPENDIX_TABLES: dict[str, Callable[[Payload], str]] = {"flexible_controls": first_stage}
+
+
 def fill_note(text: str, payload: Payload) -> str:
     """The note with every marked table replaced by the one the payload gives."""
     return fill_page(text, payload, NOTE_TABLES)
+
+
+def fill_appendix(text: str, payload: Payload) -> str:
+    """Appendix E with the table of its section 13 replaced by the one the payload gives."""
+    return fill_page(text, payload, APPENDIX_TABLES)
 
 
 def write_markdown(d: Payload) -> str:

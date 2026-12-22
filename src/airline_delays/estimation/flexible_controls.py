@@ -48,7 +48,11 @@ from airline_delays import paths
 from airline_delays.estimation import kp as kpmod
 from airline_delays.estimation import robustness as rb
 from airline_delays.estimation import table3
-from airline_delays.estimation.flexible_controls_report import fill_note, write_markdown
+from airline_delays.estimation.flexible_controls_report import (
+    fill_appendix,
+    fill_note,
+    write_markdown,
+)
 from airline_delays.estimation.loader import resolve_panel
 from airline_delays.estimation.published import load as load_published
 from airline_delays.estimation.report import dump
@@ -56,6 +60,7 @@ from airline_delays.estimation.sample import build_sample
 from airline_delays.estimation.specification import ColumnSpec
 
 NOTE = paths.REPO_ROOT / "docs" / "notes" / "flexible-controls-2026-12-22.md"
+APPENDIX = paths.REPO_ROOT / "docs" / "study" / "appendix-e-other-inference-choices.md"
 
 BASELINE = 2
 N_FOLDS = 5
@@ -666,19 +671,27 @@ def build(
     return rb._rounded(payload, 8)
 
 
+def write_pages(payload: dict[str, Any], target: Path, *, pages: bool) -> None:
+    """``flexible_controls.md`` and, for the committed report, the tables of its two pages."""
+    (target / "flexible_controls.md").write_text(write_markdown(payload), encoding="utf-8")
+    if not pages:
+        return
+    for page, fill in ((NOTE, fill_note), (APPENDIX, fill_appendix)):
+        if page.exists():
+            page.write_text(fill(page.read_text(encoding="utf-8"), payload), encoding="utf-8")
+
+
 def run(
     panel: Path | str | None = None, *, outdir: Path | None = None, **options: Any
 ) -> dict[str, Any]:
-    """Write ``flexible_controls.json`` and ``.md``, and refresh the tables of the note."""
+    """Write ``flexible_controls.json`` and ``.md``, and refresh the tables of the two pages."""
     payload = build(panel, **options)
     target = Path(outdir) if outdir is not None else paths.REPLICATION_REPORTS
     target.mkdir(parents=True, exist_ok=True)
     text = dump(payload)
     (target / "flexible_controls.json").write_text(text, encoding="utf-8")
     payload = json.loads(text)
-    (target / "flexible_controls.md").write_text(write_markdown(payload), encoding="utf-8")
-    if outdir is None and panel is None and NOTE.exists():
-        NOTE.write_text(fill_note(NOTE.read_text(encoding="utf-8"), payload), encoding="utf-8")
+    write_pages(payload, target, pages=outdir is None and panel is None)
     return payload
 
 
@@ -691,7 +704,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--outdir", default=None, help="Defaults to reports/replication/")
     parser.add_argument("--repetitions", type=int, default=N_REPETITIONS)
     parser.add_argument("--jobs", type=int, default=-1, help="Processes; -1 is every core")
+    parser.add_argument(
+        "--render",
+        action="store_true",
+        help="Rewrite the Markdown report and the tables of the note and of Appendix E "
+        "from the committed JSON; nothing is estimated",
+    )
     args = parser.parse_args(argv)
+    if args.render:
+        if args.panel or args.outdir:
+            parser.error("--render reads the committed report: it takes no --panel and no --outdir")
+        committed = paths.REPLICATION_REPORTS / "flexible_controls.json"
+        write_pages(
+            json.loads(committed.read_text(encoding="utf-8")),
+            paths.REPLICATION_REPORTS,
+            pages=True,
+        )
+        return 0
     if args.repetitions != N_REPETITIONS and args.outdir is None:
         parser.error("another number of repetitions is not the committed report: pass --outdir")
     payload = run(

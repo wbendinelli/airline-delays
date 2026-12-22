@@ -43,6 +43,24 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   are archived in the repository.
 - **Nine works in the bibliography**, the ones Appendix G cites, each from its
   Crossref record.
+- **Appendix E, section 13: the controls entered flexibly, a first stage and
+  no estimate** (ADR-0031), marked **[Extension]**. A pilot asked what the two
+  concentration coefficients would be with the control variables entered
+  through a learned function. Its protocol, committed before its code, has two
+  gates. The first, on simulated panels with known coefficients, passed. The
+  second asked that the first stage of Table 3, column (2), be no weaker than
+  with linear controls, and it did not pass, so no coefficient was estimated.
+  `src/airline_delays/estimation/flexible_controls.py` is the procedure,
+  `reports/replication/flexible_controls.json` the report and
+  `docs/notes/flexible-controls-2026-12-22.md` the note.
+  `just flexible-controls` runs it again, and with `--render` it rewrites the
+  tables of the note and of the appendix from the committed report. Appendix B,
+  section 11, now names three places that draw random numbers, each with a
+  fixed seed.
+- **ADR-0031**: the pilot on flexible controls stops at its first-stage gate
+  and enters Appendix E as it stopped.
+- **One work in the bibliography**, Chernozhukov et al. (2018), from its
+  Crossref record and read in abstract.
 
 ### Fixed
 

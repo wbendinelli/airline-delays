@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -19,7 +20,11 @@ from airline_delays import paths
 from airline_delays.estimation import flexible_controls as fc
 from airline_delays.estimation import kp as kpmod
 from airline_delays.estimation import robustness as rb
-from airline_delays.estimation.flexible_controls_report import fill_note, write_markdown
+from airline_delays.estimation.flexible_controls_report import (
+    fill_appendix,
+    fill_note,
+    write_markdown,
+)
 from airline_delays.estimation.sample import build_sample
 from airline_delays.estimation.specification import ColumnSpec
 
@@ -201,6 +206,59 @@ def test_the_committed_markdown_is_what_the_json_renders(committed: dict) -> Non
 def test_the_tables_of_the_note_are_what_the_json_renders(committed: dict) -> None:
     text = fc.NOTE.read_text(encoding="utf-8")
     assert text == fill_note(text, committed)
+
+
+def test_the_table_of_appendix_e_is_what_the_json_renders(committed: dict) -> None:
+    text = fc.APPENDIX.read_text(encoding="utf-8")
+    assert text == fill_appendix(text, committed)
+
+
+def test_section_13_of_appendix_e_quotes_the_report(committed: dict) -> None:
+    """Every number the section states in a sentence is a value of the committed report."""
+    text = fc.APPENDIX.read_text(encoding="utf-8")
+    start = text.index("## 13. The controls entered flexibly")
+    section = " ".join(text[start : text.index("## Scope and next steps")].split())
+    zero, one = committed["gate_0"], committed["gate_1"]
+    block = one["columns"][str(fc.BASELINE)]
+    linear = block["linear"]["route"]
+    draws = len(committed["meta"]["seeds"])
+
+    assert zero["passed"] and all(zero["passed_by"].values())
+    assert not one["passed"] and committed["estimates"] is None
+    assert f"{zero['n_repetitions']} simulated panels" in section
+    assert f"{committed['meta']['n_folds']} folds of routes drawn {draws} times" in section
+    assert f"gives {block['least_squares']['route']['median']:.2f}" in section
+    assert (
+        f"the F is {block['trees']['route']['median']:.2f} and with a random forest "
+        f"{block['forest']['route']['median']:.2f}"
+    ) in section
+    assert f"the highest of the {draws} draws is below {linear:.2f}" in section
+    assert max(block[name]["route"]["max"] for name in fc.LEARNERS) < linear
+
+    simulated = {
+        name: f"{score['median_weak_kp_f_route']:.1f}" for name, score in zero["by_learner"].items()
+    }
+    assert simulated["trees"] == simulated["forest"] < simulated["linear"]
+    assert (
+        f"from {simulated['linear']} with linear controls to {simulated['trees']} with either"
+        in section
+    )
+
+
+def test_the_pages_are_a_function_of_the_committed_report(
+    committed: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """What `--render` writes, on copies: the Markdown report and both pages come out unchanged."""
+    copies = {}
+    for name, page in (("NOTE", fc.NOTE), ("APPENDIX", fc.APPENDIX)):
+        copies[page] = tmp_path / page.name
+        copies[page].write_bytes(page.read_bytes())
+        monkeypatch.setattr(fc, name, copies[page])
+    fc.write_pages(committed, tmp_path, pages=True)
+    written = (tmp_path / "flexible_controls.md").read_bytes()
+    assert written == (REPORTS / "flexible_controls.md").read_bytes()
+    for page, copy in copies.items():
+        assert copy.read_bytes() == page.read_bytes()
 
 
 def test_no_estimate_is_committed_unless_both_gates_passed(committed: dict) -> None:
