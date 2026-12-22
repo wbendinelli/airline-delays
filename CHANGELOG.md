@@ -3,9 +3,9 @@
 All notable changes to this repository are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This
 project does not follow semantic-version releases (tier C, no package
-consumed by another repository -- see `.sapians-repo.yml`); the first
-publication is tagged v1.0.0 and archived on Zenodo (`ROADMAP.md`), and
-dates mark progress until then.
+consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
+`v1.1.0` are publication tags. Neither is archived on Zenodo yet
+(`ROADMAP.md`).
 
 ## [Unreleased]
 
