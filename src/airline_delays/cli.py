@@ -474,6 +474,16 @@ def estimate(ctx: typer.Context) -> None:
     _passthrough(estimation_run.main, ctx)
 
 
+@app.command(
+    name="robustness", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
+)
+def robustness(ctx: typer.Context) -> None:
+    """Extension: Tables 3, 4 and 7 under other inference choices -> reports/replication/."""
+    from airline_delays.estimation import robustness as robustness_run
+
+    _passthrough(robustness_run.main, ctx)
+
+
 @app.command(name="predict-dataset")
 def predict_dataset() -> None:
     """The flight-level modelling table -> data/derived/ml/ (one DuckDB scan per year)."""

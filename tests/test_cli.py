@@ -20,6 +20,7 @@ PIPELINE_ORDER = [
     "datapackage",
     "article-panel",
     "estimate",
+    "robustness",
     "predict-dataset",
     "predict",
     "theory",

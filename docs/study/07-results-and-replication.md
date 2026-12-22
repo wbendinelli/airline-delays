@@ -307,6 +307,13 @@ sample.
 published standard error is 0.946 in Table 3 and is below 1 in every table
 (`estimation.tables.<table>.median_se_ratio`).
 
+**Other inference choices.** **[Extension]** The article chose Newey-West
+errors after testing its residuals, and every number of this chapter uses that
+choice. [Appendix E](appendix-e-other-inference-choices.md) goes beyond the
+article: it estimates the same columns under six other choices, each with the
+strength of its first stage. The two concentration terms have the article's
+sign under all seven; their level of significance depends on the choice.
+
 **F statistic.** It is not reproduced. The F of the published tables is the
 joint Wald of `ivreg2` over all the regressors, including the dummies, under its
 own convention; the `linearmodels` analogue does not measure the same thing, and

@@ -286,6 +286,45 @@ def _estimation() -> dict[str, Any]:
     }
 
 
+def _robustness() -> dict[str, Any]:
+    """Extension: the baseline columns under inference choices the article did not make."""
+    data = _json(paths.REPLICATION_REPORTS / "robustness.json")
+
+    def by_choice(column: str) -> dict[str, Any]:
+        return {
+            key: {
+                **{
+                    name: {
+                        field: round(entry["coefficients"][name][field], 4)
+                        for field in ("b", "se", "stars")
+                    }
+                    for name in ("rthhi", "maxcthhi", "maxalccfu")
+                },
+                "weak_kp_f": round(entry["weak_kp_f"], 2),
+                "kp_p": round(entry["kp_p"], 4),
+                "anderson_rubin_p": round(entry["anderson_rubin"]["joint"]["p"], 4),
+            }
+            for key, entry in data["inference"]["table3"][column]["by_covariance"].items()
+        }
+
+    counts = data["potential_competition"]["counts"]
+    ruler = data["nested_samples"]["all"]
+    return {
+        "table3_col2": by_choice("2"),
+        "table3_col4": by_choice("4"),
+        "maxalccfu_zero_rows": {
+            "panel": counts["panel"]["zeros"],
+            "table3_col2": counts["table3_column_2"]["zeros"],
+            "table3_col2_routes": counts["table3_column_2"]["routes_with_zeros"],
+        },
+        "nested_ruler": {
+            "ruler": round(ruler["ruler_max"], 4),
+            "beyond_twice": ruler["beyond_twice"],
+            "beyond_twice_share": round(ruler["beyond_twice_share"], 4),
+        },
+    }
+
+
 def _prediction() -> dict[str, Any]:
     dataset = _json(paths.PREDICTION_REPORTS / "dataset.json")
     rolling = _json(paths.PREDICTION_REPORTS / "rolling.json")
@@ -427,6 +466,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
         "article_panel": _article_panel(),
         "published": _published(),
         "estimation": _estimation(),
+        "robustness": _robustness(),
         "prediction": _prediction(),
         "theory": _theory(),
         "registry": _registry(),
@@ -445,7 +485,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "data/analysis/article_panel_manifest.json",
             "data/analysis/*.parquet",
             "src/airline_delays/estimation/published.json",
-            "reports/replication/{summary,results}.json",
+            "reports/replication/{summary,results,robustness}.json",
             "reports/prediction/{dataset,rolling,fixed,leakage}.json",
             "reports/theory/{model,figures}.json",
             "data/external/*.csv",

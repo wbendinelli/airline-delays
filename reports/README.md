@@ -11,6 +11,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Theory | `theory/results.md` | `theory/model.json`, `theory/figures.json`, `theory/figures/*.svg` | `just theory` |
 | Theory, one game for two literatures | `theory/unified.md` | `theory/unified.json`, `theory/figures/unified_two_concentrations.svg` | `just theory` |
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
+| Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
 
 The study that reads these numbers is `docs/study/`. The figures under
@@ -25,7 +26,9 @@ matplotlib in the SAPIANS figure style
   gaps in published standard errors, the HHI sign-inversion count),
   `sensitivity.json` (the main coefficients across the seasonality cells) and
   `tables.md`, the same tables rendered for reading. Written by
-  `airline-delays estimate` from the article's estimation panel.
+  `airline-delays estimate` from the article's estimation panel. Beside them,
+  `robustness.json` and `robustness.md`: the 2SGMM columns under inference
+  choices the article did not make, written by `airline-delays robustness`.
 - `prediction/` -- `rolling.json` (the headline: one entry per test year
   2006-2013, both horizons), `fixed.json` (the illustrative split, four
   targets), `calibration.json`, `importance.json`, `dataset.json` (the

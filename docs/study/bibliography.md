@@ -35,7 +35,13 @@ Crossref dates the issue of Calzada and Fageda to February 2023 and that of
 Eufrásio, Eller and Oliveira to January 2021, and the List follows those
 dates; each DOI carries the year before.
 
+Seven entries are the methods of appendix E, resolved in the same way on the
+same date. The Crossref record of Newey and West (1987) gives the first page
+only, and the List follows it.
+
 ## List
+
+Anderson, T. W.; Rubin, H. (1949). Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations. *The Annals of Mathematical Statistics*, 20(1), 46-63. DOI `10.1214/aoms/1177730090`.
 
 Ater, I. (2012). Internalization of congestion at US hub airports. *Journal of Urban Economics*, 72(2-3), 196-209. DOI `10.1016/j.jue.2012.05.004`.
 
@@ -67,9 +73,13 @@ Button, K. (2012). Low-Cost Airlines: A Failed Business Model? *Transportation J
 
 Calzada, J.; Fageda, X. (2023). Airport dominance, route network design and flight delays. *Transportation Research Part E: Logistics and Transportation Review*, 170, 103000. DOI `10.1016/j.tre.2022.103000`.
 
+Cameron, A. C.; Gelbach, J. B.; Miller, D. L. (2011). Robust Inference With Multiway Clustering. *Journal of Business & Economic Statistics*, 29(2), 238-249. DOI `10.1198/jbes.2010.07136`.
+
 Castillo-Manzano, J. I.; Lopez-Valpuesta, L. (2014). Can LCCs' economic efficiency create negative externalities for air transport? An analysis of passenger waiting time. *Applied Economics Letters*, 21(13), 878-881. DOI `10.1080/13504851.2014.896972`.
 
 Chen, Y.-H.; Lin, J.-J. (2021). Determinants of flight delays at East Asian airports from an airport, route and network perspective. *Journal of Air Transport Management*, 94, 102064. DOI `10.1016/j.jairtraman.2021.102064`.
+
+Chernozhukov, V.; Hansen, C. (2008). The reduced form: A simple approach to inference with weak instruments. *Economics Letters*, 100(1), 68-71. DOI `10.1016/j.econlet.2007.11.012`.
 
 Cohen, J. P.; Coughlin, C. C. (2003). Congestion at Airports: The Economics of Airport Expansions. *Federal Reserve Bank of St. Louis Review*, 85(3), 9-25. DOI `10.20955/r.85.9-26`.
 
@@ -86,6 +96,10 @@ Daniel, J. I. (1995). Congestion Pricing and Capacity of Large Hub Airports: A B
 Daniel, J. I.; Harback, K. T. (2008). (When) Do hub airlines internalize their self-imposed congestion delays? *Journal of Urban Economics*, 63(2), 583-612. DOI `10.1016/j.jue.2007.04.001`.
 
 Dresner, M.; Lin, J.-S. C.; Windle, R. (1996). The Impact of Low-Cost Carriers on Airport and Route Competition. *Journal of Transport Economics and Policy*, 30(3), 309-328. DOI `10.3828/jtep.1996.30.3.309`.
+
+Driscoll, J. C.; Kraay, A. C. (1998). Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data. *Review of Economics and Statistics*, 80(4), 549-560. DOI `10.1162/003465398557825`.
+
+Dufour, J.-M.; Taamouti, M. (2005). Projection-Based Statistical Inference in Linear Structural Models with Possibly Weak Instruments. *Econometrica*, 73(4), 1351-1365. DOI `10.1111/j.1468-0262.2005.00618.x`.
 
 Eufrásio, A. B. R.; Eller, R. A. G.; Oliveira, A. V. M. (2021). Are on-time performance statistics worthless? An empirical study of the flight scheduling strategies of Brazilian airlines. *Transportation Research Part E: Logistics and Transportation Review*, 145, 102186. DOI `10.1016/j.tre.2020.102186`.
 
@@ -109,6 +123,8 @@ Huse, C.; Oliveira, A. V. M. (2012). Does Product Differentiation Soften Price R
 
 Kleibergen, F.; Paap, R. (2006). Generalized reduced rank tests using the singular value decomposition. *Journal of Econometrics*, 133(1), 97-126. DOI `10.1016/j.jeconom.2005.02.011`.
 
+MacKinnon, J. G.; Webb, M. D. (2018). The wild bootstrap for few (treated) clusters. *The Econometrics Journal*, 21(2), 114-135. DOI `10.1111/ectj.12107`.
+
 Mayer, C.; Sinai, T. (2003). Network Effects, Congestion Externalities, and Air Traffic Delays: Or Why Not All Delays Are Evil. *American Economic Review*, 93(4), 1194-1215. DOI `10.1257/000282803769206269`.
 
 Mazzeo, M. J. (2003). Competition and Service Quality in the U.S. Airline Industry. *Review of Industrial Organization*, 22(4), 275-296. DOI `10.1023/A:1025565122721`.
@@ -126,6 +142,8 @@ Morrison, S. A.; Winston, C. (2007). Another Look at Airport Congestion Pricing.
 Mumbower, S.; Garrow, L. A.; Higgins, M. J. (2014). Estimating flight-level price elasticities using online airline data: A first step toward integrating pricing, demand, and revenue optimization. *Transportation Research Part A: Policy and Practice*, 66, 196-212. DOI `10.1016/j.tra.2014.05.003`.
 
 de Neufville, R.; Odoni, A. R. (2013). *Airport Systems Planning, Design, and Management*. 2. ed. New York: McGraw-Hill. 883 p.
+
+Newey, W. K.; West, K. D. (1987). A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. *Econometrica*, 55(3), 703. DOI `10.2307/1913610`.
 
 Oliveira, A. V. M. (2009). Estudo dos Determinantes dos Preços das Companhias Aéreas no Mercado Doméstico. Série Estudos Regulatórios (ANAC). Rio de Janeiro: ANAC.
 
@@ -196,6 +214,7 @@ reading, without discussing them.
 
 | Work | Where it is cited |
 |---|---|
+| Anderson and Rubin (1949) | appendix E |
 | Ater (2012) | 01, 03, 04, 08 |
 | Basso and Zhang (2008) | 01 |
 | Baum, Schaffer and Stillman (2007) | 04 |
@@ -211,8 +230,10 @@ reading, without discussing them.
 | Bubalo and Gaggero (2015) | 04, 09 |
 | Button (2012) | 01 |
 | Calzada and Fageda (2023) | 08 |
+| Cameron, Gelbach and Miller (2011) | appendix E |
 | Castillo-Manzano and Lopez-Valpuesta (2014) | 04 |
 | Chen and Lin (2021) | 08 |
+| Chernozhukov and Hansen (2008) | appendix E |
 | Cohen and Coughlin (2003) | 01 |
 | Cohen, Coughlin and Ott (2009) | 01 |
 | Czerny (2006) | 01 |
@@ -221,6 +242,8 @@ reading, without discussing them.
 | Daniel (1995) | 01, 03, 04 |
 | Daniel and Harback (2008) | 01, 02, 03, 04 |
 | Dresner, Lin and Windle (1996) | 01 |
+| Driscoll and Kraay (1998) | appendix E |
+| Dufour and Taamouti (2005) | appendix E |
 | Eufrásio, Eller and Oliveira (2021) | 08 |
 | Forbes (2008) | appendix D |
 | Francis, Fidato and Humphreys (2003) | 01 |
@@ -231,7 +254,8 @@ reading, without discussing them.
 | Guo, Jiang and Wan (2018) | 01, 03, 04, 08; appendix D |
 | Hausman (1996) | 04 |
 | Huse and Oliveira (2012) | 04 |
-| Kleibergen and Paap (2006) | 06; note `docs/notes/replication.md` |
+| Kleibergen and Paap (2006) | 06; appendix E; note `docs/notes/replication.md` |
+| MacKinnon and Webb (2018) | appendix E |
 | Mayer and Sinai (2003) | 01, 04 |
 | Mazzeo (2003) | 04 |
 | Miranda and Oliveira (2018) | 08 |
@@ -241,6 +265,7 @@ reading, without discussing them.
 | Morrison and Winston (2007) | 01 |
 | Mumbower, Garrow and Higgins (2014) | 04 |
 | de Neufville and Odoni (2013) | 01, supporting reading |
+| Newey and West (1987) | appendix E |
 | Oliveira (2009) | 01 |
 | Oliveira (2012) | 01 |
 | Pels and Verhoef (2004) | 01; `docs/extensions/efficient-concentration-and-the-toll.md` |

@@ -67,6 +67,23 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Appendix E, "Beyond the article: the estimates under other inference
+  choices"** (`docs/study/appendix-e-other-inference-choices.md`,
+  `airline-delays robustness`, `just robustness`, ADR-0027). The article
+  tested its residuals and chose Newey-West errors; that choice is the first
+  row of every table and reproduces `reports/replication/results.json`. The
+  appendix estimates the 2SGMM columns of Tables 3, 4 and 7 under six other
+  choices (two more bandwidths, clustered by route, by city pair, by route
+  and month, and Driscoll-Kraay), each with the strength of its first stage
+  and an Anderson-Rubin test that does not lean on it. The two concentration
+  terms have the article's sign in all 16 columns under each of the seven
+  choices; their level of significance depends on the choice, and each row
+  is reported as its own answer. It also counts the rows that identify
+  potential competition (18 in column (2) of Table 3, on five routes),
+  leaves each of those routes out, repeats the estimates without `maxprdel`
+  and without the months of the air traffic crisis, and measures the
+  replication gap with the ruler of nested samples. `reports/summary.json`
+  gains the block `robustness`.
 - **Chapter 9 of the study, "One game for two literatures"**
   (`docs/study/09-one-game-for-two-literatures.md`, ADR-0027). The article has
   no formal model; the chapter writes one for it, after the fact, as

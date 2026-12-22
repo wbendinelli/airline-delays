@@ -16,6 +16,7 @@ GROUPS = (
     "article_panel",
     "published",
     "estimation",
+    "robustness",
     "prediction",
     "theory",
     "registry",
