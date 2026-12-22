@@ -415,7 +415,10 @@ stays at 1.8 GB because `src/airline_delays/prediction/split.py` reads and filte
 2. **H-1 is the horizon of ADR-0009, not a clock.** The previous leg may
    land after the cut-off of one hour before the scheduled departure. The dataset carries
    `prev_arr_known_h1` (1 when the actual arrival of the previous leg occurred at
-   least 60 minutes before) and the manifest reports the fraction by year. The feature
+   least 60 minutes before) and the manifest reports the fraction by year: 2.0% to 5.6% of the
+   links with a readable arrival over the fourteen years (`reports/prediction/dataset.json`,
+   `by_year`, `prev_arr_known_h1_share`). H-1 is therefore an upper bound on what the inbound
+   leg adds, not the score of a forecast issued one hour ahead. The feature
    is **not** set to null, because the definition of the horizon is a recorded decision and not
    an estimate; but the number is in front of whoever uses H-1 as an operational
    forecast. Under reading B the arrival of the previous leg is readable in 73% to

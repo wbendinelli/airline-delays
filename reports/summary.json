@@ -362,6 +362,8 @@
    },
    "linked_share_min": 0.19835621650049795,
    "linked_share_max": 0.3506981243617993,
+   "inbound_landed_one_hour_before_share_min": 0.027866462245583534,
+   "inbound_landed_one_hour_before_share_max": 0.05564969405531883,
    "learner": "xgboost"
   },
   "fixed": {
@@ -381,6 +383,14 @@
     "D-1": 0.7230630116220311,
     "H-1": 0.7907435689698696
    }
+  },
+  "inbound_landed_one_hour_before": {
+   "years": [
+    2000,
+    2013
+   ],
+   "share_min": 0.019551221281290054,
+   "share_max": 0.05564969405531883
   },
   "legacy_window": {
    "years": [
@@ -447,7 +457,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "a483c10",
+  "git_commit": "adbf9ab",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

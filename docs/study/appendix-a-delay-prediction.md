@@ -135,7 +135,7 @@ evaluation design, not a tuned model. The target is `late15_arr`.
 | Horizon | Information | AUC over the eight folds | Median AUC | Median PR-AUC | Median Brier |
 |---|---|---|---|---|---|
 | D-1, day before | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 | 0.726 | 0.462 | 0.163 |
-| H-1, gate | D-1 plus the realised arrival of the previous leg | 0.757-0.824 | 0.788 | 0.604 | 0.143 |
+| H-1, gate (an upper bound, limit 2 below) | D-1 plus the realised arrival of the previous leg | 0.757-0.824 | 0.788 | 0.604 | 0.143 |
 | baseline: route prevalence at t-1 | the rate of the route in the previous month | 0.608-0.673 | n/a | n/a | n/a |
 | baseline: group prevalence at t-1 | the rate of the group in the previous month | 0.549-0.641 | n/a | n/a | n/a |
 
@@ -145,7 +145,8 @@ Keys: `prediction.rolling.horizons.D-1` and `.H-1` (`auc_min`, `auc_max`,
 (`auc_min`, `auc_max`).
 
 Three readings. H-1 beats D-1 in every year, and the gain is the value of the
-gate information. The baselines are not straw men: the prevalence of the route
+inbound delay once it is known, which is rarely one hour before departure
+(limit 2 below). The baselines are not straw men: the prevalence of the route
 in the previous month already ranks the flights well above chance, and the
 model is read as a gain over it, not over 0.5. The eight folds are comparable
 with one another because training and test measure the same quantity over the
@@ -227,8 +228,14 @@ before and at the gate. Four limits of scope, each with its next step:
    visible.
 2. **H-1 is the horizon of ADR-0009, not a clock.** The previous leg may land
    after the cut-off of one hour before departure; `prev_arr_known_h1`
-   measures, by year, the fraction in which the actual arrival was already
-   known in time.
+   measures, by year, the fraction in which the arrival was already known in
+   time. It is small in every year: 2.0% to 5.6% of the links with a readable
+   arrival over 2000-2013 (`prediction.inbound_landed_one_hour_before`), and
+   2.8% to 5.6% in the eight test years
+   (`prediction.rolling.inbound_landed_one_hour_before_share_min` and
+   `_max`; by year in `reports/prediction/results.md`). The H-1 row is
+   therefore an upper bound on what the inbound leg adds. It is not the score
+   of a forecast issued one hour ahead.
 3. **No meteorology, declared capacity or aircraft type.** The weather signal
    is the share of weather codes in the previous month; the busy hour is the
    p90 proxy of ADR-0007; seats and equipment exist only in the layout from

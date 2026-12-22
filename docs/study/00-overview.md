@@ -118,7 +118,7 @@ list of the literature cited.
 | I | the economics of congestion, with the figures redrawn | n/a |
 | II | the model derived and verified | 29 identities, 11 figures (`theory.n_identities`, `theory.n_figures`) |
 | III | the article and its replication | 306 coefficients compared, 302 with the published sign, 259 within half a published standard error, 84.6% (`estimation.totals.coefficients`, `sign_agreement`, `within_half_se`, `within_half_se_pct`) |
-| Appendix A | the flight-level predictor | AUC of 0.715-0.741 on the day before and of 0.757-0.824 at the gate (`prediction.rolling.horizons.D-1`, `.H-1`) |
+| Appendix A | the flight-level predictor | AUC of 0.715-0.741 on the day before and of 0.757-0.824 at the gate, the second an upper bound (`prediction.rolling.horizons.D-1`, `.H-1`) |
 
 ## Conventions
 

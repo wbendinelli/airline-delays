@@ -228,22 +228,28 @@ Against `reports/prediction/null_actual_by_carrier.csv`: null_actual_by_carrier.
 `late15 rate` is the share of the year's *available targets* that arrive more
 than 15 minutes late; `cancelled rate` is over every scheduled flight.
 `linked` is the share of scheduled flights with an inbound leg, and
-`prev known` the share of those whose inbound arrival is readable — what the
-H-1 horizon actually has to work with.
+`prev known` the share of those whose inbound arrival is readable: what the
+H-1 horizon has to work with. `landed 1 h before` is the share of those
+readable arrivals that happened at least one hour before this flight's
+scheduled departure (`prev_arr_known_h1_share`). It is the share of cases in
+which the H-1 feature was observable one hour ahead; in the others the
+inbound leg was still to land, and H-1 reads as an upper bound, not as a
+forecast made one hour before departure (ADR-0009 defines the horizon by the
+information, not by the clock).
 
-| year | late15 rate | cancelled rate | linked | prev known |
-|---|---|---|---|---|
-| 2000 | 0.191 | 0.110 | 0.391 | 0.836 |
-| 2001 | 0.219 | 0.117 | 0.394 | 0.841 |
-| 2002 | 0.213 | 0.169 | 0.390 | 0.796 |
-| 2003 | 0.180 | 0.237 | 0.383 | 0.737 |
-| 2004 | 0.199 | 0.150 | 0.381 | 0.811 |
-| 2005 | 0.256 | 0.137 | 0.367 | 0.807 |
-| 2006 | 0.302 | 0.161 | 0.356 | 0.781 |
-| 2007 | 0.411 | 0.200 | 0.348 | 0.732 |
-| 2008 | 0.286 | 0.096 | 0.307 | 0.850 |
-| 2009 | 0.202 | 0.093 | 0.295 | 0.870 |
-| 2010 | 0.243 | 0.088 | 0.292 | 0.918 |
-| 2011 | 0.245 | 0.086 | 0.285 | 0.921 |
-| 2012 | 0.215 | 0.079 | 0.251 | 0.914 |
-| 2013 | 0.163 | 0.092 | 0.199 | 0.911 |
+| year | late15 rate | cancelled rate | linked | prev known | landed 1 h before |
+|---|---|---|---|---|---|
+| 2000 | 0.191 | 0.110 | 0.391 | 0.836 | 0.020 |
+| 2001 | 0.219 | 0.117 | 0.394 | 0.841 | 0.025 |
+| 2002 | 0.213 | 0.169 | 0.390 | 0.796 | 0.020 |
+| 2003 | 0.180 | 0.237 | 0.383 | 0.737 | 0.031 |
+| 2004 | 0.199 | 0.150 | 0.381 | 0.811 | 0.027 |
+| 2005 | 0.256 | 0.137 | 0.367 | 0.807 | 0.026 |
+| 2006 | 0.302 | 0.161 | 0.356 | 0.781 | 0.028 |
+| 2007 | 0.411 | 0.200 | 0.348 | 0.732 | 0.029 |
+| 2008 | 0.286 | 0.096 | 0.307 | 0.850 | 0.028 |
+| 2009 | 0.202 | 0.093 | 0.295 | 0.870 | 0.056 |
+| 2010 | 0.243 | 0.088 | 0.292 | 0.918 | 0.030 |
+| 2011 | 0.245 | 0.086 | 0.285 | 0.921 | 0.032 |
+| 2012 | 0.215 | 0.079 | 0.251 | 0.914 | 0.039 |
+| 2013 | 0.163 | 0.092 | 0.199 | 0.911 | 0.055 |

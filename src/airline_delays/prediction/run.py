@@ -706,17 +706,24 @@ def write_markdown(
         "`late15 rate` is the share of the year's *available targets* that arrive more",
         "than 15 minutes late; `cancelled rate` is over every scheduled flight.",
         "`linked` is the share of scheduled flights with an inbound leg, and",
-        "`prev known` the share of those whose inbound arrival is readable — what the",
-        "H-1 horizon actually has to work with.",
+        "`prev known` the share of those whose inbound arrival is readable: what the",
+        "H-1 horizon has to work with. `landed 1 h before` is the share of those",
+        "readable arrivals that happened at least one hour before this flight's",
+        "scheduled departure (`prev_arr_known_h1_share`). It is the share of cases in",
+        "which the H-1 feature was observable one hour ahead; in the others the",
+        "inbound leg was still to land, and H-1 reads as an upper bound, not as a",
+        "forecast made one hour before departure (ADR-0009 defines the horizon by the",
+        "information, not by the clock).",
         "",
-        "| year | late15 rate | cancelled rate | linked | prev known |",
-        "|---|---|---|---|---|",
+        "| year | late15 rate | cancelled rate | linked | prev known | landed 1 h before |",
+        "|---|---|---|---|---|---|",
     ]
     for row in manifest["by_year"]:
         lines.append(
             f"| {row['year']} | {_num(row['late15_arr_rate'], 3)} | "
             f"{_num(row['cancelled_rate'], 3)} | {_num(row['prev_leg_share'], 3)} | "
-            f"{_num(row.get('prev_arr_known_share'), 3)} |"
+            f"{_num(row.get('prev_arr_known_share'), 3)} | "
+            f"{_num(row.get('prev_arr_known_h1_share'), 3)} |"
         )
     lines.append("")
     path = Path(out_dir) / "results.md"
