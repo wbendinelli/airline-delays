@@ -218,7 +218,7 @@ reading, without discussing them.
 | Pels and Verhoef (2004) | 01 |
 | Piga and Bachis (2006) | 04 |
 | Pitfield (2008) | 01 |
-| Prince and Simon (2015) | 04 |
+| Prince and Simon (2015) | 04, 07 |
 | Rupp (2009) | 01, 04 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |

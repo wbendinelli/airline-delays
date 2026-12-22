@@ -135,5 +135,10 @@ they quote and corrected where the artefact disagrees, the rule on prices and
 quantities under uncertainty among them. The at-the-gate horizon is reported
 as an upper bound, with the measured share beside it.
 
-Next: **potential competition in the article's words**, with the counts beside
-the coefficient, and **the scoreboard read at the 5% verdict**.
+The result on the low-cost carrier is stated with the article's own caution:
+some evidence, for the odds of a delay and not for its length, on a variable
+that Table 2 shows to equal 1 almost everywhere.
+
+Next: **the scoreboard read at the 5% verdict**. Counting the route-months
+where the low-cost variable is zero, and re-estimating without them, would be
+an extension of the article and waits for the owner.

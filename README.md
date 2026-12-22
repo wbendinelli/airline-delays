@@ -53,10 +53,16 @@ than fifteen minutes late in the route-month. After instrumenting, a higher
 HHI at the more concentrated endpoint city goes with lower full-service delay
 odds and minutes -- which the article reads as the dominant carrier
 internalising its own congestion -- while a higher route HHI goes with higher
-ones. A low-cost carrier at either endpoint city lowers the full-service
-carriers' delay odds, the "non-price spillover" of the title; its presence on
-the route itself is not significant for the odds and enters positively at the
-ten per cent level in the minutes columns (article, Table 3, cols. 4 and 6).
+ones. On the low-cost carrier the article is more guarded, and so is this
+page. It reports some evidence that a low-cost carrier at either endpoint city
+lowers the full-service carriers' delay odds, and none that it shortens the
+delays: the coefficient carries two stars in the odds column and none in the
+two minutes columns, -0.486 (1.683) and -0.823 (1.706) (article, Table 3,
+cols. 2, 4 and 6). The variable equals 1 in almost every route-month: Table 2
+gives it a mean of 1.00 and a standard deviation of 0.04. This is the
+"non-price spillover" of the title. The carrier's presence on the route itself
+is not significant for the odds and enters positively at the ten per cent
+level in the minutes columns (article, Table 3, cols. 4 and 6).
 The OLS-to-2SGMM sign change is a statement about the `ODDS` columns.
 
 ### What this repository gives you

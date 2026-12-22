@@ -54,10 +54,21 @@ channels to be measured at the same time: market power where the airline sells,
 internalisation where it congests.
 
 **The non-price spillover.** The presence of a low-cost carrier on the route,
-`lcc`, is not significant in 2SGMM; its presence in one of the endpoint cities,
-`maxalccfu`, reduces the odds of delay of the incumbents at 5%. The effect
-operates through the city, on routes the entrant does not even fly. It is the
-non-price *spillover* of the article's title. The article gave its third
+`lcc`, is not significant for the odds in 2SGMM; its presence in one of the
+endpoint cities, `maxalccfu`, lowers the odds of delay of the incumbents at
+5%. The effect operates through the city, on routes the entrant does not even
+fly: potential competition. It is the non-price *spillover* of the article's
+title. The article states it with a caution that this study keeps. It reports
+some evidence of extra internalisation after entry, for the odds of a delay
+and not for its length: in the two columns in minutes the coefficient has no
+star, -0.4861 (1.683) and -0.823 (1.706) (article, Table 3, columns (4) and
+(6); `published.table3.col4` and `.col6`). Beside it stands a fact of Table 2:
+the variable has a mean of 1.00 and a standard deviation of 0.04
+(`published.table2.maxalccfu`), a dummy that equals 1 in almost every
+route-month. On the route itself the response is not significant or
+significant only at 10%, and the article does not find enough evidence for the
+cost-cutting response of Prince and Simon (2015) (article, Section 4). The
+article gave its third
 hypothesis no expected sign; the sign it found is the one that the monograph's
 "Pressuposição 3" (Assumption 3) expected.
 
