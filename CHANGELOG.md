@@ -9,6 +9,16 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependabot proposes only security updates for the Python packages.**
+  `.github/dependabot.yml` sets `open-pull-requests-limit: 0` on the `uv`
+  entry, which turns version updates off and leaves security updates on.
+  The stored results were produced with the versions in `uv.lock`, and the
+  predictor cannot be refitted without the flight-level data, so a version
+  bump is a re-run of the pipeline. GitHub Actions keep their weekly
+  version updates. `SECURITY.md` says so.
+
 ## [2.0.0] - 2026-12-22
 
 The edition that presents the repository from the unification of the two
