@@ -15,6 +15,8 @@ from airline_delays.theory.unified import f_i
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports" / "theory"
+APPENDIX = ROOT / "docs" / "study" / "appendix-g-discussions-of-the-game.md"
+DECISIONS = ROOT / "DECISIONS.md"
 NOTE = ROOT / punishment_report.NOTE
 #: Cells whose first runs are made again, short enough for CI.
 AGAIN = ((2, 0.0, 0.15, 4.0), (2, 0.5, 0.25, 4.0), (2, 0.95, 0.15, 4.0))
@@ -203,6 +205,52 @@ def test_the_gates_follow_from_the_numbers_of_each_seed(payload: dict[str, Any])
         assert gate["line_2"]["cells_that_pass"] == passed[f"{name}_less_control"]
         whole = passed[name] == passed[f"{name}_less_control"] == gate["cells_tested"] == 54
         assert gate["passes"] == whole == payload["decision"][f"gate_{number}"]
+
+
+def _paragraph(page: Path, opening: str) -> str:
+    """The paragraph of ``page`` that starts with ``opening``, on one line."""
+    text = page.read_text(encoding="utf-8")
+    assert text.count(opening) == 1
+    start = text.index(opening)
+    return " ".join(text[start : text.index("\n\n", start)].split())
+
+
+def test_section_7_of_appendix_g_quotes_the_two_reports(payload: dict[str, Any]) -> None:
+    """Every count of the paragraph on carriers that learn, and of ADR-0032."""
+    first = json.loads((REPORT / "learning.json").read_text(encoding="utf-8"))
+    control = [c for c in first["cells"] if c["patience"] == 0]
+    below = first["gate_1"]["cells_above_zero"]
+    assert below == first["gate_1"]["cells_tested"]
+    assert all(c["delta_low"] > 0 for c in control)
+    answer, loss = payload["gate_1"], payload["gate_2"]
+    tested = loss["cells_tested"]
+    assert answer["cells_that_pass_both"] == answer["cells_tested"] == tested == below
+    assert not loss["passes"]
+    assert payload["decision"]["delivers"] == "one paragraph"
+    shown, larger = loss["line_1"]["cells_that_pass"], loss["line_2"]["cells_that_pass"]
+
+    said = _paragraph(APPENDIX, "**Carriers that learn, simulated.**")
+    for words in (
+        "A simulation at chapter 9's round numbers",
+        f"on average over the runs, in all {below} combinations of learning rate",
+        f"in all {len(control)} of theirs",
+        f"in the next period in all {tested} combinations",
+        f"is shown in {shown} of the {tested}",
+        f"a loss larger than with no patience in {larger}",
+        f"asked for all {tested}",
+        "(ADR-0032)",
+        "not a test of the article",
+    ):
+        assert words in said
+
+    decided = _paragraph(DECISIONS, "**Context.** The plan that followed the edition")
+    for words in (
+        f"in all {below} combinations of learning rate",
+        f"of all {tested} combinations",
+        f"Gate 1 passed in all {tested}",
+        f"holds in {shown} combinations and its second in {larger}",
+    ):
+        assert words in decided
 
 
 def test_the_committed_grid_is_the_design(payload: dict[str, Any]) -> None:

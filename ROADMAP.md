@@ -138,7 +138,9 @@ already supports and, beyond the article, the estimates under other inference
 choices (Appendix E, written by `just robustness` and, for its last section,
 by `just flexible-controls`), the supporting figures
 (Appendix F) and, beyond the article, five discussions of what the game
-leaves out (Appendix G, ADR-0029 and ADR-0030). Pages that go beyond the
+leaves out (Appendix G, ADR-0029 and ADR-0030), with a simulation of carriers
+that learn in its section on the repeated game (`just learning` and
+`just punishment`; closed by ADR-0032). Pages that go beyond the
 article are under `docs/extensions/`. The index is `docs/study/README.md`. The
 sessions with language models behind Appendix G are archived under
 `discussions/`, and `just discussions` runs them again.

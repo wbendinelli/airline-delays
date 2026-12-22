@@ -55,6 +55,9 @@ Appendix G is an **[Extension]** from its first line. Language models wrote its
 statements first, and each is kept because a check proves it. Its numbers come
 from `reports/theory/discussions.json`, and the record of its sessions is
 `docs/notes/discussions-2026-12-22.md`.
+Its section 7 also reports a simulation of carriers that learn. That part has
+no check behind it, and its numbers come from `reports/theory/learning.json`
+and `reports/theory/punishment.json`.
 
 Two marks say where a transcribed number comes from: "(article, Table N)" for
 the published tables, "(monograph, outside document)" for what exists only in

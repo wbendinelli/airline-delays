@@ -618,6 +618,29 @@ with an effect that fades on the most concentrated. Ciliberto and Williams
 The game here has one airport and one route and no contact across markets, so
 it does not speak to those findings.
 
+**Carriers that learn, simulated.** The selection above is fixed by hand. A
+simulation at chapter 9's round numbers asks what carriers reach when nothing
+is selected for them. Two or three carriers choose flights at the airport
+stage by trial and error. Each remembers the last period and weighs the next
+by $`\rho`$. Two pilots ran, each under a protocol fixed before its code. In
+the first, the carriers end with fewer flights than the one-period Cournot
+outcome, on average over the runs, in all 54 combinations of learning rate,
+exploration, patience and number of carriers. Carriers with no patience do so
+too, in all 18 of theirs,
+so that result does not tell patience from the algorithm. In the second, one
+carrier leaves for one period to its one-period best reply. Its rivals add
+flights in the next period in all 54 combinations, and more than carriers
+with no patience do. That leaving ends in a loss is shown in 28 of the 54,
+and a loss larger than with no patience in 19. The rule of the second pilot
+asked for all 54, so the work on carriers that learn stops there (ADR-0032).
+What the runs show is that rivals answer a carrier that leaves. Whether the
+answer makes leaving a loss depends on the combination, and nothing shows
+that it is what keeps traffic below the one-period outcome. Nothing in the
+simulation is estimated or calibrated, no check of this appendix covers it,
+and it is not a test of the article. The protocols, the gates and every cell are in
+`docs/notes/learning-carriers-2026-12-22.md` and
+`docs/notes/learning-punishment-2026-12-22.md`.
+
 **Open.** Punishments other than the return to the one-period outcome. An
 entrant that does not join the agreement. Agreements that span the airport and
 the route.
@@ -716,5 +739,12 @@ use of the method in which an error was caught.
 - `DECISIONS.md`, ADR-0029 and ADR-0030: the rule under which a statement
   first written by a model enters the repository, and what of the sessions is
   published.
+- `reports/theory/learning.json` and `reports/theory/punishment.json`: the
+  simulation of section 7, with `gate_1` in the first and `gate_1`, `gate_2`
+  and `decision` in the second. `just learning` and `just punishment` run the
+  two grids again, each in a long run of its own that `just theory` does not
+  start. `tests/test_theory_punishment.py` counts the cells of the gates again
+  from the numbers of each seed and holds the paragraph to the two reports.
+  ADR-0032 is the decision that closed the work.
 
 Full references in [bibliography.md](bibliography.md).

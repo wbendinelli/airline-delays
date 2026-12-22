@@ -511,19 +511,18 @@ ran.
 - What other learners would do. The control differs in patience alone.
 - Anything about airlines or about the article. The numbers are round.
 
-## Draft paragraph
+## In the study
 
-*A proposal. It is not part of the study, and no page of the study carries it.*
+*Added when the note entered the main line.*
 
-> **[Extension]** Carriers that learn by repeated play were simulated at the
-> airport stage, at round numbers. When one of them leaves the outcome for one
-> period, its rivals add flights in the next. They do so in all 54 combinations of
-> learning rate, exploration, patience and number of carriers that were tried, and
-> more than carriers with no patience do. Whether the answer makes leaving a loss
-> depends on the combination: the loss is shown in 28 of the 54, and it is larger
-> than in the control in 19. The simulation shows an answer to a carrier that
-> leaves. It does not show that the answer is what keeps traffic below the
-> one-period Cournot outcome.
+The paragraph that this note proposed entered the study in section 7 of
+[Appendix G](../study/appendix-g-discussions-of-the-game.md), widened to carry
+the first pilot too. ADR-0032 records that the work on carriers that learn
+stops at gate 2.
+
+Crossref and OpenAlex give the title of Waltman & Kaymak (2008) as "-learning
+agents in a Cournot oligopoly model", with its first letter missing. The letter
+Q in the protocol above is this note's reading of that record.
 
 ## Where to check
 

@@ -100,7 +100,9 @@ least twice the follower's flights, the leader's toll
 (`theory.leader_toll_share_linear`) and the single toll of two thirds; then,
 labelled **[Extension]**, the five discussions of Appendix G
 (`theory.discussions.n_checks`, ADR-0029 and ADR-0030) and the archive of
-their sessions under `discussions/`.
+their sessions under `discussions/`; one closing sentence, with no number, on
+the simulation of carriers that learn and the protocol that closed it
+(ADR-0032).
 (c) Prediction: horizon · AUC range over the rolling folds
 (`prediction.rolling.horizons.D-1/H-1.auc_min/auc_max`) · route-prevalence
 baseline (`prediction.rolling.baselines.route_prevalence_l1.*`); the linked

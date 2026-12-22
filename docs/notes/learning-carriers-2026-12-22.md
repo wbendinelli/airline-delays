@@ -22,7 +22,7 @@ with fewer flights than the one-period Cournot outcome. If they do, tacit
 coordination works as a substitute for concentration: traffic and congestion
 delay fall with the index unchanged.
 
-[Appendix G](../study/appendix-g-three-discussions.md), section 5, derives
+[Appendix G](../study/appendix-g-discussions-of-the-game.md), section 7, derives
 what repeated play *can* hold (check `D5-airport`). It selects an outcome by
 hand. The pilot asks what one kind of learner reaches.
 
@@ -298,3 +298,18 @@ better gate, and in this grid that sign is not the same everywhere.
 - What other learners, a longer memory, another grid of flights or more
   exploration would do.
 - Anything about airlines or about the article. The numbers are round.
+
+## In the study
+
+*Added when the note entered the main line.*
+
+A second pilot followed, with one test: a carrier that leaves for one period
+(`docs/notes/learning-punishment-2026-12-22.md`). Its rule closed the work on
+carriers that learn, and section 7 of
+[Appendix G](../study/appendix-g-discussions-of-the-game.md) carries one
+paragraph on both pilots (ADR-0032).
+
+One line of the protocol above was changed on that day, and no other: the link
+to Appendix G. When the protocol was written the appendix had three discussions
+and the repeated game was its section 5. It now has five, under another file
+name, and the repeated game is its section 7.

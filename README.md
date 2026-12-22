@@ -272,7 +272,9 @@ out (airlines that are not alike, the value of a retained passenger, a route
 with two endpoints, a schedule that can be padded, the game played again) and
 adds each to it, with 20 more checks. Language models wrote its statements
 first, and each is kept because `sympy` proves it. The sessions are archived
-whole under `discussions/`, and `just discussions` runs them again.
+whole under `discussions/`, and `just discussions` runs them again. Its section
+on the repeated game also reports a simulation of carriers that learn, which a
+protocol fixed in advance closed at its second pilot.
 
 ### Prediction
 
