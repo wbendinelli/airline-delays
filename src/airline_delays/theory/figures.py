@@ -670,13 +670,13 @@ def fig8() -> tuple[Any, dict[str, Any]]:
         fontsize=7.5,
         color=COLORS["muted"],
     )
-    ax.set_xlim(-0.2, 5.2)
+    ax.set_xlim(-0.2, 5.6)
     ax.set_ylim(0.4, 0.9)
     ax.set_xlabel("Curvatura q em c(F) = 1000 + 50F + qF²")
     ax.set_ylabel("Fração")
     insight_title(
         ax,
-        "Custo marginal mais curvo: a seguidora reage menos e a líder paga mais",
+        "Custo marginal mais curvo: a seguidora reage mais e a líder paga mais",
         f"Ótimo simétrico para q de {pt(q[0], 0)} a {pt(q[-1], 0)}; λ* sobe de {pt(lam[0], 2)} para {pt(lam[-1], 2)} e a tarifa da líder de {pt(toll[0], 2)} para {pt(toll[-1], 2)} do dano marginal.",
     )
     footnote(
@@ -686,7 +686,7 @@ def fig8() -> tuple[Any, dict[str, Any]]:
     payload = {
         "file": "figures/fig8_estatica_curvatura.svg",
         "title": "Figura 8 — Estática comparativa na curvatura do custo de congestionamento",
-        "insight": "Custo marginal mais curvo: a seguidora reage menos e a líder paga mais",
+        "insight": "Custo marginal mais curvo: a seguidora reage mais e a líder paga mais",
         "quantities": {"q": q, "lambda_star": lam, "T1_star_over_MCD": toll, "f1_over_f2": ratio},
         "note": "From model.json comparative_statics.cost_curvature.",
     }
@@ -735,7 +735,7 @@ def fig9() -> tuple[Any, dict[str, Any]]:
     )
     footnote(
         fig,
-        "As duas distorções de (12) puxam em sentidos opostos: a que retém tráfego (poder de mercado) e a que o excede (o dano não internalizado).",
+        "As duas distorções de (12) puxam em sentidos opostos: a que retém tráfego (poder de mercado) e a que o excede (o dano não internalizado). O sinal da soma é o sinal de F − F*.",
     )
     payload = {
         "file": "figures/fig9_demanda_inelastica.svg",
@@ -746,6 +746,7 @@ def fig9() -> tuple[Any, dict[str, Any]]:
             "F_stackelberg": F,
             "F_star": Fs,
             "market_power_term": mp,
+            "internalised_term": [r["internalised_term"] for r in rows],
             "uninternalised_term": un,
         },
         "note": "From model.json comparative_statics.demand_slope.",
@@ -829,8 +830,8 @@ def fig11() -> tuple[Any, dict[str, Any]]:
         br["tables"]["table3"]["variables"][v]["columns"]["2"]["stars"] or "" for v in variables
     ]
     y = np.arange(len(variables))[::-1]
-    fig, ax = new_figure(6.4, 3.8)
-    fig.subplots_adjust(left=0.30)
+    fig, ax = new_figure(6.4, 4.6)
+    fig.subplots_adjust(left=0.30, top=0.72, bottom=0.20)
     ax.axvline(0, color=COLORS["dark"], linewidth=0.9)
     for yi, o, g, s in zip(y, ols, gmm, stars, strict=True):
         ax.plot([o, g], [yi, yi], color=COLORS["muted_light"], linewidth=1.0, zorder=1)
@@ -869,14 +870,17 @@ def fig11() -> tuple[Any, dict[str, Any]]:
     ax.set_xlabel("Coeficiente publicado sobre ODDS dos atrasos de chegada das FSC")
     ax.grid(False)
     ax.set_xlim(-2.0, 1.4)
+    ax.set_ylim(-0.75, len(variables) - 0.45)
+    ticks = [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0]
+    ax.set_xticks(ticks, labels=[pt(t, 1) for t in ticks])
     insight_title(
         ax,
         "O 2SGMM inverte o sinal das duas concentrações",
-        "Tabela 3 col. (2), 2SGMM (pontos coloridos) contra Tabela 6 col. (2), OLS (cinza); coeficientes publicados em src/airline_delays/estimation/published.json. A presença de LCC fica negativa nos dois estimadores.",
+        "2SGMM, Tabela 3 col. (2), em cor; OLS, Tabela 6 col. (2), em cinza. Coeficientes publicados no artigo.",
     )
     footnote(
         fig,
-        "Azul: positivo (concentração na rota, canal concorrência–qualidade). Terracota: negativo (concentração no aeroporto, internalização; presença de LCC).",
+        "Azul: positivo (concentração na rota, canal concorrência–qualidade). Terracota: negativo (concentração no aeroporto, internalização; presença de LCC, negativa nos dois estimadores).",
     )
     payload = {
         "file": "figures/fig11_inversao_de_sinal.svg",

@@ -101,7 +101,7 @@ Primitives p = 300, tau = 200, s = 100; cost linear (a = 1,000, b = 100); demand
 | Cournot f, F, loss share | 25.3333, 50.6667, 0.0044 |
 | atomistic F, loss share | 76, 0.1600 |
 | monopoly F | 38 |
-| equation (12) at the Stackelberg point: market-power term, uninternalised term, atomistic toll per seat | -28.5000, 19, 57 |
+| equation (12) at the Stackelberg point: market-power term, internalised term, uninternalised term, atomistic toll per seat | -28.5000, 19, 38, 57 |
 
 ## 5. Comparative statics `[here]`
 
@@ -118,12 +118,12 @@ Cost curvature `q` in `c = 1000 + 50 F + q F^2`, perfectly elastic demand:
 
 Demand slope `dd` in `d(Q) = 400 - dd Q`, linear cost `1000 + 100 F` (`dd = 0` is the perfectly elastic case):
 
-| dd | f1 | f2 | F | F* | price | market-power term | uninternalised term | loss share |
-|---|---|---|---|---|---|---|---|---|
-| 0 | 45 | 22.5000 | 67.5000 | 45 | 300 | 0 | 22.5000 | 0.2500 |
-| 0.0050 | 63.3333 | 31.6667 | 95 | 76 | 352.5000 | -15.8333 | 31.6667 | 0.0625 |
-| 0.0150 | 38 | 19 | 57 | 54.2857 | 314.5000 | -28.5000 | 19 | 0.0025 |
-| 0.0300 | 23.7500 | 11.8750 | 35.6250 | 38 | 293.1250 | -35.6250 | 11.8750 | 0.0039 |
+| dd | f1 | f2 | F | F* | price | market-power term | internalised term | uninternalised term | loss share |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 45 | 22.5000 | 67.5000 | 45 | 300 | 0 | 22.5000 | 45 | 0.2500 |
+| 0.0050 | 63.3333 | 31.6667 | 95 | 76 | 352.5000 | -15.8333 | 31.6667 | 63.3333 | 0.0625 |
+| 0.0150 | 38 | 19 | 57 | 54.2857 | 314.5000 | -28.5000 | 19 | 38 | 0.0025 |
+| 0.0300 | 23.7500 | 11.8750 | 35.6250 | 38 | 293.1250 | -35.6250 | 11.8750 | 23.7500 | 0.0039 |
 
 ## 6. Extension of this repository: a low-cost entrant in a Cournot game
 
@@ -283,7 +283,8 @@ From model.json comparative_statics.cost_curvature.
 | F_stackelberg | [67.5, 95.0, 57.0, 35.625] |
 | F_star | [45.0, 76.0, 54.2857, 38.0] |
 | market_power_term | [0.0, -15.8333, -28.5, -35.625] |
-| uninternalised_term | [22.5, 31.6667, 19.0, 11.875] |
+| internalised_term | [22.5, 31.6667, 19.0, 11.875] |
+| uninternalised_term | [45.0, 63.3333, 38.0, 23.75] |
 
 From model.json comparative_statics.demand_slope.
 

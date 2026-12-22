@@ -306,16 +306,39 @@ def example(name: str) -> dict[str, Any]:
         "monopoly": mono | welfare_loss(mono, opt),
     }
     if demand is not None:
-        s = prim.s
-        F = stack.F
-        block["equation_12_terms_at_stackelberg"] = {
-            "market_power_term": s * stack.f1 * demand.d1(s * F) * (1.0 - stack.lam),
-            "uninternalised_term": stack.f1 * cost.c1(F) * (1.0 - stack.lam) / s,
-            "atomistic_toll_per_seat": F * cost.c1(F) / s,
+        block["equation_12_terms_at_stackelberg"] = equation_12_terms(prim, cost, demand, stack) | {
             "F_star": opt["F_star"],
-            "F_exceeds_optimum_by": F - opt["F_star"],
+            "F_exceeds_optimum_by": stack.F - opt["F_star"],
         }
     return block
+
+
+def equation_12_terms(
+    prim: Primitives, cost: Cost, demand: LinearDemand | None, stack: Equilibrium
+) -> dict[str, float]:
+    """The leader's condition (12) against the efficient one, term by term.
+
+    Subtracting the efficient condition ``d - tau - [F c' + c]/s = 0`` from (12)
+    leaves two wedges of opposite sign::
+
+        s f1 d' (1 - lambda)  +  (f2 + lambda f1) c' / s
+
+    The first is the market power the leader exercises (negative: it withholds
+    traffic). The second is the congestion damage she leaves out (positive: it
+    adds traffic). What she does count is ``f1 c' (1 - lambda) / s``, so the
+    second wedge is the atomistic toll per seat, ``F c'/s``, minus that. The
+    sign of the sum is the sign of ``F - F*``.
+    """
+    s, F = prim.s, stack.F
+    toll = F * cost.c1(F) / s
+    internalised = stack.f1 * cost.c1(F) * (1.0 - stack.lam) / s
+    market_power = 0.0 if demand is None else s * stack.f1 * demand.d1(s * F) * (1.0 - stack.lam)
+    return {
+        "market_power_term": market_power,
+        "internalised_term": internalised,
+        "uninternalised_term": toll - internalised,
+        "atomistic_toll_per_seat": toll,
+    }
 
 
 def lcc_extension() -> dict[str, Any]:
@@ -365,7 +388,7 @@ def comparative_statics() -> dict[str, Any]:
         cost = LinearCost()
         opt = social_optimum(prim, cost, demand)
         stack = stackelberg(prim, cost, demand)
-        s = prim.s
+        terms = equation_12_terms(prim, cost, demand, stack)
         slopes.append(
             {
                 "dd": dd,
@@ -375,12 +398,9 @@ def comparative_statics() -> dict[str, Any]:
                 "F_star": opt["F_star"],
                 "price": stack.price,
                 "lambda": stack.lam,
-                "market_power_term": (
-                    0.0
-                    if demand is None
-                    else s * stack.f1 * demand.d1(s * stack.F) * (1.0 - stack.lam)
-                ),
-                "uninternalised_term": stack.f1 * cost.c1(stack.F) * (1.0 - stack.lam) / s,
+                "market_power_term": terms["market_power_term"],
+                "internalised_term": terms["internalised_term"],
+                "uninternalised_term": terms["uninternalised_term"],
                 "loss_share": welfare_loss(stack, opt)["loss_share"],
             }
         )

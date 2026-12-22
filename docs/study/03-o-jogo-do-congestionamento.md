@@ -632,9 +632,14 @@ total, $`\int_0^{sF} d(q)\,dq - \tau s F - c(F)\,F`$, e é (6) com $`d`$ no
 lugar de $`p`$: $`d - \tau - [F\,c' + c]/s = 0`$ (`inelastic.social_foc`).
 **[monografia]** Comparar (12) com ela revela **duas** distorções, de
 sinais opostos. O termo $`s f_1 d'(1 - \lambda) < 0`$ é o poder de mercado
-exercido: retém tráfego para sustentar o preço. O termo
-$`f_1 c'(1 - \lambda)/s > 0`$ é o dano que a líder deixa de internalizar:
-excede tráfego. A monografia lê os dois extremos da reação da seguidora.
+exercido: retém tráfego para sustentar o preço. **[aqui]** Do dano marginal
+$`F c'/s`$ que a condição eficiente cobra, a líder contabiliza
+$`f_1 c'(1 - \lambda)/s`$, o termo que está em (12); o que ela deixa de
+internalizar é a diferença, $`(f_2 + \lambda f_1)\, c'/s > 0`$: excede
+tráfego. Subtraindo a condição eficiente de (12) sobram exatamente os dois,
+$`s f_1 d'(1 - \lambda) + (f_2 + \lambda f_1)\, c'/s`$, e o sinal da soma
+é o sinal de $`F - F^{*}`$. **[monografia]** A monografia lê os dois
+extremos da reação da seguidora.
 Se $`\partial f_2/\partial f_1 = -1`$, os termos com o fator somem e (12)
 colapsa em $`d - \tau - c/s = 0`$ (`inelastic.limit_slope_minus_one`), a
 condição atomística: a líder não internaliza nada **e** não exerce poder
@@ -643,7 +648,10 @@ pela tarifa atomística inteira. Se $`\partial f_2/\partial f_1 = -\tfrac12`$,
 sobra metade de cada, $`d + s f_1 d'/2 - \tau - (f_1 c'/2 + c)/s = 0`$
 (`inelastic.limit_slope_minus_half`): metade do poder de mercado, pelo
 termo $`s f_1 d'/2 < 0`$ (`inelastic.market_power_term_at_minus_half`), e
-metade da própria parcela por internalizar, pelo termo $`f_1 c'/(2s) > 0`$
+metade do dano sobre os próprios voos internalizada, pelo termo
+$`f_1 c'/(2s)`$ (`inelastic.internalised_term_at_minus_half`). Fica por
+internalizar a outra metade e todo o dano sobre os voos da seguidora,
+$`(f_2 + f_1/2)\, c'/s > 0`$
 (`inelastic.uninternalised_term_at_minus_half`). Daí o enunciado:
 
 > Pressuposição 2: O líder Stackelberg, quando enfrenta uma demanda
@@ -709,11 +717,12 @@ $`c = 1000 + 100F`$, $`d_0 = 400`$ e $`dd = 0{,}015`$ (`.cost` e
 
 Com poder de mercado o monopolista deixa de coincidir com o ótimo: voa 38
 contra 54,2857 e perde 0,09 de $`W^{*}`$, porque retém tráfego para
-sustentar o preço. No ponto de Stackelberg os dois termos de (12) valem
-$`-28{,}5`$ (poder de mercado) e $`19`$ (parcela não internalizada), com
-tarifa atomística por assento de 57 e um total que excede o ótimo em
-2,7143 voos (`equation_12_terms_at_stackelberg.market_power_term`,
-`.uninternalised_term`, `.atomistic_toll_per_seat` e
+sustentar o preço. No ponto de Stackelberg o poder de mercado vale
+$`-28{,}5`$; da tarifa atomística por assento de 57, a líder internaliza 19
+e deixa 38 por internalizar. A soma das duas distorções, $`-28{,}5 + 38`$,
+é positiva, e o total excede o ótimo em 2,7143 voos
+(`equation_12_terms_at_stackelberg.market_power_term`,
+`.internalised_term`, `.uninternalised_term`, `.atomistic_toll_per_seat` e
 `.F_exceeds_optimum_by`).
 
 ![Figura 9 — Demanda inelástica: o total de Stackelberg contra o ótimo](../../reports/theory/figures/fig9_demanda_inelastica.svg)
@@ -728,15 +737,17 @@ $`dd`$ de 0 a 0,03, com custo linear $`1000 + 100F`$: 67,5 contra 45;
 da inclinação da demanda. O bloco `comparative_statics.demand_slope`
 percorre $`dd`$ com o mesmo custo linear:
 
-| $`dd`$ | $`f_1`$ | $`f_2`$ | $`F`$ | $`F^{*}`$ | preço | poder de mercado | não internalizado | perda ÷ $`W^{*}`$ |
-|---|---|---|---|---|---|---|---|---|
-| 0 | 45 | 22,5 | 67,5 | 45 | 300 | 0 | 22,5 | 0,25 |
-| 0,005 | 63,3333 | 31,6667 | 95 | 76 | 352,5 | −15,8333 | 31,6667 | 0,0625 |
-| 0,015 | 38 | 19 | 57 | 54,2857 | 314,5 | −28,5 | 19 | 0,0025 |
-| 0,03 | 23,75 | 11,875 | 35,625 | 38 | 293,125 | −35,625 | 11,875 | 0,0039 |
+| $`dd`$ | $`f_1`$ | $`f_2`$ | $`F`$ | $`F^{*}`$ | preço | poder de mercado | internalizado | não internalizado | perda ÷ $`W^{*}`$ |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 45 | 22,5 | 67,5 | 45 | 300 | 0 | 22,5 | 45 | 0,25 |
+| 0,005 | 63,3333 | 31,6667 | 95 | 76 | 352,5 | −15,8333 | 31,6667 | 63,3333 | 0,0625 |
+| 0,015 | 38 | 19 | 57 | 54,2857 | 314,5 | −28,5 | 19 | 38 | 0,0025 |
+| 0,03 | 23,75 | 11,875 | 35,625 | 38 | 293,125 | −35,625 | 11,875 | 23,75 | 0,0039 |
 
 As colunas são as chaves `dd`, `f1`, `f2`, `F`, `F_star`, `price`,
-`market_power_term`, `uninternalised_term` e `loss_share`. Para $`dd = 0`$
+`market_power_term`, `internalised_term`, `uninternalised_term` e
+`loss_share`. A soma de poder de mercado e não internalizado é positiva
+nas três primeiras linhas e negativa na última, como $`F - F^{*}`$. Para $`dd = 0`$
 o total de Stackelberg excede o ótimo em metade; para $`dd = 0{,}03`$ ele
 cai a 35,625, **abaixo** de $`F^{*} = 38`$: demanda íngreme o bastante
 faz o poder de mercado dominar, e a líder voa de menos. A Pressuposição 2

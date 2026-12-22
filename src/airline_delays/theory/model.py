@@ -222,7 +222,8 @@ def inelastic_limits() -> dict[str, sp.Expr]:
         "slope_minus_one": sp.simplify(foc.subs(slope, -1)),
         "slope_minus_half": sp.simplify(foc.subs(slope, -sp.Rational(1, 2))),
         "market_power_term_at_minus_half": s * f1 * d1 / 2,
-        "uninternalised_term_at_minus_half": f1 * c1 / (2 * s),
+        "internalised_term_at_minus_half": f1 * c1 / (2 * s),
+        "uninternalised_term_at_minus_half": (f2 + f1 / 2) * c1 / s,
         "atomistic_toll_per_seat": (f1 + f2) * c1 / s,
     }
 

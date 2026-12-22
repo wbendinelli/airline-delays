@@ -234,7 +234,7 @@
     "fig8": {
       "file": "figures/fig8_estatica_curvatura.svg",
       "title": "Figura 8 — Estática comparativa na curvatura do custo de congestionamento",
-      "insight": "Custo marginal mais curvo: a seguidora reage menos e a líder paga mais",
+      "insight": "Custo marginal mais curvo: a seguidora reage mais e a líder paga mais",
       "quantities": {
         "q": [
           0.0,
@@ -300,11 +300,17 @@
           -28.5,
           -35.625
         ],
-        "uninternalised_term": [
+        "internalised_term": [
           22.5,
           31.6667,
           19.0,
           11.875
+        ],
+        "uninternalised_term": [
+          45.0,
+          63.3333,
+          38.0,
+          23.75
         ]
       },
       "note": "From model.json comparative_statics.demand_slope."

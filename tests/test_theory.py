@@ -176,10 +176,37 @@ class TestNumericExamples:
         terms = ex["equation_12_terms_at_stackelberg"]
         st = ex["stackelberg"]
         s = prim.s
+        marginal_damage = cost.c1(st["F"]) / s
         assert terms["market_power_term"] == pytest.approx(s * st["f1"] * demand.d1(0.0) * 0.5)
         assert terms["market_power_term"] < 0 < terms["uninternalised_term"]
-        assert terms["uninternalised_term"] == pytest.approx(st["f1"] * cost.c1(st["F"]) * 0.5 / s)
+        # What the leader counts is half of the damage on her own flights ...
+        assert terms["internalised_term"] == pytest.approx(st["f1"] * marginal_damage * 0.5)
+        # ... and what she leaves out is the rest of the atomistic toll: the
+        # other half, plus all of the damage on the follower's flights.
+        assert terms["uninternalised_term"] == pytest.approx(
+            (st["f2"] + 0.5 * st["f1"]) * marginal_damage
+        )
+        assert terms["internalised_term"] + terms["uninternalised_term"] == pytest.approx(
+            terms["atomistic_toll_per_seat"]
+        )
         assert st["F"] > ex["social_optimum"]["F_star"]
+
+    def test_the_two_wedges_of_equation_12_sign_the_gap_to_the_optimum(self) -> None:
+        """Market power plus the uninternalised damage has the sign of ``F - F*``.
+
+        The row with ``dd = 0.015`` is the one that tells the two readings apart:
+        market power is larger in size than what the leader internalises, and
+        traffic is still above the optimum.
+        """
+        rows = equilibrium.comparative_statics()["demand_slope"]
+        assert [row["dd"] for row in rows] == [0.0, 0.005, 0.015, 0.03]
+        for row in rows:
+            wedge = row["market_power_term"] + row["uninternalised_term"]
+            gap = row["F"] - row["F_star"]
+            assert wedge * gap > 0, row
+        middle = rows[2]
+        assert abs(middle["market_power_term"]) > middle["internalised_term"]
+        assert middle["F"] > middle["F_star"]
 
     def test_lcc_extension_shares(self) -> None:
         ext = equilibrium.lcc_extension()
