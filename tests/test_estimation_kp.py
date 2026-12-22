@@ -75,6 +75,20 @@ def test_wald_collapses_to_cragg_donald_under_iid_errors() -> None:
     assert result.wald == pytest.approx(expected, rel=1e-10)
 
 
+def test_the_two_f_forms_carry_the_same_small_sample_factor() -> None:
+    """Under i.i.d. errors Weak KP and Weak CD are one number, `(N - K1 - L) / N` included."""
+    endog, instruments, included = synthetic_iv()
+    n, k1, n_instruments = len(endog), included.shape[1], instruments.shape[1]
+    target = cragg_donald(endog, instruments, included)
+    factor = (n - k1 - n_instruments) / n
+    assert target["wald_f"] == pytest.approx(target["wald"] / n_instruments * factor)
+    result = rk_statistics(endog, instruments, included, errors="iid")
+    assert result.wald_f == pytest.approx(target["wald_f"], rel=1e-10)
+    partialled = partial_out(endog, included), partial_out(instruments, included)
+    given = cragg_donald(*partialled, n_included=k1)
+    assert given["wald_f"] == pytest.approx(target["wald_f"], rel=1e-10)
+
+
 def test_lm_collapses_to_anderson_under_iid_errors() -> None:
     endog, instruments, included = synthetic_iv()
     result = rk_statistics(endog, instruments, included, errors="iid")
@@ -108,7 +122,10 @@ def test_degrees_of_freedom_and_weak_f_scaling() -> None:
     assert results[0].df == (5 - 0) * (2 - 0)
     assert results[1].df == (5 - 1) * (2 - 1)
     assert results[1].n_instruments == 5
-    assert results[1].wald_f == pytest.approx(results[1].wald / 5)
+    # N = 600, three included variables and five instruments: ivreg2's (N - K1 - L) / N.
+    assert results[1].wald_f == pytest.approx(results[1].wald / 5 * (600 - 3 - 5) / 600)
+    without = partial_out(endog, included), partial_out(instruments, included)
+    assert kp_rk(*without, n_included=3)[1].wald_f == pytest.approx(results[1].wald_f)
     assert 0.0 <= results[1].lm_pvalue <= 1.0
 
 
@@ -180,12 +197,13 @@ def test_kp_rejects_an_empty_block() -> None:
 # replicated sample is 5.3% larger than the one behind the published tables (see
 # `docs/notes/replication.md`), which moves every identification statistic.
 # What these assertions guard against is a change in `kp.py` that breaks the
-# statistic outright -- the observed gaps today are +3.3% (ODDS rk LM) and
-# +30.7% (MINS rk LM), and the near-exact identification of the ODDS columns is
+# statistic outright -- the observed gaps today are +3.3% (ODDS rk LM),
+# +30.7% (MINS rk LM), +4.4% (ODDS Weak KP), +32.9% (MINS Weak KP), +10.9% (ODDS
+# Weak CD) and +43.6% (MINS Weak CD), and the near-exact identification of the ODDS columns is
 # what says the LM/Wald distinction sits on the right side.
 PUBLISHED_TOLERANCE = {
-    1: {"kp_lm": (154.2698, 0.10), "weak_kp_f": (34.0972, 0.15), "weak_cd_f": (91.0127, 0.20)},
-    3: {"kp_lm": (30.7876, 0.40), "weak_kp_f": (10.3854, 0.45), "weak_cd_f": (35.3711, 0.50)},
+    1: {"kp_lm": (154.2698, 0.10), "weak_kp_f": (34.0972, 0.10), "weak_cd_f": (91.0127, 0.15)},
+    3: {"kp_lm": (30.7876, 0.40), "weak_kp_f": (10.3854, 0.40), "weak_cd_f": (35.3711, 0.50)},
 }
 
 

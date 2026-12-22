@@ -1,0 +1,186 @@
+{
+ "status": "[Extension] The published coefficients are the article's; the errors clustered by route are not in it.",
+ "specification": "Table 3, column (2), 2SGMM, and Table 6, column (2), least squares; regressand ODDS",
+ "interval": "95%: b +- 1.96 standard errors, normal",
+ "zero_rows_of_maxalccfu": 18,
+ "n_obs": 20450,
+ "regressors": {
+  "rthhi": {
+   "label": "Concentration on the route",
+   "published": {
+    "b": 0.8192,
+    "se": 0.41,
+    "ci95": [
+     0.01561477,
+     1.62278523
+    ]
+   },
+   "re_estimated": {
+    "b": 0.90276195,
+    "se": 0.39930631,
+    "ci95": [
+     0.12013596,
+     1.68538793
+    ]
+   },
+   "clustered_by_route": {
+    "b": 0.81460765,
+    "se": 0.56019933,
+    "ci95": [
+     -0.28336287,
+     1.91257817
+    ]
+   },
+   "least_squares": {
+    "b": -0.29139858,
+    "se": 0.06689748,
+    "ci95": [
+     -0.42251523,
+     -0.16028193
+    ]
+   },
+   "least_squares_published": {
+    "b": -0.3126,
+    "se": 0.068,
+    "ci95": [
+     -0.44587755,
+     -0.17932245
+    ]
+   }
+  },
+  "maxcthhi": {
+   "label": "Concentration at the endpoint city",
+   "published": {
+    "b": -1.5144,
+    "se": 0.527,
+    "ci95": [
+     -2.54730102,
+     -0.48149898
+    ]
+   },
+   "re_estimated": {
+    "b": -1.48385861,
+    "se": 0.52117234,
+    "ci95": [
+     -2.50533763,
+     -0.46237959
+    ]
+   },
+   "clustered_by_route": {
+    "b": -1.45177585,
+    "se": 0.78684167,
+    "ci95": [
+     -2.99395717,
+     0.09040548
+    ]
+   },
+   "least_squares": {
+    "b": 0.09381523,
+    "se": 0.19105942,
+    "ci95": [
+     -0.28065435,
+     0.46828482
+    ]
+   },
+   "least_squares_published": {
+    "b": 0.1057,
+    "se": 0.196,
+    "ci95": [
+     -0.27845294,
+     0.48985294
+    ]
+   }
+  },
+  "lcc": {
+   "label": "Low-cost carrier on the route",
+   "published": {
+    "b": -0.0412,
+    "se": 0.072,
+    "ci95": [
+     -0.18231741,
+     0.09991741
+    ]
+   },
+   "re_estimated": {
+    "b": -0.00128891,
+    "se": 0.07041282,
+    "ci95": [
+     -0.1392955,
+     0.13671767
+    ]
+   },
+   "clustered_by_route": {
+    "b": -0.01847197,
+    "se": 0.10029657,
+    "ci95": [
+     -0.21504964,
+     0.17810569
+    ]
+   },
+   "least_squares": {
+    "b": -0.1325361,
+    "se": 0.03269604,
+    "ci95": [
+     -0.19661917,
+     -0.06845303
+    ]
+   },
+   "least_squares_published": {
+    "b": -0.1636,
+    "se": 0.033,
+    "ci95": [
+     -0.22827881,
+     -0.09892119
+    ]
+   }
+  },
+  "maxalccfu": {
+   "label": "Low-cost carrier at an endpoint city",
+   "published": {
+    "b": -0.4234,
+    "se": 0.179,
+    "ci95": [
+     -0.77423355,
+     -0.07256645
+    ]
+   },
+   "re_estimated": {
+    "b": -0.44169749,
+    "se": 0.18686908,
+    "ci95": [
+     -0.80795417,
+     -0.07544082
+    ]
+   },
+   "clustered_by_route": {
+    "b": -0.45900179,
+    "se": 0.1937561,
+    "ci95": [
+     -0.83875676,
+     -0.07924681
+    ]
+   },
+   "least_squares": {
+    "b": -0.21168733,
+    "se": 0.14241907,
+    "ci95": [
+     -0.49082358,
+     0.06744892
+    ]
+   },
+   "least_squares_published": {
+    "b": -0.1793,
+    "se": 0.137,
+    "ci95": [
+     -0.44781507,
+     0.08921507
+    ]
+   }
+  }
+ },
+ "inputs": [
+  "reports/replication/results.json",
+  "reports/replication/robustness.json"
+ ],
+ "generated_by": "airline-delays exhibits"
+}

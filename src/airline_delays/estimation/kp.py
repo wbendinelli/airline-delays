@@ -45,8 +45,46 @@ Two versions of the same statistic, exactly as ``ivreg2`` reports them:
     SVD truncated at ``q``). This is the "KP statistic" row of the published
     tables, the underidentification test.
 ``wald``
-    Covariance built from unrestricted residuals. Divided by ``L`` it is the
-    "Weak KP statistic" row.
+    Covariance built from unrestricted residuals. Divided by ``L`` and with the
+    small-sample factor below it is the "Weak KP statistic" row.
+
+**The small-sample factor of the F form.** The rk Wald statistic is an
+asymptotic chi-squared scaled by ``N``. ``ivreg2`` prints it as an F with
+``N - K`` in the place of ``N``, where ``K`` counts all the exogenous variables,
+the ``K1`` included ones (constant and dummies too) and the ``L`` excluded
+instruments::
+
+    F = (rk Wald / N) (N - K1 - L) / L
+
+The routines are those of Baum, Schaffer and Stillman (2007, *Stata Journal*
+7(4), 465-506, doi 10.1177/1536867X0700700402). The help file of ``ivreg2``
+states the adjustment, the same as for the Cragg-Donald F, and the code computes
+it (``rkf``; both read on 2026-12-22, the help at
+``github.com/sergiocorreia/parse-smcl`` and the code in the copy that
+``github.com/sergiocorreia/ivreghdfe`` carries). With clustered errors the code
+computes ``rk Wald / (N - 1) (N - K1 - L) (G - 1)/G / L`` from a covariance
+without a finite-sample factor; the help text gives only ``N/(N - 1) (G - 1)/G``
+for that case, without ``N - K``, and the code is followed here. The clustered
+covariance of :mod:`airline_delays.estimation.robustness` already carries
+``G/(G - 1) (N - 1)/N``, whose inverse is that correction, so one factor,
+``(N - K1 - L)/N``, serves both cases here. With two-way clusters ``ivreg2``
+takes the smaller ``G`` for the whole statistic and this package gives each
+dimension its own.
+
+The factor is applied because ``ivreg2`` applies it. It also takes the 24
+re-estimated Weak KP of Tables 3, 4, 5 and 7 closer to the published ones, all
+24 of them: the median gap goes from 16.1% to 13.8%. That comparison is weak
+evidence by itself, because every gap is positive and any factor below one would
+narrow it. The rk LM carries no such factor in ``ivreg2`` and carries none here.
+
+The Cragg-Donald F, the "Weak CD statistic" row, carries the same factor, so that
+both rows follow the program the published ones come from: ``scalar cdf =
+cd*(N - sdofminus - iv1_ct - dofminus)/exex1_ct``, line 1790 of
+``github.com/sergiocorreia/ivreghdfe/blob/master/src/ivreghdfe.ado``, read on
+2026-12-22 (``rkf`` is at lines 1829 and 1832). There ``cd`` is
+``lambda / (1 - lambda)``, before any ``N``, and ``iv1_ct`` counts ``K1 + L``.
+Over the same 24 columns the median gap goes from 23.1% to 20.7%, again closer in
+all 24 and again from gaps that are all positive.
 """
 
 from __future__ import annotations
@@ -143,6 +181,8 @@ class KPResult:
     lm: float
     wald: float
     n_instruments: int
+    n_obs: int
+    n_included: int
     canonical_singular_values: tuple[float, ...] = field(default=())
 
     @property
@@ -155,8 +195,9 @@ class KPResult:
 
     @property
     def wald_f(self) -> float:
-        """The "Weak KP statistic" of the published tables: rk Wald divided by L."""
-        return self.wald / self.n_instruments
+        """The "Weak KP statistic" of the published tables: ``(N - K1 - L)/N`` times rk Wald / L."""
+        factor = (self.n_obs - self.n_included - self.n_instruments) / self.n_obs
+        return self.wald * factor / self.n_instruments
 
     def as_dict(self) -> dict[str, float | int | list[float]]:
         return {
@@ -183,6 +224,7 @@ def kp_rk(
     errors: Errors = "hac",
     ranks: list[int] | None = None,
     moment_cov: Callable[[np.ndarray], np.ndarray] | None = None,
+    n_included: int | None = None,
 ) -> dict[int, KPResult]:
     """Kleibergen-Paap rk LM and Wald for every null rank `q`.
 
@@ -210,8 +252,13 @@ def kp_rk(
         one, as a function of the ``N x (L k2)`` moment matrix. It overrides
         `bandwidth` and `panel`; :mod:`airline_delays.estimation.robustness`
         passes the clustered and the Driscoll-Kraay estimators here.
+    n_included
+        How many included exogenous variables were partialled out, for the
+        small-sample factor of the F form. Defaults to the columns of
+        `included_exog`; a caller that partialled them out beforehand must say.
     """
     controls = np.zeros((endog.shape[0], 0)) if included_exog is None else included_exog
+    n_included = controls.shape[1] if n_included is None else n_included
     y_resid = partial_out(np.asarray(endog, dtype=float), controls)
     z_resid = partial_out(np.asarray(instruments, dtype=float), controls)
     n, n_ins = z_resid.shape
@@ -264,6 +311,8 @@ def kp_rk(
             lm=statistic(q, restricted=True),
             wald=statistic(q, restricted=False),
             n_instruments=n_ins,
+            n_obs=n,
+            n_included=n_included,
             canonical_singular_values=tuple(float(value) for value in singular),
         )
         for q in wanted
@@ -285,14 +334,19 @@ def cragg_donald(
     endog: np.ndarray,
     instruments: np.ndarray,
     included_exog: np.ndarray | None = None,
+    *,
+    n_included: int | None = None,
 ) -> dict[str, float]:
     """Cragg-Donald Wald statistic and the Anderson canonical-correlation LM.
 
     ``lambda`` is the smallest squared canonical correlation between the
     endogenous regressors and the excluded instruments, both partialled. The
     Wald statistic is ``N lambda / (1 - lambda)``; the published "Weak CD
-    statistic" divides it by the number of excluded instruments. ``anderson_lm``
-    is the ``N lambda`` form. Under i.i.d. errors the rk Wald at
+    statistic" is ``wald_f``, which divides it by the number of excluded
+    instruments and carries the small-sample factor ``(N - K1 - L) / N`` of the
+    module docstring. ``n_included`` is ``K1``; it defaults to the columns of
+    ``included_exog`` and has to be given when the blocks arrive already
+    partialled. ``anderson_lm`` is the ``N lambda`` form. Under i.i.d. errors the rk Wald at
     ``q = k2 - 1`` equals ``wald`` and the rk LM equals ``anderson_lm``, which is
     how :func:`kp_rk` is validated.
     """
@@ -305,10 +359,11 @@ def cragg_donald(
     singular = np.linalg.svd(q_y.T @ q_z, compute_uv=False)
     lam = float(np.clip(singular.min(), 0.0, 1.0) ** 2)
     wald = n * lam / (1 - lam)
+    k1 = np.asarray(controls).shape[1] if n_included is None else n_included
     return {
         "lambda_min": lam,
         "wald": wald,
-        "wald_f": wald / n_ins,
+        "wald_f": wald * (n - k1 - n_ins) / n / n_ins,
         "anderson_lm": n * lam,
         "n_instruments": float(n_ins),
     }

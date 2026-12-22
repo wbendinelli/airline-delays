@@ -141,7 +141,7 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | 9. One game for two literatures | `reports/theory/unified.json`, rendered in `unified.md`; `reports/theory/figures/unified_two_concentrations.svg` | `just theory` |
 | Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`) | `just predict-dataset`, `just predict`, `just summary` |
 | Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
-| Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8) and `specification_curve.json` (section 9) in the same directory; all three rendered in the tables of the appendix | `just robustness` |
+| Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8), `specification_curve.json` (section 9) and `identification.json` (sections 10 to 12) in the same directory; all four rendered in the tables of the appendix | `just robustness` |
 | Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
 
 The numbers marked "(article, Table N)" are transcriptions of the published
@@ -214,11 +214,12 @@ report, give another directory:
 | `reports/replication/robustness.json` and `robustness.md`, the estimates under other inference choices (Appendix E) | `src/airline_delays/estimation/robustness.py`, written by `robustness_report.py` | `just robustness` | yes |
 | `reports/replication/exclusion.json`, the intervals when the instruments are only nearly excluded (Appendix E, section 8) | `src/airline_delays/estimation/exclusion.py`, written by `robustness_report.py` | `just robustness` | yes |
 | `reports/replication/specification_curve.json` and `figures/specification_curve_rthhi.svg` and `specification_curve_maxcthhi.svg`, every combination of the choices (Appendix E, section 9) | `src/airline_delays/estimation/specification_curve.py`, drawn by `src/airline_delays/reporting/specification_curve_report.py` | `just robustness` | yes |
+| `reports/replication/identification.json` and `figures/anderson_rubin_set.svg`, the Anderson-Rubin sets, the instruments left out one at a time and the route-months the log-odds drops (Appendix E, sections 10 to 12) | `src/airline_delays/estimation/identification.py`, drawn by `src/airline_delays/reporting/identification_report.py` | `just robustness` | yes |
 | `reports/theory/model.json` and `reports/theory/results.md`, the model | `src/airline_delays/theory/model.py`, `equilibrium.py`, `families.py`, `primer.py`, `bridge.py`, gathered by `run.py` | `just theory` | yes |
 | `reports/theory/figures.json` and `reports/theory/figures/*.svg`, Figures 1 to 11 of this study | `src/airline_delays/theory/figures.py`, functions `fig1` to `fig11` | `just theory` | yes |
 | `reports/theory/unified.json`, `unified.md` and `figures/unified_two_concentrations.svg`, the game of chapter 9 | `src/airline_delays/theory/unified.py`, written by `unified_report.py` | `just theory` | yes |
 | `reports/theory/extensions.json`, `extensions.md` and `figures/extension_fringe.svg`, `extension_entry.svg` and `extension_instruments.svg`, the three extensions of the game (`docs/extensions/`) | `src/airline_delays/theory/extensions.py`, written by `extensions_report.py` | `just theory` | yes |
-| `reports/exhibits/*.json`, `results.md` and `figures/*.svg`, the four evidence exhibits | `src/airline_delays/reporting/exhibits.py` | `just exhibits` | yes |
+| `reports/exhibits/*.json`, `results.md` and `figures/*.svg`, the five evidence exhibits | `src/airline_delays/reporting/exhibits.py` | `just exhibits` | yes |
 | `reports/extensions/entry_event_study.json`, `entry_event_study.md` and its figure, an extension | `src/airline_delays/estimation/event_study.py`, written by `src/airline_delays/reporting/event_study_report.py` | `just event-study` | yes |
 | `reports/prediction/dataset.json`, the accounting of the modelling table | `src/airline_delays/prediction/dataset.py`, written by `run.py` | `just predict` | no: `data/staged/` |
 | `reports/prediction/leakage.json`, the leakage and integrity checks | `src/airline_delays/prediction/leakage.py` | `just predict` | no: `data/staged/` |

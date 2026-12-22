@@ -179,7 +179,9 @@ def estimate_block(block: rb.Block, estimators: Iterable[str]) -> Iterator[dict[
                 if estimator != "ols" and strength is None:
                     _, endog, instruments = rb._stage_blocks(block)
                     cov = rb.moment_cov(smooth)
-                    strength = kpmod.rk_statistics(endog, instruments, moment_cov=cov).wald_f
+                    strength = kpmod.rk_statistics(
+                        endog, instruments, moment_cov=cov, n_included=block.n_included
+                    ).wald_f
                 if estimator == "gmm2s":
                     fitted = rb.two_step_gmm(block, smooth)
                     b, se = fitted["b"], fitted["se"]

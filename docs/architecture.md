@@ -80,10 +80,10 @@ checkout.
 | `reference` | The checks on the tables of `data/external/`: provenance on every table, and the ADR sets that `groups.csv` and `cause_codes.csv` encode | everything above |
 | `fact` | The fact table at airline group x route x month and every projection of it; the Parquet writer | everything above |
 | `panel` | The reconstruction panel at route x month | everything above |
-| `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices, with instruments that are only nearly excluded and across every combination of the choices; the event study of low-cost entry on the reconstruction panel | everything above |
+| `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices, with instruments that are only nearly excluded, with confidence sets for weak instruments and across every combination of the choices; the event study of low-cost entry on the reconstruction panel | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
 | `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks; three extensions of that game, derived and checked the same way | everything above |
-| `reporting` | The numbers manifest that the entry pages quote, the evidence exhibits drawn from the tables and reports, the command and figure of the event study, and the command and figures of the specification curve | everything above |
+| `reporting` | The numbers manifest that the entry pages quote, the evidence exhibits drawn from the tables and reports, the command and figure of the event study, and the command and figures of the specification curve and of the weak-instrument sets | everything above |
 
 `src/airline_delays/cli.py` sits on top and may import all of them. Nothing
 imports it except the `python -m airline_delays` entry point.

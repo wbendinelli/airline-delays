@@ -1,6 +1,6 @@
 # The evidence exhibits
 
-Written by `airline-delays exhibits`; never edited by hand. All four go beyond the article (Bendinelli, Bettini & Oliveira, 2016, *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001): they are this repository's **[Extension]**.
+Written by `airline-delays exhibits`; never edited by hand. All five go beyond the article (Bendinelli, Bettini & Oliveira, 2016, *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001): they are this repository's **[Extension]**.
 
 ## 1. Late arrivals by year
 
@@ -92,3 +92,32 @@ Gap: observed minus predicted, in percentage points; positive where the model ex
 | 2011 | 25.6% | 24.5% | 24.5% | +0.1 | 24.1% | +0.4 |
 | 2012 | 25.4% | 21.5% | 23.1% | -1.7 | 22.5% | -1.0 |
 | 2013 | 25.2% | 16.3% | 17.3% | -1.0 | 16.9% | -0.6 |
+
+## 5. The market-structure coefficients under each choice
+
+![The 95% interval leaves out zero for three of the four published coefficients of market structure, and for one with errors clustered by route](figures/market_structure.svg)
+
+[Extension] The published coefficients are the article's; the errors clustered by route are not in it. Specification: Table 3, column (2), 2SGMM, and Table 6, column (2), least squares; regressand ODDS. Interval: 95%: b +- 1.96 standard errors, normal. The coefficient of `maxalccfu` rests on 18 of 20,450 route-months, the only ones where it is 0.
+
+| Regressor | Choice | Coefficient [s.e.] | 95% interval |
+|---|---|---|---|
+| `rthhi` | published, the article's errors | +0.8192 [0.4100] | +0.02 to +1.62 |
+| `rthhi` | re-estimated, the article's errors | +0.9028 [0.3993] | +0.12 to +1.69 |
+| `rthhi` | re-estimated, clustered by route | +0.8146 [0.5602] | -0.28 to +1.91 |
+| `rthhi` | least squares, re-estimated, the article's errors | -0.2914 [0.0669] | -0.42 to -0.16 |
+| `rthhi` | least squares, published | -0.3126 [0.0680] | -0.45 to -0.18 |
+| `maxcthhi` | published, the article's errors | -1.5144 [0.5270] | -2.55 to -0.48 |
+| `maxcthhi` | re-estimated, the article's errors | -1.4839 [0.5212] | -2.51 to -0.46 |
+| `maxcthhi` | re-estimated, clustered by route | -1.4518 [0.7868] | -2.99 to +0.09 |
+| `maxcthhi` | least squares, re-estimated, the article's errors | +0.0938 [0.1911] | -0.28 to +0.47 |
+| `maxcthhi` | least squares, published | +0.1057 [0.1960] | -0.28 to +0.49 |
+| `lcc` | published, the article's errors | -0.0412 [0.0720] | -0.18 to +0.10 |
+| `lcc` | re-estimated, the article's errors | -0.0013 [0.0704] | -0.14 to +0.14 |
+| `lcc` | re-estimated, clustered by route | -0.0185 [0.1003] | -0.22 to +0.18 |
+| `lcc` | least squares, re-estimated, the article's errors | -0.1325 [0.0327] | -0.20 to -0.07 |
+| `lcc` | least squares, published | -0.1636 [0.0330] | -0.23 to -0.10 |
+| `maxalccfu` | published, the article's errors | -0.4234 [0.1790] | -0.77 to -0.07 |
+| `maxalccfu` | re-estimated, the article's errors | -0.4417 [0.1869] | -0.81 to -0.08 |
+| `maxalccfu` | re-estimated, clustered by route | -0.4590 [0.1938] | -0.84 to -0.08 |
+| `maxalccfu` | least squares, re-estimated, the article's errors | -0.2117 [0.1424] | -0.49 to +0.07 |
+| `maxalccfu` | least squares, published | -0.1793 [0.1370] | -0.45 to +0.09 |

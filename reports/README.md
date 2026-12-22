@@ -14,7 +14,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
-| Evidence exhibits | `exhibits/results.md` | `exhibits/{delay_by_year,magnitudes,prediction_horizons,prediction_calibration}.json`, `exhibits/figures/*.svg` | `just exhibits` |
+| Evidence exhibits | `exhibits/results.md` | `exhibits/{delay_by_year,magnitudes,prediction_horizons,prediction_calibration,market_structure}.json`, `exhibits/figures/*.svg` | `just exhibits` |
 | Extension: low-cost entry as an event | `extensions/entry_event_study.md` | `extensions/entry_event_study.json`, `extensions/figures/entry_event_study.svg` | `just event-study` |
 
 The study that reads these numbers is `docs/study/`. The figures under
@@ -32,8 +32,10 @@ matplotlib in the SAPIANS figure style
   `airline-delays estimate` from the article's estimation panel. Beside them,
   `robustness.json` and `robustness.md`: the 2SGMM columns under inference
   choices the article did not make, `exclusion.json` (the same columns with nearly
-  excluded instruments), `specification_curve.json` and the two figures of the
-  curve under `replication/figures/`, all written by `airline-delays robustness`.
+  excluded instruments), `identification.json` (the sets the Anderson-Rubin test
+  does not reject, the instruments left out one at a time, the route-months the
+  log-odds drops), `specification_curve.json`, and the figure of the sets and the
+  two of the curve under `replication/figures/`, all written by `airline-delays robustness`.
 - `prediction/` -- `rolling.json` (the headline: one entry per test year
   2006-2013, both horizons), `fixed.json` (the illustrative split, four
   targets), `calibration.json`, `importance.json`, `dataset.json` (the
@@ -53,12 +55,14 @@ matplotlib in the SAPIANS figure style
   `unified.md` and one more figure; and, for three pages of `docs/extensions/`,
   `extensions.json`, `extensions.md` and three figures. Written by `airline-delays theory` without a
   timestamp, so a second run on an unchanged tree changes nothing.
-- `exhibits/` -- four figures of the evidence and the numbers they draw:
+- `exhibits/` -- five figures of the evidence and the numbers they draw:
   `delay_by_year.json` (late arrivals by year and the recorded events),
   `magnitudes.json` (the two concentration coefficients of Table 3, column (2),
   read in percentage points, with the definitions used),
-  `prediction_horizons.json` (the two horizons by test year) and
-  `prediction_calibration.json` (predicted against observed, all eight folds), with
+  `prediction_horizons.json` (the two horizons by test year),
+  `prediction_calibration.json` (predicted against observed, all eight folds) and
+  `market_structure.json` (the four market-structure coefficients of the same
+  column as published, re-estimated, clustered by route and by least squares), with
   `figures/*.svg` and `results.md`. Written by `airline-delays exhibits` from
   committed files only, without a timestamp.
 - `requirements.json` -- time and peak memory of the offline recipes, the

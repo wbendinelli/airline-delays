@@ -319,7 +319,10 @@ of freedom: 4 in the ODDS block and 2 in the MINS block. The article's tables
 carry two versions of the same $`\mathrm{rk}`$: the **LM**, which builds the
 covariance with the residuals of the reduced form restricted to rank $`q`$ and
 is the "KP statistic"; and the **Wald**, with the unrestricted residuals, which
-divided by $`L`$ is the "Weak KP statistic".
+divided by $`L`$ and multiplied by the small-sample factor of `ivreg2`,
+$`(N - K_1 - L)/N`$ with $`K_1`$ the number of included exogenous variables, is
+the "Weak KP statistic". The "Weak CD statistic" is the Cragg-Donald Wald in the
+same form, with the same factor.
 
 **How it was validated.** The validation does not depend on another
 implementation of the same thing. With the covariance of the reduced-form
@@ -333,7 +336,7 @@ The two identities hold to machine precision, in several problem shapes,
 against a separate Cragg-Donald routine, which goes through a QR of each block
 and a singular value decomposition of the projections and shares no code with
 it. If the normalisation of (6.9) were wrong, neither of the two would close.
-Four tests pin the algebra, and a fifth runs against the article's estimation
+Five tests pin the algebra, and a sixth runs against the article's estimation
 panel.
 
 **Against the published values.** The table compares, in the four distinct
@@ -343,10 +346,10 @@ variables, the same instruments and the same sample.
 
 | Column | Block | KP (rk LM) published | re-estimated | relative difference | Weak KP (rk Wald F) published | re-estimated | relative difference |
 |---|---|---|---|---|---|---|---|
-| (1) | ODDS, 5 instruments | 154.2698 | 159.4329 | +3.3% | 34.0972 | 36.2908 | +6.4% |
-| (2) | ODDS, 5 instruments | 139.2305 | 145.5067 | +4.5% | 30.5968 | 32.8812 | +7.5% |
-| (3) and (5) | MINS, 3 instruments | 30.7876 | 40.2264 | +30.7% | 10.3854 | 14.0710 | +35.5% |
-| (4) and (6) | MINS, 3 instruments | 29.8792 | 35.4730 | +18.7% | 10.0724 | 12.3757 | +22.9% |
+| (1) | ODDS, 5 instruments | 154.2698 | 159.4329 | +3.3% | 34.0972 | 35.5827 | +4.4% |
+| (2) | ODDS, 5 instruments | 139.2305 | 145.5067 | +4.5% | 30.5968 | 32.2364 | +5.4% |
+| (3) and (5) | MINS, 3 instruments | 30.7876 | 40.2264 | +30.7% | 10.3854 | 13.7995 | +32.9% |
+| (4) and (6) | MINS, 3 instruments | 29.8792 | 35.4730 | +18.7% | 10.0724 | 12.1357 | +20.5% |
 
 In the ODDS columns the implementation gets the level and the internal structure
 right: the ratio between the Wald and the LM implicit in the published values
@@ -373,7 +376,7 @@ follows (article, Table 3).
 | Adj. R-squared; RMSE | 0.6800; 0.5890 | fit and error of the regression, in units of the log-odds |
 | J statistic; p-value | 3.2199; 0.3589 | with 3 degrees of freedom, does not reject the orthogonality of the instruments |
 | KP statistic (rk LM) | 139.2305 | with 4 degrees of freedom, rejects underidentification: the instruments identify |
-| Weak KP statistic (rk Wald F) | 30.5968 | the Wald version divided by $`L = 5`$: the HAC-robust yardstick for weak instruments |
+| Weak KP statistic (rk Wald F) | 30.5968 | the Wald version divided by $`L = 5`$, with the small-sample factor: the HAC-robust yardstick for weak instruments |
 | Weak CD statistic (Cragg-Donald F) | 83.4722 | the same yardstick under i.i.d. errors |
 | F statistic | 76.576 | the joint Wald of `ivreg2` over all the regressors; not reproduced here (chapter 7, section 8) |
 
@@ -414,7 +417,7 @@ The key, file or decision behind each sentence, in order:
 | 7 | the filters and the table of the sample | `build_sample()` in `src/airline_delays/estimation/sample.py`; `estimation.sample` of `reports/summary.json` |
 | 7 | the re-estimated N, 20,450 and 20,630 | `table3.n_obs` of `reports/replication/summary.json` |
 | 8 | the statistic and the Cragg-Donald check | `kp_rk()`, `cragg_donald()` in `src/airline_delays/estimation/kp.py` |
-| 8 | the validation | `tests/test_estimation_kp.py`: `test_wald_collapses_to_cragg_donald_under_iid_errors`, `test_lm_collapses_to_anderson_under_iid_errors`, `test_collapse_holds_across_shapes`, `test_normalisation_matters`, `test_identification_statistics_against_the_published_table_3` |
+| 8 | the validation | `tests/test_estimation_kp.py`: `test_wald_collapses_to_cragg_donald_under_iid_errors`, `test_lm_collapses_to_anderson_under_iid_errors`, `test_collapse_holds_across_shapes`, `test_normalisation_matters`, `test_the_two_f_forms_carry_the_same_small_sample_factor`, `test_identification_statistics_against_the_published_table_3` |
 | 8 | the published KP against the re-estimated one | `table3.comparison.<column>.stats`: `kp_lm`, `weak_kp_f`, `relative_difference`, in `reports/replication/results.json` |
 | 9 | column (2) of Table 3 | `table3.columns.2` of `src/airline_delays/estimation/published.json` |
 | Scope | the constants of sections 2 to 7; the synthetic panel as next step | `src/airline_delays/estimation/specification.py`; `ROADMAP.md` |

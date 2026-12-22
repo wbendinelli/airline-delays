@@ -264,7 +264,7 @@ reading, without discussing them.
 | Aronow, Samii and Assenova (2015) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Ater (2012) | 01, 03, 04, 08 |
 | Basso and Zhang (2008) | 01 |
-| Baum, Schaffer and Stillman (2007) | 04 |
+| Baum, Schaffer and Stillman (2007) | 04; appendix E |
 | Bendinelli (2013), the monograph | 01, 02, 03, 04, 07, 08; appendices C and D; note `docs/notes/monograph-2013.md` |
 | Bendinelli, Bettini and Oliveira (2016) | all chapters and appendices |
 | Besanko et al. (2012) | 02 |

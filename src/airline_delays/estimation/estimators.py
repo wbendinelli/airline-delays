@@ -186,9 +186,13 @@ def fit(
         endog_partialled = kpmod.partial_out(data[endog].to_numpy(np.float64), x_included)
         instr_partialled = kpmod.partial_out(data[instruments].to_numpy(np.float64), x_included)
         rk = kpmod.rk_statistics(
-            endog_partialled, instr_partialled, bandwidth=bandwidth, panel=panel
+            endog_partialled,
+            instr_partialled,
+            bandwidth=bandwidth,
+            panel=panel,
+            n_included=x_included.shape[1],
         )
-        cd = kpmod.cragg_donald(endog_partialled, instr_partialled)
+        cd = kpmod.cragg_donald(endog_partialled, instr_partialled, n_included=x_included.shape[1])
         stats.update(
             {
                 "kp_lm": rk.lm,

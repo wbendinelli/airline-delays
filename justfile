@@ -57,7 +57,7 @@ estimate *args:
     uv run airline-delays estimate {{args}}
 
 [group('6-estimation')]
-[doc('Extension: the columns under other inference choices, nearly excluded instruments, the specification curve (about two minutes) -> reports/replication/')]
+[doc('Extension: the columns under other inference choices, nearly excluded instruments, weak-instrument sets, the specification curve (about two minutes) -> reports/replication/')]
 robustness *args:
     uv run airline-delays robustness {{args}}
 
@@ -81,7 +81,7 @@ theory:
     uv run airline-delays theory
 
 [group('9-reporting')]
-[doc('The four evidence exhibits, figures and numbers -> reports/exhibits/ (a few seconds)')]
+[doc('The five evidence exhibits, figures and numbers -> reports/exhibits/ (a few seconds)')]
 exhibits:
     uv run airline-delays exhibits
 

@@ -151,6 +151,37 @@ def test_the_mapped_interval_agrees_with_the_test_on_the_coefficient(
     assert (low * high > 0) is excludes_zero
 
 
+def test_the_market_structure_matches_the_two_reports() -> None:
+    data = _json(REPORT / "market_structure.json")
+    replication = ROOT / "reports" / "replication"
+    results = _json(replication / "results.json")
+    robust = _json(replication / "robustness.json")["inference"]["table3"]["2"]
+    published = _json(ROOT / "src" / "airline_delays" / "estimation" / "published.json")
+    route = robust["by_covariance"]["route"]["coefficients"]
+    assert list(data["regressors"]) == list(route)
+    for name, block in data["regressors"].items():
+        sources = {
+            "published": published["table3"]["columns"]["2"],
+            "least_squares_published": published["table6"]["columns"]["2"],
+            "re_estimated": results["table3"]["replicated"]["columns"]["2"],
+            "least_squares": results["table6"]["replicated"]["columns"]["2"],
+        }
+        expected = {key: (cell["b"][name], cell["se"][name]) for key, cell in sources.items()}
+        expected["clustered_by_route"] = (route[name]["b"], route[name]["se"])
+        for key, (b, se) in expected.items():
+            assert (block[key]["b"], block[key]["se"]) == pytest.approx((b, se), abs=1e-7)
+            half = 1.959964 * se
+            assert block[key]["ci95"] == pytest.approx([b - half, b + half], abs=1e-5)
+    title = ET.parse(REPORT / "figures" / "market_structure.svg").getroot().findtext(f"{SVG}title")
+    assert title is not None
+    inside = [
+        sum(b[key]["ci95"][0] * b[key]["ci95"][1] > 0 for b in data["regressors"].values())
+        for key in ("published", "clustered_by_route")
+    ]
+    assert inside == [3, 1]
+    assert "zero for three of the four published" in title and "for one with errors" in title
+
+
 def test_the_horizons_match_the_stored_folds() -> None:
     data = _json(REPORT / "prediction_horizons.json")
     folds = _json(ROOT / "reports" / "prediction" / "rolling.json")["folds"]

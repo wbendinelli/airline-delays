@@ -139,7 +139,7 @@ The question gives both the clustered verdict, which understates the article. Re
 
 *Must say:*
 - The article tested for heteroscedasticity and autocorrelation, then chose Newey-West (Section 3.4).
-- Signs hold under all three; precision does not. Instruments weaken under clustering (F from 32.9 to 9.4).
+- Signs hold under all three; precision does not. Instruments weaken under clustering (F from 32.9 to 9.4 as computed on that day; 32.2 and 9.2 since the statistic carries the small-sample factor of `ivreg2`).
 - The article itself reports "some evidence" on low-cost entry, for the odds and not the length. Its Table 2 shows the near-constant dummy; its Table 4 shows that coefficient moving.
 - 18 zeros in 20,450 rows, on five northern routes; without one route, -0.277 [0.160], significant at 10%.
 - These are re-estimates, not the published 19,419 observations.

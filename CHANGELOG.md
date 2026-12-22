@@ -11,6 +11,17 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Changed
 
+- **The Weak KP and Weak CD statistics carry the small-sample factor of
+  `ivreg2`,** `(N - K1 - L)/N`, the program the published rows come from. The
+  factor was read in the program's code on 2026-12-22; the docstring of
+  `src/airline_delays/estimation/kp.py` gives the source. Each re-estimated
+  value falls by about 2%: in Table 3, column (2), the Weak KP F goes from
+  32.88 to 32.24 under the article's errors and from 9.40 to 9.21 clustered by
+  route. Over the 24 instrumented columns the median gap to the published
+  value goes from 16.1% to 13.8% for Weak KP and from 23.1% to 20.7% for Weak
+  CD, closer in every column. That is weak evidence by itself, because every
+  gap was already positive and any factor below one narrows it. No
+  coefficient, standard error, J, Anderson-Rubin or rk LM value changes.
 - **Chapters 4 and 5 keep their decision numbers in "Where to check"**, as
   ADR-0027 (4) asks: no sentence of either chapter names an ADR any more.
   Appendix B, section 9, now says that `reports/prediction/results.md` is
@@ -103,6 +114,39 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Appendix E, section 10: the values the Anderson-Rubin test does not
+  reject.** A 95% confidence set for the two concentration coefficients, whose
+  coverage does not depend on the strength of the instruments, under each of
+  the seven error choices, on a grid fixed beforehand from the published
+  numbers (`reports/replication/identification.json`, Figure E.3). For the
+  odds, column (2) of Table 3, every set is bounded and every projection
+  includes zero, under the article's errors too: -0.25 to 2.21 for `rthhi` and
+  -3.11 to 0.05 for `maxcthhi`. The pair of zeros is outside the set under two
+  choices and inside it under the other five. For the minutes, column (4), the
+  article's errors leave zero out of both projections; clustered by route, by
+  city pair or by route and month, the set runs to infinity.
+- **Appendix E, section 11: one instrument out at a time.** Hansen's J of the
+  instruments that stay, the difference-in-J statistic of the one that leaves
+  and the two coefficients re-estimated. For the odds no J and no C rejects at
+  10%; without `h3_maxcthhi` both coefficients are outside 10%, 0.619 [0.491]
+  and -0.867 [0.819]. For the minutes the first-stage F without that
+  instrument is 0.0: the column rests on it. The section says what a J that
+  does not reject establishes and what it does not. No placebo is run; four
+  were considered, and the page gives the reason each cannot be defended on
+  this panel.
+- **Appendix E, section 12: the route-months the log-odds drops.** The 891
+  route-months with a share of late flights of exactly 0 (833) or 1 (58) come
+  back with the share itself as the outcome. The signs are the article's in
+  all six rows. Under the article's errors the ratio of `rthhi` to its
+  standard error goes from 2.26 to 2.64, and that of `maxcthhi` from -2.85 to
+  -1.12, outside 10%.
+- **An evidence exhibit of the market-structure coefficients.** The four
+  coefficients of Table 3, column (2), as published, as re-estimated with the
+  article's errors and with errors clustered by route, and by least squares,
+  each with its 95% interval (`reports/exhibits/market_structure.json`). The
+  interval leaves out zero for three of the four published coefficients and
+  for one clustered by route, `maxalccfu`, which rests on 18 route-months; the
+  figure says so.
 - **Calibration of all eight test years.** `reports/prediction/results.md` and
   Appendix A, section 6, set the mean predicted probability beside the observed
   share of late flights in each fold, for both horizons, and a fourth evidence
