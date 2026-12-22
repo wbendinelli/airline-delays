@@ -433,6 +433,11 @@ def main(argv: list[str] | None = None) -> int:
         f"{time.perf_counter() - started:.1f} s"
     )
     print(f"wrote {written['outdir'] / 'model.json'}, figures.json, figures/*.svg, results.md")
+    # Imported here: `run()` alone rebuilds the congestion model without the replication's results.
+    from airline_delays.theory import unified_report
+
+    game = unified_report.write(written["outdir"], payload)
+    print(f"one game: {game['meta']['n_checks']} checks hold; wrote unified.json, unified.md")
     return 0
 
 

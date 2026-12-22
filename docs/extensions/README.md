@@ -2,7 +2,8 @@
 
 Pages that go beyond Bendinelli, Bettini & Oliveira (2016, *Transportation
 Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001). The article is the
-spine of this repository and nothing here revises it. Each page opens by
+spine of this repository and nothing here revises it. What these pages say is
+not in the article and is never presented as its claim. Each page opens by
 saying what the article states and where the page leaves it, and each is
 labelled **[Extension]** wherever another page cites it (ADR-0027, in
 [`DECISIONS.md`](../../DECISIONS.md)).
@@ -11,7 +12,10 @@ The study is under [`docs/study/`](../study/README.md). The extensions that
 the code already supported before this directory existed are described in
 [`docs/study/appendix-d-extensions.md`](../study/appendix-d-extensions.md).
 
-| Page | What it adds |
-|---|---|
+| Page | What it adds | Status |
+|---|---|---|
+| [`efficient-concentration-and-the-toll.md`](efficient-concentration-and-the-toll.md) | How much airport concentration would be efficient, and the toll that would replace it | derived, not estimated |
+| [`internalisation-and-the-level-of-congestion.md`](internalisation-and-the-level-of-congestion.md) | Internalisation should matter more where congestion is higher | a prediction, not tested |
 
-No page is listed yet: each arrives with the pull request that builds it.
+Both start from the airport stage of the game in chapter 9 of the study,
+[One game for two literatures](../study/09-one-game-for-two-literatures.md).

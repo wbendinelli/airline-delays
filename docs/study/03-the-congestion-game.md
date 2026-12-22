@@ -469,10 +469,10 @@ Stackelberg leader needs three quarters because it counts one quarter: half
 of its own share, which is half of the total.*
 
 **What this means for the article.** Proposition 1 orders market structures
-by the fraction of the damage they leave out of account. That is the order
-the article looks for in the data: less delay where the airport is more
-concentrated, with the caveat that a leader internalises less than its
-share.
+by the fraction of the damage they leave out of account. The article does not
+test that order. It tests a sign that points the same way, less delay where
+the airport is more concentrated (H1), and in this game a leader internalises
+less than its share.
 
 ## 8. Reference cases: Cournot, atomistic, monopoly
 
@@ -888,10 +888,13 @@ the Brazilian entrant of its period. Whoever internalises through the third
 margin does not need the second, and does not appear in a price regression.
 
 **What this means for the article.** The article's two low-cost variables,
-on the route (`lcc`) and at one of the endpoint cities (`maxalccfu`), are the
-empirical form of Pressuposição 3, and the negative sign expected for both
-comes from here; the reading by margins is what allows them to be reconciled
-with the price evidence of the next section.
+on the route (`lcc`) and at one of the endpoint cities (`maxalccfu`), are
+where the data meet Pressuposição 3, but no expected sign for them comes from
+here. The article imposes none (H3, article, Section 2.4), and in the example
+above total traffic rises from 60 to 75 while each incumbent's internalised
+share falls from 0.5 to 0.2, which by itself points to more congestion, not
+less. The reading by margins is what allows the published coefficients to be
+reconciled with the price evidence of the next section.
 
 ## 13. The formulation taken to prices: Guo, Jiang and Wan (2018)
 

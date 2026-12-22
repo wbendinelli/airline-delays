@@ -5,7 +5,7 @@ the game-theoretic model of a Stackelberg leader derived and checked in
 `src/airline_delays/theory/`, and Bendinelli, Bettini & Oliveira (2016,
 *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001),
 with its data, its specification, its results and the replication of Tables
-2-7 made in this repository, in one work of eight chapters and four
+2-7 made in this repository, in one work of nine chapters and four
 appendices. Every number about the model is printed by `just theory`
 (`airline-delays theory`) into `reports/theory/model.json` and
 `reports/theory/figures.json`; every number about the article comes from
@@ -29,6 +29,7 @@ what one is looking for.
 | [`06-specification-and-identification.md`](06-specification-and-identification.md) | III | Specification and identification: 2SGMM, instruments, HAC and Kleibergen-Paap |
 | [`07-results-and-replication.md`](07-results-and-replication.md) | III | The results and the replication of Tables 2-7 |
 | [`08-reception.md`](08-reception.md) | III | Reception: what the field took up and what remains open |
+| [`09-one-game-for-two-literatures.md`](09-one-game-for-two-literatures.md) | IV | One game for two literatures: the article's argument written as a game, after the fact |
 | [`appendix-a-delay-prediction.md`](appendix-a-delay-prediction.md) | appendix | Appendix A. Beyond the article: the flight-level delay predictor |
 | [`appendix-b-how-to-reproduce.md`](appendix-b-how-to-reproduce.md) | appendix | Appendix B. How to reproduce every number in this study |
 | [`appendix-c-rights-and-licences.md`](appendix-c-rights-and-licences.md) | appendix | Appendix C. Rights, licences and what is published where |
@@ -39,6 +40,8 @@ Three labels run through Parts II and III. **[BVD]** marks a result of
 Brueckner and Van Dender (2008) restated; **[monograph]** marks a statement of
 the author's undergraduate monograph (USP, 2013), cited as an outside document,
 the only admitted origin of the theory before the article; **[here]** marks
-what this repository's derivation adds. Equations (1)-(12) keep the numbering
+what this repository's derivation adds. Part IV, the synthesis, has its own three:
+**[Article]**, **[Formalisation]** and **[Extension]**; its numbers come from
+`reports/theory/unified.json`. Equations (1)-(12) keep the numbering
 of Brueckner and Van Dender (2008) and of the monograph. The research note on
 the data side of the monograph is `docs/notes/monograph-2013.md`.

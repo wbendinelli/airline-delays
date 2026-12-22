@@ -1,0 +1,616 @@
+{
+  "meta": {
+    "generated_by": "airline-delays theory",
+    "sympy": "1.14.0",
+    "n_checks": 28,
+    "n_by_mark": {
+      "Formalisation": 14,
+      "Extension": 13,
+      "Variant": 1
+    },
+    "status": "Exposition, not a test: the article has no formal model, this game was written after its estimates were published, and nothing in it is estimated."
+  },
+  "assumptions": [
+    {
+      "id": "G1",
+      "statement": "Delay on a route is delta F_a - e_ir: congestion common to the airport, less effort on the route.",
+      "source": "article, Section 3.3, p. 45: routes of a city share the terminal area, and delay has a route part and a city part"
+    },
+    {
+      "id": "G2",
+      "statement": "n symmetric carriers choose flights at the same time, so H_a = 1/n. Demand and the congestion cost are linear.",
+      "source": "this formalisation; the symmetry is across carriers, not across routes"
+    },
+    {
+      "id": "G3",
+      "statement": "A carrier takes into account the delay its flight causes to its own flights.",
+      "source": "article, Section 2.1, p. 40"
+    },
+    {
+      "id": "G4",
+      "statement": "On the route, m symmetric carriers choose effort at a convex cost, so H_r = 1/m. A delayed passenger redistributes evenly over the carriers, and relative effort moves that flow.",
+      "source": "article, Section 2.2, p. 41, on Suzuki (2000); the even redistribution is this formalisation's"
+    },
+    {
+      "id": "G5",
+      "statement": "The value of a retained passenger, omega, does not depend on the number of carriers.",
+      "source": "this formalisation; the check V-erosion shows what it rules out"
+    },
+    {
+      "id": "G6",
+      "statement": "H_a and H_r move separately: a route need not have the airport's concentration.",
+      "source": "article, Section 2.3, p. 41"
+    },
+    {
+      "id": "G7",
+      "statement": "A low-cost carrier in the city may change the incumbents' scheduling (x) and their effort on the route; neither change has an imposed sign.",
+      "source": "article, Section 2.4, p. 42; Section 4, p. 49"
+    },
+    {
+      "id": "G8",
+      "statement": "One period, complete information.",
+      "source": "this formalisation"
+    }
+  ],
+  "expressions": {
+    "airport.F_cournot": "M*n/(beta*n + beta + n*theta + theta)",
+    "airport.F_no_internalisation": "M*n/(beta*n + beta + n*theta)",
+    "airport.F_internalisation_only": "M*n/(beta*n + n*theta + theta)",
+    "airport.F_price_taking": "M/(beta + theta)",
+    "airport.F_efficient": "M/(beta + 2*theta)",
+    "airport.internalised_share": "1/n",
+    "airport.second_order": "-2*beta - 2*theta",
+    "airport.F_of_H_a": "M/((H_a + 1)*(beta + theta))",
+    "route.effort_m": "(m*(omega*phi*sigma + v) - omega*phi*sigma)/(k*m)",
+    "route.effort": "(-H_r*omega*phi*sigma + omega*phi*sigma + v)/k",
+    "route.effort_reference_per_passenger_cost": "v/k",
+    "route.effort_reference_station_cost": "S_0*v/(B*k*m + B*k - v**2)",
+    "route.second_order": "-k*q",
+    "delay": "M*delta/(H_a*(beta + theta) + beta + theta) - (-H_r*omega*phi*sigma + omega*phi*sigma + v)/k",
+    "delay.d_H_a": "-M*delta/((H_a + 1)**2*(beta + theta))",
+    "delay.d_H_r": "omega*phi*sigma/k",
+    "symmetry.slope": "(-M*delta*k*(beta + theta) + omega*phi*sigma*(H*(beta + theta) + beta + theta)**2)/(k*(H*(beta + theta) + beta + theta)**2)",
+    "symmetry.threshold": "sqrt(M)*sqrt(delta)*sqrt(k)/(sqrt(omega)*sqrt(phi)*sqrt(sigma)*sqrt(beta + theta)) - 1",
+    "joint.F": "(-H_r**2*omega**2*phi**2*sigma**2*w + 2*H_r*omega**2*phi**2*sigma**2*w + 2*M*k - omega**2*phi**2*sigma**2*w + v**2*w)/(2*k*(H_a*(beta + theta) + beta + theta))",
+    "joint.delay": "delta*(-H_r**2*omega**2*phi**2*sigma**2*w + 2*H_r*omega**2*phi**2*sigma**2*w + 2*M*k - omega**2*phi**2*sigma**2*w + v**2*w)/(2*k*(H_a*(beta + theta) + beta + theta)) - (-H_r*omega*phi*sigma + omega*phi*sigma + v)/k",
+    "short.airport_alone": "C*b/V_a + a",
+    "short.route_alone": "C*a/V_r + b",
+    "entry.delay": "M*delta*(1 - x)/(H_a*(beta + theta) + beta + theta) - (-H_r*omega*phi*sigma + omega*phi*sigma + v)/k",
+    "entry.effect": "M*delta*(-beta - theta - (H_0 - gap)*(beta + theta) - (x - 1)*(H_0*(beta + theta) + beta + theta))/((beta + theta + (H_0 - gap)*(beta + theta))*(H_0*(beta + theta) + beta + theta))",
+    "entry.full_offset_response": "gap/(H_0 + 1)",
+    "entry.anticipation": "P*(b_D - b_M)/k_s",
+    "entry.route_response": "(Delta_omega*H_r*phi*sigma - Delta_omega*phi*sigma - Delta_v)/k",
+    "extension.deterrence_marginal": "(-Pi_D*eta*k_s + Pi_M*eta*k_s - 2*b_D*b_M*eta + b_D*k_s*pi_E + 2*b_M**2*eta - b_M*k_s*pi_E)/(K_e*k_s)",
+    "extension.deterrence_second_order": "(-K_e*k_s - 2*b_D*eta + 2*b_M*eta)/K_e",
+    "extension.toll": "M*(-beta + n*theta - theta)/(n*(beta + 2*theta))",
+    "extension.n_star": "(beta + theta)/theta",
+    "extension.H_star": "theta/(beta + theta)",
+    "extension.congestion_slope": "-M*delta/((H_a + 1)**2*(beta + delta*kappa + delta*v_a))",
+    "extension.unequal_F": "2*M/(3*(beta + theta))",
+    "extension.unequal_HHI": "(M**2 + 9*g**2)/(2*M**2)",
+    "variant.eroding_factor": "H_r*(1 - H_r)/(H_r + 1)"
+  },
+  "checks": [
+    {
+      "id": "H1-share",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "A carrier takes into account its own share of the congestion a flight causes: with symmetric carriers the internalised share is 1/n = H_a",
+      "article": "H1, Section 2.1, p. 40",
+      "holds": true,
+      "control": "the carrier takes all of it into account",
+      "control_rejected": true
+    },
+    {
+      "id": "H1-traffic",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "Equilibrium traffic is M / ((beta + theta)(1 + H_a))",
+      "article": "H1, Section 2.1, p. 40",
+      "holds": true,
+      "control": "the same form holds when carriers ignore their own congestion",
+      "control_rejected": true
+    },
+    {
+      "id": "H1-sign",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "Delay falls as airport concentration rises: dd/dH_a < 0",
+      "article": "H1, Section 2.1, p. 40; Section 4, p. 49",
+      "holds": true,
+      "control": "delay also falls when carriers take fare and delay as given",
+      "control_rejected": true
+    },
+    {
+      "id": "H2-effort",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "On-time effort is (v + phi sigma omega (1 - H_r)) / k",
+      "article": "H2, Section 2.2, p. 41",
+      "holds": true,
+      "control": "the same effort is chosen without the market-share channel",
+      "control_rejected": true
+    },
+    {
+      "id": "H2-sign",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "Delay rises with route concentration, at the constant rate phi sigma omega / k",
+      "article": "H2, Section 2.2, p. 41; equation (1), p. 44",
+      "holds": true,
+      "control": "delay still rises when relative effort moves no passenger (sigma = 0)",
+      "control_rejected": true
+    },
+    {
+      "id": "H2-monopoly",
+      "mark": "Formalisation",
+      "kind": "corollary",
+      "statement": "On a monopoly route the retention term is zero: effort is v/k",
+      "article": "H2, Section 2.2, p. 41",
+      "holds": true,
+      "control": "the retention term is also zero on a duopoly route",
+      "control_rejected": true
+    },
+    {
+      "id": "S23-parallel",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "The two signs hold together, also when flights and effort come out of one profit function and the value of effort enters the flights choice (airport sign: wherever traffic is positive)",
+      "article": "Section 2.3, p. 41",
+      "holds": true,
+      "control": "with sigma = 0 the route sign still holds",
+      "control_rejected": true
+    },
+    {
+      "id": "S23-symmetry",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "Under route symmetry (H_r = H_a = H) one slope carries both effects: phi sigma omega / k - delta M / ((beta + theta)(1 + H)^2)",
+      "article": "Section 2.3, p. 41",
+      "holds": true,
+      "control": "the slope is the airport effect alone",
+      "control_rejected": true
+    },
+    {
+      "id": "S23-either-sign",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "That slope is negative below H = sqrt(delta M k / ((beta + theta) phi sigma omega)) - 1 and positive above it, and the change of sign can fall inside (0, 1)",
+      "article": "Section 2.3, p. 41",
+      "holds": true,
+      "control": "without the route channel the slope also reaches zero",
+      "control_rejected": true
+    },
+    {
+      "id": "S5-short",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "With a < 0, b > 0 and positively correlated concentrations, the slope on either one alone moves against its own sign: a + b C/V_a > a and b + a C/V_r < b",
+      "article": "Section 5, p. 50, for the route coefficient",
+      "holds": true,
+      "control": "the same holds when the two concentrations are negatively correlated",
+      "control_rejected": true
+    },
+    {
+      "id": "S5-one-reversal",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "A short slope can pass zero, but never both at once: that would need C^2 > V_a V_r",
+      "article": "not in the article",
+      "holds": true,
+      "control": "a single short slope cannot pass zero either",
+      "control_rejected": true
+    },
+    {
+      "id": "H3a-spillover",
+      "mark": "Formalisation",
+      "kind": "by construction",
+      "statement": "A response in the airport term lowers the delay of every route of the city by delta x F(H_a), whatever the route's own concentration",
+      "article": "H3a, Section 2.4, p. 42; Section 4, p. 49",
+      "holds": true,
+      "control": "a response in the route term is also the same whatever the route's concentration",
+      "control_rejected": true
+    },
+    {
+      "id": "H3a-moderation",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "On a route the entrant does not fly, entry alone raises delay because H_a falls; a response x > 0 moderates the rise and offsets it in full at (H_0 - H_1)/(1 + H_0)",
+      "article": "Section 4, p. 49; Section 6, p. 51",
+      "holds": true,
+      "control": "entry raises delay even at the full response x = 1",
+      "control_rejected": true
+    },
+    {
+      "id": "H3a-free-sign",
+      "mark": "Formalisation",
+      "kind": "proposition",
+      "statement": "A response chosen in anticipation of entry changes the schedule by P (b_D - b_M)/k_s: positive if the schedule is worth more against the entrant, negative if worth less",
+      "article": "H3, Section 2.4, p. 42; Section 6, p. 51",
+      "holds": true,
+      "control": "with no entrant in the city (P = 0) the sign is still open",
+      "control_rejected": true
+    },
+    {
+      "id": "H3b-free-sign",
+      "mark": "Formalisation",
+      "kind": "by construction",
+      "statement": "If entry moves v and omega, route delay moves by -(Delta_v + phi sigma (1 - H_r) Delta_omega)/k: no sign without a sign on those two",
+      "article": "H3b, Section 2.4, p. 42",
+      "holds": true,
+      "control": "the size of the change does not depend on the route's concentration",
+      "control_rejected": true
+    },
+    {
+      "id": "X-cut",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Internalisation lowers traffic below what market power alone gives: F_0 > F_C",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it does so even with no congestion cost (theta = 0)",
+      "control_rejected": true
+    },
+    {
+      "id": "X-decomposition",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "The part of the traffic cut that is internalisation depends on the order of the count: n theta/(n theta + (n + 1) beta) if it is added last, (n + 1) theta/((n + 1) theta + n beta) if it is added first, and the second is larger",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the two orders give the same part",
+      "control_rejected": true
+    },
+    {
+      "id": "X-unequal",
+      "mark": "Extension",
+      "kind": "scope",
+      "statement": "With two unequal carriers, HHI rises with the inequality and total traffic does not move: the traffic result is about the number of carriers, not about any rise in HHI",
+      "article": "not in the article",
+      "holds": true,
+      "control": "traffic falls as the two carriers become unequal",
+      "control_rejected": true
+    },
+    {
+      "id": "X-reference-passenger",
+      "mark": "Extension",
+      "kind": "reference case",
+      "statement": "Without the market-share channel and with effort paid per passenger, effort is v/k for any number of carriers",
+      "article": "not in the article",
+      "holds": true,
+      "control": "with the channel, effort is v/k as well",
+      "control_rejected": true
+    },
+    {
+      "id": "X-reference-station",
+      "mark": "Extension",
+      "kind": "reference case",
+      "statement": "Without the channel and with effort paid per station, effort is v S_0/(B k (m + 1) - v^2) and falls with the number of carriers",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it rises with the number of carriers, as H2 needs",
+      "control_rejected": true
+    },
+    {
+      "id": "E1-n-star",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Cournot traffic is efficient at n* = 1 + beta/theta",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is efficient under monopoly",
+      "control_rejected": true
+    },
+    {
+      "id": "E1-H-star",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "The efficient airport concentration is theta/(beta + theta)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is beta/(beta + theta)",
+      "control_rejected": true
+    },
+    {
+      "id": "E1-toll",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "The first-best toll is theta F*(1 - 1/n) - beta F*/n: the congestion a carrier leaves out, less its market power",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the toll is the congestion term alone",
+      "control_rejected": true
+    },
+    {
+      "id": "E1-toll-sign",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "The toll is theta F*(n - n*)/n: a charge above n*, zero at n*, a subsidy below it",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the toll is a charge under monopoly",
+      "control_rejected": true
+    },
+    {
+      "id": "E1-toll-slope",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "The toll rises with the number of carriers: (beta + theta) F*/n^2 > 0",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it rises at the rate of the congestion term alone",
+      "control_rejected": true
+    },
+    {
+      "id": "E2-congestion",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "The airport effect is larger in size where each flight adds more delay: d|dD/dH_a|/d delta > 0",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is larger also when demand is flat (beta = 0)",
+      "control_rejected": true
+    },
+    {
+      "id": "X-deterrence",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If the schedule also makes entry less likely, the marginal value of an extra response is (eta/K_e)(Pi_M - Pi_D) + P (b_D - b_M) at the schedule without the entrant; its sign is open, and it is the sign of the response when the problem is concave",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the marginal value is the anticipation term alone",
+      "control_rejected": true
+    },
+    {
+      "id": "V-erosion",
+      "mark": "Variant",
+      "kind": "not adopted",
+      "statement": "If omega fell with rivals at the rate 1/(m + 1), the route factor would be H_r (1 - H_r)/(1 + H_r), which peaks at sqrt(2) - 1. H2 has one direction, so omega is held constant in the number of carriers",
+      "article": "outside the article, not adopted",
+      "holds": true,
+      "control": "the factor falls over the whole range",
+      "control_rejected": true
+    }
+  ],
+  "illustration": {
+    "label": "round numbers, not calibrated; units are arbitrary",
+    "parameters": {
+      "M": 12.0,
+      "beta": 1.0,
+      "theta": 1.0,
+      "delta": 0.5,
+      "v": 0.5,
+      "k": 2.0,
+      "phi": 1.0,
+      "sigma": 1.0,
+      "omega": 2.5
+    },
+    "airport": [
+      {
+        "H_a": 0.25,
+        "F": 4.8,
+        "delay": 1.525
+      },
+      {
+        "H_a": 0.3333333333333333,
+        "F": 4.5,
+        "delay": 1.375
+      },
+      {
+        "H_a": 0.5,
+        "F": 4.0,
+        "delay": 1.125
+      },
+      {
+        "H_a": 1.0,
+        "F": 3.0,
+        "delay": 0.625
+      }
+    ],
+    "route": [
+      {
+        "H_r": 0.25,
+        "effort": 1.1875,
+        "delay": 0.8125
+      },
+      {
+        "H_r": 0.3333333333333333,
+        "effort": 1.08333,
+        "delay": 0.916667
+      },
+      {
+        "H_r": 0.5,
+        "effort": 0.875,
+        "delay": 1.125
+      },
+      {
+        "H_r": 1.0,
+        "effort": 0.25,
+        "delay": 1.75
+      }
+    ],
+    "symmetry_threshold": 0.549193,
+    "entry": {
+      "H_a_before": 0.5,
+      "H_a_after": 0.333333,
+      "F_before": 4.0,
+      "F_after": 4.5,
+      "full_offset_response": 0.111111,
+      "delay_change": {
+        "no response": 0.25,
+        "full offset": 0.0,
+        "response of 0.2": -0.2
+      }
+    },
+    "extension_efficiency": {
+      "n_star": 2.0,
+      "H_star": 0.5,
+      "F_efficient": 4.0,
+      "toll_by_carriers": {
+        "1": -4.0,
+        "2": 0.0,
+        "3": 1.33333,
+        "4": 2.0
+      },
+      "internalisation_part_of_the_cut_two_carriers": {
+        "added_last": 0.4,
+        "added_first": 0.6
+      }
+    },
+    "extension_congestion": [
+      {
+        "delta": 0.25,
+        "slope_at_H_a_one_half": -0.888889
+      },
+      {
+        "delta": 0.5,
+        "slope_at_H_a_one_half": -1.33333
+      },
+      {
+        "delta": 1.0,
+        "slope_at_H_a_one_half": -1.77778
+      },
+      {
+        "delta": 2.0,
+        "slope_at_H_a_one_half": -2.13333
+      }
+    ]
+  },
+  "duopolies_of_chapter_3": {
+    "cournot": {
+      "HHI": 0.5,
+      "F": 60.0
+    },
+    "stackelberg": {
+      "HHI": 0.555556,
+      "F": 67.5
+    }
+  },
+  "estimates": {
+    "source": "reports/replication/results.json: table3 and table4, published and replicated",
+    "n_obs_published": 19419,
+    "n_obs_reestimated": 20450,
+    "correlation_published": 0.48,
+    "table3_column_2": [
+      {
+        "variable": "maxcthhi",
+        "hypothesis": "H1",
+        "term": "delta F(H_a): congestion at the airport",
+        "sign_in_the_game": "-",
+        "published_b": -1.5144,
+        "published_se": 0.527,
+        "published_stars": "***",
+        "published_sign": "-",
+        "reestimated_b": -1.4839,
+        "reestimated_se": 0.5212,
+        "agrees": true
+      },
+      {
+        "variable": "rthhi",
+        "hypothesis": "H2",
+        "term": "e(H_r): on-time effort on the route",
+        "sign_in_the_game": "+",
+        "published_b": 0.8192,
+        "published_se": 0.41,
+        "published_stars": "**",
+        "published_sign": "+",
+        "reestimated_b": 0.9028,
+        "reestimated_se": 0.3993,
+        "agrees": true
+      },
+      {
+        "variable": "maxalccfu",
+        "hypothesis": "H3a",
+        "term": "delta (1 - x) F: the incumbents' scheduling response",
+        "sign_in_the_game": null,
+        "published_b": -0.4234,
+        "published_se": 0.179,
+        "published_stars": "**",
+        "published_sign": "-",
+        "reestimated_b": -0.4417,
+        "reestimated_se": 0.1869,
+        "agrees": null
+      },
+      {
+        "variable": "lcc",
+        "hypothesis": "H3b",
+        "term": "a shift in e: the incumbents' response on the route",
+        "sign_in_the_game": null,
+        "published_b": -0.0412,
+        "published_se": 0.072,
+        "published_stars": "",
+        "published_sign": "-",
+        "reestimated_b": -0.0013,
+        "reestimated_se": 0.0704,
+        "agrees": null
+      }
+    ],
+    "table4": {
+      "1": {
+        "maxcthhi": {
+          "published_b": -1.5144,
+          "published_se": 0.529,
+          "published_stars": "***",
+          "published_sign": "-",
+          "reestimated_b": -1.4839,
+          "reestimated_se": 0.5212
+        },
+        "rthhi": {
+          "published_b": 0.8192,
+          "published_se": 0.412,
+          "published_stars": "**",
+          "published_sign": "+",
+          "reestimated_b": 0.9028,
+          "reestimated_se": 0.3993
+        }
+      },
+      "2": {
+        "maxcthhi": {
+          "published_b": -1.1549,
+          "published_se": 0.482,
+          "published_stars": "**",
+          "published_sign": "-",
+          "reestimated_b": -1.0639,
+          "reestimated_se": 0.4697
+        },
+        "rthhi": null
+      },
+      "3": {
+        "maxcthhi": null,
+        "rthhi": {
+          "published_b": 0.4247,
+          "published_se": 0.383,
+          "published_stars": "",
+          "published_sign": "+",
+          "reestimated_b": 0.5015,
+          "reestimated_se": 0.3691
+        }
+      }
+    },
+    "table4_changes": {
+      "maxcthhi": {
+        "column_alone": "2",
+        "both": -1.5144,
+        "alone": -1.1549,
+        "change": 0.3595,
+        "se_both": 0.529,
+        "se_alone": 0.482,
+        "stars_both": "***",
+        "stars_alone": "**",
+        "reestimated_change": 0.42
+      },
+      "rthhi": {
+        "column_alone": "3",
+        "both": 0.8192,
+        "alone": 0.4247,
+        "change": -0.3945,
+        "se_both": 0.412,
+        "se_alone": 0.383,
+        "stars_both": "**",
+        "stars_alone": "",
+        "reestimated_change": -0.4013
+      }
+    },
+    "note": "The change between columns is not tested, here or in the article."
+  }
+}

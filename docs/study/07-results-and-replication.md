@@ -41,9 +41,10 @@ Four readings, in the order of chapter 4
 **Internalisation at the airport.** The coefficient of `maxcthhi` is negative at
 1% in 2SGMM: where one airline dominates the more concentrated endpoint city of
 the route, the odds that an arrival of the full-service carriers is more than
-fifteen minutes late are lower, all else constant. This is Proposition 1 of
-chapter 3 seen in the data (whoever suffers most of the congestion it causes to
-itself schedules more carefully) and hypothesis H1 confirmed.
+fifteen minutes late are lower, all else constant. This is
+hypothesis H1 confirmed. The sign is also the one the argument of chapter 3
+predicts (whoever suffers most of the congestion it causes to itself schedules
+more carefully); the estimate does not measure its Proposition 1.
 
 **Competition on the route.** The coefficient of `rthhi` is positive at 5%: more
 concentration on the route itself comes with higher odds of delay. The game of

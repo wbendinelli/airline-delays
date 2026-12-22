@@ -31,8 +31,9 @@ operational data.
 
 **Internalisation measured in delay.** The negative and significant coefficient
 of `maxcthhi` in the 2SGMM (chapter 7,
-[07-results-and-replication.md](07-results-and-replication.md)) is
-Proposition 1 of chapter 3 seen in the data: the dominant airline of the
+[07-results-and-replication.md](07-results-and-replication.md)) has
+the sign that H1 states and that Proposition 1 of chapter 3 predicts, without
+measuring the proposition: the dominant airline of the
 airport suffers most of the congestion it causes and schedules more carefully.
 It is the finding through which the article enters the internalisation debate
 alongside the works that measure the same object in delay, among them Ater

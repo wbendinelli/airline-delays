@@ -3,7 +3,7 @@
 This page opens the study. By the end of it, the reader knows what the
 economic question is, what Bendinelli, Bettini & Oliveira (2016,
 *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001)
-answered, how the three parts and the four appendices fit together, which
+answered, how the four parts and the four appendices fit together, which
 conventions hold in every chapter, and where to enter depending on what they
 are looking for. "The article", from here on, is that one.
 
@@ -59,7 +59,7 @@ Vasp) is more than fifteen minutes late in the route-month. The sign reversal
 of the two HHIs between OLS and 2SGMM is the article's identifying argument;
 chapter 7 shows that it reproduces.
 
-## The three parts and the appendices
+## The four parts and the appendices
 
 **Part I: the economics.** Chapter 1,
 [`01-the-economics-of-congestion.md`](01-the-economics-of-congestion.md),
@@ -103,6 +103,12 @@ published results and the replication of Tables 2-7 on the article's
 estimation panel. Chapter 8, [`08-reception.md`](08-reception.md), says what
 the field took up from the article, what later work found for and against
 each finding, and what remains open.
+
+**Part IV: the synthesis.** Chapter 9,
+[`09-one-game-for-two-literatures.md`](09-one-game-for-two-literatures.md),
+writes the article's argument as one game with two choices, flights at the
+airport and punctuality on the route. It was written after the estimates; it
+is exposition, not a test, and nothing in it is estimated.
 
 **Appendices.** [`appendix-a-delay-prediction.md`](appendix-a-delay-prediction.md)
 goes beyond the article, with the flight-level delay predictor;
