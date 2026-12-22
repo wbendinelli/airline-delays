@@ -36,7 +36,8 @@ class Primitives:
 class Cost(Protocol):
     """A congestion cost per flight ``c(F)`` with its first two derivatives."""
 
-    label: str
+    @property
+    def label(self) -> str: ...
 
     def c(self, F: float) -> float: ...
     def c1(self, F: float) -> float: ...

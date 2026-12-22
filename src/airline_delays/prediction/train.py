@@ -16,7 +16,7 @@ the 20-39% of flights with no linked inbound leg, and XGBoost's default
 direction handles a null natively. Restricting the H-1 model to linked flights
 would make its test set a different, easier population than D-1's and the
 comparison between the two horizons would stop meaning anything;
-`ml.evaluate` instead reports the linked subset separately, where the whole
+`prediction.evaluate` instead reports the linked subset separately, where the whole
 gain of the horizon actually lives.
 """
 

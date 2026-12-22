@@ -107,7 +107,7 @@ def external_dir() -> Path:
 def staged_tree(tmp_path_factory: pytest.TempPathFactory, staged_sample: Path) -> Path:
     """The fixture parquet re-partitioned as ``year=YYYY/part-0.parquet``.
 
-    `airline_delays.fact_mod.build_fact` reads one year at a time, so the fixture has to
+    `airline_delays.fact.build_fact` reads one year at a time, so the fixture has to
     look like `data/staged/` even though it is a single file on disk.
     """
     import pyarrow as pa
@@ -155,3 +155,27 @@ def built(tmp_path_factory: pytest.TempPathFactory, staged_tree: Path, groups_cs
         "airline_city": airline_city,
         "panel": table,
     }
+
+
+@pytest.fixture(scope="session")
+def ml_dataset(tmp_path_factory, staged_tree: Path, built, groups_csv: Path, external_dir: Path):
+    """The modelling table built from the fixture, plus what the checks compare it to."""
+    import pandas as pd
+
+    from airline_delays.prediction import dataset as ds
+
+    out = tmp_path_factory.mktemp("ml")
+    result = ds.build_dataset(
+        staged_tree,
+        out,
+        fact_path=Path(built["analysis"]) / "fact_group_route_month.parquet",
+        external_dir=external_dir,
+        groups_path=groups_csv,
+        verbose=False,
+    )
+    frame = ds.read_dataset(out)
+    staged = pd.concat(
+        [pd.read_parquet(path) for path in sorted(staged_tree.glob("year=*/*.parquet"))],
+        ignore_index=True,
+    )
+    return {"dir": out, "result": result, "frame": frame, "fact": built["fact"], "staged": staged}

@@ -281,7 +281,8 @@ precision is lost: the source has minute resolution.
 The partitioning is by the **year of the source file**, and the `year` column is
 derived from `flight_date`. The two almost always coincide; `rows_year_mismatch`
 in the manifest counts the exceptions, and section 5 shows what they caused. For
-that reason `read_staged()` (`src/airline_delays/staging/build.py`) reads with
+that reason every reader of the layer (`src/airline_delays/fact/build.py` and the
+staging step itself, `src/airline_delays/staging/build.py`) sets
 `hive_partitioning=false`: otherwise the directory name `year=YYYY` would create
 a second `year` column in conflict with the derived one, and the mismatch would
 be zero by construction, without ceasing to exist.

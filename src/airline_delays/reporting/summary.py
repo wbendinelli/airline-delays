@@ -44,8 +44,8 @@ def _reconstruction(previous: dict[str, Any]) -> dict[str, Any]:
     if retrieved:
         from datetime import datetime
 
-        first, last = (datetime.fromisoformat(retrieved[0]), datetime.fromisoformat(retrieved[-1]))
-        fetch_minutes = round((last - first).total_seconds() / 60, 1)
+        begun, ended = (datetime.fromisoformat(retrieved[0]), datetime.fromisoformat(retrieved[-1]))
+        fetch_minutes = round((ended - begun).total_seconds() / 60, 1)
     out: dict[str, Any] = {
         "raw": {
             "files": raw["n_files"],

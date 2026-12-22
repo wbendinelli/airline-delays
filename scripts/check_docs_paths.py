@@ -22,6 +22,10 @@ to the file that contains them -- a link written in ``docs/study/05-x.md``
 as ``../dictionary.md`` is checked against ``docs/dictionary.md``, not
 ``dictionary.md`` at the repository root.
 
+The backticked paths in the docstrings and comments of ``src/`` are checked
+too: a module that names a test or a file that has been renamed misleads the
+next reader of the code as much as a page does.
+
 Paths under ``data/raw/``, ``data/staged/``, ``data/derived/`` and
 are pipeline *output*: git-ignored (see ``.gitignore`` and
 ``CLAUDE.md`` rule 4), so a fresh clone or CI checkout never has them beyond
@@ -59,6 +63,8 @@ CHECKED_FILES = [
     )
     if path.exists() and path.name != "dictionary.md"
 ]
+
+SOURCE_FILES = sorted((ROOT / "src").rglob("*.py"))
 
 # Top-level names that make a slash-containing backtick span worth treating as
 # a repository path, rather than prose that happens to contain a slash (line
@@ -109,6 +115,8 @@ GENERATED_ANCHORS = {
     "data/derived/README.md",
 }
 
+# An interpolated f-string field stands for any name: `reports/{NAME}` is checked as a glob.
+FIELD_RE = re.compile(r"\{[^{},\n]*\}")
 FENCE_RE = re.compile(r"```[a-zA-Z0-9_-]*\n(.*?)```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
 LINK_RE = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -276,6 +284,14 @@ def check_paths(file: Path, text: str, problems: list[Problem]) -> int:
     return checked
 
 
+def check_source_paths(file: Path, text: str, problems: list[Problem]) -> int:
+    """The backticked paths of a Python module; its links and commands are not prose."""
+    found: list[Problem] = []
+    checked = check_paths(file, FIELD_RE.sub("*", text), found)
+    problems += [problem for problem in found if problem.kind == "path"]
+    return checked
+
+
 def check_commands(
     file: Path, text: str, recipes: set[str], subcommands: set[str], problems: list[Problem]
 ) -> int:
@@ -374,9 +390,11 @@ def main() -> int:
         text = file.read_text(encoding="utf-8")
         n_paths += check_paths(file, text, problems)
         n_cmds += check_commands(file, text, recipes, subcommands, problems)
+    for file in SOURCE_FILES:
+        n_paths += check_source_paths(file, file.read_text(encoding="utf-8"), problems)
 
     print(
-        f"check_docs_paths: {len(CHECKED_FILES)} file(s), {n_paths} path candidate(s), {n_cmds} command(s) checked"
+        f"check_docs_paths: {len(CHECKED_FILES) + len(SOURCE_FILES)} file(s), {n_paths} path candidate(s), {n_cmds} command(s) checked"
     )
     if problems:
         print(f"\n{len(problems)} problem(s):\n")

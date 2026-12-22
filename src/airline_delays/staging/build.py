@@ -311,20 +311,3 @@ def write_manifest(
     }
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
-
-
-def read_staged(out_dir: Path, years: tuple[int, ...] | None = None, con: Any = None) -> Any:
-    """A DuckDB relation over the staged parquet.
-
-    ``hive_partitioning`` is off on purpose: the directory name ``year=YYYY``
-    would otherwise add a second `year` column that collides with the data
-    column derived from `flight_date`.
-    """
-    out_dir = Path(out_dir)
-    con = con or connect()
-    if years:
-        globs = ", ".join(f"'{out_dir}/year={year}/*.parquet'" for year in years)
-        source = f"read_parquet([{globs}], hive_partitioning=false)"
-    else:
-        source = f"read_parquet('{out_dir}/year=*/*.parquet', hive_partitioning=false)"
-    return con.sql(f"SELECT * FROM {source}")

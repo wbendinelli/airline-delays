@@ -81,6 +81,7 @@ def fit(
 ) -> ColumnResult:
     """Estimate one column of one table and collect everything the article prints."""
     from linearmodels.iv import IV2SLS, IVGMM, IVLIML
+    from linearmodels.iv.results import IVGMMResults, OLSResults
 
     regressand = spec.regressand
     exog = list(spec.exog)
@@ -104,8 +105,7 @@ def fit(
 
     dep = pd.Series(y, name=regressand)
     exog_frame = pd.DataFrame(x_included, columns=included_names)
-    kernel = {"cov_type": "kernel", "kernel": "bartlett", "bandwidth": bandwidth}
-
+    result: OLSResults
     if spec.is_iv:
         endog_frame = pd.DataFrame(data[endog].to_numpy(np.float64), columns=endog)
         instr_frame = pd.DataFrame(data[instruments].to_numpy(np.float64), columns=instruments)
@@ -119,15 +119,24 @@ def fit(
                 kernel="bartlett",
                 bandwidth=bandwidth,
             )
-            result = model.fit(iter_limit=2, debiased=debiased, **kernel)
-            j_stat, j_p, j_df = (
-                float(result.j_stat.stat),
-                float(result.j_stat.pval),
-                int(result.j_stat.df),
+            fitted = model.fit(
+                iter_limit=2,
+                debiased=debiased,
+                cov_type="kernel",
+                kernel="bartlett",
+                bandwidth=bandwidth,
             )
+            if not isinstance(fitted, IVGMMResults):  # pragma: no cover - linearmodels contract
+                raise TypeError(f"IVGMM returned {type(fitted).__name__}, which has no J statistic")
+            j_stat, j_p, j_df = (
+                float(fitted.j_stat.stat),
+                float(fitted.j_stat.pval),
+                int(fitted.j_stat.df),
+            )
+            result = fitted
         else:
             result = IVLIML(dep, exog_frame, endog_frame, instr_frame).fit(
-                debiased=debiased, **kernel
+                debiased=debiased, cov_type="kernel", kernel="bartlett", bandwidth=bandwidth
             )
             all_instruments = np.hstack([x_included, instr_frame.to_numpy()])
             j_stat, j_p, j_df = hansen_j(
@@ -138,7 +147,9 @@ def fit(
                 n_params_overid=len(instruments) - len(endog),
             )
     else:
-        result = IV2SLS(dep, exog_frame, None, None).fit(debiased=debiased, **kernel)
+        result = IV2SLS(dep, exog_frame, None, None).fit(
+            debiased=debiased, cov_type="kernel", kernel="bartlett", bandwidth=bandwidth
+        )
         j_stat = j_p = float("nan")
         j_df = 0
 

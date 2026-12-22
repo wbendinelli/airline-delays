@@ -19,11 +19,11 @@ This page is the practical guide; CI checks most of it on every pull request.
 
 3. **Run the two reproductions.** `just demo` runs the pipeline end to end on
    the committed fixture of 19,910 flight legs (staged legs to fact table to
-   reconstruction panel to Table 2) in about a second, offline, writing only
-   under the git-ignored `data/derived/demo/`. `just estimate` re-estimates
-   Tables 2-7 on the committed article panel,
-   `data/analysis/article_panel_route_month.parquet`, in under a minute, and writes
-   `reports/replication/`.
+   reconstruction panel to Table 2) in about a second once the environment
+   exists, offline, writing only under the git-ignored `data/derived/demo/`.
+   `just estimate` re-estimates Tables 2-7 on the committed article panel,
+   `data/analysis/article_panel_route_month.parquet`, in under a minute, and
+   writes `reports/replication/`.
 4. **Branch, change, open a pull request.** `just check` runs pre-commit over
    the tree and the docs-paths check before you push.
 
@@ -31,7 +31,7 @@ This page is the practical guide; CI checks most of it on every pull request.
 
 | Job | What it guarantees |
 |---|---|
-| `lint` | `ruff check` and `ruff format --check` over the whole tree |
+| `lint` | `ruff check` and `ruff format --check` over the whole tree, and `mypy` over `src/airline_delays/` |
 | `test` | `pytest` against the committed fixture and the committed tables; no network, no `data/raw/` |
 | `citation` | `CITATION.cff` is schema-valid |
 | `docs-paths` | every backticked path and every `just` or `airline-delays` command in the READMEs, `docs/` and the data guides resolves to something real (`scripts/check_docs_paths.py`), and the Markdown renders on GitHub: math delimiters, tables, fences (`scripts/check_markdown_math.py`) |

@@ -24,7 +24,7 @@ import os
 import textwrap
 import warnings
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import matplotlib
 
@@ -34,6 +34,10 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from matplotlib.rcsetup import cycler
+
+if TYPE_CHECKING:  # pragma: no cover - typing only
+    from matplotlib.typing import RcKeyType
 
 COLORS: dict[str, str] = {
     "dark": "#161311",
@@ -51,7 +55,7 @@ COLORS: dict[str, str] = {
 CATEGORICAL: tuple[str, ...] = ("#315B86", "#C96F3F", "#D9822B", "#4E8752", "#161311")
 FONTS = ["Inter", "Helvetica Neue", "Arial", "DejaVu Sans"]
 
-RC: dict[str, Any] = {
+RC: dict[RcKeyType, Any] = {
     "figure.facecolor": COLORS["paper"],
     "figure.edgecolor": COLORS["paper"],
     "figure.dpi": 150,
@@ -72,7 +76,7 @@ RC: dict[str, Any] = {
     "axes.labelpad": 6,
     "axes.spines.top": False,
     "axes.spines.right": False,
-    "axes.prop_cycle": matplotlib.cycler(color=list(CATEGORICAL)),
+    "axes.prop_cycle": cycler(color=list(CATEGORICAL)),
     "grid.color": COLORS["grid"],
     "grid.linestyle": "--",
     "grid.linewidth": 0.5,
@@ -106,12 +110,16 @@ RC: dict[str, Any] = {
 }
 
 
-FONT_DIRS = ("~/Library/Fonts", "~/.local/share/fonts", "~/Documents/sapians-design/assets/fonts")
+FONT_DIRS = ("~/Library/Fonts", "~/.local/share/fonts")
 
 
 def register_inter() -> bool:
-    """Register the Inter files found in the usual user font directories; True if any."""
-    found = False
+    """Register the Inter files of the user font directories; True when Inter is available.
+
+    Without Inter the figures still draw, in the next family of `FONTS`, but the
+    text has other widths, so a rebuilt SVG differs from the committed one. That
+    is worth a warning rather than a silent substitution.
+    """
     for directory in FONT_DIRS:
         for pattern in ("Inter-*.otf", "Inter-*.ttf"):
             for path in sorted(glob.glob(os.path.join(os.path.expanduser(directory), pattern))):
@@ -119,9 +127,14 @@ def register_inter() -> bool:
                     font_manager.fontManager.addfont(path)
                 except (OSError, RuntimeError, ValueError) as exc:  # pragma: no cover
                     warnings.warn(f"skipping font file {path}: {exc}", stacklevel=2)
-                else:
-                    found = True
-    return found
+    available = any(font.name == "Inter" for font in font_manager.fontManager.ttflist)
+    if not available:
+        warnings.warn(
+            f"the Inter font is not installed (looked in {', '.join(FONT_DIRS)} and the system "
+            f"fonts); the figures are drawn with one of {', '.join(FONTS[1:])}",
+            stacklevel=2,
+        )
+    return available
 
 
 def apply() -> None:
@@ -212,7 +225,12 @@ def mark_point(
 
 def guide(ax: Axes, x: float, y: float, to_x: bool = True, to_y: bool = False) -> None:
     """Dotted guides from a point to the axes."""
-    style = {"color": COLORS["muted_light"], "linewidth": 0.7, "linestyle": ":", "zorder": 1}
+    style: dict[str, Any] = {
+        "color": COLORS["muted_light"],
+        "linewidth": 0.7,
+        "linestyle": ":",
+        "zorder": 1,
+    }
     if to_x:
         ax.plot([x, x], [0, y], **style)
     if to_y:

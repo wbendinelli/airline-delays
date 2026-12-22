@@ -6,6 +6,7 @@ Everything below is reached from `README.md`, and every page is English
 
 | Path | What it holds |
 |---|---|
+| `architecture.md` | The architecture: the pipeline and its data layers in one diagram, the module map with the import rule that `tests/test_layers.py` checks, what each stage reads and writes, and the status of every decision record. |
 | `dictionary.md` | The data dictionary: 636 columns across 7 layers, from the staged flights to the flight-level modelling table, each with its type, unit, aggregation rule and definition. Generated from `src/airline_delays/schema/columns.py` by `airline-delays dictionary`; never edited by hand. Each definition is given in English and in Portuguese. |
 | `data-availability.md` | The Data Availability Statement, source by source: holder, how to obtain, restrictions, cost and time. `data/README.md` and the README's "Data availability" section are its short versions. |
 | `editorial/` | The rules the prose follows: `style-guide.md` (seventeen rules, from tone to the naming of the two panels), `readme-outline.md` (the fixed skeleton of `README.md` and the `reports/summary.json` key of every number) and `number-allowlist.txt` (the few numbers that are constants, not measurements). |

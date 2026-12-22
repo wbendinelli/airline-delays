@@ -10,7 +10,7 @@ inside each directory and concatenating emitted the same cell twice: 844 rows
 over 422 keys in the fact table, and, through the route-month context join, 866
 rows over 433 keys in the panel — with equal flight counts and different
 medians, because each copy's median was taken over half of its flights.
-`airline_delays.fact_mod.build_fact` now selects each *calendar year* across the whole
+`airline_delays.fact.build_fact` now selects each *calendar year* across the whole
 tree. The first class below rebuilds from a deliberately mis-partitioned tree,
 which is the only way to test the fix rather than the fixture.
 

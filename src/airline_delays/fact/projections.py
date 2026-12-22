@@ -121,7 +121,7 @@ def aggregate(
             out, AIRLINE_CITY_MONTH_KEY if with_group else CITY_MONTH_KEY, f"{grain} projection"
         )
         return out
-    raise ValueError(f"unknown grain {grain!r}; expected one of {Grain.__args__}")  # type: ignore[attr-defined]
+    raise ValueError(f"unknown grain {grain!r}; expected one of {Grain.__args__}")
 
 
 def _aggregate_route_month(fact: pd.DataFrame, *, empty_actual_means_on_time: bool) -> pd.DataFrame:

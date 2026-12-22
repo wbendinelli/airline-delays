@@ -38,18 +38,6 @@ Applied to the **absolute value** of the delay since ADR-0015; see
 OUTLIER_THRESHOLD_ARR_ALT_MIN: float = 117.10
 """Alternative arrival threshold used by the project-02 script; for sensitivity."""
 
-OUTLIER_THRESHOLD_DEP_ALT_MIN: float = 111.75
-"""Alternative departure threshold used by the project-02 script; for sensitivity."""
-
-DELAY_THRESHOLDS_MIN: tuple[float, ...] = (0.0, 15.0, 30.0, 60.0, 120.0, 240.0)
-"""Delay cut points reported throughout: strictly greater than each value.
-
-``0`` is the article panel's own late definition — its departure-delay counts
-match "more than 0 minutes", not "15 or more" (agreement 92.4%). ``15`` is the
-article's definition for the delay *proportions*. The remaining cut points
-mirror ANAC's own published bands.
-"""
-
 
 def signed_delay_min(scheduled: datetime | None, actual: datetime | None) -> float | None:
     """``actual - scheduled`` in minutes, signed, or None when either is missing.

@@ -32,7 +32,7 @@ It runs the chain end to end on the sample versioned in `tests/fixtures/`
 (19,910 flight legs of 3 routes in the years 2004, 2009 and 2012:
 `fixture.legs`, `fixture.routes`, `fixture.years`), from the staged legs to the
 fact table, the reconstruction panel and Table 2, with no network, in about one
-second, writing only under `data/derived/demo/`. It is `scripts/demo.py`, and
+second once the environment exists (the first run is slower), writing only under `data/derived/demo/`. It is `scripts/demo.py`, and
 `tests/test_demo.py` keeps it working.
 
 ```bash
@@ -161,7 +161,7 @@ just publish                                       # dictionary, datapackage, su
 
 | CI job | What it guarantees |
 |---|---|
-| `lint` | `ruff check` and `ruff format --check` over the whole tree |
+| `lint` | `ruff check` and `ruff format --check` over the whole tree, and `mypy` over the package |
 | `test` | `pytest` against the versioned sample and the tables of `data/analysis/`; no network, no `data/raw/` |
 | `citation` | `CITATION.cff` valid against the schema |
 | `docs-paths` | `scripts/check_docs_paths.py` and `scripts/check_markdown_math.py` |

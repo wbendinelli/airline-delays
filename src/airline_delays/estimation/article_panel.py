@@ -181,6 +181,7 @@ def write(
         _csv_text(frame).to_csv(handle, index=False)
     manifest = out_dir / MANIFEST.name
     nulls = {name: int(frame[name].isna().sum()) for name in COLUMNS if frame[name].isna().any()}
+    routes, months = int(frame["od"].nunique()), int(frame["ym"].nunique())
     payload = {
         "layer": "article_panel",
         "grain": (
@@ -205,8 +206,8 @@ def write(
         },
         "rows": len(frame),
         "columns": int(frame.shape[1]),
-        "routes": int(frame["od"].nunique()),
-        "months": int(frame["ym"].nunique()),
+        "routes": routes,
+        "months": months,
         "ym_range": [int(frame["ym"].min()), int(frame["ym"].max())],
         "nulls": nulls,
         "files": {
@@ -219,8 +220,8 @@ def write(
     return ArticlePanelResult(
         rows=len(frame),
         columns=frame.shape[1],
-        routes=payload["routes"],
-        months=payload["months"],
+        routes=routes,
+        months=months,
         parquet=parquet,
         csv=csv,
         manifest=manifest,

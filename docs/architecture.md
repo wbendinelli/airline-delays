@@ -1,0 +1,158 @@
+# Architecture
+
+How the code is organised, what each stage reads and writes, which part may
+import which, and which decisions are in force. The package,
+`src/airline_delays/`, holds one subpackage per pipeline stage (ADR-0021) on top
+of two shared ones. `tests/test_layers.py` checks the import rule below, and
+`scripts/check_docs_paths.py` checks every path on this page.
+
+## The pipeline
+
+Rectangles are stages and cylinders are files. Solid arrows are data. The
+`justfile` is the only description of the order in which the stages run; each
+recipe calls one `airline-delays` command.
+
+```mermaid
+flowchart TD
+  ANAC(["ANAC, monthly VRA files"]) --> ING["ingest<br/>just fetch"]
+  ING --> RAW[("raw<br/>data/raw/")]
+  RAW --> STG["staging<br/>just stage"]
+  STG --> STAGED[("staged flight legs<br/>data/staged/")]
+  REF[("reference tables<br/>data/external/")] --> CHK["reference check<br/>just reference"]
+  REF --> STG
+  REF --> FCT
+  REF --> PAN
+  REF --> PRE
+  STAGED --> FCT["fact<br/>just fact"]
+  FCT --> FACT[("fact table and city projections<br/>data/analysis/")]
+  FCT --> CTX[("route-month context, node-day-hour<br/>data/derived/")]
+  FACT --> PAN["panel<br/>just panel"]
+  CTX --> PAN
+  PAN --> RECON[("reconstruction panel<br/>data/analysis/")]
+  AUTH(["the authors' final base"]) --> CUR["curation<br/>just article-panel"]
+  CUR --> ART[("the article's estimation panel<br/>data/analysis/")]
+  ART --> EST["estimation<br/>just estimate"]
+  PUB[("published tables<br/>published.json")] --> EST
+  PUB --> THE["theory<br/>just theory"]
+  STAGED --> PRE["prediction<br/>just predict"]
+  FACT --> PRE
+  PRE --> ML[("flight-level table<br/>data/derived/ml/")]
+  ML --> PRE
+  EST --> REP[("reports/replication, prediction, theory")]
+  PRE --> REP
+  THE --> REP
+  REP --> SUM["reporting<br/>just summary"]
+  FACT --> SUM
+  RECON --> SUM
+  ART --> SUM
+  SUM --> NUM[("reports/summary.json")]
+```
+
+The article's estimation panel does not come out of the pipeline. It is
+curated once from the authors' base and enters from the side (ADR-0020). The two
+panels share their definitions: the universe, the node map, the carrier sets and
+the delay rules.
+
+## The module map
+
+The subpackages form a stack, listed here from the bottom to the top. A
+subpackage may import the ones above it in this table and never the ones below
+it. Any of them may import `src/airline_delays/paths.py`, which resolves the
+repository's folders and stops with a message when the package runs outside a
+checkout.
+
+| Subpackage | What it owns | May import |
+|---|---|---|
+| `definitions` | The scientific rules, free of pipeline code: universe, nodes, carriers, delays, cause codes, congestion, concentration, hubs | nothing |
+| `schema` | The column registry, and what is generated from it: the dictionary, the data package, the Zenodo metadata | `definitions`, and `fact` by exception |
+| `ingest` | The download from ANAC, the two raw layouts, the fetch manifest | the two above |
+| `staging` | Raw files to typed flight legs, one year at a time; the DuckDB connection and the provenance helpers | everything above |
+| `fact` | The fact table at airline group x route x month and every projection of it; the Parquet writer | everything above |
+| `panel` | The reconstruction panel at route x month | everything above |
+| `estimation` | The article's panel, its specifications, the published values and the comparison with them | everything above |
+| `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
+| `theory` | The congestion model, its equilibria and figures, the bridge to the published signs | everything above |
+| `reporting` | The numbers manifest that the entry pages quote | everything above |
+
+`src/airline_delays/cli.py` sits on top and may import all of them. Nothing
+imports it except the `python -m airline_delays` entry point.
+
+Two facts about this map differ from what a reader would expect:
+
+- **One import points up.** `schema` imports `fact`, inside a function, to take
+  the fact table's column names from the code that writes them. The registry and
+  the table therefore cannot list different columns. There is no cycle, because
+  `fact` does not import `schema`. The exception is named in
+  `tests/test_layers.py`, and the test also fails when the exception stops being
+  needed.
+- **`reference` has no subpackage.** ADR-0021 lists one between `staging` and
+  `fact`. The stage exists as a command, and its checks are functions of
+  `src/airline_delays/cli.py` over the tables of `data/external/`.
+
+## The data contracts
+
+Every table under `data/analysis/` is declared column by column in
+`src/airline_delays/schema/columns.py` and unique on its key (ADR-0016). The
+layers under `data/raw/`, `data/staged/` and `data/derived/` are regenerated and
+never committed, apart from the fetch manifest.
+
+The names are exact and the types are not yet. The city projections and the
+reconstruction panel store part of their columns in a type other than the one
+the registry declares: `slim` in `src/airline_delays/fact/build.py` stores every
+floating-point column in 32 bits, counts included, and no step casts a table to
+its declared types before writing it. A reader who depends on the width of a column should cast it.
+
+| Stage | Reads | Writes |
+|---|---|---|
+| ingest | ANAC's server | `data/raw/`, with `data/raw/manifest.json` |
+| staging | `data/raw/`, `data/external/groups.csv` | `data/staged/`, one Parquet file per year, with a manifest |
+| reference | `data/external/*.csv` | nothing: it validates, and fails on a row without a source |
+| fact | `data/staged/`, `data/external/groups.csv` | `data/analysis/fact_group_route_month.parquet`, `data/analysis/city_month.parquet`, `data/analysis/airline_city_month.parquet`, `data/analysis/manifest.json`; the context tables of `data/derived/` |
+| panel | the fact table, the context tables, `data/external/distances_km.csv` | `data/analysis/panel_route_month.parquet`, `data/analysis/panel_route_month.csv.gz`, `data/analysis/panel_manifest.json` |
+| curation | the authors' base, on the owner's machine | `data/analysis/article_panel_route_month.parquet`, `data/analysis/article_panel_route_month.csv.gz`, `data/analysis/article_panel_manifest.json` |
+| estimation | the article's estimation panel, `src/airline_delays/estimation/published.json` | `reports/replication/` |
+| prediction | `data/staged/`, the fact table, `data/external/` | `data/derived/ml/`, then `reports/prediction/` |
+| theory | `src/airline_delays/estimation/published.json` | `reports/theory/` |
+| schema | the registry and the tables of `data/analysis/` | `docs/dictionary.md`, `datapackage.json`, `.zenodo.json` |
+| reporting | the manifests, the tables and the reports above | `reports/summary.json` |
+
+Three rules hold across the table. A grain other than the fact table's is a
+projection of it, never a second build (ADR-0004). The raw and staged layers are
+scanned with DuckDB, one year at a time. A generated file is rebuilt by its
+command and never edited.
+
+## The decisions, with their status
+
+`DECISIONS.md` holds the records; this index says which ones still stand. "In
+force" means that no later record changes the decision.
+
+| ADR | Subject | Status |
+|---|---|---|
+| 0000 | VRA licence and redistribution | in force |
+| 0001 | Nodes: Viracopos inside São Paulo | in force |
+| 0002 | Universe | in force |
+| 0003 | Airline groups, mergers and classes | amended by 0011 |
+| 0004 | Grain and storage format | in force |
+| 0005 | Delay-cause code taxonomy | in force |
+| 0006 | Name, owner and language | amended by 0021 and 0023; language clause superseded by 0024 |
+| 0007 | Congestion | in force |
+| 0008 | Outlier rule and sign of delays | amended by 0015 |
+| 0009 | Evaluation design for delay prediction | in force; the name of the second horizon amended by 0026 |
+| 0010 | Governance of divergences | in force |
+| 0011 | Airline classes include `other` | in force; amends 0003 |
+| 0012 | Missing actual times in the legacy files | in force for the panel; prediction half superseded by 0017 |
+| 0013 | `fsc_*` columns use the article's carrier set | in force |
+| 0014 | Analysis tables are tracked in git | in force |
+| 0015 | Symmetric outlier rule and suspect actual times | in force; amends 0008 |
+| 0016 | Key uniqueness is a tested invariant | in force |
+| 0017 | Empty actual times mean "no alteration reported" | in force; supersedes the prediction half of 0012 |
+| 0018 | Non-operating code-share legs | reserved, not written |
+| 0019 | Theory layer | clause (2) amended by 0022, 0023 and 0024 |
+| 0020 | The article's estimation panel is published | in force; strikes the evidence sentences of 0001, 0002, 0005, 0012, 0013 and 0017 |
+| 0021 | One stage-ordered package, one narrative | clause (3) superseded by 0024 |
+| 0022 | The study replaces the tutorial and the theory chapters | clause (4) superseded by 0023; language changed by 0024; layout of clause (1) amended by 0027 |
+| 0023 | Markdown is the only format | in force; supersedes 0022 (4), amends 0006 and 0019 (2) |
+| 0024 | English is the language of the repository | in force; supersedes the language clause of 0006 and 0021 (3) |
+| 0025 | Retired material stays in the history | in force |
+| 0026 | The second prediction horizon is named for what it knows | in force; amends the naming in 0009 |
+| 0027 | A synthesis chapter, an inference appendix and an extensions area | in force; amends 0022 (1) |

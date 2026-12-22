@@ -2,14 +2,14 @@
 
 ADR-0004 fixes one fact table and makes every other table a *projection* of it,
 because a second hand-built table at a different grain is a second source of
-truth — exactly what `registry.py` exists to prevent. So:
+truth — exactly what `src/airline_delays/schema/columns.py` exists to prevent. So:
 
 * `build_fact` makes one pass per year over `data/staged/`, groups the
   replication universe to ``group x route x month`` and writes
   ``data/analysis/fact_group_route_month.parquet``.
 * `aggregate(fact, grain)` projects it onto route-month, city-month (a city
   sees each flight once as a departure and once as an arrival) and
-  airline-city-month. `tests/test_features.py` checks additivity: the sums of
+  airline-city-month. `tests/test_fact.py` checks additivity: the sums of
   the projection equal the sums computed straight from the flights.
 
 **The fact table is convention-free about missing actual times.** It carries
