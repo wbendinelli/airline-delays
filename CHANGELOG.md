@@ -11,6 +11,17 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Changed
 
+- **The second prediction horizon is called "inbound delay known" on every page a
+  person reads (ADR-0026).** The README, the roadmap, Appendix A and Appendix D of
+  the study, the prediction note and the generated
+  `reports/prediction/results.md` no longer call it "at the gate" or "H-1": the
+  inbound leg had landed one hour before departure in 2.0% to 5.6% of the linked
+  flights with a readable arrival over 2000-2013, and in 3.0% to 5.5% over
+  2010-2013, so a name that states a clock promised what the feature rarely
+  delivers. The generated report now opens with a section that names the two
+  horizons, gives the stored key of each and prints that share for both periods.
+  `D-1` and `H-1` stay as keys in the code and in the stored results; no number
+  changed and nothing was refitted (`airline-delays predict --render`).
 - **Two more decisions, taken by a review panel** (`DECISIONS.md`,
   `docs/notes/review-panel-2026-12-22.md`). ADR-0026 names the second
   prediction horizon for what it knows, "inbound delay known", and keeps

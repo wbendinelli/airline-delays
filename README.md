@@ -149,15 +149,15 @@ Table 2's 13 descriptive variables and 91 correlations are recovered; the larges
 
 | Horizon | Information | AUC over the eight rolling folds, 2006-2013 |
 |---|---|---|
-| Day-ahead (D-1) | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 |
-| At the gate (H-1), an upper bound | D-1 plus the inbound leg's actual delay | 0.757-0.824 |
+| Day ahead (key `D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 |
+| Inbound delay known (key `H-1`), a bound | the day-ahead features plus the inbound leg's actual delay | 0.757-0.824 |
 
 The target is `late15_arr`, an arrival more than fifteen minutes late, over
 10,200,560 scheduled flights of 2000-2013, with 46 day-ahead features and 9
 leakage checks. The previous month's route prevalence scores 0.608-0.673 on
 the same folds. On the 20-35% of flights with a linked inbound leg, the
-at-gate model reaches 0.87-0.93. H-1 is a set of information, not a clock
-(ADR-0009): in the test years the inbound leg had landed an hour before
+second model reaches 0.87-0.93. Its horizon is named for what it knows, not
+for a clock (ADR-0026): in the test years the inbound leg had landed an hour before
 departure in 2.8% to 5.6% of the links with a readable arrival. The row
 measures what the inbound delay is worth once it is known. It is not the score
 of a forecast issued one hour ahead.

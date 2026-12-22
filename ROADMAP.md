@@ -19,7 +19,7 @@ runs everything from ANAC's servers to the numbers manifest.
 | 4 | fact | `just fact` | staged legs -> the `group x route x month` fact table (165,763 cells x 87 columns) and its city projections, about 11 s | done |
 | 5 | panel | `just panel` | fact table -> the reconstruction panel (31,313 route-months x 228 columns, 310 routes, 168 months, 27 nodes), about 8 s; then the dictionary and the data package | done |
 | 6 | estimation | `just article-panel`, `just estimate` | the article's estimation panel (24,589 x 52) -> Tables 2-7 re-estimated and compared with the published values, `reports/replication/`, about 41 s | done |
-| 7 | prediction | `just predict-dataset`, `just predict` | staged legs -> the flight-level table (10,200,560 rows, 46 D-1 features plus 3 for H-1, five targets) -> the rolling-origin evaluation, `reports/prediction/`, 2,344.2 s | done |
+| 7 | prediction | `just predict-dataset`, `just predict` | staged legs -> the flight-level table (10,200,560 rows, 46 day-ahead features plus 3 once the inbound delay is known, five targets) -> the rolling-origin evaluation, `reports/prediction/`, 2,344.2 s | done |
 | 8 | theory | `just theory` | the congestion model derived and checked (29 identities, 11 figures) -> `reports/theory/` | done |
 | 9 | reporting | `just summary`, `just publish` | `reports/summary.json`; the publication metadata checked and the release checklist printed | done |
 
@@ -70,11 +70,13 @@ runs everything from ANAC's servers to the numbers manifest.
   ADR-0017 keeps those legs in the universes but out of the delay targets;
   whether they should leave the universes altogether is an audit not yet done
   (`docs/notes/review-panel-adr0012.md`).
-- **`prev_arr_known_h1` is low in every year** -- the H-1 horizon is the
-  ADR-0009 definition, not a clock: the inbound leg had landed one hour before
-  departure in 2.0% to 5.6% of the links with a readable arrival, 2000-2013
-  (`reports/prediction/results.md`, by year). H-1 is reported as an upper
-  bound, and the feature is not repaired.
+- **`prev_arr_known_h1` is low in every year** -- the second horizon is named
+  for what it knows, the inbound delay, and not for a clock (ADR-0026): the
+  inbound leg had landed one hour before departure in 2.0% to 5.6% of the links
+  with a readable arrival, 2000-2013 (`reports/prediction/results.md`, by
+  year). The result is reported as a bound on what that feature adds, and the
+  feature is not repaired. A model retrained on arrivals landed by a stated
+  cut-off would be a third horizon; it needs `data/staged/`.
 - **A KP fixture with known statistics** -- `tests/test_estimation_kp.py`
   checks the algebra on synthetic data and the identification statistics of
   Table 3 against the published values on the committed article panel, with

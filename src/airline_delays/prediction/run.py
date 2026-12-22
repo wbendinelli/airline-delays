@@ -78,6 +78,22 @@ TARGET_LABEL: dict[str, str] = {
 UNFILTERED_TARGETS: frozenset[str] = frozenset({"cancelled"})
 """Targets defined on every scheduled row, so no ADR-0012 exclusion applies."""
 
+HORIZON_NAMES: dict[str, str] = {"D-1": "day ahead", "H-1": "inbound delay known"}
+"""What a page calls each horizon (ADR-0026).
+
+The keys are the strings stored under `reports/prediction/`; they do not change. The second
+horizon is named for what the model knows, the realised delay of the inbound leg, and not for a
+clock: that leg had rarely landed one hour before departure.
+"""
+DAY, KNOWN = HORIZON_NAMES["D-1"], HORIZON_NAMES["H-1"]
+
+RECORDED_ARRIVALS_FROM = 2010
+"""First year of the layout that records the actual arrival of every flight.
+
+Before it, an actual time exists only where an alteration bulletin was filed (ADR-0017), so the
+share of inbound legs landed one hour before departure is printed for these years apart.
+"""
+
 
 # --------------------------------------------------------------------- one fold
 
@@ -608,6 +624,8 @@ def write_markdown(
             f"`{rolling['target']}` ({rolling['target_label']})."
         ),
         "",
+        *_horizons_block(manifest),
+        "",
         "## Rolling origin (headline, ADR-0009)",
         "",
         "Train up to `y-2`, early-stop on `y-1`, test on `y`. `base` is the share of",
@@ -615,8 +633,8 @@ def write_markdown(
         "prevalence for the route and for the airline group (ADR-0009).",
         "",
         (
-            "| test year | n test | base | D-1 AUC | D-1 PR | D-1 Brier | H-1 AUC | H-1 PR |"
-            " H-1 Brier | route AUC | route Brier | group AUC | group Brier |"
+            f"| test year | n test | base | {DAY} AUC | {DAY} PR | {DAY} Brier | {KNOWN} AUC |"
+            f" {KNOWN} PR | {KNOWN} Brier | route AUC | route Brier | group AUC | group Brier |"
         ),
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
@@ -637,11 +655,14 @@ def write_markdown(
         "",
         "### On the subset with a linked inbound leg",
         "",
-        "The H-1 horizon only says anything where the inbound leg exists. Both",
+        "The second horizon only says anything where the inbound leg exists. Both",
         "horizons are re-scored on exactly those rows, so the difference is the",
         "horizon and not the population.",
         "",
-        "| test year | linked share | n linked | D-1 AUC | H-1 AUC | D-1 Brier | H-1 Brier |",
+        (
+            f"| test year | linked share | n linked | {DAY} AUC | {KNOWN} AUC |"
+            f" {DAY} Brier | {KNOWN} Brier |"
+        ),
         "|---|---|---|---|---|---|---|",
     ]
     for entry in rolling["folds"]:
@@ -660,8 +681,8 @@ def write_markdown(
             "Train 2002-2010, validate 2011, test 2012-2013.",
             "",
             (
-                "| target | n test | base | D-1 AUC | D-1 PR | D-1 Brier | H-1 AUC | H-1 PR |"
-                " H-1 Brier |"
+                f"| target | n test | base | {DAY} AUC | {DAY} PR | {DAY} Brier | {KNOWN} AUC |"
+                f" {KNOWN} PR | {KNOWN} Brier |"
             ),
             "|---|---|---|---|---|---|---|---|---|",
         ]
@@ -678,7 +699,10 @@ def write_markdown(
     for horizon, rows in importance.items():
         lines += [
             "",
-            f"## Permutation importance, {rolling['folds'][-1]['name']}, {horizon}",
+            (
+                f"## Permutation importance, {rolling['folds'][-1]['name']}, "
+                f"{HORIZON_NAMES.get(horizon, horizon)} (`{horizon}`)"
+            ),
             "",
             f"Drop in test AUC when the column is shuffled, mean of {repeats} repeats"
             + (f" on a sample of {sample:,d} test rows." if sample else "."),
@@ -707,13 +731,13 @@ def write_markdown(
         "than 15 minutes late; `cancelled rate` is over every scheduled flight.",
         "`linked` is the share of scheduled flights with an inbound leg, and",
         "`prev known` the share of those whose inbound arrival is readable: what the",
-        "H-1 horizon has to work with. `landed 1 h before` is the share of those",
+        "second horizon has to work with. `landed 1 h before` is the share of those",
         "readable arrivals that happened at least one hour before this flight's",
         "scheduled departure (`prev_arr_known_h1_share`). It is the share of cases in",
-        "which the H-1 feature was observable one hour ahead; in the others the",
-        "inbound leg was still to land, and H-1 reads as an upper bound, not as a",
-        "forecast made one hour before departure (ADR-0009 defines the horizon by the",
-        "information, not by the clock).",
+        "which the inbound delay could be known one hour ahead; in the others the",
+        "inbound leg was still to land. The gain of the second horizon is therefore a",
+        "bound on what this feature adds in this model, not the score of a forecast",
+        "made one hour before departure (ADR-0026).",
         "",
         "| year | late15 rate | cancelled rate | linked | prev known | landed 1 h before |",
         "|---|---|---|---|---|---|",
@@ -729,6 +753,45 @@ def write_markdown(
     path = Path(out_dir) / "results.md"
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
+
+
+def _share_range(rows: list[dict[str, Any]], first_year: int) -> str:
+    """Lowest and highest yearly share of inbound legs landed one hour before, as percentages."""
+    shares = [
+        row["prev_arr_known_h1_share"]
+        for row in rows
+        if row["year"] >= first_year and row.get("prev_arr_known_h1_share") is not None
+    ]
+    return f"{100 * min(shares):.1f}% to {100 * max(shares):.1f}%" if shares else "n/a"
+
+
+def _horizons_block(manifest: dict[str, Any]) -> list[str]:
+    """What the page calls each horizon, the stored key, and how often the second was in time.
+
+    ADR-0026: the second horizon is named for what the model knows; the share of inbound legs
+    that had landed one hour before departure is printed beside it, for the whole period and
+    for 2010-2013 apart, because the readable arrivals of the earlier layout come from
+    alteration bulletins.
+    """
+    rows = manifest.get("by_year", [])
+    years = [row["year"] for row in rows]
+    first, last = (min(years), max(years)) if years else ("n/a", "n/a")
+    whole, recorded = _share_range(rows, 0), _share_range(rows, RECORDED_ARRIVALS_FROM)
+    return [
+        "## The two horizons",
+        "",
+        f"**{DAY.capitalize()}** (key `D-1` in the files of this directory): what is known on",
+        "the day before the flight.",
+        "",
+        f"**{KNOWN.capitalize()}** (key `H-1`): the same, plus the realised delay of the",
+        "inbound leg. The name says what the model knows, not when it knows it. Among the",
+        "linked flights with a readable inbound arrival, that leg had landed one hour before",
+        f"departure in {whole} of them, by year, over {first}-{last}, and in {recorded}",
+        f"over {RECORDED_ARRIVALS_FROM}-{last}, the years in which the arrival is recorded for",
+        "every flight and not only in alteration bulletins. The gain of this horizon is a",
+        "bound on what the inbound delay adds in this model. It is not the score of a",
+        "forecast made one hour before departure (ADR-0026).",
+    ]
 
 
 def _accounting_block(manifest: dict[str, Any]) -> list[str]:
@@ -866,8 +929,8 @@ def _calibration_block(rolling: dict[str, Any], out_dir: Path) -> list[str]:
         f"in `reports/prediction/{CALIBRATION_NAME}`.",
         "",
         (
-            "| predicted | D-1 n | D-1 share | D-1 mean predicted | D-1 observed |"
-            " H-1 n | H-1 share | H-1 mean predicted | H-1 observed |"
+            f"| predicted | {DAY} n | {DAY} share | {DAY} mean predicted | {DAY} observed |"
+            f" {KNOWN} n | {KNOWN} share | {KNOWN} mean predicted | {KNOWN} observed |"
         ),
         "|---|---|---|---|---|---|---|---|---|",
     ]
@@ -948,8 +1011,8 @@ def _reading_sensitivity(rolling: dict[str, Any], out_dir: Path) -> list[str]:
         "differs, and the base rate says so.",
         "",
         (
-            "| test year | n test A | n test B | base A | base B | D-1 AUC A | D-1 AUC B |"
-            " H-1 AUC A | H-1 AUC B | D-1 Brier A | D-1 Brier B |"
+            f"| test year | n test A | n test B | base A | base B | {DAY} AUC A | {DAY} AUC B |"
+            f" {KNOWN} AUC A | {KNOWN} AUC B | {DAY} Brier A | {DAY} Brier B |"
         ),
         "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
