@@ -196,6 +196,7 @@ The scoreboard of `reports/summary.json` (block `estimation`), computed by
 |---|---|---|
 | coefficients compared in the five regression tables | 306 | `totals.coefficients` |
 | with the same sign as the published one | 302 | `totals.sign_agreement` |
+| with the same verdict at 5% as the published one | 296 | `totals.same_verdict_5pct` |
 | within half a published standard error | 259 (84.6%) | `totals.within_half_se`, `totals.within_half_se_pct` |
 | largest single deviation, in published standard errors | 0.94 | `totals.max_difference_in_se` |
 | comparisons of the sign reversal of the HHIs (OLS × 2SGMM) | 12 | `hhi.n_comparisons` |

@@ -33,6 +33,27 @@
     "published": 19590,
     "replicated": 20630
    }
+  },
+  "verdict_5pct": {
+   "n_coefficients": 60,
+   "same_verdict_5pct": 59,
+   "same_stars": 57,
+   "gains_5pct": 1,
+   "loses_5pct": 0,
+   "changes": [
+    {
+     "column": "2",
+     "variable": "dailyflcong",
+     "published_b": 0.0043,
+     "published_se": 0.002,
+     "published_stars": 1,
+     "replicated_b": 0.004559605115509235,
+     "replicated_se": 0.0022820676613162665,
+     "replicated_ratio": 1.9980148673064826,
+     "replicated_stars": 2,
+     "direction": "gains"
+    }
+   ]
   }
  },
  "table4": {
@@ -73,6 +94,63 @@
     "published": 19419,
     "replicated": 20450
    }
+  },
+  "verdict_5pct": {
+   "n_coefficients": 66,
+   "same_verdict_5pct": 62,
+   "same_stars": 60,
+   "gains_5pct": 3,
+   "loses_5pct": 1,
+   "changes": [
+    {
+     "column": "1",
+     "variable": "dailyflcong",
+     "published_b": 0.0043,
+     "published_se": 0.002,
+     "published_stars": 1,
+     "replicated_b": 0.004559605115509235,
+     "replicated_se": 0.0022820676613162665,
+     "replicated_ratio": 1.9980148673064826,
+     "replicated_stars": 2,
+     "direction": "gains"
+    },
+    {
+     "column": "3",
+     "variable": "dailyflncong",
+     "published_b": 0.0043,
+     "published_se": 0.002,
+     "published_stars": 2,
+     "replicated_b": 0.0040442753285097055,
+     "replicated_se": 0.002149556301307145,
+     "replicated_ratio": 1.8814465692526323,
+     "replicated_stars": 1,
+     "direction": "loses"
+    },
+    {
+     "column": "6",
+     "variable": "rthhi",
+     "published_b": 0.6491,
+     "published_se": 0.35,
+     "published_stars": 1,
+     "replicated_b": 0.7256579753943697,
+     "replicated_se": 0.33877632086956616,
+     "replicated_ratio": 2.1419973318435046,
+     "replicated_stars": 2,
+     "direction": "gains"
+    },
+    {
+     "column": "7",
+     "variable": "rthhi",
+     "published_b": 0.6535,
+     "published_se": 0.35,
+     "published_stars": 1,
+     "replicated_b": 0.7316511491453639,
+     "replicated_se": 0.3390740107550855,
+     "replicated_ratio": 2.157791885954475,
+     "replicated_stars": 2,
+     "direction": "gains"
+    }
+   ]
   }
  },
  "table5": {
@@ -109,6 +187,14 @@
     "published": 19590,
     "replicated": 20630
    }
+  },
+  "verdict_5pct": {
+   "n_coefficients": 60,
+   "same_verdict_5pct": 60,
+   "same_stars": 55,
+   "gains_5pct": 0,
+   "loses_5pct": 0,
+   "changes": []
   }
  },
  "table6": {
@@ -145,6 +231,63 @@
     "published": 19590,
     "replicated": 20630
    }
+  },
+  "verdict_5pct": {
+   "n_coefficients": 60,
+   "same_verdict_5pct": 56,
+   "same_stars": 53,
+   "gains_5pct": 1,
+   "loses_5pct": 3,
+   "changes": [
+    {
+     "column": "4",
+     "variable": "maxcthhi",
+     "published_b": -2.9092,
+     "published_se": 1.378,
+     "published_stars": 2,
+     "replicated_b": -2.0808210188258727,
+     "replicated_se": 1.336795401121428,
+     "replicated_ratio": 1.556574040485393,
+     "replicated_stars": 0,
+     "direction": "loses"
+    },
+    {
+     "column": "5",
+     "variable": "dailyflncong",
+     "published_b": -0.0257,
+     "published_se": 0.013,
+     "published_stars": 1,
+     "replicated_b": -0.02794043879485031,
+     "replicated_se": 0.013264201944050057,
+     "replicated_ratio": 2.106454569427269,
+     "replicated_stars": 2,
+     "direction": "gains"
+    },
+    {
+     "column": "5",
+     "variable": "maxcthhi",
+     "published_b": -2.9449,
+     "published_se": 1.391,
+     "published_stars": 2,
+     "replicated_b": -2.036766626736963,
+     "replicated_se": 1.3482985168031552,
+     "replicated_ratio": 1.5106199416181072,
+     "replicated_stars": 0,
+     "direction": "loses"
+    },
+    {
+     "column": "6",
+     "variable": "maxcthhi",
+     "published_b": -3.3809,
+     "published_se": 1.384,
+     "published_stars": 2,
+     "replicated_b": -2.5602982399982466,
+     "replicated_se": 1.3438179590045822,
+     "replicated_ratio": 1.9052418691403397,
+     "replicated_stars": 1,
+     "direction": "loses"
+    }
+   ]
   }
  },
  "table7": {
@@ -181,6 +324,27 @@
     "published": 19579,
     "replicated": 20627
    }
+  },
+  "verdict_5pct": {
+   "n_coefficients": 60,
+   "same_verdict_5pct": 59,
+   "same_stars": 54,
+   "gains_5pct": 1,
+   "loses_5pct": 0,
+   "changes": [
+    {
+     "column": "1",
+     "variable": "dailyflcong",
+     "published_b": 0.0043,
+     "published_se": 0.002,
+     "published_stars": 1,
+     "replicated_b": 0.004553416697475221,
+     "replicated_se": 0.0022353721807827987,
+     "replicated_ratio": 2.036983700799512,
+     "replicated_stars": 2,
+     "direction": "gains"
+    }
+   ]
   }
  },
  "hhi_sign_inversions": {

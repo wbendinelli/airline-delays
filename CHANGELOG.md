@@ -56,6 +56,18 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **The replication scoreboard is read at the 5% verdict too.** Equal signs
+  are a generous ruler: a coefficient can keep its sign and lose its star.
+  `estimation.compare.verdicts` compares the stars the article prints with the
+  ratio of each re-estimated coefficient to its standard error. 296 of the 306
+  coefficients keep the published verdict at 5%; of the 10 that change, 6
+  reach 5% here and not in the article and 4 the other way. None is a
+  market-structure coefficient of Table 3. The count is in
+  `reports/replication/summary.json` (`verdict_5pct` in each table),
+  `reports/replication/tables.md` lists the 10 cells, `reports/summary.json`
+  carries the totals (`estimation.totals.same_verdict_5pct` and the three keys
+  beside it), and chapter 7, the README and the replication note quote them.
+  Rebuilt with `airline-delays estimate --rescore`: nothing is re-estimated.
 - `docs/study/bibliography.md`: the 18 works that the article cites and the
   study did not list, so the List carries the article's 26 references.
   Chapter 4 cites each one where the article uses it. Eleven have a DOI

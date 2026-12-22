@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from statistics import NormalDist
 from typing import Any
 
 import numpy as np
@@ -101,6 +102,73 @@ def score(columns: dict[str, Any]) -> dict[str, Any]:
             }
             for key, column in columns.items()
         },
+    }
+
+
+#: The article's stars: three for p < 0.01, two for p < 0.05, one for p < 0.10.
+STAR_LEVELS: tuple[tuple[int, float], ...] = ((3, 0.01), (2, 0.05), (1, 0.10))
+#: The verdict at 5%: two stars or more.
+VERDICT_STARS = 2
+
+
+def stars_of(b: float, se: float) -> int:
+    """The stars a coefficient earns from ``|b / se|`` against the normal quantiles.
+
+    The re-estimated samples hold about twenty thousand observations and about
+    four hundred parameters; there the t and the normal quantiles agree to the
+    third decimal, and no re-estimated ratio lies that close to a threshold.
+    """
+    ratio = abs(b) / se
+    for stars, level in STAR_LEVELS:
+        if ratio > NormalDist().inv_cdf(1 - level / 2):
+            return stars
+    return 0
+
+
+def verdicts(columns: dict[str, Any], published: dict[str, Any]) -> dict[str, Any]:
+    """Does each re-estimated coefficient keep the article's verdict at 5%?
+
+    Equal signs are a generous ruler: a coefficient can keep its sign and lose
+    its star, or gain one. The article's verdict is the stars it prints; the
+    re-estimated one is :func:`stars_of`. A cell *changes* when one side has
+    two stars or more and the other has not. The cells counted are the ones
+    :func:`score` counts.
+    """
+    n = same = same_stars = 0
+    changes: list[dict[str, Any]] = []
+    for key, column in columns.items():
+        printed = published.get(key, {}).get("stars", {})
+        for name, entry in column["coefficients"].items():
+            if "difference_in_se" not in entry or not entry.get("replicated_se"):
+                continue
+            pub = len(printed.get(name) or "")
+            rep = stars_of(entry["replicated_b"], entry["replicated_se"])
+            n += 1
+            same_stars += pub == rep
+            if (pub >= VERDICT_STARS) == (rep >= VERDICT_STARS):
+                same += 1
+                continue
+            changes.append(
+                {
+                    "column": key,
+                    "variable": name,
+                    "published_b": entry["published_b"],
+                    "published_se": entry["published_se"],
+                    "published_stars": pub,
+                    "replicated_b": entry["replicated_b"],
+                    "replicated_se": entry["replicated_se"],
+                    "replicated_ratio": abs(entry["replicated_b"]) / entry["replicated_se"],
+                    "replicated_stars": rep,
+                    "direction": "gains" if rep >= VERDICT_STARS else "loses",
+                }
+            )
+    return {
+        "n_coefficients": n,
+        "same_verdict_5pct": same,
+        "same_stars": same_stars,
+        "gains_5pct": sum(change["direction"] == "gains" for change in changes),
+        "loses_5pct": sum(change["direction"] == "loses" for change in changes),
+        "changes": changes,
     }
 
 

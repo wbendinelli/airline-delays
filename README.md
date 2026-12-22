@@ -125,17 +125,19 @@ Tables 2-7 re-estimated on the article's estimation panel track the published
 tables closely without matching them cell for cell; each gap is measured in
 published standard errors:
 
-| Table | Coefficients | Same sign | Within half a s.e. | Median gap (s.e.) | Largest gap (s.e.) |
-|---|---|---|---|---|---|
-| Table 3, 2SGMM | 60 | 60 | 53 | 0.24 | 0.69 |
-| Table 4, robustness | 66 | 65 | 51 | 0.22 | 0.91 |
-| Table 5, LIML | 60 | 59 | 53 | 0.23 | 0.67 |
-| Table 6, OLS | 60 | 59 | 51 | 0.12 | 0.94 |
-| Table 7, departures | 60 | 59 | 51 | 0.24 | 0.66 |
+| Table | Coefficients | Same sign | Same verdict at 5% | Within half a s.e. | Median gap (s.e.) | Largest gap (s.e.) |
+|---|---|---|---|---|---|---|
+| Table 3, 2SGMM | 60 | 60 | 59 | 53 | 0.24 | 0.69 |
+| Table 4, robustness | 66 | 65 | 62 | 51 | 0.22 | 0.91 |
+| Table 5, LIML | 60 | 59 | 60 | 53 | 0.23 | 0.67 |
+| Table 6, OLS | 60 | 59 | 56 | 51 | 0.12 | 0.94 |
+| Table 7, departures | 60 | 59 | 59 | 51 | 0.24 | 0.66 |
 
 Across the five tables, 306 coefficients are compared: 302 carry the published
-sign, 259 (84.6 per cent) sit within half a published standard error, and the
-largest gap is 0.94 standard errors. The sign reversal on which the article's
+sign, 296 keep the published verdict at the five per cent level, 259 (84.6 per
+cent) sit within half a published standard error, and the largest gap is 0.94
+standard errors. None of the 10 cells whose verdict changes is a
+market-structure coefficient of Table 3. The sign reversal on which the article's
 instrumented design rests -- OLS and 2SGMM give opposite signs to both HHI
 terms in the `ODDS` columns -- is a pattern over 12 comparisons: the published
 tables invert 4 of them, all 4 inversions reproduce, and the pattern agrees in

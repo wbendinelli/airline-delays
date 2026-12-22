@@ -82,6 +82,8 @@ def write_markdown(results: dict[str, Any], summary: dict[str, Any], grid: dict[
             f"{values['median_se_ratio']:.3f} |"
         )
 
+    lines += _verdict_block(summary)
+
     hhi = summary.get("hhi_sign_inversions", {})
     if hhi.get("available"):
         lines += [
@@ -223,6 +225,63 @@ def write_markdown(results: dict[str, Any], summary: dict[str, Any], grid: dict[
             f"{stats['adj_r2']:.4f} | {stats['j_stat']:.4f} |"
         )
     return "\n".join(lines) + "\n"
+
+
+def _verdict_block(summary: dict[str, Any]) -> list[str]:
+    """The scorecard read by the article's own ruler: the stars at 5%."""
+    rows = [
+        (name, values["verdict_5pct"])
+        for name, values in summary.items()
+        if name in TABLE_TITLES and isinstance(values, dict) and "verdict_5pct" in values
+    ]
+    if not rows:
+        return []
+    total = sum(block["n_coefficients"] for _, block in rows)
+    same = sum(block["same_verdict_5pct"] for _, block in rows)
+    gains = sum(block["gains_5pct"] for _, block in rows)
+    loses = sum(block["loses_5pct"] for _, block in rows)
+    lines = [
+        "",
+        "### The verdict at 5%",
+        "",
+        (
+            "Equal signs are a generous ruler: a coefficient can keep its sign and lose its "
+            "star. The article prints three stars for p < 0.01, two for p < 0.05 and one for "
+            "p < 0.10; the re-estimated verdict is the ratio of the coefficient to its "
+            "standard error against the normal quantiles. "
+            f"**{same}** of {total} coefficients keep the article's verdict at 5%. "
+            f"Of the {total - same} that change, {gains} reach 5% here and not in the "
+            f"article, and {loses} reach it in the article and not here."
+        ),
+        "",
+        "| Table | coefficients | same verdict at 5% | reach 5% only here | only in the article |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for name, block in rows:
+        lines.append(
+            f"| {TABLE_TITLES[name]} | {block['n_coefficients']} | "
+            f"{block['same_verdict_5pct']} | {block['gains_5pct']} | {block['loses_5pct']} |"
+        )
+    lines += [
+        "",
+        (
+            "| Table | Column | Variable | published [s.e.] | stars | re-estimated [s.e.] | "
+            "ratio | at 5% here |"
+        ),
+        "|---|---|---|---:|---|---:|---:|---|",
+    ]
+    for name, block in rows:
+        for change in block["changes"]:
+            lines.append(
+                f"| {TABLE_TITLES[name].split(' - ')[0]} | ({change['column']}) | "
+                f"`{change['variable']}` | "
+                f"{_fmt(change['published_b'])} [{_fmt(change['published_se'], 3)}] | "
+                f"{'*' * change['published_stars'] or 'none'} | "
+                f"{_fmt(change['replicated_b'])} [{_fmt(change['replicated_se'])}] | "
+                f"{change['replicated_ratio']:.2f} | "
+                f"{'yes' if change['direction'] == 'gains' else 'no'} |"
+            )
+    return lines
 
 
 def finite(payload: Any) -> Any:
