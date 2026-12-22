@@ -80,7 +80,7 @@ checkout.
 | `reference` | The checks on the tables of `data/external/`: provenance and primary key of every table, and the ADR sets that `groups.csv` and `cause_codes.csv` encode | everything above |
 | `fact` | The fact table at airline group x route x month and every projection of it | everything above |
 | `panel` | The reconstruction panel at route x month | everything above |
-| `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices, with instruments that are only nearly excluded, with confidence sets for weak instruments and across every combination of the choices; the event study of low-cost entry on the reconstruction panel | everything above |
+| `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices, with instruments that are only nearly excluded, with confidence sets for weak instruments and across every combination of the choices; a pilot with the controls entered through a learned function, which stopped at its first stage; the event study of low-cost entry on the reconstruction panel | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
 | `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks; three extensions of that game, derived and checked the same way; five discussions of what that game leaves out, first written by language models and kept as checks | everything above |
 | `reporting` | The numbers manifest that the entry pages quote, the evidence exhibits drawn from the tables and reports, the command and figure of the event study, and the command and figures of the specification curve and of the weak-instrument sets | everything above |
@@ -186,3 +186,4 @@ force" means that no later record changes the decision.
 | 0028 | The front page is led by the unification, Appendix E widens, the edition is tagged 2.0.0 | in force; amends 0027 (2) and the context of 0019, applies 0024 to the registry |
 | 0029 | A statement first written by a language model enters as an extension with a check; the study gains Appendix G | in force; amends 0027 (3); items (1), (4) and (7) amended by 0030 |
 | 0030 | The five discussions stand in Appendix G; their sessions are archived under `discussions/` | in force; amends 0029 (1), (4) and (7) |
+| 0031 | The pilot on flexible controls stops at its first-stage gate and enters Appendix E as it stopped | in force |

@@ -143,7 +143,7 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | 9. One game for two literatures | `reports/theory/unified.json`, rendered in `unified.md`; `reports/theory/figures/unified_two_concentrations.svg` | `just theory` |
 | Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`) | `just predict-dataset`, `just predict`, `just summary` |
 | Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
-| Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8), `specification_curve.json` (section 9) and `identification.json` (sections 10 to 12) in the same directory; all four rendered in the tables of the appendix | `just robustness` |
+| Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8), `specification_curve.json` (section 9) and `identification.json` (sections 10 to 12) in the same directory; all four rendered in the tables of the appendix. `flexible_controls.json` (section 13), rendered in `flexible_controls.md` | `just robustness`; for section 13, `just flexible-controls` |
 | Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
 | Appendix G | `reports/theory/discussions.json`, rendered in `discussions.md`; `reports/theory/figures/discussion_*.svg` | `just theory` |
 
@@ -218,6 +218,7 @@ report, give another directory:
 | `reports/replication/exclusion.json`, the intervals when the instruments are only nearly excluded (Appendix E, section 8) | `src/airline_delays/estimation/exclusion.py`, written by `robustness_report.py` | `just robustness` | yes |
 | `reports/replication/specification_curve.json` and `figures/specification_curve_rthhi.svg` and `specification_curve_maxcthhi.svg`, every combination of the choices (Appendix E, section 9) | `src/airline_delays/estimation/specification_curve.py`, drawn by `src/airline_delays/reporting/specification_curve_report.py` | `just robustness` | yes |
 | `reports/replication/identification.json` and `figures/anderson_rubin_set.svg`, the Anderson-Rubin sets, the instruments left out one at a time and the route-months the log-odds drops (Appendix E, sections 10 to 12) | `src/airline_delays/estimation/identification.py`, drawn by `src/airline_delays/reporting/identification_report.py` | `just robustness` | yes |
+| `reports/replication/flexible_controls.json` and `flexible_controls.md`, the first stage with the controls entered flexibly (Appendix E, section 13) | `src/airline_delays/estimation/flexible_controls.py`, written by `flexible_controls_report.py` | `just flexible-controls`, a long run that no other recipe starts | yes |
 | `reports/theory/model.json` and `reports/theory/results.md`, the model | `src/airline_delays/theory/model.py`, `equilibrium.py`, `families.py`, `primer.py`, `bridge.py`, gathered by `run.py` | `just theory` | yes |
 | `reports/theory/figures.json` and `reports/theory/figures/*.svg`, Figures 1 to 11 of this study | `src/airline_delays/theory/figures.py`, functions `fig1` to `fig11` | `just theory` | yes |
 | `reports/theory/unified.json`, `unified.md` and `figures/unified_two_concentrations.svg`, the game of chapter 9 | `src/airline_delays/theory/unified.py`, written by `unified_report.py` | `just theory` | yes |
@@ -283,7 +284,7 @@ ones (`software`):
 |---|---|
 | data | pandas 2.3.3, pyarrow 25.0.1, duckdb 1.5.5, numpy 2.5.2, pyreadstat 1.3.6, requests 2.34.2 |
 | estimation | linearmodels 7.0, scipy 1.18.1 |
-| prediction | xgboost 3.4.1, scikit-learn 1.9.0 |
+| prediction, and the learners of Appendix E, section 13 | xgboost 3.4.1, scikit-learn 1.9.0 |
 | theory and figures | sympy 1.14.0, matplotlib 3.11.1 |
 | command line | typer 0.27.2 |
 | development and checks | pytest 9.1.1, pytest-cov 7.1.0, ruff 0.16.6, mypy 2.5.0, pre-commit 4.6.2, frictionless 5.19.0, jsonschema 4.26.0 |
@@ -293,8 +294,9 @@ Python (chapter 7, section 2).
 
 ## 11. Randomness
 
-The replication and the theory draw no random number. The two places in the
-code that do are both in the prediction layer, and both carry a fixed seed.
+The replication and the theory draw no random number. Three places in the code
+do: two in the prediction layer and the pilot of Appendix E, section 13. Each
+carries a fixed seed.
 
 | Part | Random draws | Seed | What to expect from a second run |
 |---|---|---|---|
@@ -303,6 +305,7 @@ code that do are both in the prediction layer, and both carry a fixed seed.
 | theory and figures | none | n/a | the same files, byte for byte on the same versions; the identifiers inside the SVGs come from a fixed string, not from a clock |
 | gradient-boosted trees | rows and columns sampled for each tree | 0, key `random_state` of `DEFAULT_PARAMS` in `src/airline_delays/prediction/train.py` | the same table from this version on; the committed scores are older: see below |
 | permutation importance | rows sampled, one column shuffled at a time | 0, argument `seed` of `permutation_importance` in `src/airline_delays/prediction/evaluate.py` | the same table from this version on; the committed scores are older: see below |
+| the controls entered flexibly (Appendix E, section 13) | the folds of routes, the trees and the forest, the signs of the simulated panels | 2016001 to 2016020, `SEEDS`, and 20161222, `SIMULATION_SEED`, in `src/airline_delays/estimation/flexible_controls.py` | the same estimate for the same seed, which `tests/test_flexible_controls.py` holds on a small panel; the committed report is one run |
 | test suite | synthetic panels | fixed in each test, for example `SEED` in `tests/test_estimation_kp.py` | the same verdicts |
 
 **Why the committed scores are one draw.** Until this version the modelling

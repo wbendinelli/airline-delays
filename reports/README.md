@@ -14,6 +14,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Theory, five discussions of what the game leaves out (extension) | `theory/discussions.md` | `theory/discussions.json`, `theory/figures/discussion_*.svg` | `just theory` |
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
+| Replication, the controls entered flexibly (extension, a pilot that stopped at its first stage) | `replication/flexible_controls.md` | `replication/flexible_controls.json` | `just flexible-controls` |
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
 | Evidence exhibits | `exhibits/results.md` | `exhibits/{delay_by_year,magnitudes,prediction_horizons,prediction_calibration,market_structure}.json`, `exhibits/figures/*.svg` | `just exhibits` |
 | Extension: low-cost entry as an event | `extensions/entry_event_study.md` | `extensions/entry_event_study.json`, `extensions/figures/entry_event_study.svg` | `just event-study` |

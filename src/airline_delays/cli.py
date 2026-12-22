@@ -421,6 +421,17 @@ def robustness(ctx: typer.Context) -> None:
 
 
 @app.command(
+    name="flexible-controls",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def flexible_controls(ctx: typer.Context) -> None:
+    """[Extension] Table 3 with the controls entered flexibly -> reports/replication/."""
+    from airline_delays.estimation import flexible_controls as module
+
+    _passthrough(module.main, ctx)
+
+
+@app.command(
     name="event-study", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
 )
 def event_study(ctx: typer.Context) -> None:

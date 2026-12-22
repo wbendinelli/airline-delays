@@ -42,7 +42,7 @@ página. Quem publica é o primeiro autor.
 | O arquivo das sessões com modelos de linguagem por trás dessas discussões, reexecutável com `just discussions` | `discussions/README.md` |
 | O painel de estimação do artigo | `data/analysis/article_panel_route_month.parquet` |
 | A replicação das Tabelas 2-7, publicado contra reestimado | `reports/replication/tables.md` |
-| As estimativas sob outras escolhas de inferência e de especificação | `docs/study/appendix-e-other-inference-choices.md` |
+| As estimativas sob outras escolhas de inferência e de especificação, e um piloto com controles flexíveis que parou no primeiro estágio, sem estimar coeficiente | `docs/study/appendix-e-other-inference-choices.md` |
 | O painel reconstruído a partir dos registros da ANAC | `data/analysis/panel_route_month.parquet` |
 | O modelo, com as identidades verificadas e as figuras | `reports/theory/results.md` |
 | O preditor de atraso por voo (XGBoost) | `reports/prediction/results.md` |

@@ -135,7 +135,8 @@ article's argument as one game with two choices, after the fact, as exposition
 and not as a test. The appendices cover the delay predictor, how
 to reproduce every number, rights and licences, the extensions the code
 already supports and, beyond the article, the estimates under other inference
-choices (Appendix E, written by `just robustness`), the supporting figures
+choices (Appendix E, written by `just robustness` and, for its last section,
+by `just flexible-controls`), the supporting figures
 (Appendix F) and, beyond the article, five discussions of what the game
 leaves out (Appendix G, ADR-0029 and ADR-0030). Pages that go beyond the
 article are under `docs/extensions/`. The index is `docs/study/README.md`. The

@@ -57,7 +57,9 @@ section. Three rows of the baseline re-estimated here
 `weak_kp_f`). The signs under all seven choices; the specification curve
 (`robustness.specification_curve.n_specifications`,
 `robustness.specification_curve.{rthhi,maxcthhi}.instrumented.{n,articles_sign,articles_sign_5pct}`).
-No verdict word (ADR-0027, item 2).
+No verdict word (ADR-0027, item 2). One closing sentence on section 13 of
+Appendix E, with no number: the question, the protocol, and that no coefficient
+was estimated (ADR-0031).
 
 ## What is here
 

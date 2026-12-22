@@ -4,11 +4,13 @@
 Oliveira (2016, *Transportation Research Part A* 85, 39-52, doi
 10.1016/j.tra.2016.01.001). It takes the article's own columns, its panel and
 its instruments, and changes only how the uncertainty of the estimates is
-measured, one choice at a time. The last five sections go further: section 8 lets
+measured, one choice at a time. The last six sections go further: section 8 lets
 the instruments be slightly wrong, section 9 crosses the choices of the
 analyst with one another, section 10 gives the confidence sets that do not need
-strong instruments, section 11 leaves the instruments out one at a time, and
-section 12 puts back the route-months that the log-odds drops. The reader leaves with the coefficients, their
+strong instruments, section 11 leaves the instruments out one at a time,
+section 12 puts back the route-months that the log-odds drops, and section 13
+lets the controls enter through a learned function, under a protocol that
+stopped it at the first stage. The reader leaves with the coefficients, their
 standard errors and the strength of the instruments under each choice.
 
 The article made its own choice and justified it. It tested the residuals for
@@ -820,12 +822,68 @@ treats a point as a point everywhere. The dropped route-months are not a random 
 their median is 1.9 scheduled flights a day, against 5.0 in the rows with a log-odds,
 and a share of exactly 0 or 1 is easier to reach with few flights.
 
+## 13. The controls entered flexibly: a first stage, and no estimate
+
+**[Extension]** The article enters its control variables linearly, beside the
+route fixed effects and the seasonality controls. A question it did not ask is
+what the two concentration coefficients would be if the controls entered through
+a function learned from the data. The outcome, the two concentration measures
+and the instruments would each be predicted from the controls, out of fold, and
+the article's 2SGMM would run on what is left. Chernozhukov et al. (2018) list
+this case, a partially linear model with instruments, among the uses of their
+orthogonal scores with cross-fitting.
+
+The question was put under a protocol fixed before any estimate, with two gates.
+The first runs the procedure on 500 simulated panels whose coefficients are
+known, with boosted trees and with a random forest as the learner. Both passed
+it. The second asks that the first stage of column (2), clustered by route, be
+no weaker than with linear controls. The coefficients would be estimated only
+after both.
+
+<!-- table:flexible_controls -->
+
+| Controls | Weak KP F, by route | over the draws | Weak KP F, Newey-West | over the draws |
+| --- | ---: | ---: | ---: | ---: |
+| Linear controls | 9.21 | -- | 32.24 | -- |
+| Least squares, five folds | 9.07 | 6.70 to 9.32 | 31.36 | 24.83 to 31.98 |
+| Boosted trees, five folds | 6.58 | 5.29 to 7.18 | 24.04 | 20.36 to 27.34 |
+| Random forest, five folds | 7.33 | 6.49 to 8.29 | 27.56 | 24.96 to 30.69 |
+
+<!-- /table:flexible_controls -->
+
+The first row is column (2) as the table that opens this appendix has it. The
+learners predict out of fold, with 5 folds of routes drawn 20 times: the table
+gives the median over the draws and, beside it, the lowest and the highest.
+Least squares over the same folds gives 9.07, so the folds alone cost little.
+With boosted trees the F is 6.58 and with a random forest 7.33, and for both
+the highest of the 20 draws is below 9.21. The second gate did not pass. The two
+coefficients were not estimated with flexible controls, on any column.
+
+Three limits on what this says.
+
+- A learner of the controls does not add strength to the instruments, and here
+  it leaves them with less. A lower F says that less of the instruments'
+  variation is left once the controls are flexible, or that the learners add
+  noise. The run does not say which.
+- The gate is a rule for stopping, chosen in advance, and not a test of the
+  procedure. On the simulated panels of the first gate, which both learners
+  passed, the F by route falls too: from 8.1 with linear controls to 7.3 with
+  either learner.
+- Nothing follows for the two coefficients. The article's estimates are in
+  [chapter 7](07-results-and-replication.md) as it reports them, and this
+  section adds no evidence for or against them.
+
+The protocol, the simulated panels, the settings of the learners and what
+departed from the protocol are in `docs/notes/flexible-controls-2026-12-22.md`
+(ADR-0031).
+
 ## Scope and next steps
 
 This appendix changes the inference, relaxes the exclusion of the instruments,
 crosses the article's three estimators, drops rows, controls or one instrument, and
 puts back the rows that the log-odds loses. It adds no
-instrument and changes the definition of no variable. The
+instrument and changes the definition of no variable. Section 13 changes how
+the controls enter and stops before any coefficient. The
 next step for potential competition is the reconstruction panel, which starts in
 2000, two years before the article's.
 
@@ -844,7 +902,14 @@ next step for potential competition is the reconstruction panel, which starts in
   `instrument_subsets` and `placebo` (section 11), `in_levels` (section 12) and
   `weak_kp_factor` and `weak_cd_factor` (the factor of section 2, column by column).
 - `just robustness` writes all of these, the three figures and the tables of this
-  page, in under a minute.
+  page, in under a minute. Section 13 is not among them.
+- `reports/replication/flexible_controls.json`: section 13, with `gate_0`,
+  `gate_1` and the settings and seeds in `meta`. `just flexible-controls` writes
+  it in a long run of its own, and `just flexible-controls --render` rewrites
+  its table here from the committed file.
+  `src/airline_delays/estimation/flexible_controls.py` is the procedure, and
+  `tests/test_flexible_controls.py` holds it, with the learner switched off, to
+  the linear column.
 - `src/airline_delays/estimation/robustness.py`: the estimators, with the
   finite-sample factors and the analyst's choices in the docstrings.
 - `src/airline_delays/estimation/exclusion.py`,

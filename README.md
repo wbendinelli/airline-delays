@@ -147,7 +147,10 @@ is the outcome: both signs are the article's in all six rows.
 
 Appendix E of the study, `docs/study/appendix-e-other-inference-choices.md`,
 shows every row, favourable or not, and gives no verdict of its own: no choice
-there is the correct one by construction.
+there is the correct one by construction. Its last section asks what the two
+coefficients would be with the controls entered through a learned function. A
+protocol fixed before any estimate stopped it at the first stage, and no
+coefficient was estimated.
 
 ## What is here
 

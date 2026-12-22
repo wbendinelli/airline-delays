@@ -61,6 +61,11 @@ estimate *args:
 robustness *args:
     uv run airline-delays robustness {{args}}
 
+[group('6-estimation')]
+[doc('[Extension] Table 3 with the controls entered flexibly: two gates, then the estimates -> reports/replication/')]
+flexible-controls *args:
+    uv run airline-delays flexible-controls {{args}}
+
 [doc("[Extension] The low-cost carrier's arrival as a staggered event -> reports/extensions/ (about 9 s)")]
 event-study *args:
     uv run airline-delays event-study {{args}}
