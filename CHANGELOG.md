@@ -78,6 +78,28 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **[Extension] Implications for policy**
+  (`docs/extensions/implications-for-policy.md`). The repository derived no
+  policy reading from its results, although `data/external/events.csv`
+  already recorded three merger decisions of the competition authority. The
+  page reads concentration twice, at the airport and on the route: a
+  decision matrix whose every cell is marked as an implication to be
+  defended, the mergers of Gol and Varig, Gol and Webjet, and Azul and Trip
+  read at both levels, and a list of what the page cannot claim, which opens
+  with Appendix E: the two signs hold under every inference choice, their
+  significance does not. The votes, slot shares and remedies were read on
+  the pages the events file cites, on 2026-12-22.
+- **What a data editor asks for** (Appendix B of the study, sections 9 to
+  12). The program, output and command behind every table of the article
+  and every generated report; time and peak memory of four offline recipes (the script now runs six;
+  the two added after the stored measurement enter with the next one),
+  the machine, the storage and the version of every direct dependency,
+  measured by `scripts/measure_requirements.py` into
+  `reports/requirements.json` and held to the page by
+  `tests/test_requirements.py`; where random numbers are drawn and with
+  which seed; and the template README of the Social Science Data Editors,
+  item by item. `docs/data-availability.md` gains one data citation per
+  source.
 - **[Extension] The low-cost carrier's arrival as a staggered event**
   (`docs/extensions/low-cost-entry-as-an-event.md`, `airline-delays
   event-study`, `just event-study`, `reports/extensions/`). The article
@@ -206,6 +228,28 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **The prediction's modelling table is written in a fixed row order.**
+  DuckDB returned the joined rows of a year in an order that changed from
+  one run to the next: three builds on the demonstration sample gave the
+  same rows in three different orders. The trees and the permutation
+  importance sample rows by position with a fixed seed, so a rebuild drew
+  different flights. The table is now sorted by every column before it is
+  written, three builds give the same files byte for byte, and
+  `tests/test_prediction_row_order.py` holds it. The scores committed in
+  `reports/prediction/` predate the change and are not refitted here, which
+  needs `data/staged/`; Appendix B, section 11, says so.
+- **ANAC's prior authorisation of the purchase of Varig by Gol is dated
+  2007-04-03** in `data/external/events.csv`, the day of the board meeting.
+  The row carried 2007-04-04, inferred from the address of an article that
+  had not been opened; the article, read on 2026-12-22, is dated the 4th
+  and reports the decision of the 3rd. No number in any report depends on
+  that row.
+- **The one row of `data/external/capacity.csv` comes from press coverage,
+  not from the BNDES study.** The file's own `source` column said so;
+  `docs/data-availability.md`, the README and Appendix C named BNDES as the
+  holder. The study is still cited as what the article used.
+- `justfile`: the full chain takes about an hour, not 45 minutes, by the
+  times recorded in `reports/summary.json`.
 - **Chapters 2, 3, 4, 7 and 8 no longer say that an estimate measures
   Proposition 1**, nor that the congestion game gives the low-cost variables
   an expected sign. The article tests the sign of H1 and imposes no sign on

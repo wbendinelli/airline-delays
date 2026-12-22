@@ -10,7 +10,8 @@ default:
 # Stages 3-9 from data/staged/: reference, fact, panel, estimate, robustness, event-study, theory, exhibits, summary, check.
 pipeline: reference fact panel estimate robustness event-study theory exhibits summary check-analysis
 
-# Everything, from ANAC's servers to the numbers manifest (about 45 minutes).
+# Everything, from ANAC's servers to the numbers manifest (about an hour: 17 minutes of
+# download and 39 of prediction, Appendix B of the study, section 6).
 pipeline-full: fetch stage reference fact panel estimate robustness event-study predict theory exhibits summary
 
 [group('1-ingest')]
@@ -61,8 +62,8 @@ robustness *args:
     uv run airline-delays robustness {{args}}
 
 [doc("[Extension] The low-cost carrier's arrival as a staggered event -> reports/extensions/ (about 15 s)")]
-event-study:
-    uv run airline-delays event-study
+event-study *args:
+    uv run airline-delays event-study {{args}}
 
 [group('7-prediction')]
 [doc('The flight-level modelling table -> data/derived/ml/ (one DuckDB scan per year, about 25 s)')]

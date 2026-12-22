@@ -17,6 +17,7 @@ the code already supported before this directory existed are described in
 | [`efficient-concentration-and-the-toll.md`](efficient-concentration-and-the-toll.md) | How much airport concentration would be efficient, and the toll that would replace it | derived, not estimated |
 | [`internalisation-and-the-level-of-congestion.md`](internalisation-and-the-level-of-congestion.md) | Internalisation should matter more where congestion is higher | a prediction, not tested |
 | [`low-cost-entry-as-an-event.md`](low-cost-entry-as-an-event.md) | The low-cost carrier's arrival as a staggered event on the reconstruction panel: do the incumbents' delays change on the threat or on the entry? | estimated; inconclusive |
+| [`implications-for-policy.md`](implications-for-policy.md) | What a regulator, an airport operator and an airline strategist could argue from the two signs: a decision matrix, the three mergers of the period read at both levels, and what the page cannot claim | argued, not estimated |
 
 The first two start from the airport stage of the game in chapter 9 of the study,
 [One game for two literatures](../study/09-one-game-for-two-literatures.md).

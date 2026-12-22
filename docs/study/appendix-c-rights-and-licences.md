@@ -99,7 +99,7 @@ proves that they are the same.
 | statistical data and fare microdata | ANAC | nothing from the source; the derived terms travel inside the article's estimation panel, attributed to ANAC |
 | airport geography | OurAirports (public domain, CC0) | `data/external/airports_br.csv`, `nodes.csv` and `distances_km.csv` |
 | federal holiday laws | Diário Oficial da União | `data/external/holidays.csv` and `observances.csv` |
-| capacity, slots, mergers and events | BNDES, ANAC, CADE | rows transcribed in `data/external/capacity.csv`, `slots.csv`, `groups.csv` and `events.csv`, with source and confidence grade in each row |
+| capacity, slots, mergers and events | ANAC, CADE and press coverage, named in each row | rows transcribed in `data/external/capacity.csv`, `slots.csv`, `groups.csv` and `events.csv`, with source and confidence grade in each row |
 | METAR | DECEA, via REDEMET | nothing; not integrated |
 | connections report | Infraero | nothing; it is not public and no published column depends on it |
 

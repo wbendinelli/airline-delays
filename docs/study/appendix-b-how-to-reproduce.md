@@ -6,8 +6,11 @@ re-estimate Tables 2-7 of Bendinelli, Bettini & Oliveira (2016,
 *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001) in
 less than a minute, derive the model, and redo the whole chain from the ANAC
 files, and knows which artefact and which command each number of each chapter
-comes from. The times quoted are the ones measured and recorded in
-`reports/summary.json`, with the key alongside.
+comes from. Sections 9 to 12 give what a journal's data editor asks for: the
+program behind every table and figure, the computational requirements, the
+randomness and the template, item by item. The times quoted are the ones
+measured and recorded in `reports/summary.json`, with the key alongside, and in
+section 10 those of `reports/requirements.json`.
 
 ## 1. The environment
 
@@ -169,3 +172,166 @@ just publish                                       # dictionary, datapackage, su
 | `metadata` | `docs/dictionary.md`, `datapackage.json`, `.zenodo.json` and `reports/summary.json` are rebuilds of the registry, the tables and the reports; the data package validates |
 | `docs-lint` | `README.md` follows the `research` profile of `.sapians-repo.yml` |
 | `security` | `gitleaks` scans the whole history |
+
+## 9. Every table and figure: program, output, command
+
+This section answers the question a replicator asks first: which program makes
+this table, and where does it land? The command in the last column rebuilds the
+output from what is in git, unless the row says otherwise.
+
+### The article
+
+`src/airline_delays/estimation/run.py` runs every table; the program in the
+second column holds that table's own specification. Each table is a section of
+`reports/replication/tables.md` and a block of
+`reports/replication/results.json`, under the key given.
+
+| Table or figure of the article | Program | Output | Command |
+|---|---|---|---|
+| Table 1, delays, connections and concentration by period | none | not reproduced: its connecting-passenger column comes from Infraero's unpublished report (`docs/data-availability.md`, source 13) | n/a |
+| Table 2, descriptive statistics and correlations | `src/airline_delays/estimation/table2.py` | `tables.md`, "Table 2"; `results.json`, `table2` | `just estimate` |
+| Table 3, 2SGMM | `src/airline_delays/estimation/table3.py` | `tables.md`, "Table 3"; `results.json`, `table3` | `just estimate` |
+| Table 4, robustness, 2SGMM | `src/airline_delays/estimation/table4.py` | `tables.md`, "Table 4"; `results.json`, `table4` | `just estimate` |
+| Table 5, LIML | `src/airline_delays/estimation/table5.py` | `tables.md`, "Table 5"; `results.json`, `table5` | `just estimate` |
+| Table 6, OLS | `src/airline_delays/estimation/table6.py` | `tables.md`, "Table 6"; `results.json`, `table6` | `just estimate` |
+| Table 7, departures, 2SGMM | `src/airline_delays/estimation/table7.py` | `tables.md`, "Table 7"; `results.json`, `table7` | `just estimate` |
+| Figure 1, conceptual model | none | not reproduced: a diagram, with no data behind it | n/a |
+
+One statistic of Tables 3-7 is left empty on purpose, the F (chapter 7, section
+8). Numbers that the article gives only in its running text are not reproduced
+one by one. To estimate a single table without overwriting the committed
+report, give another directory:
+`uv run airline-delays estimate --tables table3 --outdir output/`.
+
+### The generated reports
+
+| Output | Program | Command | Runs from git alone |
+|---|---|---|---|
+| `reports/replication/summary.json`, the scorecard and the sign reversals | `src/airline_delays/estimation/compare.py` | `just estimate` | yes |
+| `reports/replication/sensitivity.json`, the seasonal dummies | `src/airline_delays/estimation/sensitivity.py` | `just estimate` | yes |
+| `reports/replication/robustness.json` and `robustness.md`, the estimates under other inference choices (Appendix E) | `src/airline_delays/estimation/robustness.py`, written by `robustness_report.py` | `just robustness` | yes |
+| `reports/theory/model.json` and `reports/theory/results.md`, the model | `src/airline_delays/theory/model.py`, `equilibrium.py`, `families.py`, `primer.py`, `bridge.py`, gathered by `run.py` | `just theory` | yes |
+| `reports/theory/figures.json` and `reports/theory/figures/*.svg`, Figures 1 to 11 of this study | `src/airline_delays/theory/figures.py`, functions `fig1` to `fig11` | `just theory` | yes |
+| `reports/theory/unified.json`, `unified.md` and `figures/unified_two_concentrations.svg`, the game of chapter 9 | `src/airline_delays/theory/unified.py`, written by `unified_report.py` | `just theory` | yes |
+| `reports/exhibits/*.json`, `results.md` and `figures/*.svg`, the three evidence exhibits | `src/airline_delays/reporting/exhibits.py` | `just exhibits` | yes |
+| `reports/extensions/entry_event_study.json`, `entry_event_study.md` and its figure, an extension | `src/airline_delays/estimation/event_study.py`, written by `src/airline_delays/reporting/event_study_report.py` | `just event-study` | yes |
+| `reports/prediction/dataset.json`, the accounting of the modelling table | `src/airline_delays/prediction/dataset.py`, written by `run.py` | `just predict` | no: `data/staged/` |
+| `reports/prediction/leakage.json`, the leakage checks | `src/airline_delays/prediction/leakage.py` | `just predict` | no: `data/staged/` |
+| `reports/prediction/rolling.json`, `fixed.json`, `calibration.json`, `importance.json` | `src/airline_delays/prediction/run.py`, with `train.py`, `split.py` and `evaluate.py` | `just predict` | no: `data/staged/` |
+| `reports/prediction/results.md` | `src/airline_delays/prediction/run.py` | `just predict` | no: `data/staged/` |
+| `reports/prediction/null_actual_by_carrier.csv` | `scripts/null_actual_by_carrier.py` | `uv run python scripts/null_actual_by_carrier.py` | no: `data/staged/` |
+| `reports/prediction/rolling_reading_A.json`, `dataset_reading_A.json` | an earlier run, kept for comparison (`docs/notes/prediction.md`) | none: the current code does not rewrite them | no |
+| `reports/requirements.json`, the measurements of section 10 | `scripts/measure_requirements.py` | `uv run python scripts/measure_requirements.py` | yes |
+| `reports/summary.json`, the numbers manifest | `src/airline_delays/reporting/summary.py` | `just summary` | yes |
+| `docs/dictionary.md` and `datapackage.json` | `src/airline_delays/schema/dictionary.py`, `datapackage.py` | `uv run airline-delays dictionary`; `uv run airline-delays datapackage` | yes |
+| `.zenodo.json` | `src/airline_delays/schema/zenodo.py` | `uv run airline-delays zenodo-json` | yes |
+
+The figures of chapters 1 to 4 are drawings of the model, numbered by this
+study. None of them is a figure of the article.
+
+## 10. Computational requirements
+
+This section says what the offline recipes need. Every value is measured by
+`scripts/measure_requirements.py` and stored in `reports/requirements.json`.
+
+**Time and memory.** Three runs of each recipe, one after the other, on
+2026-12-22. The time is the wall time of the whole command, start-up
+included, once the environment exists. The memory is the largest resident set of
+any single process.
+
+| Recipe | What it does | Median time | Range | Peak memory |
+|---|---|---|---|---|
+| `just demo` | fixture to Table 2 | 1.8 s | 1.8 to 1.8 s | 737 MB |
+| `just estimate` | Tables 2-7 and the sensitivity grid | 54.9 s | 39.9 to 58.1 s | 2,568 MB |
+| `just theory` | the model and its figures | 3.2 s | 3.1 to 3.5 s | 165 MB |
+| `just test` | the test suite | 57.0 s | 56.7 to 81.6 s | 2,950 MB |
+
+The keys are `recipes.<name>.median_seconds`, `runs` and `max_peak_memory_mb`.
+The machine was doing other work at the time, and `load_average_before` records
+how much, so an idle one should be faster. The times in sections 3, 4 and 6
+come from inside the programs, on earlier runs, and leave out the start-up. The
+four recipes together take about two minutes. `just robustness` and
+`just event-study` were added after this measurement and are not in it yet. The full chain is longer by its two
+slow stages, the download (17.0 min) and the prediction (2,344.2 s), both in
+section 6.
+
+**Machine.** Apple M5 (arm64), 10 cores, 16 GB of memory, macOS 27.4
+(`machine`). Continuous integration runs the suite on Linux. Windows is not
+tested.
+
+**Storage.** The tracked files take 49 MB and the Python environment
+605 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
+(`reconstruction.raw.gigabytes`), and the tables built from them.
+
+**Software.** Python 3.12.13, uv 0.11.26 and just 1.59.0. `uv sync` installs the
+versions fixed in `uv.lock`, dependencies of dependencies included. The direct
+ones (`software`):
+
+| Use | Packages |
+|---|---|
+| data | pandas 2.3.3, pyarrow 25.0.1, duckdb 1.5.5, numpy 2.5.2, pyreadstat 1.3.6, requests 2.34.2 |
+| estimation | linearmodels 7.0, scipy 1.18.1 |
+| prediction | xgboost 3.4.1, scikit-learn 1.9.0 |
+| theory and figures | sympy 1.14.0, matplotlib 3.11.1 |
+| command line | typer 0.27.2 |
+| development and checks | pytest 9.1.1, pytest-cov 7.1.0, ruff 0.16.6, mypy 2.5.0, pre-commit 4.6.2, frictionless 5.19.0, jsonschema 4.26.0 |
+
+No Stata licence is needed: the authors' Stata specification is ported to
+Python (chapter 7, section 2).
+
+## 11. Randomness
+
+The replication and the theory draw no random number. The two places in the
+code that do are both in the prediction layer, and both carry a fixed seed.
+
+| Part | Random draws | Seed | What to expect from a second run |
+|---|---|---|---|
+| fact table, panels, reference tables | none | n/a | the same values; `just check-analysis` compares them |
+| Tables 2-7 | none: closed-form estimators | n/a | the same coefficients; the test suite accepts a relative difference of 1e-6, the room that another linear algebra library needs |
+| theory and figures | none | n/a | the same files, byte for byte on the same versions; the identifiers inside the SVGs come from a fixed string, not from a clock |
+| gradient-boosted trees | rows and columns sampled for each tree | 0, key `random_state` of `DEFAULT_PARAMS` in `src/airline_delays/prediction/train.py` | the same table from this version on; the committed scores are older: see below |
+| permutation importance | rows sampled, one column shuffled at a time | 0, argument `seed` of `permutation_importance` in `src/airline_delays/prediction/evaluate.py` | the same table from this version on; the committed scores are older: see below |
+| test suite | synthetic panels | fixed in each test, for example `SEED` in `tests/test_estimation_kp.py` | the same verdicts |
+
+**Why the committed scores are one draw.** Until this version the modelling
+table was written in the order in which DuckDB returned the rows, and that order
+is not fixed: three builds on the demonstration sample, on 2026-12-22, gave the
+same rows in three different orders. With the same seed, a different order
+samples different rows for each tree, so the scores could move from one rebuild
+to the next. The table is now written sorted by every column. Three builds on
+the same sample give the same files, byte for byte, and
+`tests/test_prediction_row_order.py` holds the order. The scores committed in
+`reports/prediction/` were fitted before this change and are not refitted here:
+the fit needs `data/staged/`, which is not in git. Read the scores of Appendix A
+as one draw; how far a rebuild moves them is not measured. Tables 2-7 and the
+theory do not depend on it.
+
+## 12. The data editors' template, item by item
+
+The Social Science Data Editors keep a template README for replication
+packages
+(`https://social-science-data-editors.github.io/template_README/template-README.html`,
+the release candidate shown on 2026-12-22; the page states no version number).
+A data editor who arrives with that list
+finds each item here.
+
+| Item of the template | Where it is |
+|---|---|
+| overview | `README.md`; sections 1 to 6 of this appendix |
+| data availability and provenance, source by source | `docs/data-availability.md` |
+| statement about rights; licences for data and code | `docs/data-availability.md`, "Licence, by layer"; [Appendix C](appendix-c-rights-and-licences.md); `LICENSE`; `LICENSE-CC-BY-4.0.md` |
+| summary of availability | `docs/data-availability.md`, "Summary table": some data are not public (sources 9 and 13), and no table reproduced here needs them |
+| data citations | `docs/data-availability.md`, "Data citations" |
+| dataset list and codebook | `data/README.md`, `datapackage.json`, `docs/dictionary.md` |
+| software requirements | section 10; `uv.lock` |
+| controlled randomness | section 11 |
+| memory, runtime and storage | section 10; section 6 for the full chain |
+| description of programs | section 9; `scripts/README.md` |
+| instructions to replicators | sections 1 to 6 |
+| list of tables and programs | section 9 |
+| references | [`bibliography.md`](bibliography.md) |
+
+Three items cannot be provided. The date on which the authors downloaded
+sources 3 and 4 is not recorded. The program that built their final dataset
+from those sources is not here: the replication starts at the estimation panel.
+And the panel has no DOI until the Zenodo deposit (`ROADMAP.md`).

@@ -56,6 +56,9 @@ matplotlib in the SAPIANS figure style
   `prediction_horizons.json` (the two horizons by test year), with
   `figures/*.svg` and `results.md`. Written by `airline-delays exhibits` from
   committed files only, without a timestamp.
+- `requirements.json` -- time and peak memory of the offline recipes, the
+  machine and the software versions. Written by
+  `scripts/measure_requirements.py`.
 - `summary.json` -- every headline number the two READMEs, `data/README.md`
   and `CONTRIBUTING.md` quote, read from the manifests, the tables and the
   report files above by `airline-delays summary`; `scripts/check_prose_numbers.py`
