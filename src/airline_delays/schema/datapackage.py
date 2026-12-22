@@ -20,7 +20,7 @@ from typing import Any
 
 from airline_delays import paths
 from airline_delays.schema import metadata
-from airline_delays.schema.columns import ML, STAGED, Column, Layer, describe_frame
+from airline_delays.schema.columns import ML, PRIMARY_KEYS, STAGED, Column, Layer, layer_columns
 
 PROFILE = "https://datapackage.org/profiles/2.0/datapackage.json"
 
@@ -63,27 +63,39 @@ RESOURCES: dict[str, list[tuple[str, str, list[str]]]] = {
         (
             "fact_group_route_month",
             "data/analysis/fact_group_route_month.parquet",
-            ["ym", "route", "group"],
+            list(PRIMARY_KEYS["fact"]),
         )
     ],
-    "city": [("city_month", "data/analysis/city_month.parquet", ["ym", "node"])],
+    "city": [("city_month", "data/analysis/city_month.parquet", list(PRIMARY_KEYS["city"]))],
     "airline_city": [
-        ("airline_city_month", "data/analysis/airline_city_month.parquet", ["ym", "node", "group"])
+        (
+            "airline_city_month",
+            "data/analysis/airline_city_month.parquet",
+            list(PRIMARY_KEYS["airline_city"]),
+        )
     ],
     "panel": [
-        ("panel_route_month", "data/analysis/panel_route_month.parquet", ["route", "ym"]),
-        ("panel_route_month_csv", "data/analysis/panel_route_month.csv.gz", ["route", "ym"]),
+        (
+            "panel_route_month",
+            "data/analysis/panel_route_month.parquet",
+            list(PRIMARY_KEYS["panel"]),
+        ),
+        (
+            "panel_route_month_csv",
+            "data/analysis/panel_route_month.csv.gz",
+            list(PRIMARY_KEYS["panel"]),
+        ),
     ],
     "article_panel": [
         (
             "article_panel_route_month",
             "data/analysis/article_panel_route_month.parquet",
-            ["od", "ym"],
+            list(PRIMARY_KEYS["article_panel"]),
         ),
         (
             "article_panel_route_month_csv",
             "data/analysis/article_panel_route_month.csv.gz",
-            ["od", "ym"],
+            list(PRIMARY_KEYS["article_panel"]),
         ),
     ],
 }
@@ -113,7 +125,7 @@ EXTERNAL_TABLES: dict[str, tuple[str, list[str], str]] = {
             "The dated airline -> economic group and class map of ADR-0003 and ADR-0011, one row "
             "per carrier and period, each with its source."
         ),
-        [],
+        ["airline", "start"],
         "CADE and ANAC acts, press of record",
     ),
     "cause_codes": (
@@ -135,17 +147,17 @@ EXTERNAL_TABLES: dict[str, tuple[str, list[str], str]] = {
     ),
     "events": (
         "Dated market events: mergers, entries, exits, the 2006-2007 crisis, the 2008-2009 window.",
-        [],
+        ["date", "event"],
         "CADE and ANAC acts, press of record",
     ),
     "capacity": (
         "Declared hourly capacity where located (ADR-0007): one row, Congonhas after July 2007.",
-        [],
+        ["icao", "valid_from"],
         "press retrospectives (confidence B)",
     ),
     "slots": (
         "Slot-coordination starts where located: Guarulhos and Santos Dumont.",
-        [],
+        ["icao"],
         "ANAC acts",
     ),
     "monograph_airports": (
@@ -413,8 +425,6 @@ def regenerated() -> list[dict[str, Any]]:
 
 def built_layers(root: Path) -> dict[str, list[Column]]:
     """Registry entries for every table that currently exists on disk."""
-    import pandas as pd
-
     analysis = root / "data" / "analysis"
     layers: dict[str, list[Column]] = {"staged": list(STAGED)}
     files: tuple[tuple[Layer, str], ...] = (
@@ -425,10 +435,8 @@ def built_layers(root: Path) -> dict[str, list[Column]]:
         ("article_panel", "article_panel_route_month.parquet"),
     )
     for layer, filename in files:
-        path = analysis / filename
-        if path.exists():
-            frame = pd.read_parquet(path)
-            layers[layer] = describe_frame(frame, layer)
+        if (analysis / filename).exists():
+            layers[layer] = layer_columns(layer)
     # The flight-level modelling table is 313 MB and never enters git (ADR-0004),
     # so its entry is the registry's declared list rather than a built file --
     # a reader of the dictionary must be able to see the columns of a table they

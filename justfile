@@ -25,7 +25,7 @@ stage:
     uv run airline-delays stage
 
 [group('3-reference')]
-[doc('Validate data/external: provenance on every row, and the ADR sets the tables encode')]
+[doc('Validate data/external: provenance on every row, primary keys, and the ADR sets the tables encode')]
 reference:
     uv run airline-delays reference
 
@@ -74,6 +74,11 @@ predict-dataset:
 [doc('Rolling-origin XGBoost, both horizons, about 39 minutes -> reports/prediction/')]
 predict *args:
     uv run airline-delays predict --rebuild {{args}}
+
+[group('7-prediction')]
+[doc('The null actual-arrival rate by carrier and year (ADR-0017); reads data/staged/ and groups.csv -> reports/prediction/null_actual_by_carrier.csv')]
+null-actual-by-carrier:
+    uv run python scripts/null_actual_by_carrier.py
 
 [group('8-theory')]
 [doc('The congestion model, the game of chapter 9 and its three extensions, derived and checked, with their figures -> reports/theory/')]

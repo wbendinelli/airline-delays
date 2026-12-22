@@ -12,6 +12,7 @@ from .columns import (
     FACT,
     ML,
     ML_NAMES,
+    PRIMARY_KEYS,
     STAGED,
     STAGED_NAMES,
     Aggregation,
@@ -23,6 +24,7 @@ from .columns import (
     dtype_matches,
     fact_columns,
     get,
+    layer_columns,
     ml_columns,
     to_frame,
     validate_schema,
@@ -42,6 +44,7 @@ from .dictionary import (
     LAYER_TITLES,
     dictionary_markdown,
 )
+from .writer import write_table
 
 __all__ = [
     "ARTICLE_PANEL",
@@ -51,6 +54,7 @@ __all__ = [
     "LICENCES",
     "ML",
     "ML_NAMES",
+    "PRIMARY_KEYS",
     "RESOURCES",
     "RESOURCE_NOTES",
     "SOURCES",
@@ -68,6 +72,7 @@ __all__ = [
     "dtype_matches",
     "fact_columns",
     "get",
+    "layer_columns",
     "metadata",
     "ml_columns",
     "package_descriptor",
@@ -75,5 +80,6 @@ __all__ = [
     "resource",
     "to_frame",
     "validate_schema",
+    "write_table",
     "zenodo",
 ]

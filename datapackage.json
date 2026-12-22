@@ -886,7 +886,7 @@
           },
           {
             "name": "dep_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the universe scheduled to depart at this node.",
             "x-aggregation": "sum",
@@ -894,7 +894,7 @@
           },
           {
             "name": "dep_realized",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights scheduled to depart at this node.",
             "x-aggregation": "sum",
@@ -902,7 +902,7 @@
           },
           {
             "name": "dep_cancelled",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights scheduled to depart at this node.",
             "x-aggregation": "sum",
@@ -910,7 +910,7 @@
           },
           {
             "name": "dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present.",
             "x-aggregation": "sum",
@@ -918,7 +918,7 @@
           },
           {
             "name": "dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012).",
             "x-aggregation": "sum",
@@ -926,7 +926,7 @@
           },
           {
             "name": "dep_delayed_gt0",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 0 minutes late.",
             "x-aggregation": "sum",
@@ -934,7 +934,7 @@
           },
           {
             "name": "dep_delayed_gt15",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 15 minutes late.",
             "x-aggregation": "sum",
@@ -942,7 +942,7 @@
           },
           {
             "name": "dep_delayed_gt30",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 30 minutes late.",
             "x-aggregation": "sum",
@@ -950,7 +950,7 @@
           },
           {
             "name": "dep_delayed_gt60",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 60 minutes late.",
             "x-aggregation": "sum",
@@ -958,7 +958,7 @@
           },
           {
             "name": "dep_early",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights that departed early, signed delay below zero (ADR-0008).",
             "x-aggregation": "sum",
@@ -966,7 +966,7 @@
           },
           {
             "name": "dep_outliers",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes.",
             "x-aggregation": "sum",
@@ -998,7 +998,7 @@
           },
           {
             "name": "night_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights scheduled to depart between 22:00 and 05:59.",
             "x-aggregation": "sum",
@@ -1006,7 +1006,7 @@
           },
           {
             "name": "weekend_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the cell on a Saturday or Sunday.",
             "x-aggregation": "sum",
@@ -1014,7 +1014,7 @@
           },
           {
             "name": "cause_none",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights with no justification code: no occurrence was reported.",
             "x-aggregation": "sum",
@@ -1022,7 +1022,7 @@
           },
           {
             "name": "cause_weather",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'weather'.",
             "x-aggregation": "sum",
@@ -1030,7 +1030,7 @@
           },
           {
             "name": "cause_airport_restricted",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'airport_restricted'.",
             "x-aggregation": "sum",
@@ -1038,7 +1038,7 @@
           },
           {
             "name": "cause_rotation",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'rotation'.",
             "x-aggregation": "sum",
@@ -1046,7 +1046,7 @@
           },
           {
             "name": "cause_technical",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'technical'.",
             "x-aggregation": "sum",
@@ -1054,7 +1054,7 @@
           },
           {
             "name": "cause_operational",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'operational'.",
             "x-aggregation": "sum",
@@ -1062,7 +1062,7 @@
           },
           {
             "name": "cause_authorised",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'authorised'.",
             "x-aggregation": "sum",
@@ -1070,7 +1070,7 @@
           },
           {
             "name": "cause_other",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'other'.",
             "x-aggregation": "sum",
@@ -1078,7 +1078,7 @@
           },
           {
             "name": "cause_set_prwheather",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose justification code is in the article's 'prwheather' set (AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT).",
             "x-aggregation": "sum",
@@ -1086,7 +1086,7 @@
           },
           {
             "name": "cause_set_princident",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose justification code is in the article's 'princident' set (DF, DG, HB, MA, TD).",
             "x-aggregation": "sum",
@@ -1094,7 +1094,7 @@
           },
           {
             "name": "cause_set_pr_connc",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose justification code is in the article's 'pr_connc' set (RA).",
             "x-aggregation": "sum",
@@ -1102,7 +1102,7 @@
           },
           {
             "name": "cancel_technical",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights with code XN.",
             "x-aggregation": "sum",
@@ -1110,7 +1110,7 @@
           },
           {
             "name": "cancel_weather",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights with code XO, XT, XS, XI, XJ, XM.",
             "x-aggregation": "sum",
@@ -1118,7 +1118,7 @@
           },
           {
             "name": "cancel_authorised",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights with code XA, XB.",
             "x-aggregation": "sum",
@@ -1126,7 +1126,7 @@
           },
           {
             "name": "arr_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the universe scheduled to arrive at this node.",
             "x-aggregation": "sum",
@@ -1134,7 +1134,7 @@
           },
           {
             "name": "arr_realized",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights scheduled to arrive at this node.",
             "x-aggregation": "sum",
@@ -1142,7 +1142,7 @@
           },
           {
             "name": "arr_cancelled",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights scheduled to arrive at this node.",
             "x-aggregation": "sum",
@@ -1150,7 +1150,7 @@
           },
           {
             "name": "arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present.",
             "x-aggregation": "sum",
@@ -1158,7 +1158,7 @@
           },
           {
             "name": "arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012).",
             "x-aggregation": "sum",
@@ -1166,7 +1166,7 @@
           },
           {
             "name": "arr_delayed_gt0",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 0 minutes late.",
             "x-aggregation": "sum",
@@ -1174,7 +1174,7 @@
           },
           {
             "name": "arr_delayed_gt15",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 15 minutes late.",
             "x-aggregation": "sum",
@@ -1182,7 +1182,7 @@
           },
           {
             "name": "arr_delayed_1530",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was between 15 and 30 minutes late.",
             "x-aggregation": "sum",
@@ -1190,7 +1190,7 @@
           },
           {
             "name": "arr_delayed_gt30",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 30 minutes late.",
             "x-aggregation": "sum",
@@ -1198,7 +1198,7 @@
           },
           {
             "name": "arr_delayed_gt60",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 60 minutes late.",
             "x-aggregation": "sum",
@@ -1206,7 +1206,7 @@
           },
           {
             "name": "arr_early",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights that arrived early, signed delay below zero (ADR-0008).",
             "x-aggregation": "sum",
@@ -1214,7 +1214,7 @@
           },
           {
             "name": "arr_outliers",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes.",
             "x-aggregation": "sum",
@@ -1246,7 +1246,7 @@
           },
           {
             "name": "movements",
-            "type": "integer",
+            "type": "number",
             "title": "movements",
             "description": "Scheduled movements at the node: departures plus arrivals of the universe.",
             "x-aggregation": "sum",
@@ -1254,7 +1254,7 @@
           },
           {
             "name": "movements_realized",
-            "type": "integer",
+            "type": "number",
             "title": "movements",
             "description": "Movements that operated.",
             "x-aggregation": "sum",
@@ -1262,7 +1262,7 @@
           },
           {
             "name": "movements_cancelled",
-            "type": "integer",
+            "type": "number",
             "title": "movements",
             "description": "Movements cancelled.",
             "x-aggregation": "sum",
@@ -1618,7 +1618,7 @@
           },
           {
             "name": "mov_hour_max",
-            "type": "number",
+            "type": "integer",
             "title": "movements",
             "description": "Busiest single day-hour of the month at this node.",
             "x-aggregation": "recompute",
@@ -1754,7 +1754,7 @@
           },
           {
             "name": "dep_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the universe scheduled to depart at this node.",
             "x-aggregation": "sum",
@@ -1762,7 +1762,7 @@
           },
           {
             "name": "dep_realized",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights scheduled to depart at this node.",
             "x-aggregation": "sum",
@@ -1770,7 +1770,7 @@
           },
           {
             "name": "dep_cancelled",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights scheduled to depart at this node.",
             "x-aggregation": "sum",
@@ -1778,7 +1778,7 @@
           },
           {
             "name": "dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present.",
             "x-aggregation": "sum",
@@ -1786,7 +1786,7 @@
           },
           {
             "name": "dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012).",
             "x-aggregation": "sum",
@@ -1794,7 +1794,7 @@
           },
           {
             "name": "dep_delayed_gt0",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 0 minutes late.",
             "x-aggregation": "sum",
@@ -1802,7 +1802,7 @@
           },
           {
             "name": "dep_delayed_gt15",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 15 minutes late.",
             "x-aggregation": "sum",
@@ -1810,7 +1810,7 @@
           },
           {
             "name": "dep_delayed_gt30",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 30 minutes late.",
             "x-aggregation": "sum",
@@ -1818,7 +1818,7 @@
           },
           {
             "name": "dep_delayed_gt60",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure was more than 60 minutes late.",
             "x-aggregation": "sum",
@@ -1826,7 +1826,7 @@
           },
           {
             "name": "dep_early",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights that departed early, signed delay below zero (ADR-0008).",
             "x-aggregation": "sum",
@@ -1834,7 +1834,7 @@
           },
           {
             "name": "dep_outliers",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose departure delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes.",
             "x-aggregation": "sum",
@@ -1866,7 +1866,7 @@
           },
           {
             "name": "night_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights scheduled to depart between 22:00 and 05:59.",
             "x-aggregation": "sum",
@@ -1874,7 +1874,7 @@
           },
           {
             "name": "weekend_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the cell on a Saturday or Sunday.",
             "x-aggregation": "sum",
@@ -1882,7 +1882,7 @@
           },
           {
             "name": "cause_none",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights with no justification code: no occurrence was reported.",
             "x-aggregation": "sum",
@@ -1890,7 +1890,7 @@
           },
           {
             "name": "cause_weather",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'weather'.",
             "x-aggregation": "sum",
@@ -1898,7 +1898,7 @@
           },
           {
             "name": "cause_airport_restricted",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'airport_restricted'.",
             "x-aggregation": "sum",
@@ -1906,7 +1906,7 @@
           },
           {
             "name": "cause_rotation",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'rotation'.",
             "x-aggregation": "sum",
@@ -1914,7 +1914,7 @@
           },
           {
             "name": "cause_technical",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'technical'.",
             "x-aggregation": "sum",
@@ -1922,7 +1922,7 @@
           },
           {
             "name": "cause_operational",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'operational'.",
             "x-aggregation": "sum",
@@ -1930,7 +1930,7 @@
           },
           {
             "name": "cause_authorised",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'authorised'.",
             "x-aggregation": "sum",
@@ -1938,7 +1938,7 @@
           },
           {
             "name": "cause_other",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose IAC 1504 justification code falls in the ADR-0005 category 'other'.",
             "x-aggregation": "sum",
@@ -1946,7 +1946,7 @@
           },
           {
             "name": "cause_set_prwheather",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose justification code is in the article's 'prwheather' set (AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT).",
             "x-aggregation": "sum",
@@ -1954,7 +1954,7 @@
           },
           {
             "name": "cause_set_princident",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose justification code is in the article's 'princident' set (DF, DG, HB, MA, TD).",
             "x-aggregation": "sum",
@@ -1962,7 +1962,7 @@
           },
           {
             "name": "cause_set_pr_connc",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights whose justification code is in the article's 'pr_connc' set (RA).",
             "x-aggregation": "sum",
@@ -1970,7 +1970,7 @@
           },
           {
             "name": "cancel_technical",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights with code XN.",
             "x-aggregation": "sum",
@@ -1978,7 +1978,7 @@
           },
           {
             "name": "cancel_weather",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights with code XO, XT, XS, XI, XJ, XM.",
             "x-aggregation": "sum",
@@ -1986,7 +1986,7 @@
           },
           {
             "name": "cancel_authorised",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights with code XA, XB.",
             "x-aggregation": "sum",
@@ -1994,7 +1994,7 @@
           },
           {
             "name": "arr_flights",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the universe scheduled to arrive at this node.",
             "x-aggregation": "sum",
@@ -2002,7 +2002,7 @@
           },
           {
             "name": "arr_realized",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights scheduled to arrive at this node.",
             "x-aggregation": "sum",
@@ -2010,7 +2010,7 @@
           },
           {
             "name": "arr_cancelled",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Cancelled flights scheduled to arrive at this node.",
             "x-aggregation": "sum",
@@ -2018,7 +2018,7 @@
           },
           {
             "name": "arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present.",
             "x-aggregation": "sum",
@@ -2026,7 +2026,7 @@
           },
           {
             "name": "arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012).",
             "x-aggregation": "sum",
@@ -2034,7 +2034,7 @@
           },
           {
             "name": "arr_delayed_gt0",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 0 minutes late.",
             "x-aggregation": "sum",
@@ -2042,7 +2042,7 @@
           },
           {
             "name": "arr_delayed_gt15",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 15 minutes late.",
             "x-aggregation": "sum",
@@ -2050,7 +2050,7 @@
           },
           {
             "name": "arr_delayed_1530",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was between 15 and 30 minutes late.",
             "x-aggregation": "sum",
@@ -2058,7 +2058,7 @@
           },
           {
             "name": "arr_delayed_gt30",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 30 minutes late.",
             "x-aggregation": "sum",
@@ -2066,7 +2066,7 @@
           },
           {
             "name": "arr_delayed_gt60",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival was more than 60 minutes late.",
             "x-aggregation": "sum",
@@ -2074,7 +2074,7 @@
           },
           {
             "name": "arr_early",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights that arrived early, signed delay below zero (ADR-0008).",
             "x-aggregation": "sum",
@@ -2082,7 +2082,7 @@
           },
           {
             "name": "arr_outliers",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights whose arrival delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes.",
             "x-aggregation": "sum",
@@ -2114,7 +2114,7 @@
           },
           {
             "name": "movements",
-            "type": "integer",
+            "type": "number",
             "title": "movements",
             "description": "Scheduled movements at the node: departures plus arrivals of the universe.",
             "x-aggregation": "sum",
@@ -2122,7 +2122,7 @@
           },
           {
             "name": "movements_realized",
-            "type": "integer",
+            "type": "number",
             "title": "movements",
             "description": "Movements that operated.",
             "x-aggregation": "sum",
@@ -2130,7 +2130,7 @@
           },
           {
             "name": "movements_cancelled",
-            "type": "integer",
+            "type": "number",
             "title": "movements",
             "description": "Movements cancelled.",
             "x-aggregation": "sum",
@@ -3360,7 +3360,7 @@
           },
           {
             "name": "fsc_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -3368,7 +3368,7 @@
           },
           {
             "name": "fsc_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -3376,7 +3376,7 @@
           },
           {
             "name": "fsc_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -3384,7 +3384,7 @@
           },
           {
             "name": "fsc_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -3392,7 +3392,7 @@
           },
           {
             "name": "lccclass_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -3400,7 +3400,7 @@
           },
           {
             "name": "lccclass_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -3408,7 +3408,7 @@
           },
           {
             "name": "lccclass_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -3416,7 +3416,7 @@
           },
           {
             "name": "lccclass_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -3424,7 +3424,7 @@
           },
           {
             "name": "fscc_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -3432,7 +3432,7 @@
           },
           {
             "name": "fscc_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -3440,7 +3440,7 @@
           },
           {
             "name": "fscc_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -3448,7 +3448,7 @@
           },
           {
             "name": "fscc_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -3456,7 +3456,7 @@
           },
           {
             "name": "lccfu_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -3464,7 +3464,7 @@
           },
           {
             "name": "lccfu_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -3472,7 +3472,7 @@
           },
           {
             "name": "lccfu_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -3480,7 +3480,7 @@
           },
           {
             "name": "lccfu_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -3556,7 +3556,7 @@
           },
           {
             "name": "fsc_f",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month, realised plus cancelled.",
             "x-aggregation": "sum",
@@ -3564,7 +3564,7 @@
           },
           {
             "name": "fsc_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month.",
             "x-aggregation": "sum",
@@ -3668,7 +3668,7 @@
           },
           {
             "name": "lccclass_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of carriers of class LCC, Webjet included on the route-month.",
             "x-aggregation": "sum",
@@ -3692,7 +3692,7 @@
           },
           {
             "name": "fscc_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of carriers of class FSC (ADR-0003) on the route-month.",
             "x-aggregation": "sum",
@@ -3740,7 +3740,7 @@
           },
           {
             "name": "lccfu_f",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the Gol and Azul groups, the article's LCC set on the route-month, realised plus cancelled.",
             "x-aggregation": "sum",
@@ -3748,7 +3748,7 @@
           },
           {
             "name": "lccfu_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of the Gol and Azul groups, the article's LCC set on the route-month.",
             "x-aggregation": "sum",
@@ -4144,7 +4144,7 @@
           },
           {
             "name": "o_mov_hour_max",
-            "type": "number",
+            "type": "integer",
             "title": "movements",
             "description": "Busiest single day-hour of the month at this node. Measured at the origin city of the route.",
             "x-aggregation": "recompute",
@@ -4352,7 +4352,7 @@
           },
           {
             "name": "d_mov_hour_max",
-            "type": "number",
+            "type": "integer",
             "title": "movements",
             "description": "Busiest single day-hour of the month at this node. Measured at the destination city of the route.",
             "x-aggregation": "recompute",
@@ -5475,7 +5475,7 @@
           },
           {
             "name": "fsc_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -5483,7 +5483,7 @@
           },
           {
             "name": "fsc_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -5491,7 +5491,7 @@
           },
           {
             "name": "fsc_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -5499,7 +5499,7 @@
           },
           {
             "name": "fsc_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil.",
             "x-aggregation": "sum",
@@ -5507,7 +5507,7 @@
           },
           {
             "name": "lccclass_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -5515,7 +5515,7 @@
           },
           {
             "name": "lccclass_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -5523,7 +5523,7 @@
           },
           {
             "name": "lccclass_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -5531,7 +5531,7 @@
           },
           {
             "name": "lccclass_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included.",
             "x-aggregation": "sum",
@@ -5539,7 +5539,7 @@
           },
           {
             "name": "fscc_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -5547,7 +5547,7 @@
           },
           {
             "name": "fscc_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -5555,7 +5555,7 @@
           },
           {
             "name": "fscc_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -5563,7 +5563,7 @@
           },
           {
             "name": "fscc_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003).",
             "x-aggregation": "sum",
@@ -5571,7 +5571,7 @@
           },
           {
             "name": "lccfu_dep_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed departure delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -5579,7 +5579,7 @@
           },
           {
             "name": "lccfu_dep_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -5587,7 +5587,7 @@
           },
           {
             "name": "lccfu_arr_delay_obs",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -5595,7 +5595,7 @@
           },
           {
             "name": "lccfu_arr_missing_actual",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set.",
             "x-aggregation": "sum",
@@ -5671,7 +5671,7 @@
           },
           {
             "name": "fsc_f",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month, realised plus cancelled.",
             "x-aggregation": "sum",
@@ -5679,7 +5679,7 @@
           },
           {
             "name": "fsc_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month.",
             "x-aggregation": "sum",
@@ -5783,7 +5783,7 @@
           },
           {
             "name": "lccclass_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of carriers of class LCC, Webjet included on the route-month.",
             "x-aggregation": "sum",
@@ -5807,7 +5807,7 @@
           },
           {
             "name": "fscc_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of carriers of class FSC (ADR-0003) on the route-month.",
             "x-aggregation": "sum",
@@ -5855,7 +5855,7 @@
           },
           {
             "name": "lccfu_f",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Flights of the Gol and Azul groups, the article's LCC set on the route-month, realised plus cancelled.",
             "x-aggregation": "sum",
@@ -5863,7 +5863,7 @@
           },
           {
             "name": "lccfu_n",
-            "type": "integer",
+            "type": "number",
             "title": "flights",
             "description": "Realised flights of the Gol and Azul groups, the article's LCC set on the route-month.",
             "x-aggregation": "sum",
@@ -6259,7 +6259,7 @@
           },
           {
             "name": "o_mov_hour_max",
-            "type": "number",
+            "type": "integer",
             "title": "movements",
             "description": "Busiest single day-hour of the month at this node. Measured at the origin city of the route.",
             "x-aggregation": "recompute",
@@ -6467,7 +6467,7 @@
           },
           {
             "name": "d_mov_hour_max",
-            "type": "number",
+            "type": "integer",
             "title": "movements",
             "description": "Busiest single day-hour of the month at this node. Measured at the destination city of the route.",
             "x-aggregation": "recompute",
@@ -8106,6 +8106,10 @@
         ],
         "missingValues": [
           ""
+        ],
+        "primaryKey": [
+          "airline",
+          "start"
         ]
       }
     },
@@ -8514,6 +8518,10 @@
         ],
         "missingValues": [
           ""
+        ],
+        "primaryKey": [
+          "date",
+          "event"
         ]
       }
     },
@@ -8593,6 +8601,10 @@
         ],
         "missingValues": [
           ""
+        ],
+        "primaryKey": [
+          "icao",
+          "valid_from"
         ]
       }
     },
@@ -8660,6 +8672,9 @@
         ],
         "missingValues": [
           ""
+        ],
+        "primaryKey": [
+          "icao"
         ]
       }
     },

@@ -15,7 +15,7 @@ universe, how many have no actual arrival time, the share, and the
 
 Usage::
 
-    uv run python scripts/null_actual_by_carrier.py
+    just null-actual-by-carrier
 """
 
 from __future__ import annotations

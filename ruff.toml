@@ -7,10 +7,9 @@ extend-exclude = ["tests/fixtures", ".venv"]
 
 [lint]
 # E402 (module level import not at top of file) is not in Ruff's bare
-# default but is added here on purpose: `scripts/*.py` and `tests/conftest.py`
-# legitimately insert `src/` onto `sys.path` before importing `vra`, and mark
-# that one import with `# noqa: E402` -- enabling the rule is what makes
-# those markers meaningful instead of a silently-unused `noqa` (RUF100).
+# default but is added here on purpose: `airline_delays` is installed by
+# `uv sync`, so no script or test has a reason to change `sys.path` before
+# importing it. An import that must wait goes inside the function that uses it.
 # E501 (line too long) is redundant with `line-length` plus `ruff format`,
 # which already wraps everything the formatter controls.
 # B008 (function-call-in-default-argument) is a permanent false positive

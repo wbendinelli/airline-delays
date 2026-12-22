@@ -4,8 +4,8 @@ Three blocks live side by side in one table, and the names say which is which.
 
 **The article block** carries the article's own column names (`f`, `fl_can`,
 `fsc_prdelarr`, `prwheather`, `maxalccfu`, ...) computed from the public VRA
-under the article's own definitions (ADR-0001, 0002, 0005, 0008, 0012, 0013)
-(`reconstrucao-vra.md`). They are here to be *compared*, so they keep the
+under the article's own definitions (ADR-0001, 0002, 0005, 0008, 0012, 0013;
+`docs/notes/features.md`). They are here to be *compared*, so they keep the
 article's spelling — including `prwheather`, which is misspelled in the source
 and is not renamed.
 
@@ -42,6 +42,8 @@ from airline_delays.definitions import concentration as concentration_mod
 from airline_delays.definitions import congestion as congestion_mod
 from airline_delays.definitions import delays as delays_mod
 from airline_delays.definitions import nodes as nodes_mod
+from airline_delays.schema import write_table
+from airline_delays.staging import provenance
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import pandas as pd
@@ -118,6 +120,7 @@ def build_panel(
     import pandas as pd
 
     started = time.time()
+    dirty = provenance.tree_is_dirty(paths.REPO_ROOT)
     analysis_dir, derived_dir = Path(analysis_dir), Path(derived_dir)
     external_dir = external_dir or paths.EXTERNAL
     fact = pd.read_parquet(analysis_dir / "fact_group_route_month.parquet")
@@ -148,7 +151,7 @@ def build_panel(
         return panel, None
     parquet = analysis_dir / "panel_route_month.parquet"
     csv = analysis_dir / "panel_route_month.csv.gz"
-    fact_mod.write_table(panel, parquet)
+    panel = write_table(panel, parquet, "panel")
     # mtime=0: the gzip *header* embeds the write time, so without this a tracked
     # file whose payload is byte-identical still changes on every rebuild
     # (audit 2026-09-05, m-3). The payload was already deterministic; now the
@@ -162,7 +165,18 @@ def build_panel(
         csv=csv,
         empty_actual_means_on_time=empty_actual_means_on_time,
     )
-    _write_manifest(analysis_dir, result)
+    inputs = [
+        *provenance.describe_files([analysis_dir / "fact_group_route_month.parquet"], analysis_dir),
+        *provenance.describe_files(
+            [derived_dir / "route_month_context.parquet", derived_dir / "node_day_hour.parquet"],
+            derived_dir,
+        ),
+        *provenance.describe_files(
+            [path for path in [Path(external_dir) / "distances_km.csv"] if path.exists()],
+            Path(external_dir),
+        ),
+    ]
+    _write_manifest(analysis_dir, result, dirty, inputs)
     return panel, result
 
 
@@ -193,7 +207,8 @@ def assemble(
     for prefix, mask in slices.items():
         panel = panel.merge(_slice(fact, mask, keys, prefix), on=keys, how="left")
     sliced = [name for name in panel.columns if any(name.startswith(prefix) for prefix in slices)]
-    panel[sliced] = panel[sliced].fillna(0)
+    # Float whether or not a slice is absent somewhere, so the stored type does not depend on it.
+    panel[sliced] = panel[sliced].fillna(0).astype("float64")
 
     # ------------------------------------------------------------------ article block
     #
@@ -272,7 +287,7 @@ def assemble(
     )
     panel["maxprdel_proxy"] = np.maximum(panel["o_sh_arr_gt15"], panel["d_sh_arr_gt15"])
     panel = _attach_distance(panel, external_dir)
-    # Published as nulls on purpose: `hhi.passenger_weighted_hhi` has no traffic
+    # Published as nulls on purpose: `concentration.passenger_weighted_hhi` has no traffic
     # table to read, and one row of declared capacity is not a panel (ADR-0007).
     for name in NOT_IN_VRA:
         panel[name] = pd.Series(
@@ -319,7 +334,9 @@ def _presence(fact: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
 def _attach_cities(panel: pd.DataFrame, city: pd.DataFrame) -> pd.DataFrame:
     """Join the city-month table onto both endpoints, as `o_` and `d_`."""
     available = [name for name in CITY_SIDE_COLUMNS if name in city.columns]
-    slim = city[["ym", "node", *available]]
+    # Both endpoints of a route have flights, so no count is missing and an integer type is safe.
+    counts = {name: "int32" for name in ("movements", "movements_realized") if name in available}
+    slim = city[["ym", "node", *available]].astype(counts)
     for prefix, node_column in (("o_", "origin_node"), ("d_", "dest_node")):
         side = slim.rename(
             columns={"node": node_column, **{name: f"{prefix}{name}" for name in available}}
@@ -384,7 +401,9 @@ def _finalise(
     return panel[[*leading, *rest]].sort_values(["route", "ym"], ignore_index=True)
 
 
-def _write_manifest(analysis_dir: Path, result: PanelResult) -> Path:
+def _write_manifest(
+    analysis_dir: Path, result: PanelResult, dirty: bool | None, inputs: list[dict[str, Any]]
+) -> Path:
     path = analysis_dir / "panel_manifest.json"
     repo_root = paths.REPO_ROOT
     document = {
@@ -392,6 +411,7 @@ def _write_manifest(analysis_dir: Path, result: PanelResult) -> Path:
         "grain": "one row per route x month, replication universe",
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": staging_mod.git_commit(repo_root, short=True),
+        "tree_dirty": dirty,
         "tool_versions": staging_mod.tool_versions(),
         "empty_actual_means_on_time": result.empty_actual_means_on_time,
         "outlier_threshold_min": delays_mod.OUTLIER_THRESHOLD_MIN,
@@ -400,6 +420,8 @@ def _write_manifest(analysis_dir: Path, result: PanelResult) -> Path:
         "parquet_bytes": result.parquet.stat().st_size,
         "csv_bytes": result.csv.stat().st_size,
         "seconds": round(result.seconds, 2),
+        "inputs": inputs,
+        "outputs": provenance.describe_files([result.parquet, result.csv], analysis_dir),
     }
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path

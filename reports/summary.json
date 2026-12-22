@@ -349,7 +349,7 @@
    "max_abs_correlation_difference": 0.012330873335682085
   },
   "bandwidth": 4,
-  "seconds": 39.3
+  "seconds": 54.9
  },
  "robustness": {
   "table3_col2": {
@@ -2093,7 +2093,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "4d3b894",
+  "git_commit": "414ebda",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -2102,6 +2102,7 @@
    "data/analysis/article_panel_manifest.json",
    "data/analysis/*.parquet",
    "src/airline_delays/estimation/published.json",
+   "reports/requirements.json",
    "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
    "reports/prediction/{dataset,rolling,fixed,leakage}.json",
    "reports/theory/{model,figures,unified,extensions}.json",

@@ -149,55 +149,55 @@ must be rebuilt from the flights, `none` is a key or label).
 | `year` | int16 | year | none | Calendar year. |
 | `month` | int8 | month | none | Calendar month, 1-12. |
 | `node` | string | node code | none | City node the row describes (ADR-0001). |
-| `dep_flights` | int32 | flights | sum | Flights of the universe scheduled to depart at this node. |
-| `dep_realized` | int32 | flights | sum | Realised flights scheduled to depart at this node. |
-| `dep_cancelled` | int32 | flights | sum | Cancelled flights scheduled to depart at this node. |
-| `dep_delay_obs` | int32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. |
-| `dep_missing_actual` | int32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
-| `dep_delayed_gt0` | int32 | flights | sum | Realised flights whose departure was more than 0 minutes late. |
-| `dep_delayed_gt15` | int32 | flights | sum | Realised flights whose departure was more than 15 minutes late. |
-| `dep_delayed_gt30` | int32 | flights | sum | Realised flights whose departure was more than 30 minutes late. |
-| `dep_delayed_gt60` | int32 | flights | sum | Realised flights whose departure was more than 60 minutes late. |
-| `dep_early` | int32 | flights | sum | Realised flights that departed early, signed delay below zero (ADR-0008). |
-| `dep_outliers` | int32 | flights | sum | Realised flights whose departure delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
-| `sum_dep_delay_min` | float64 | minute | sum | Sum of the signed departure delays, outliers removed, early flights negative (ADR-0008). |
-| `sum_dep_delay_pos_min` | float64 | minute | sum | Sum of the departure delays truncated at zero, outliers removed. |
-| `sum_dep_delay_p15_min` | float64 | minute | sum | Sum of the departure delays counting only what exceeds 15 minutes, zero otherwise. |
-| `night_flights` | int32 | flights | sum | Flights scheduled to depart between 22:00 and 05:59. |
-| `weekend_flights` | int32 | flights | sum | Flights of the cell on a Saturday or Sunday. |
-| `cause_none` | int32 | flights | sum | Flights with no justification code: no occurrence was reported. |
-| `cause_weather` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'weather'. |
-| `cause_airport_restricted` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'airport_restricted'. |
-| `cause_rotation` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'rotation'. |
-| `cause_technical` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'technical'. |
-| `cause_operational` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'operational'. |
-| `cause_authorised` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'authorised'. |
-| `cause_other` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'other'. |
-| `cause_set_prwheather` | int32 | flights | sum | Flights whose justification code is in the article's 'prwheather' set (AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT). |
-| `cause_set_princident` | int32 | flights | sum | Flights whose justification code is in the article's 'princident' set (DF, DG, HB, MA, TD). |
-| `cause_set_pr_connc` | int32 | flights | sum | Flights whose justification code is in the article's 'pr_connc' set (RA). |
-| `cancel_technical` | int32 | flights | sum | Cancelled flights with code XN. |
-| `cancel_weather` | int32 | flights | sum | Cancelled flights with code XO, XT, XS, XI, XJ, XM. |
-| `cancel_authorised` | int32 | flights | sum | Cancelled flights with code XA, XB. |
-| `arr_flights` | int32 | flights | sum | Flights of the universe scheduled to arrive at this node. |
-| `arr_realized` | int32 | flights | sum | Realised flights scheduled to arrive at this node. |
-| `arr_cancelled` | int32 | flights | sum | Cancelled flights scheduled to arrive at this node. |
-| `arr_delay_obs` | int32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. |
-| `arr_missing_actual` | int32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
-| `arr_delayed_gt0` | int32 | flights | sum | Realised flights whose arrival was more than 0 minutes late. |
-| `arr_delayed_gt15` | int32 | flights | sum | Realised flights whose arrival was more than 15 minutes late. |
-| `arr_delayed_1530` | int32 | flights | sum | Realised flights whose arrival was between 15 and 30 minutes late. |
-| `arr_delayed_gt30` | int32 | flights | sum | Realised flights whose arrival was more than 30 minutes late. |
-| `arr_delayed_gt60` | int32 | flights | sum | Realised flights whose arrival was more than 60 minutes late. |
-| `arr_early` | int32 | flights | sum | Realised flights that arrived early, signed delay below zero (ADR-0008). |
-| `arr_outliers` | int32 | flights | sum | Realised flights whose arrival delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
-| `sum_arr_delay_min` | float64 | minute | sum | Sum of the signed arrival delays, outliers removed, early flights negative (ADR-0008). |
-| `sum_arr_delay_pos_min` | float64 | minute | sum | Sum of the arrival delays truncated at zero, outliers removed. |
-| `sum_arr_delay_p15_min` | float64 | minute | sum | Sum of the arrival delays counting only what exceeds 15 minutes, zero otherwise. |
-| `movements` | int32 | movements | sum | Scheduled movements at the node: departures plus arrivals of the universe. |
-| `movements_realized` | int32 | movements | sum | Movements that operated. |
-| `movements_cancelled` | int32 | movements | sum | Movements cancelled. |
-| `n_groups` | int32 | count | recompute | Airline groups with at least one flight in the cell. |
+| `dep_flights` | float32 | flights | sum | Flights of the universe scheduled to depart at this node. |
+| `dep_realized` | float32 | flights | sum | Realised flights scheduled to depart at this node. |
+| `dep_cancelled` | float32 | flights | sum | Cancelled flights scheduled to depart at this node. |
+| `dep_delay_obs` | float32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. |
+| `dep_missing_actual` | float32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
+| `dep_delayed_gt0` | float32 | flights | sum | Realised flights whose departure was more than 0 minutes late. |
+| `dep_delayed_gt15` | float32 | flights | sum | Realised flights whose departure was more than 15 minutes late. |
+| `dep_delayed_gt30` | float32 | flights | sum | Realised flights whose departure was more than 30 minutes late. |
+| `dep_delayed_gt60` | float32 | flights | sum | Realised flights whose departure was more than 60 minutes late. |
+| `dep_early` | float32 | flights | sum | Realised flights that departed early, signed delay below zero (ADR-0008). |
+| `dep_outliers` | float32 | flights | sum | Realised flights whose departure delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
+| `sum_dep_delay_min` | float32 | minute | sum | Sum of the signed departure delays, outliers removed, early flights negative (ADR-0008). |
+| `sum_dep_delay_pos_min` | float32 | minute | sum | Sum of the departure delays truncated at zero, outliers removed. |
+| `sum_dep_delay_p15_min` | float32 | minute | sum | Sum of the departure delays counting only what exceeds 15 minutes, zero otherwise. |
+| `night_flights` | float32 | flights | sum | Flights scheduled to depart between 22:00 and 05:59. |
+| `weekend_flights` | float32 | flights | sum | Flights of the cell on a Saturday or Sunday. |
+| `cause_none` | float32 | flights | sum | Flights with no justification code: no occurrence was reported. |
+| `cause_weather` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'weather'. |
+| `cause_airport_restricted` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'airport_restricted'. |
+| `cause_rotation` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'rotation'. |
+| `cause_technical` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'technical'. |
+| `cause_operational` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'operational'. |
+| `cause_authorised` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'authorised'. |
+| `cause_other` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'other'. |
+| `cause_set_prwheather` | float32 | flights | sum | Flights whose justification code is in the article's 'prwheather' set (AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT). |
+| `cause_set_princident` | float32 | flights | sum | Flights whose justification code is in the article's 'princident' set (DF, DG, HB, MA, TD). |
+| `cause_set_pr_connc` | float32 | flights | sum | Flights whose justification code is in the article's 'pr_connc' set (RA). |
+| `cancel_technical` | float32 | flights | sum | Cancelled flights with code XN. |
+| `cancel_weather` | float32 | flights | sum | Cancelled flights with code XO, XT, XS, XI, XJ, XM. |
+| `cancel_authorised` | float32 | flights | sum | Cancelled flights with code XA, XB. |
+| `arr_flights` | float32 | flights | sum | Flights of the universe scheduled to arrive at this node. |
+| `arr_realized` | float32 | flights | sum | Realised flights scheduled to arrive at this node. |
+| `arr_cancelled` | float32 | flights | sum | Cancelled flights scheduled to arrive at this node. |
+| `arr_delay_obs` | float32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. |
+| `arr_missing_actual` | float32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
+| `arr_delayed_gt0` | float32 | flights | sum | Realised flights whose arrival was more than 0 minutes late. |
+| `arr_delayed_gt15` | float32 | flights | sum | Realised flights whose arrival was more than 15 minutes late. |
+| `arr_delayed_1530` | float32 | flights | sum | Realised flights whose arrival was between 15 and 30 minutes late. |
+| `arr_delayed_gt30` | float32 | flights | sum | Realised flights whose arrival was more than 30 minutes late. |
+| `arr_delayed_gt60` | float32 | flights | sum | Realised flights whose arrival was more than 60 minutes late. |
+| `arr_early` | float32 | flights | sum | Realised flights that arrived early, signed delay below zero (ADR-0008). |
+| `arr_outliers` | float32 | flights | sum | Realised flights whose arrival delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
+| `sum_arr_delay_min` | float32 | minute | sum | Sum of the signed arrival delays, outliers removed, early flights negative (ADR-0008). |
+| `sum_arr_delay_pos_min` | float32 | minute | sum | Sum of the arrival delays truncated at zero, outliers removed. |
+| `sum_arr_delay_p15_min` | float32 | minute | sum | Sum of the arrival delays counting only what exceeds 15 minutes, zero otherwise. |
+| `movements` | float32 | movements | sum | Scheduled movements at the node: departures plus arrivals of the universe. |
+| `movements_realized` | float32 | movements | sum | Movements that operated. |
+| `movements_cancelled` | float32 | movements | sum | Movements cancelled. |
+| `n_groups` | int64 | count | recompute | Airline groups with at least one flight in the cell. |
 | `hhi_flights` | float32 | index 0-1 | recompute | Herfindahl index over the groups' shares of flights; not the article's passenger-based `rthhi` (ADR-0004). |
 | `sh_leader` | float32 | share | recompute | Flight share of the largest group in the cell. |
 | `sh_cancel` | float32 | share | recompute | Cancelled flights divided by the flights of the cell. |
@@ -229,9 +229,9 @@ must be rebuilt from the flights, `none` is a key or label).
 | `sh_movements_regional` | float32 | share | recompute | Share of the node's movements flown by carriers of class REGIONAL (ADR-0011). |
 | `sh_movements_other` | float32 | share | recompute | Share of the node's movements flown by carriers of class OTHER (ADR-0011). |
 | `lccfu_present` | int8 | flag | recompute | Gol or Azul operated at least one route touching this node this month. |
-| `n_hub_groups` | int32 | count | recompute | Groups for which this node is a hub this month (share, ratio and volume floors of airline_delays.definitions.hubs). |
+| `n_hub_groups` | int8 | count | recompute | Groups for which this node is a hub this month (share, ratio and volume floors of airline_delays.definitions.hubs). |
 | `hub_max_score` | float32 | ratio | recompute | Largest hub score at the node: the highest ratio of a group's city share to its system share. |
-| `mov_hour_max` | float32 | movements | recompute | Busiest single day-hour of the month at this node. |
+| `mov_hour_max` | int32 | movements | recompute | Busiest single day-hour of the month at this node. |
 | `mov_hour_mean` | float32 | movements | recompute | Mean movements over the day-hours that had any movement. |
 | `congested_hours` | int32 | count | recompute | Day-hours of the month at or above the node's own p90 for the year (ADR-0007). |
 | `congested_movements` | int32 | movements | recompute | Movements inside those congested day-hours. |
@@ -249,54 +249,54 @@ must be rebuilt from the flights, `none` is a key or label).
 | `node` | string | node code | none | City node the row describes (ADR-0001). |
 | `group` | string | group code | none | Airline economic group at this month (ADR-0003); an unlabelled airline keeps its own ICAO code. |
 | `class` | string | class | none | Business-model class: FSC, LCC, regional or other (ADR-0011). |
-| `dep_flights` | int32 | flights | sum | Flights of the universe scheduled to depart at this node. |
-| `dep_realized` | int32 | flights | sum | Realised flights scheduled to depart at this node. |
-| `dep_cancelled` | int32 | flights | sum | Cancelled flights scheduled to depart at this node. |
-| `dep_delay_obs` | int32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. |
-| `dep_missing_actual` | int32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
-| `dep_delayed_gt0` | int32 | flights | sum | Realised flights whose departure was more than 0 minutes late. |
-| `dep_delayed_gt15` | int32 | flights | sum | Realised flights whose departure was more than 15 minutes late. |
-| `dep_delayed_gt30` | int32 | flights | sum | Realised flights whose departure was more than 30 minutes late. |
-| `dep_delayed_gt60` | int32 | flights | sum | Realised flights whose departure was more than 60 minutes late. |
-| `dep_early` | int32 | flights | sum | Realised flights that departed early, signed delay below zero (ADR-0008). |
-| `dep_outliers` | int32 | flights | sum | Realised flights whose departure delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
-| `sum_dep_delay_min` | float64 | minute | sum | Sum of the signed departure delays, outliers removed, early flights negative (ADR-0008). |
-| `sum_dep_delay_pos_min` | float64 | minute | sum | Sum of the departure delays truncated at zero, outliers removed. |
-| `sum_dep_delay_p15_min` | float64 | minute | sum | Sum of the departure delays counting only what exceeds 15 minutes, zero otherwise. |
-| `night_flights` | int32 | flights | sum | Flights scheduled to depart between 22:00 and 05:59. |
-| `weekend_flights` | int32 | flights | sum | Flights of the cell on a Saturday or Sunday. |
-| `cause_none` | int32 | flights | sum | Flights with no justification code: no occurrence was reported. |
-| `cause_weather` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'weather'. |
-| `cause_airport_restricted` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'airport_restricted'. |
-| `cause_rotation` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'rotation'. |
-| `cause_technical` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'technical'. |
-| `cause_operational` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'operational'. |
-| `cause_authorised` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'authorised'. |
-| `cause_other` | int32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'other'. |
-| `cause_set_prwheather` | int32 | flights | sum | Flights whose justification code is in the article's 'prwheather' set (AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT). |
-| `cause_set_princident` | int32 | flights | sum | Flights whose justification code is in the article's 'princident' set (DF, DG, HB, MA, TD). |
-| `cause_set_pr_connc` | int32 | flights | sum | Flights whose justification code is in the article's 'pr_connc' set (RA). |
-| `cancel_technical` | int32 | flights | sum | Cancelled flights with code XN. |
-| `cancel_weather` | int32 | flights | sum | Cancelled flights with code XO, XT, XS, XI, XJ, XM. |
-| `cancel_authorised` | int32 | flights | sum | Cancelled flights with code XA, XB. |
-| `arr_flights` | int32 | flights | sum | Flights of the universe scheduled to arrive at this node. |
-| `arr_realized` | int32 | flights | sum | Realised flights scheduled to arrive at this node. |
-| `arr_cancelled` | int32 | flights | sum | Cancelled flights scheduled to arrive at this node. |
-| `arr_delay_obs` | int32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. |
-| `arr_missing_actual` | int32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
-| `arr_delayed_gt0` | int32 | flights | sum | Realised flights whose arrival was more than 0 minutes late. |
-| `arr_delayed_gt15` | int32 | flights | sum | Realised flights whose arrival was more than 15 minutes late. |
-| `arr_delayed_1530` | int32 | flights | sum | Realised flights whose arrival was between 15 and 30 minutes late. |
-| `arr_delayed_gt30` | int32 | flights | sum | Realised flights whose arrival was more than 30 minutes late. |
-| `arr_delayed_gt60` | int32 | flights | sum | Realised flights whose arrival was more than 60 minutes late. |
-| `arr_early` | int32 | flights | sum | Realised flights that arrived early, signed delay below zero (ADR-0008). |
-| `arr_outliers` | int32 | flights | sum | Realised flights whose arrival delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
-| `sum_arr_delay_min` | float64 | minute | sum | Sum of the signed arrival delays, outliers removed, early flights negative (ADR-0008). |
-| `sum_arr_delay_pos_min` | float64 | minute | sum | Sum of the arrival delays truncated at zero, outliers removed. |
-| `sum_arr_delay_p15_min` | float64 | minute | sum | Sum of the arrival delays counting only what exceeds 15 minutes, zero otherwise. |
-| `movements` | int32 | movements | sum | Scheduled movements at the node: departures plus arrivals of the universe. |
-| `movements_realized` | int32 | movements | sum | Movements that operated. |
-| `movements_cancelled` | int32 | movements | sum | Movements cancelled. |
+| `dep_flights` | float32 | flights | sum | Flights of the universe scheduled to depart at this node. |
+| `dep_realized` | float32 | flights | sum | Realised flights scheduled to depart at this node. |
+| `dep_cancelled` | float32 | flights | sum | Cancelled flights scheduled to depart at this node. |
+| `dep_delay_obs` | float32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. |
+| `dep_missing_actual` | float32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
+| `dep_delayed_gt0` | float32 | flights | sum | Realised flights whose departure was more than 0 minutes late. |
+| `dep_delayed_gt15` | float32 | flights | sum | Realised flights whose departure was more than 15 minutes late. |
+| `dep_delayed_gt30` | float32 | flights | sum | Realised flights whose departure was more than 30 minutes late. |
+| `dep_delayed_gt60` | float32 | flights | sum | Realised flights whose departure was more than 60 minutes late. |
+| `dep_early` | float32 | flights | sum | Realised flights that departed early, signed delay below zero (ADR-0008). |
+| `dep_outliers` | float32 | flights | sum | Realised flights whose departure delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
+| `sum_dep_delay_min` | float32 | minute | sum | Sum of the signed departure delays, outliers removed, early flights negative (ADR-0008). |
+| `sum_dep_delay_pos_min` | float32 | minute | sum | Sum of the departure delays truncated at zero, outliers removed. |
+| `sum_dep_delay_p15_min` | float32 | minute | sum | Sum of the departure delays counting only what exceeds 15 minutes, zero otherwise. |
+| `night_flights` | float32 | flights | sum | Flights scheduled to depart between 22:00 and 05:59. |
+| `weekend_flights` | float32 | flights | sum | Flights of the cell on a Saturday or Sunday. |
+| `cause_none` | float32 | flights | sum | Flights with no justification code: no occurrence was reported. |
+| `cause_weather` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'weather'. |
+| `cause_airport_restricted` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'airport_restricted'. |
+| `cause_rotation` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'rotation'. |
+| `cause_technical` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'technical'. |
+| `cause_operational` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'operational'. |
+| `cause_authorised` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'authorised'. |
+| `cause_other` | float32 | flights | sum | Flights whose IAC 1504 justification code falls in the ADR-0005 category 'other'. |
+| `cause_set_prwheather` | float32 | flights | sum | Flights whose justification code is in the article's 'prwheather' set (AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT). |
+| `cause_set_princident` | float32 | flights | sum | Flights whose justification code is in the article's 'princident' set (DF, DG, HB, MA, TD). |
+| `cause_set_pr_connc` | float32 | flights | sum | Flights whose justification code is in the article's 'pr_connc' set (RA). |
+| `cancel_technical` | float32 | flights | sum | Cancelled flights with code XN. |
+| `cancel_weather` | float32 | flights | sum | Cancelled flights with code XO, XT, XS, XI, XJ, XM. |
+| `cancel_authorised` | float32 | flights | sum | Cancelled flights with code XA, XB. |
+| `arr_flights` | float32 | flights | sum | Flights of the universe scheduled to arrive at this node. |
+| `arr_realized` | float32 | flights | sum | Realised flights scheduled to arrive at this node. |
+| `arr_cancelled` | float32 | flights | sum | Cancelled flights scheduled to arrive at this node. |
+| `arr_delay_obs` | float32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. |
+| `arr_missing_actual` | float32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
+| `arr_delayed_gt0` | float32 | flights | sum | Realised flights whose arrival was more than 0 minutes late. |
+| `arr_delayed_gt15` | float32 | flights | sum | Realised flights whose arrival was more than 15 minutes late. |
+| `arr_delayed_1530` | float32 | flights | sum | Realised flights whose arrival was between 15 and 30 minutes late. |
+| `arr_delayed_gt30` | float32 | flights | sum | Realised flights whose arrival was more than 30 minutes late. |
+| `arr_delayed_gt60` | float32 | flights | sum | Realised flights whose arrival was more than 60 minutes late. |
+| `arr_early` | float32 | flights | sum | Realised flights that arrived early, signed delay below zero (ADR-0008). |
+| `arr_outliers` | float32 | flights | sum | Realised flights whose arrival delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
+| `sum_arr_delay_min` | float32 | minute | sum | Sum of the signed arrival delays, outliers removed, early flights negative (ADR-0008). |
+| `sum_arr_delay_pos_min` | float32 | minute | sum | Sum of the arrival delays truncated at zero, outliers removed. |
+| `sum_arr_delay_p15_min` | float32 | minute | sum | Sum of the arrival delays counting only what exceeds 15 minutes, zero otherwise. |
+| `movements` | float32 | movements | sum | Scheduled movements at the node: departures plus arrivals of the universe. |
+| `movements_realized` | float32 | movements | sum | Movements that operated. |
+| `movements_cancelled` | float32 | movements | sum | Movements cancelled. |
 | `sh_cancel` | float32 | share | recompute | Cancelled flights divided by the flights of the cell. |
 | `dep_delay_denominator` | float32 | flights | recompute | Flights the departure-delay proportions of this row were divided by, under the convention in force (ADR-0012). |
 | `sh_dep_gt0` | float32 | share | recompute | dep_delayed_gt0 divided by the departure-delay denominator. |
@@ -350,7 +350,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `dep_delayed_gt60` | int32 | flights | sum | Realised flights whose departure was more than 60 minutes late. |
 | `dep_early` | int32 | flights | sum | Realised flights that departed early, signed delay below zero (ADR-0008). |
 | `dep_outliers` | int32 | flights | sum | Realised flights whose departure delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
-| `sum_dep_delay_min` | float64 | minute | sum | Sum of the signed departure delays, outliers removed, early flights negative (ADR-0008). |
+| `sum_dep_delay_min` | float32 | minute | sum | Sum of the signed departure delays, outliers removed, early flights negative (ADR-0008). |
 | `arr_delay_obs` | int32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. |
 | `arr_missing_actual` | int32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). |
 | `arr_delayed_gt0` | int32 | flights | sum | Realised flights whose arrival was more than 0 minutes late. |
@@ -359,7 +359,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `arr_delayed_gt60` | int32 | flights | sum | Realised flights whose arrival was more than 60 minutes late. |
 | `arr_early` | int32 | flights | sum | Realised flights that arrived early, signed delay below zero (ADR-0008). |
 | `arr_outliers` | int32 | flights | sum | Realised flights whose arrival delay reaches the outlier threshold of 313.25 minutes (ADR-0008); excluded from every sum of minutes. |
-| `sum_arr_delay_min` | float64 | minute | sum | Sum of the signed arrival delays, outliers removed, early flights negative (ADR-0008). |
+| `sum_arr_delay_min` | float32 | minute | sum | Sum of the signed arrival delays, outliers removed, early flights negative (ADR-0008). |
 | `arr_delayed_1530` | int32 | flights | sum | Realised flights whose arrival was between 15 and 30 minutes late. |
 | `recovery_obs` | int32 | flights | sum | Realised flights with both delays observed, the base of the recovery measures. |
 | `recovered_gt15` | int32 | flights | sum | Flights that left more than 15 minutes late and still arrived within 15. |
@@ -382,11 +382,11 @@ must be rebuilt from the flights, `none` is a key or label).
 | `cancel_technical` | int32 | flights | sum | Cancelled flights with code XN. |
 | `cancel_weather` | int32 | flights | sum | Cancelled flights with code XO, XT, XS, XI, XJ, XM. |
 | `cancel_authorised` | int32 | flights | sum | Cancelled flights with code XA, XB. |
-| `n_groups` | int32 | count | recompute | Airline groups with at least one flight in the cell. |
+| `n_groups` | int64 | count | recompute | Airline groups with at least one flight in the cell. |
 | `hhi_flights` | float32 | index 0-1 | recompute | Herfindahl index over the groups' shares of flights; not the article's passenger-based `rthhi` (ADR-0004). |
 | `sh_leader` | float32 | share | recompute | Flight share of the largest group in the cell. |
-| `n_entries` | int32 | count | sum | Groups operating the route this month that did not operate it in the previous calendar month. |
-| `n_exits` | int32 | count | sum | Groups operating the route this month that do not operate it in the next calendar month. |
+| `n_entries` | int8 | count | sum | Groups operating the route this month that did not operate it in the previous calendar month. |
+| `n_exits` | int8 | count | sum | Groups operating the route this month that do not operate it in the next calendar month. |
 | `sh_flights_fsc` | float32 | share | recompute | Share of the cell's flights flown by carriers of class FSC (ADR-0011). |
 | `sh_flights_lcc` | float32 | share | recompute | Share of the cell's flights flown by carriers of class LCC (ADR-0011). |
 | `sh_flights_regional` | float32 | share | recompute | Share of the cell's flights flown by carriers of class REGIONAL (ADR-0011). |
@@ -433,22 +433,22 @@ must be rebuilt from the flights, `none` is a key or label).
 | `sh_cancel_technical` | float32 | share | recompute | cancel_technical divided by the cancelled flights of the cell. |
 | `sh_cancel_weather` | float32 | share | recompute | cancel_weather divided by the cancelled flights of the cell. |
 | `sh_cancel_authorised` | float32 | share | recompute | cancel_authorised divided by the cancelled flights of the cell. |
-| `fsc_dep_delay_obs` | int32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
-| `fsc_dep_missing_actual` | int32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
-| `fsc_arr_delay_obs` | int32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
-| `fsc_arr_missing_actual` | int32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
-| `lccclass_dep_delay_obs` | int32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class LCC, Webjet included. |
-| `lccclass_dep_missing_actual` | int32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included. |
-| `lccclass_arr_delay_obs` | int32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class LCC, Webjet included. |
-| `lccclass_arr_missing_actual` | int32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included. |
-| `fscc_dep_delay_obs` | int32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003). |
-| `fscc_dep_missing_actual` | int32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003). |
-| `fscc_arr_delay_obs` | int32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003). |
-| `fscc_arr_missing_actual` | int32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003). |
-| `lccfu_dep_delay_obs` | int32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set. |
-| `lccfu_dep_missing_actual` | int32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set. |
-| `lccfu_arr_delay_obs` | int32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set. |
-| `lccfu_arr_missing_actual` | int32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set. |
+| `fsc_dep_delay_obs` | float32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
+| `fsc_dep_missing_actual` | float32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
+| `fsc_arr_delay_obs` | float32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
+| `fsc_arr_missing_actual` | float32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
+| `lccclass_dep_delay_obs` | float32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class LCC, Webjet included. |
+| `lccclass_dep_missing_actual` | float32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included. |
+| `lccclass_arr_delay_obs` | float32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class LCC, Webjet included. |
+| `lccclass_arr_missing_actual` | float32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class LCC, Webjet included. |
+| `fscc_dep_delay_obs` | float32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003). |
+| `fscc_dep_missing_actual` | float32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003). |
+| `fscc_arr_delay_obs` | float32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to carriers of class FSC (ADR-0003). |
+| `fscc_arr_missing_actual` | float32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to carriers of class FSC (ADR-0003). |
+| `lccfu_dep_delay_obs` | float32 | flights | sum | Realised flights with an observed signed departure delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set. |
+| `lccfu_dep_missing_actual` | float32 | flights | sum | Realised flights with a scheduled departure but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set. |
+| `lccfu_arr_delay_obs` | float32 | flights | sum | Realised flights with an observed signed arrival delay, both timestamps present. Restricted to the Gol and Azul groups, the article's LCC set. |
+| `lccfu_arr_missing_actual` | float32 | flights | sum | Realised flights with a scheduled arrival but no actual one: the rows the 2019 vintage read as on time (ADR-0012). Restricted to the Gol and Azul groups, the article's LCC set. |
 | `f` | int32 | flights | sum | Article `f`: flights scheduled on the route-month, realised plus cancelled (ADR-0002). |
 | `fl_real` | int32 | flights | sum | Flights of the route-month that operated. |
 | `fl_can` | int32 | flights | sum | Article `fl_can`: flights of the route-month that did not operate. |
@@ -457,8 +457,8 @@ must be rebuilt from the flights, `none` is a key or label).
 | `dailyfl` | float32 | flights/day | recompute | Article `dailyfl`: f divided by the days in the month. |
 | `prcanc` | float32 | share | recompute | Article `prcanc`: fl_can divided by f. |
 | `dailyfl00` | float32 | hundred flights/day | recompute | Article `dailyfl00`: dailyfl divided by 100. |
-| `fsc_f` | int32 | flights | sum | Flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month, realised plus cancelled. |
-| `fsc_n` | int32 | flights | sum | Realised flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month. |
+| `fsc_f` | float32 | flights | sum | Flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month, realised plus cancelled. |
+| `fsc_n` | float32 | flights | sum | Realised flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil on the route-month. |
 | `fsc_prdelarr` | float32 | share | recompute | Flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil arriving more than 15 minutes late, over their arrival denominator. The article's ODDS is built on this. |
 | `fsc_prdelarr1530` | float32 | share | recompute | Flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil arriving between 15 and 30 minutes late. |
 | `fsc_prdelarr30m` | float32 | share | recompute | Flights of the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil arriving more than 30 minutes late. |
@@ -471,17 +471,17 @@ must be rebuilt from the flights, `none` is a key or label).
 | `fsc_minsp15dep` | float32 | minute/flight | recompute | The departure counterpart of minsp15arr for the article's FSC group set (TAM, Varig, Transbrasil, Vasp), which excludes Avianca Brasil. |
 | `fsc_minsarr_trunc` | float32 | minute/flight | recompute | minsarr with early arrivals truncated at zero, the article's convention (ADR-0008); published next to the signed one, not instead of it. |
 | `fsc_minsdep_trunc` | float32 | minute/flight | recompute | The departure counterpart of minsarr_trunc. |
-| `lccclass_n` | int32 | flights | sum | Realised flights of carriers of class LCC, Webjet included on the route-month. |
+| `lccclass_n` | float32 | flights | sum | Realised flights of carriers of class LCC, Webjet included on the route-month. |
 | `lccclass_prdelarr` | float32 | share | recompute | Flights of carriers of class LCC, Webjet included arriving more than 15 minutes late, over their arrival denominator. The article's ODDS is built on this. |
 | `lccclass_minsarr` | float32 | minute/flight | recompute | Sum of the signed arrival delays of carriers of class LCC, Webjet included divided by the realised flights of ALL carriers on the route-month. The denominator is the article's, and it dilutes the mean by the other carriers' share. |
-| `fscc_n` | int32 | flights | sum | Realised flights of carriers of class FSC (ADR-0003) on the route-month. |
+| `fscc_n` | float32 | flights | sum | Realised flights of carriers of class FSC (ADR-0003) on the route-month. |
 | `fscc_prdelarr` | float32 | share | recompute | Flights of carriers of class FSC (ADR-0003) arriving more than 15 minutes late, over their arrival denominator. The article's ODDS is built on this. |
 | `fscc_prdeldep` | float32 | share | recompute | Flights of carriers of class FSC (ADR-0003) departing more than 15 minutes late. |
 | `fscc_oddsarr` | float32 | log-odds | recompute | Log-odds of the arrival proportion of carriers of class FSC (ADR-0003); null at 0 and 1. |
 | `fscc_minsarr` | float32 | minute/flight | recompute | Sum of the signed arrival delays of carriers of class FSC (ADR-0003) divided by the realised flights of ALL carriers on the route-month. The denominator is the article's, and it dilutes the mean by the other carriers' share. |
 | `fscc_minsp15arr` | float32 | minute/flight | recompute | Sum of the arrival delays of carriers of class FSC (ADR-0003) counting only what exceeds 15 minutes, over the same denominator. |
-| `lccfu_f` | int32 | flights | sum | Flights of the Gol and Azul groups, the article's LCC set on the route-month, realised plus cancelled. |
-| `lccfu_n` | int32 | flights | sum | Realised flights of the Gol and Azul groups, the article's LCC set on the route-month. |
+| `lccfu_f` | float32 | flights | sum | Flights of the Gol and Azul groups, the article's LCC set on the route-month, realised plus cancelled. |
+| `lccfu_n` | float32 | flights | sum | Realised flights of the Gol and Azul groups, the article's LCC set on the route-month. |
 | `lccfu_prdelarr` | float32 | share | recompute | Flights of the Gol and Azul groups, the article's LCC set arriving more than 15 minutes late, over their arrival denominator. The article's ODDS is built on this. |
 | `lccfu_prdeldep` | float32 | share | recompute | Flights of the Gol and Azul groups, the article's LCC set departing more than 15 minutes late. |
 | `lccfu_oddsarr` | float32 | log-odds | recompute | Log-odds of the arrival proportion of the Gol and Azul groups, the article's LCC set; null at 0 and 1. |
@@ -494,13 +494,13 @@ must be rebuilt from the flights, `none` is a key or label).
 | `pres_azu` | int8 | flag | recompute | The Azul group operated the route this month. |
 | `pres_tam` | int8 | flag | recompute | The TAM group operated the route this month. |
 | `lcc` | int8 | flag | recompute | Article `lcc`: Gol or Azul present on the route. Here from VRA operations; the article reads it from the tariff base (ticket sales). |
-| `n_rows_all` | int32 | rows | sum | Every staged row of the route-month, any DI, line type or status: the universe is a filter, not a fact about the world. |
-| `n_extra` | int32 | flights | sum | Extra flights, DI 1 and 2, outside the replication universe. |
-| `n_return` | int32 | flights | sum | Return flights, DI 3. |
-| `n_intl_leg` | int32 | flights | sum | Domestic legs of international lines, line type I. |
-| `n_cargo` | int32 | flights | sum | Cargo flights, line types C and G. |
-| `n_postal` | int32 | flights | sum | Postal network flights, line type L. |
-| `n_off_universe` | int32 | rows | sum | Rows of the route-month outside the replication universe. |
+| `n_rows_all` | int64 | rows | sum | Every staged row of the route-month, any DI, line type or status: the universe is a filter, not a fact about the world. |
+| `n_extra` | int64 | flights | sum | Extra flights, DI 1 and 2, outside the replication universe. |
+| `n_return` | int64 | flights | sum | Return flights, DI 3. |
+| `n_intl_leg` | int64 | flights | sum | Domestic legs of international lines, line type I. |
+| `n_cargo` | int64 | flights | sum | Cargo flights, line types C and G. |
+| `n_postal` | int64 | flights | sum | Postal network flights, line type L. |
+| `n_off_universe` | int64 | rows | sum | Rows of the route-month outside the replication universe. |
 | `dep_delay_median_min` | float32 | minute | recompute | Median departure delay, recomputed from the flights of this cell (ADR-0004). |
 | `dep_delay_p90_min` | float32 | minute | recompute | 90th percentile of the departure delay, recomputed from the flights. |
 | `arr_delay_median_min` | float32 | minute | recompute | Median arrival delay, recomputed from the flights of this cell (ADR-0004). |
@@ -517,15 +517,15 @@ must be rebuilt from the flights, `none` is a key or label).
 | `o_arr_delay_mean_min` | float32 | minute | recompute | Mean signed arrival delay over the denominator, outliers removed; early flights count negative (ADR-0008). Measured at the origin city of the route. |
 | `o_pr_connc` | float32 | share | recompute | Article `pr_connc`: flights coded RA divided by f. RA is aircraft rotation, not passengers held for a connection as the article's label says. Reproduces at 99.2%. Measured at the origin city of the route. |
 | `o_prwheather` | float32 | share | recompute | Article `prwheather` (the misspelling is the article's): flights coded AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT divided by f. Not only weather: its dominant code is AR, restricted airport (ADR-0005). Reproduces at 98.5%. Measured at the origin city of the route. |
-| `o_n_groups` | int32 | count | recompute | Airline groups with at least one flight in the cell. Measured at the origin city of the route. |
+| `o_n_groups` | int64 | count | recompute | Airline groups with at least one flight in the cell. Measured at the origin city of the route. |
 | `o_hhi_flights` | float32 | index 0-1 | recompute | Herfindahl index over the groups' shares of flights; not the article's passenger-based `rthhi` (ADR-0004). Measured at the origin city of the route. |
 | `o_sh_leader` | float32 | share | recompute | Flight share of the largest group in the cell. Measured at the origin city of the route. |
 | `o_sh_movements_lcc` | float32 | share | recompute | Share of the node's movements flown by carriers of class LCC (ADR-0011). Measured at the origin city of the route. |
 | `o_lccfu_present` | int8 | flag | recompute | Gol or Azul operated at least one route touching this node this month. Measured at the origin city of the route. |
-| `o_mov_hour_max` | float32 | movements | recompute | Busiest single day-hour of the month at this node. Measured at the origin city of the route. |
+| `o_mov_hour_max` | int32 | movements | recompute | Busiest single day-hour of the month at this node. Measured at the origin city of the route. |
 | `o_congested_hours` | int32 | count | recompute | Day-hours of the month at or above the node's own p90 for the year (ADR-0007). Measured at the origin city of the route. |
 | `o_sh_movements_congested` | float32 | share | recompute | Share of the node's monthly movements in congested day-hours; the ADR-0007 proxy for the article's `prcongested`. Measured at the origin city of the route. |
-| `o_n_hub_groups` | int32 | count | recompute | Groups for which this node is a hub this month (share, ratio and volume floors of airline_delays.definitions.hubs). Measured at the origin city of the route. |
+| `o_n_hub_groups` | int8 | count | recompute | Groups for which this node is a hub this month (share, ratio and volume floors of airline_delays.definitions.hubs). Measured at the origin city of the route. |
 | `o_hub_max_score` | float32 | ratio | recompute | Largest hub score at the node: the highest ratio of a group's city share to its system share. Measured at the origin city of the route. |
 | `d_movements` | int32 | movements | recompute | Scheduled movements at the node: departures plus arrivals of the universe. Measured at the destination city of the route. |
 | `d_movements_realized` | int32 | movements | recompute | Movements that operated. Measured at the destination city of the route. |
@@ -537,15 +537,15 @@ must be rebuilt from the flights, `none` is a key or label).
 | `d_arr_delay_mean_min` | float32 | minute | recompute | Mean signed arrival delay over the denominator, outliers removed; early flights count negative (ADR-0008). Measured at the destination city of the route. |
 | `d_pr_connc` | float32 | share | recompute | Article `pr_connc`: flights coded RA divided by f. RA is aircraft rotation, not passengers held for a connection as the article's label says. Reproduces at 99.2%. Measured at the destination city of the route. |
 | `d_prwheather` | float32 | share | recompute | Article `prwheather` (the misspelling is the article's): flights coded AI, AJ, AM, AR, RI, RM, WA, WO, WR, WT, XI, XJ, XM, XO, XS, XT divided by f. Not only weather: its dominant code is AR, restricted airport (ADR-0005). Reproduces at 98.5%. Measured at the destination city of the route. |
-| `d_n_groups` | int32 | count | recompute | Airline groups with at least one flight in the cell. Measured at the destination city of the route. |
+| `d_n_groups` | int64 | count | recompute | Airline groups with at least one flight in the cell. Measured at the destination city of the route. |
 | `d_hhi_flights` | float32 | index 0-1 | recompute | Herfindahl index over the groups' shares of flights; not the article's passenger-based `rthhi` (ADR-0004). Measured at the destination city of the route. |
 | `d_sh_leader` | float32 | share | recompute | Flight share of the largest group in the cell. Measured at the destination city of the route. |
 | `d_sh_movements_lcc` | float32 | share | recompute | Share of the node's movements flown by carriers of class LCC (ADR-0011). Measured at the destination city of the route. |
 | `d_lccfu_present` | int8 | flag | recompute | Gol or Azul operated at least one route touching this node this month. Measured at the destination city of the route. |
-| `d_mov_hour_max` | float32 | movements | recompute | Busiest single day-hour of the month at this node. Measured at the destination city of the route. |
+| `d_mov_hour_max` | int32 | movements | recompute | Busiest single day-hour of the month at this node. Measured at the destination city of the route. |
 | `d_congested_hours` | int32 | count | recompute | Day-hours of the month at or above the node's own p90 for the year (ADR-0007). Measured at the destination city of the route. |
 | `d_sh_movements_congested` | float32 | share | recompute | Share of the node's monthly movements in congested day-hours; the ADR-0007 proxy for the article's `prcongested`. Measured at the destination city of the route. |
-| `d_n_hub_groups` | int32 | count | recompute | Groups for which this node is a hub this month (share, ratio and volume floors of airline_delays.definitions.hubs). Measured at the destination city of the route. |
+| `d_n_hub_groups` | int8 | count | recompute | Groups for which this node is a hub this month (share, ratio and volume floors of airline_delays.definitions.hubs). Measured at the destination city of the route. |
 | `d_hub_max_score` | float32 | ratio | recompute | Largest hub score at the node: the highest ratio of a group's city share to its system share. Measured at the destination city of the route. |
 | `olccfu` | int8 | flag | recompute | Article `olccfu`: Gol or Azul operated some route touching the origin city this month. |
 | `dlccfu` | int8 | flag | recompute | Article `dlccfu`: the same at the destination city. |

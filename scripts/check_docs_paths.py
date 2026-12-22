@@ -24,7 +24,8 @@ as ``../dictionary.md`` is checked against ``docs/dictionary.md``, not
 
 The backticked paths in the docstrings and comments of ``src/`` are checked
 too: a module that names a test or a file that has been renamed misleads the
-next reader of the code as much as a page does.
+next reader of the code as much as a page does. A bare ``name.md`` or
+``name.py`` in backticks there must be the name of some file of the repository.
 
 Paths under ``data/raw/``, ``data/staged/``, ``data/derived/`` and
 are pipeline *output*: git-ignored (see ``.gitignore`` and
@@ -65,6 +66,11 @@ CHECKED_FILES = [
 ]
 
 SOURCE_FILES = sorted((ROOT / "src").rglob("*.py"))
+FILE_NAMES = {path.name for path in ROOT.glob("*.*")} | {
+    path.name
+    for folder in ("src", "scripts", "tests", "data", "docs", "reports", "sql")
+    for path in (ROOT / folder).rglob("*.*")
+}
 
 # Top-level names that make a slash-containing backtick span worth treating as
 # a repository path, rather than prose that happens to contain a slash (line
@@ -121,6 +127,7 @@ FENCE_RE = re.compile(r"```[a-zA-Z0-9_-]*\n(.*?)```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
 LINK_RE = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 JUST_RE = re.compile(r"\bjust\s+([a-zA-Z][a-zA-Z0-9_-]*)")
+BARE_FILE_RE = re.compile(r"`([\w.-]+\.(?:md|py))`")
 CLI_RE = re.compile(r"\b(?:uv run )?airline-delays\s+([a-z][a-z0-9-]*)")
 MODULE_RE = re.compile(r"\buv run python -m\s+([a-zA-Z0-9_.]+)")
 SCRIPT_RE = re.compile(r"\buv run python\s+(scripts/[a-zA-Z0-9_./-]+\.py)")
@@ -289,6 +296,11 @@ def check_source_paths(file: Path, text: str, problems: list[Problem]) -> int:
     found: list[Problem] = []
     checked = check_paths(file, FIELD_RE.sub("*", text), found)
     problems += [problem for problem in found if problem.kind == "path"]
+    for match in BARE_FILE_RE.finditer(text):
+        checked += 1
+        if match.group(1) not in FILE_NAMES:
+            line = text.count("\n", 0, match.start()) + 1
+            problems.append(Problem(file, line, "path", match.group(1), "no file has this name"))
     return checked
 
 

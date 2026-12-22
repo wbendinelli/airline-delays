@@ -9,7 +9,13 @@ import pytest
 from typer.testing import CliRunner
 
 from airline_delays.cli import app
-from airline_delays.reference import check_provenance, check_reference_tables, reference_summary
+from airline_delays.reference import (
+    check_primary_keys,
+    check_provenance,
+    check_reference_tables,
+    reference_summary,
+)
+from airline_delays.schema.datapackage import EXTERNAL_TABLES
 
 EXTERNAL = Path(__file__).resolve().parents[1] / "data" / "external"
 CLEAN = "code,source,url,confidence\nX,an act,https://example.org/act,A\nY,a report,,B\n"
@@ -53,6 +59,19 @@ def test_the_summary_counts_the_rows_of_each_grade(tmp_path: Path) -> None:
 
 def test_the_committed_tables_agree_with_the_decisions() -> None:
     assert check_reference_tables(EXTERNAL) == []
+
+
+def test_every_committed_table_declares_a_key_that_holds() -> None:
+    assert [stem for stem, (_, key, _) in EXTERNAL_TABLES.items() if not key] == []
+    assert check_primary_keys(EXTERNAL) == []
+
+
+def test_a_repeated_and_a_blank_key_are_problems(tmp_path: Path) -> None:
+    (tmp_path / "slots.csv").write_text("icao\nSBGR\nSBGR\n", encoding="utf-8")
+    (tmp_path / "capacity.csv").write_text("icao,valid_from\nSBSP,\n", encoding="utf-8")
+    problems = check_primary_keys(tmp_path)
+    assert any(p.startswith("slots.csv: 1 rows repeat the key") for p in problems)
+    assert any(p.startswith("capacity.csv: 1 rows with a blank") for p in problems)
 
 
 class TestTheCommand:

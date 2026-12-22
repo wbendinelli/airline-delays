@@ -86,6 +86,7 @@ from airline_delays.definitions import carriers as carriers_mod
 from airline_delays.definitions import congestion as congestion_mod
 from airline_delays.definitions import delays as delays_mod
 from airline_delays.definitions import universe as universe_mod
+from airline_delays.schema.writer import write_table
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import pandas as pd
@@ -1168,24 +1169,9 @@ def _in_fixed_order(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def _write_year(frame: pd.DataFrame, out_dir: Path, year: int) -> Path:
-    """Parquet, zstd 9 (ADR-0004), with ``flight_date`` narrowed to date32.
-
-    DuckDB hands the date back as a microsecond timestamp and pyarrow would keep
-    it that way; the registry declares a date, and eight bytes per row for a
-    field with no time in it is eight bytes per row of noise.
-    """
-    import pyarrow as pa
-    import pyarrow.parquet as pq
-
-    directory = Path(out_dir) / f"year={year}"
-    directory.mkdir(parents=True, exist_ok=True)
-    path = directory / "part-0.parquet"
-    table = pa.Table.from_pandas(_in_fixed_order(frame), preserve_index=False)
-    index = table.schema.get_field_index("flight_date")
-    table = table.set_column(
-        index, pa.field("flight_date", pa.date32()), table.column(index).cast(pa.date32())
-    )
-    pq.write_table(table, path, compression="zstd", compression_level=9)
+    """One year through the registry's writer, which narrows ``flight_date`` to a date."""
+    path = Path(out_dir) / f"year={year}" / "part-0.parquet"
+    write_table(_in_fixed_order(frame), path, "ml")
     return path
 
 

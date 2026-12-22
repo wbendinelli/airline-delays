@@ -50,7 +50,8 @@ columns: `article_panel.rows`, `article_panel.columns`), compares them cell by
 cell with the published tables in
 `src/airline_delays/estimation/published.json` and writes
 `reports/replication/results.json`, `summary.json`, `sensitivity.json` and
-`tables.md`. Measured time: 39.3 s (`estimation.seconds`).
+`tables.md`. No file of the run carries its time; the measured time is in
+section 10 (`estimation.seconds`).
 
 ```bash
 just estimate                                   # the six tables, the scoreboard and the sensitivity
@@ -115,7 +116,7 @@ first author's machine.
 | 4 | fact table | `just fact` | staged legs → `data/analysis/fact_group_route_month.parquet` (165,763 × 87) and the two city projections | 10.97 s | `reconstruction.fact.rows`, `fact.columns`, `fact.seconds` |
 | 5 | panel | `just panel` | fact table → `data/analysis/panel_route_month.parquet` (31,313 × 228), then `docs/dictionary.md` and `datapackage.json` | 7.63 s | `reconstruction.panel.rows`, `panel.columns`, `panel.seconds` |
 | 6 | article panel | `just article-panel` | the authors' final dataset → `data/analysis/article_panel_route_month.parquet` (24,589 × 52), once, on the first author's machine | n/a | `article_panel.rows`, `article_panel.columns` |
-| 7 | estimation | `just estimate` | the article's estimation panel → `reports/replication/` | 39.3 s | `estimation.seconds` |
+| 7 | estimation | `just estimate` | the article's estimation panel → `reports/replication/` | section 10 | `estimation.seconds` |
 | 8 | prediction | `just predict-dataset`, `just predict` | staged legs → `data/derived/ml/` (10,200,560 rows) → `reports/prediction/` | 24.73 s; 2,344.2 s | `prediction.rows`, `prediction.dataset_build_seconds`, `prediction.runtime_seconds` |
 | 9 | theory | `just theory` | `src/airline_delays/theory/` → `reports/theory/` (29 identities, 11 figures) | about one second | `theory.n_identities`, `theory.n_figures` |
 | 10 | reports | `just summary` | the artefacts → `reports/summary.json` | seconds | n/a |

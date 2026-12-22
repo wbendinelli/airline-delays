@@ -175,7 +175,7 @@ def reference(
         Path | None, typer.Option(help="Reference tables; defaults to data/external.")
     ] = None,
 ) -> None:
-    """Validate data/external: provenance on every row, and the ADR sets they encode."""
+    """Validate data/external: provenance on every row, primary keys, and the ADR sets."""
     from airline_delays import reference as reference_mod
 
     root = repo_root()
@@ -183,6 +183,7 @@ def reference(
     problems: list[str] = []
     for path in sorted(target.glob("*.csv")):
         problems += reference_mod.check_provenance(path)
+    problems += reference_mod.check_primary_keys(target)
     problems += reference_mod.check_reference_tables(target)
     for line in reference_mod.reference_summary(target):
         typer.echo(line)
@@ -190,7 +191,9 @@ def reference(
         for problem in problems:
             typer.echo(f"FAIL {problem}", err=True)
         raise typer.Exit(code=1)
-    typer.echo("refs: every row carries source, url and confidence; ADR sets agree")
+    typer.echo(
+        "refs: every row carries source, url and confidence; primary keys hold; ADR sets agree"
+    )
 
 
 @app.command(name="fact")
@@ -244,23 +247,11 @@ def fact(
                 f"  {label:>14}: {row['rows']:>6,d} rows, "
                 f"{row['universe_rows']:>5,d} in the replication universe"
             )
-    import pandas as pd
-
-    fact = pd.read_parquet(analysis / "fact_group_route_month.parquet")
-    city = fact_mod.city_month(
-        fact,
-        pd.read_parquet(root / "data" / "derived" / "node_day_hour.parquet"),
+    city, airline_city = fact_mod.write_projections(
+        analysis,
+        root / "data" / "derived",
         empty_actual_means_on_time=empty_actual_means_on_time,
     )
-    airline_city = fact_mod.add_hub(
-        fact_mod.aggregate(
-            fact,
-            "airline_city_month",
-            empty_actual_means_on_time=empty_actual_means_on_time,
-        )
-    )
-    fact_mod.write_table(fact_mod.slim(city), analysis / "city_month.parquet")
-    fact_mod.write_table(fact_mod.slim(airline_city), analysis / "airline_city_month.parquet")
     typer.echo(f"city_month: {len(city):,d} rows; airline_city_month: {len(airline_city):,d} rows")
     typer.echo(panel_mod.capacity_note(root / "data" / "external"))
 

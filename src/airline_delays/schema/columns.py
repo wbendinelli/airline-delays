@@ -8,6 +8,7 @@ This module is the registry's one public face: import from here or from
 `airline_delays.schema`. The entries are written by table family in the private
 modules next to it: `_staged`, `_measures` (the fact table and the city
 projections), `_panel` (the reconstruction panel), `_article_panel` and `_ml`.
+`_tables` lists the columns of each analysis table, its key and its stored widths.
 `_column` holds the record they all use. A new column goes in its family's module.
 
 `aggregation` says what happens to a column when rows are rolled up to a
@@ -26,6 +27,7 @@ coarser grain:
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 from ._article_panel import _ARTICLE_PANEL_SRC, ARTICLE_PANEL, _article_panel_doc
@@ -34,6 +36,7 @@ from ._measures import _measure_doc
 from ._ml import _ML_SRC, ML, ML_NAMES, _ml_doc, ml_columns
 from ._panel import _panel_doc
 from ._staged import _DERIVED, STAGED, STAGED_NAMES
+from ._tables import AIRLINE_CITY_NAMES, CITY_NAMES, PANEL_NAMES, PRIMARY_KEYS, STORED_DTYPES
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import pandas as pd
@@ -44,6 +47,7 @@ __all__ = [
     "FACT",
     "ML",
     "ML_NAMES",
+    "PRIMARY_KEYS",
     "STAGED",
     "STAGED_NAMES",
     "Aggregation",
@@ -55,6 +59,7 @@ __all__ = [
     "dtype_matches",
     "fact_columns",
     "get",
+    "layer_columns",
     "ml_columns",
     "to_frame",
     "validate_schema",
@@ -187,8 +192,14 @@ def _resolver(layer: Layer):
 
 def build_layer(names: list[str], layer: Layer, source: str) -> list[Column]:
     """Registry entries for one table, in the table's own column order."""
-    resolver = _panel_doc if layer == "panel" else _resolver(layer)
-    return [_column(name, resolver(name), layer, source) for name in names]
+    return [_entry(name, layer, source) for name in names]
+
+
+def _entry(name: str, layer: Layer, source: str) -> Column:
+    """One entry: the definition of the name, with the type this layer stores it in."""
+    column = _column(name, _resolver(layer)(name), layer, source)
+    stored = STORED_DTYPES.get(layer, {}).get(name)
+    return replace(column, dtype=stored) if stored else column
 
 
 def fact_columns() -> list[Column]:
@@ -203,6 +214,24 @@ def fact_columns() -> list[Column]:
 FACT: list[Column] = fact_columns()
 
 
+def layer_columns(layer: Layer) -> list[Column]:
+    """Every column of one table, in the order the table stores them."""
+    declared: dict[Layer, list[Column]] = {
+        "staged": STAGED,
+        "fact": FACT,
+        "article_panel": ARTICLE_PANEL,
+        "ml": ML,
+    }
+    if layer in declared:
+        return list(declared[layer])
+    names: dict[Layer, tuple[str, ...]] = {
+        "city": CITY_NAMES,
+        "airline_city": AIRLINE_CITY_NAMES,
+        "panel": PANEL_NAMES,
+    }
+    return build_layer(list(names[layer]), layer, _PANEL_SRC)
+
+
 def describe(name: str, layer: Layer = "panel") -> Column:
     """The registry entry a table column would get, resolved by name and layer."""
     source = {
@@ -213,7 +242,7 @@ def describe(name: str, layer: Layer = "panel") -> Column:
     }.get(layer, _PANEL_SRC)
     if layer == "staged":
         return get(name)
-    return _column(name, _resolver(layer)(name), layer, source)
+    return _entry(name, layer, source)
 
 
 def describe_frame(frame: Any, layer: Layer, source: str | None = None) -> list[Column]:
@@ -230,4 +259,4 @@ def describe_frame(frame: Any, layer: Layer, source: str | None = None) -> list[
         "ml": _ML_SRC,
         "article_panel": _ARTICLE_PANEL_SRC,
     }.get(layer, _PANEL_SRC)
-    return [_column(name, _resolver(layer)(name), layer, chosen) for name in names]
+    return [_entry(name, layer, chosen) for name in names]

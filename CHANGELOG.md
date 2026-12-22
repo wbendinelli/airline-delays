@@ -114,6 +114,31 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **One writer for every table of the registry.**
+  `src/airline_delays/schema/writer.py` puts the columns in the registered
+  order and the rows in the order of the primary key, compares names and
+  physical types with the registry, and refuses to write on a difference,
+  naming the column. Every stage writes through it, the staged layer by a
+  DuckDB query whose schema is checked before any row is read.
+  `tests/test_table_contract.py` holds the five committed tables to the same
+  registry, checks their keys and their CSV copies, rebuilds
+  `airline_city_month` from the fact table, and fails if any other module
+  writes Parquet.
+- **Manifests that can be checked offline.** A manifest written by the staging,
+  fact or panel stage lists each file the run read and wrote with its sha256,
+  gives the row count of each in the fact and panel stages, and says whether
+  the tree had uncommitted changes. `verify_manifest` in
+  `src/airline_delays/staging/provenance.py` tells a changed file from an
+  absent one. The committed manifests of the fact table and of the
+  reconstruction panel predate this: they carry no hashes and stamp a commit
+  that is not in the public history, and `data/analysis/README.md` says so.
+- **Primary keys of four more reference tables.** `groups`, `events`,
+  `capacity` and `slots` declare a key in `datapackage.json`, and
+  `airline-delays reference` fails on a blank or a repeated key in any table of
+  `data/external/`.
+- **`just null-actual-by-carrier`.** The script behind
+  `reports/prediction/null_actual_by_carrier.csv` had no recipe. It reads
+  `data/staged/`, which the repository does not carry.
 - **Appendix E, section 10: the values the Anderson-Rubin test does not
   reject.** A 95% confidence set for the two concentration coefficients, whose
   coverage does not depend on the strength of the instruments, under each of
@@ -359,6 +384,23 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **The dictionary and the data package give the type each table stores.** 51
+  columns of `city_month`, 48 of `airline_city_month` and 40 of
+  `panel_route_month` were declared in one type and stored in another, most of
+  them counts kept as 32-bit floats. The registry now declares the stored
+  type, column by column, and `docs/architecture.md` no longer warns that the
+  types are inexact. No committed table changed. The tables were not rebuilt
+  from the flight-level layer, which the repository does not carry; the
+  builders pass through the new writer on the test fixture.
+- **No estimation report carries the time of the run.**
+  `reports/replication/results.json` and `tables.md` stored the wall time, so
+  a second run on an unchanged tree changed two files. The measured time is in
+  `reports/requirements.json`, and `estimation.seconds` of
+  `reports/summary.json` reads it there.
+- **File names in docstrings are checked.** `scripts/check_docs_paths.py` now
+  requires a bare `.md` or `.py` name quoted in a docstring or a comment of
+  `src/` to be the name of a file of the repository. Three docstrings named
+  files that no longer exist and were corrected.
 - **The nine "leakage checks" were three.** The stored run holds 3 leakage
   checks, which read the values of a feature, and 6 integrity checks on names,
   keys, targets and the calendar. `prediction.leakage_checks` in

@@ -36,8 +36,7 @@ ARTICLE_SETS: dict[str, tuple[str, ...]] = {
 }  # fmt: skip
 """The three code sets the replicated article publishes (ADR-0005).
 
-These are the article's own three sets; they are kept verbatim across
-route-months respectively (`reconstrucao-vra.md`).
+They are kept verbatim; `docs/notes/features.md` says which columns use them.
 """
 
 CATEGORIES: dict[str, tuple[str, ...]] = {

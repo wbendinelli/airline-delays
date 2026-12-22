@@ -289,8 +289,9 @@ be zero by construction, without ceasing to exist.
 
 `data/staged/manifest.json` records, per year: rows, source files, layout, path,
 bytes, sha256, rows without a date, rows with a divergent year and the time
-spent; and, in the header, `git_commit` and the versions of Python, DuckDB and
-PyArrow.
+spent; and, in the header, `git_commit`, whether the tree had uncommitted
+changes, and the versions of Python, DuckDB and PyArrow. A list of inputs gives
+the sha256 of every raw file and of `groups.csv`.
 
 ## 7. How to reproduce
 

@@ -55,6 +55,7 @@ from pathlib import Path
 from typing import Any
 
 from airline_delays.ingest import layout_for, sha256_file
+from airline_delays.staging import provenance
 from airline_delays.staging.clean import AMBIGUOUS_CAUSE_TEXTS, CAUSE_TEXT_TO_CODE, normalise_text
 from airline_delays.staging.select import build_select
 
@@ -163,6 +164,8 @@ def stage_year(
     """Stage one year of raw CSVs into ``out_dir/year=YYYY/part-0.parquet``."""
     import time
 
+    from airline_delays.schema.writer import copy_query
+
     started = time.time()
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     year_dir = raw_dir / "vra" / str(year)
@@ -177,12 +180,8 @@ def stage_year(
         has_groups = _register_groups(con, groups_path)
         select_sql = build_select(str(year_dir / "*.csv"), layout, with_groups=has_groups)
         target_dir = out_dir / f"year={year}"
-        target_dir.mkdir(parents=True, exist_ok=True)
         target = target_dir / "part-0.parquet"
-        con.execute(
-            f"COPY ({select_sql}) TO '{target}' "
-            "(FORMAT PARQUET, COMPRESSION zstd, COMPRESSION_LEVEL 9, ROW_GROUP_SIZE 262144)"
-        )
+        copy_query(con, select_sql, target, "staged", row_group_size=262144)
         # hive_partitioning=false is load-bearing here: the directory name
         # "year=YYYY" would otherwise add a second `year` column that shadows
         # the one derived from flight_date, and the mismatch count below would
@@ -256,6 +255,7 @@ def stage(
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     root = root or raw_dir.parent.parent
     results: list[YearResult] = []
+    dirty = provenance.tree_is_dirty(root)
     con = connect()
     try:
         for year in years:
@@ -269,8 +269,15 @@ def stage(
             )
     finally:
         con.close()
+    # The raw files are hashed and not counted: data/raw/manifest.json has the same hashes, and
+    # the rows of each year are the staged rows.
+    raw = [path for year in years for path in sorted((raw_dir / "vra" / str(year)).glob("*.csv"))]
+    inputs = provenance.describe_files(raw, raw_dir, with_rows=False)
+    groups_applied = bool(groups_path and Path(groups_path).exists())
+    if groups_path and groups_applied:
+        inputs += provenance.describe_files([Path(groups_path)], Path(groups_path).parent)
     write_manifest(
-        out_dir, results, root=root, groups_applied=bool(groups_path and Path(groups_path).exists())
+        out_dir, results, root=root, groups_applied=groups_applied, dirty=dirty, inputs=inputs
     )
     return results
 
@@ -280,6 +287,8 @@ def write_manifest(
     results: list[YearResult],
     root: Path,
     groups_applied: bool = False,
+    dirty: bool | None = None,
+    inputs: list[dict[str, Any]] | None = None,
 ) -> Path:
     """Write ``data/staged/manifest.json``."""
     out_dir = Path(out_dir)
@@ -289,6 +298,7 @@ def write_manifest(
         "grain": "one row per flight leg",
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": git_commit(root),
+        "tree_dirty": dirty,
         "tool_versions": tool_versions(),
         "compression": {"codec": "zstd", "level": 9},
         "groups_applied": groups_applied,
@@ -308,6 +318,7 @@ def write_manifest(
             }
             for result in sorted(results, key=lambda item: item.year)
         ],
+        "inputs": inputs or [],
     }
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
