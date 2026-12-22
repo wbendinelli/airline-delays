@@ -101,7 +101,8 @@ repository. Chapter 7,
 [`07-results-and-replication.md`](07-results-and-replication.md), reads the
 published results and the replication of Tables 2-7 on the article's
 estimation panel. Chapter 8, [`08-reception.md`](08-reception.md), says what
-the field took up from the article and what remains open.
+the field took up from the article, what later work found for and against
+each finding, and what remains open.
 
 **Appendices.** [`appendix-a-delay-prediction.md`](appendix-a-delay-prediction.md)
 goes beyond the article, with the flight-level delay predictor;

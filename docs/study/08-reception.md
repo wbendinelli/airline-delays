@@ -5,10 +5,11 @@ literature took from Bendinelli, Bettini & Oliveira (2016, *Transportation
 Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001): three things, in
 the order in which the previous chapters built them. The reader also knows the
 work that took the article's formulation and carried it to fares, Guo, Jiang
-and Wan (2018), and what it changes in the reading of low-cost entry; and knows
-which questions remain open and where, in this repository, each one has its
-starting point. From here on, "the article". This chapter neither measures nor
-transcribes numbers: the 2018 coefficients are in chapter 3, marked as an
+and Wan (2018), and what it changes in the reading of low-cost entry; knows
+what later work found for and against each finding; and knows which questions
+remain open and where, in this repository, each one has its starting point.
+From here on, "the article". This chapter neither measures nor transcribes
+numbers: the 2018 coefficients are in chapter 3, marked as an
 outside document, and the counted reception (how many works cite the article
 and for which finding) is the subject of a separate project, not of this
 repository.
@@ -22,7 +23,8 @@ behind them in this study.
 article tests, in a single equation, market power where the airline sells
 (`rthhi`) and internalisation where it congests (`maxcthhi`), with distinct
 expected signs and an identification design for both (chapters 4 and
-6). It is the piece that later works reuse the most, because it converts
+6). It is the piece that Guo, Jiang and Wan (2018) build on explicitly
+(section 2), because it converts
 the question of the internalisation debate that chapter 1 reviews (who
 internalises, and how much) into something that can be estimated with
 operational data.
@@ -37,12 +39,15 @@ alongside the works that measure the same object in delay, among them Ater
 (2012).
 
 **The non-price spillover of low-cost entry.** The presence of a low-cost
-carrier in an endpoint city reduces the delay of the incumbents on routes that
-the entrant does not fly (`maxalccfu`). It is the title of the article and
+carrier in an endpoint city lowers the odds that the incumbents are late on
+routes that the entrant does not fly (`maxalccfu`); the article calls it some
+evidence, for the odds of a delay and not for its length (chapter 7,
+[07-results-and-replication.md](07-results-and-replication.md)). It is the
+title of the article and
 "Pressuposição 3" (Assumption 3) of the author's undergraduate monograph (USP,
 2013) turned into a regressor. Of the three, it is the finding whose mechanism
 is least settled (chapter 3 shows that "internalising" has more than one
-margin), and it is the one that section 3 leaves open.
+margin), and it is the one that section 4 leaves open.
 
 The measured reception (how many works cite the article, for which of the three
 findings and how faithfully) is the subject of a sister project of the author,
@@ -84,7 +89,64 @@ does not show up in a price regression. The reading is a hypothesis, not a
 result: testing it requires separating the three margins in the same panel, and
 that calls for fares.
 
-## 3. What remains open
+## 3. What later work found, for and against
+
+The works below bear on the three findings of section 1. All of them cite the
+article except Goolsbee and Syverson (2008), which is earlier. What each one
+found is taken from its abstract, read on 2026-12-22; none is re-estimated
+here, and no coefficient is transcribed. They are outside documents.
+
+**Internalisation at the airport.** Three later works test it. Miranda and
+Oliveira (2018) return to the Brazilian domestic market with airport slots:
+they find evidence that dominant carriers internalise congestion and that the
+internalisation intensifies as the concentration of slots rises, together with
+some evidence of schedule padding and of slot hoarding after a merger. Calzada
+and Fageda (2023), with daily flights at six Spanish airports in 2017-2018,
+find fewer delays for network airlines with a large presence at the
+destination airport, in line with internalisation, and a higher likelihood of
+delay for low-cost airlines with a dominant presence there, which, they
+suggest, could come from the route configuration of those airlines and from
+their few connecting passengers. Chen and Lin (2021)
+are the evidence against: for East Asian airports in the second half of 2017
+they do not observe the internalisation and hub effects that earlier work
+reports, and they find that slot control and route attributes relate to delays
+differently inside and outside China and on domestic and international routes.
+
+**Competition on the route and the threat of entry.** Gil and Kim (2021) use,
+in the United States, mergers between airlines that were each present at a
+different endpoint of a route as a source of entry threat. Incumbents that do
+not merge lower their cancellation rates and their departure delays both when
+the merger is announced and when the merged airline enters, lower their
+arrival delays only on entry, and keep their prices. Goolsbee and Syverson
+(2008), which the article does not cite, is the price counterpart: incumbents
+cut fares when Southwest comes to operate at both endpoints of a route without
+flying it, and the response stays on the threatened route. Roucolle, Seregina
+and Urdanoz (2020) qualify the route channel: for the main United States
+carriers between 2008 and 2017, competition at the city-pair level has a
+nonlinear effect on excess travel time, and the result holds for observed
+delays.
+
+**What a delay measures.** Eufrásio, Eller and Oliveira (2021) study the
+schedule itself: airlines may manage their on-time performance by lengthening
+planned flight times, and in Brazil a disclosure rule of 2012 may have induced
+that padding, while slot regulation may prevent it. It is the limit that the
+article states about its own regressand (chapter 4, section 6), examined on
+the same market.
+
+**[here]** Read side by side, the later works leave the three findings in
+different states. Internalisation at the airport is corroborated in the
+country of the article and, for network airlines, in Spain; it is not found in
+East Asia, and low-cost airlines with a dominant presence are more likely to
+be late, not less. A response of incumbents to a threat that arrives through
+the endpoints of a route is found twice in the United States, with two
+identifications: in fares (Goolsbee and Syverson) and in quality at unchanged
+prices (Gil and Kim). It is the kind of response that the spillover of
+section 1 supposes. And delay against the schedule, the measure of the
+article, is one that the airline may partly manage. None of these works
+re-estimates the article's equation: the comparison is of findings, not of
+coefficients.
+
+## 4. What remains open
 
 Each open question has, in
 [appendix-d-extensions.md](appendix-d-extensions.md), what already exists to
@@ -112,8 +174,9 @@ This chapter describes the reception of the article, not that of this
 repository, which is new. It does not count citations and does not re-estimate
 anything; what it states about the field is what the previous chapters allow to
 be stated about what the article left, and what it states about 2018 is what is
-published, marked as an outside document. The next step is Appendix D, in the
-order of the table in section 3, and, before it, Appendix B
+published, marked as an outside document. What it states about the later
+works of section 3 is what their abstracts state. The next step is Appendix D,
+in the order of the table in section 4, and, before it, Appendix B
 ([appendix-b-how-to-reproduce.md](appendix-b-how-to-reproduce.md)), which says
 from which artefact and from which command each number of the study comes.
 
@@ -122,6 +185,10 @@ from which artefact and from which command each number of the study comes.
 - No number in this chapter. The coefficients of Guo, Jiang and Wan (2018)
   are in chapter 3, section 13, transcribed from Table 4 of that article and
   marked as an outside document.
+- Section 3: the abstract of each work, by the DOI in the bibliography, read
+  on 2026-12-22. That each later work cites the article is read on the same
+  date in the `referenced_works` of its OpenAlex record and in the reference
+  list of its Crossref record.
 - `reports/theory/model.json`, `extension_lcc`: the low-cost extension of
   chapter 3 from which the reading by margins starts.
 - `src/airline_delays/estimation/published.json` and `reports/summary.json`

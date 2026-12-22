@@ -143,6 +143,12 @@ The scoreboard of the replication is read by the article's own ruler as well:
 296 of the 306 coefficients keep the published verdict at 5%, and the 10 that
 do not are listed in chapter 7.
 
+Chapter 8 says what later work found for and against each finding of the
+article, from the abstracts of seven works: where internalisation at the
+airport was found again and where it was not, the response of incumbents to a
+threat of entry, and what schedule padding does to the measure. The counted
+reception stays in the sister project, as the chapter declares.
+
 Counting the route-months where the low-cost variable is zero, re-estimating
 without them, and the sensitivity of the inference to the standard error would
 be extensions of the article. They wait for the owner.

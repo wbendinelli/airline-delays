@@ -27,6 +27,14 @@ a DOI, confirmed at Crossref on 2026-12-22 with the same pattern and the same
 acceptance rule, `&query.author=<surname>` included. The seven without one are
 transcribed from the article's own reference list.
 
+Seven entries are the works of chapter 8, section 3: six later works that cite
+the article and one earlier work that it does not cite. Their DOIs were
+resolved directly, at `https://api.crossref.org/works/<doi>`, on 2026-12-22,
+and the titles, authors, volumes and pages are the ones that record returns.
+Crossref dates the issue of Calzada and Fageda to February 2023 and that of
+Eufrásio, Eller and Oliveira to January 2021, and the List follows those
+dates; each DOI carries the year before.
+
 ## List
 
 Ater, I. (2012). Internalization of congestion at US hub airports. *Journal of Urban Economics*, 72(2-3), 196-209. DOI `10.1016/j.jue.2012.05.004`.
@@ -57,7 +65,11 @@ Bubalo, B.; Gaggero, A. A. (2015). Low-cost carrier competition and airline serv
 
 Button, K. (2012). Low-Cost Airlines: A Failed Business Model? *Transportation Journal*, 51(2), 197-219. DOI `10.5325/transportationj.51.2.0197`.
 
+Calzada, J.; Fageda, X. (2023). Airport dominance, route network design and flight delays. *Transportation Research Part E: Logistics and Transportation Review*, 170, 103000. DOI `10.1016/j.tre.2022.103000`.
+
 Castillo-Manzano, J. I.; Lopez-Valpuesta, L. (2014). Can LCCs' economic efficiency create negative externalities for air transport? An analysis of passenger waiting time. *Applied Economics Letters*, 21(13), 878-881. DOI `10.1080/13504851.2014.896972`.
+
+Chen, Y.-H.; Lin, J.-J. (2021). Determinants of flight delays at East Asian airports from an airport, route and network perspective. *Journal of Air Transport Management*, 94, 102064. DOI `10.1016/j.jairtraman.2021.102064`.
 
 Cohen, J. P.; Coughlin, C. C. (2003). Congestion at Airports: The Economics of Airport Expansions. *Federal Reserve Bank of St. Louis Review*, 85(3), 9-25. DOI `10.20955/r.85.9-26`.
 
@@ -75,9 +87,15 @@ Daniel, J. I.; Harback, K. T. (2008). (When) Do hub airlines internalize their s
 
 Dresner, M.; Lin, J.-S. C.; Windle, R. (1996). The Impact of Low-Cost Carriers on Airport and Route Competition. *Journal of Transport Economics and Policy*, 30(3), 309-328. DOI `10.3828/jtep.1996.30.3.309`.
 
+Eufrásio, A. B. R.; Eller, R. A. G.; Oliveira, A. V. M. (2021). Are on-time performance statistics worthless? An empirical study of the flight scheduling strategies of Brazilian airlines. *Transportation Research Part E: Logistics and Transportation Review*, 145, 102186. DOI `10.1016/j.tre.2020.102186`.
+
 Forbes, S. J. (2008). The effect of air traffic delays on airline prices. *International Journal of Industrial Organization*, 26(5), 1218-1232. DOI `10.1016/j.ijindorg.2007.12.004`.
 
 Francis, G.; Fidato, A.; Humphreys, I. (2003). Airport-airline interaction: the impact of low-cost carriers on two European airports. *Journal of Air Transport Management*, 9(4), 267-273. DOI `10.1016/s0969-6997(03)00004-8`.
+
+Gil, R.; Kim, M. (2021). Does competition increase quality? Evidence from the US airline industry. *International Journal of Industrial Organization*, 77, 102742. DOI `10.1016/j.ijindorg.2021.102742`.
+
+Goolsbee, A.; Syverson, C. (2008). How do Incumbents Respond to the Threat of Entry? Evidence from the Major Airlines. *Quarterly Journal of Economics*, 123(4), 1611-1633. DOI `10.1162/qjec.2008.123.4.1611`.
 
 Greenfield, D. (2014). Competition and service quality: New evidence from the airline industry. *Economics of Transportation*, 3(1), 80-89. DOI `10.1016/j.ecotra.2013.12.005`.
 
@@ -94,6 +112,8 @@ Kleibergen, F.; Paap, R. (2006). Generalized reduced rank tests using the singul
 Mayer, C.; Sinai, T. (2003). Network Effects, Congestion Externalities, and Air Traffic Delays: Or Why Not All Delays Are Evil. *American Economic Review*, 93(4), 1194-1215. DOI `10.1257/000282803769206269`.
 
 Mazzeo, M. J. (2003). Competition and Service Quality in the U.S. Airline Industry. *Review of Industrial Organization*, 22(4), 275-296. DOI `10.1023/A:1025565122721`.
+
+Miranda, V. A. P.; Oliveira, A. V. M. (2018). Airport slots and the internalization of congestion by airlines: An empirical model of integrated flight disruption management in Brazil. *Transportation Research Part A: Policy and Practice*, 116, 201-219. DOI `10.1016/j.tra.2018.06.008`.
 
 Molnar, A. (2013). Congesting the Commons: A Test for Strategic Congestion Externalities in the Airline Industry. Working paper.
 
@@ -118,6 +138,8 @@ Piga, C.; Bachis, E. (2006). Hub premium, airport dominance and market power in 
 Pitfield, D. E. (2008). The Southwest effect: A time-series analysis on passengers carried by selected routes and a market share comparison. *Journal of Air Transport Management*, 14(3), 113-122. DOI `10.1016/j.jairtraman.2008.02.006`.
 
 Prince, J. T.; Simon, D. H. (2015). Do Incumbents Improve Service Quality in Response to Entry? Evidence from Airlines' On-Time Performance. *Management Science*, 61(2), 372-390. DOI `10.1287/mnsc.2014.1918`.
+
+Roucolle, C.; Seregina, T.; Urdanoz, M. (2020). Network development and excess travel time. *Transport Policy*, 94, 139-152. DOI `10.1016/j.tranpol.2020.04.013`.
 
 Rupp, N. G. (2009). Do carriers internalize congestion costs? Empirical evidence on the internalization question. *Journal of Urban Economics*, 65(1), 24-37. DOI `10.1016/j.jue.2008.07.003`.
 
@@ -188,7 +210,9 @@ reading, without discussing them.
 | Brueckner and Van Dender (2008) | 01, 02, 03 |
 | Bubalo and Gaggero (2015) | 04 |
 | Button (2012) | 01 |
+| Calzada and Fageda (2023) | 08 |
 | Castillo-Manzano and Lopez-Valpuesta (2014) | 04 |
+| Chen and Lin (2021) | 08 |
 | Cohen and Coughlin (2003) | 01 |
 | Cohen, Coughlin and Ott (2009) | 01 |
 | Czerny (2006) | 01 |
@@ -197,8 +221,11 @@ reading, without discussing them.
 | Daniel (1995) | 01, 03, 04 |
 | Daniel and Harback (2008) | 01, 02, 03, 04 |
 | Dresner, Lin and Windle (1996) | 01 |
+| Eufrásio, Eller and Oliveira (2021) | 08 |
 | Forbes (2008) | appendix D |
 | Francis, Fidato and Humphreys (2003) | 01 |
+| Gil and Kim (2021) | 08 |
+| Goolsbee and Syverson (2008) | 08 |
 | Greenfield (2014) | 04 |
 | Gudmundsson, Paleari and Redondi (2014) | 01, 03, 08 |
 | Guo, Jiang and Wan (2018) | 01, 03, 04, 08; appendix D |
@@ -207,6 +234,7 @@ reading, without discussing them.
 | Kleibergen and Paap (2006) | 06; note `docs/notes/replication.md` |
 | Mayer and Sinai (2003) | 01, 04 |
 | Mazzeo (2003) | 04 |
+| Miranda and Oliveira (2018) | 08 |
 | Molnar (2013) | 04 |
 | Morrison (1987) | 01, supporting reading |
 | Morrison (2001) | 01 |
@@ -219,6 +247,7 @@ reading, without discussing them.
 | Piga and Bachis (2006) | 04 |
 | Pitfield (2008) | 01 |
 | Prince and Simon (2015) | 04, 07 |
+| Roucolle, Seregina and Urdanoz (2020) | 08 |
 | Rupp (2009) | 01, 04 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |
