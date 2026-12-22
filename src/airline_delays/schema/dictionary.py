@@ -22,7 +22,7 @@ def dictionary_markdown(layers: dict[str, list[Column]]) -> str:
         "",
         "Generated from `src/airline_delays/schema/columns.py` by `airline-delays dictionary`. Do not edit by",
         "hand: the registry is the source of truth, and this file is a rendering of it.",
-        "Definitions are given in English and Portuguese; `aggregation` says what happens",
+        "`aggregation` says what happens",
         "to the column when rows are rolled up to a coarser grain (`sum` adds, `recompute`",
         "must be rebuilt from the flights, `none` is a key or label).",
         "",
@@ -35,13 +35,13 @@ def dictionary_markdown(layers: dict[str, list[Column]]) -> str:
             "",
             f"{len(columns)} columns.",
             "",
-            "| column | type | unit | aggregation | definition (en) | definição (pt) |",
-            "|---|---|---|---|---|---|",
+            "| column | type | unit | aggregation | definition (en) |",
+            "|---|---|---|---|---|",
         ]
         for column in columns:
             lines.append(
                 f"| `{column.name}` | {column.dtype} | {column.unit} | {column.aggregation} | "
-                f"{_escape(column.definition_en)} | {_escape(column.definition_pt)} |"
+                f"{_escape(column.definition_en)} |"
             )
         lines.append("")
     return "\n".join(lines)

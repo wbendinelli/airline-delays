@@ -75,11 +75,9 @@ class TestEveryColumnHasAnEntry:
 
 class TestTheEntriesAreUsable:
     @pytest.mark.parametrize("layer", LAYERS)
-    def test_both_definitions_are_written_and_distinct(self, described, layer: str) -> None:
+    def test_every_definition_is_written(self, described, layer: str) -> None:
         for column in described[layer]:
             assert column.definition_en.strip(), column.name
-            assert column.definition_pt.strip(), column.name
-            assert column.definition_en != column.definition_pt, column.name
 
     @pytest.mark.parametrize("layer", LAYERS)
     def test_every_aggregation_rule_is_one_of_the_four(self, described, layer: str) -> None:
@@ -125,14 +123,14 @@ class TestTheGeneratedDictionary:
             dtype="int32",
             unit="flights",
             definition_en="a | b",
-            definition_pt="a | b",
             source="test",
             layer="fact",
             aggregation="sum",
             public=True,
         )
-        row = schema.dictionary_markdown({"fact": [column]}).splitlines()[-2]
-        assert row.count("|") == 7, row
+        row = schema.dictionary_markdown({"fact": [column]}).splitlines()[-1]
+        assert row.startswith("| `x` |")
+        assert row.count("|") == 6 + 1, row  # six cell borders and the escaped pipe
 
 
 class TestTheGeneratedDatapackage:
@@ -155,12 +153,11 @@ class TestTheGeneratedDatapackage:
         assert package["licenses"][0]["name"] == "CC-BY-4.0"
         assert any("dados.gov.br" in source["path"] for source in package["sources"])
 
-    def test_every_field_carries_both_definitions_and_its_aggregation(self, package: dict) -> None:
+    def test_every_field_carries_its_definition_and_its_aggregation(self, package: dict) -> None:
         fields = package["resources"][0]["schema"]["fields"]
         assert fields
         for field in fields:
             assert field["description"]
-            assert field["x-definition-pt"]
             assert field["x-aggregation"] in {"sum", "mean", "recompute", "none"}
 
     def test_the_primary_key_is_declared(self, package: dict) -> None:

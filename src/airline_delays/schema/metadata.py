@@ -27,7 +27,7 @@ DESCRIPTION = (
     "85, 39-52). Data: the article's estimation panel (24,589 route-months x 52 columns, curated "
     "from the authors' final base of December 2015) and the open reconstruction of ANAC's Voo "
     "Regular Ativo flight-leg records (2000-2013) into a fact table, a route-month panel and two "
-    "city projections, with Frictionless Data Package metadata and a bilingual data dictionary. "
+    "city projections, with Frictionless Data Package metadata and a data dictionary. "
     "Code: ingestion, staging, the fact table and panel, the re-estimation of Tables 2-7, the "
     "congestion model derived symbolically, and the flight-level delay predictor. Code under MIT; "
     "curated data and text under CC BY 4.0; VRA-derived tables attributed to ANAC."

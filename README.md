@@ -179,7 +179,7 @@ thirds in that case).
 
 **In git.** Both panels, the fact table, the two city projections, the 13
 curated external tables and the four manifests: 636 columns across 7 layers,
-defined in English and Portuguese in `docs/dictionary.md` and described as a
+defined in `docs/dictionary.md` and described as a
 Frictionless Data Package in `datapackage.json`; `data/README.md` is the guide.
 **Regenerated.** `data/raw/`, `data/staged/` and `data/derived/` are rebuilt
 from ANAC's files by `just fetch && just stage` and `just predict-dataset`;

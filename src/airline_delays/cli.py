@@ -15,7 +15,6 @@ from typing import Annotated
 import typer
 
 from airline_delays import paths, schema
-from airline_delays.definitions import carriers, cause_codes
 from airline_delays.ingest import YEARS, Manifest, inspect_file, layout_for
 from airline_delays.ingest import fetch as fetch_raw
 from airline_delays.staging import stage as stage_years
@@ -177,75 +176,21 @@ def reference(
     ] = None,
 ) -> None:
     """Validate data/external: provenance on every row, and the ADR sets they encode."""
+    from airline_delays import reference as reference_mod
+
     root = repo_root()
     target = external_dir or root / "data" / "external"
     problems: list[str] = []
     for path in sorted(target.glob("*.csv")):
-        problems += _check_provenance(path)
-    problems += _check_reference_tables(target)
-    for line in _reference_summary(target):
+        problems += reference_mod.check_provenance(path)
+    problems += reference_mod.check_reference_tables(target)
+    for line in reference_mod.reference_summary(target):
         typer.echo(line)
     if problems:
         for problem in problems:
             typer.echo(f"FAIL {problem}", err=True)
         raise typer.Exit(code=1)
     typer.echo("refs: every row carries source, url and confidence; ADR sets agree")
-
-
-def _check_provenance(path: Path) -> list[str]:
-    """Every row of every reference table must carry its own source, url and grade."""
-    import pandas as pd
-
-    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
-    problems = []
-    for column in ("source", "url", "confidence"):
-        if column not in frame.columns:
-            problems.append(f"{path.name}: no `{column}` column")
-            continue
-        blank = int((frame[column].fillna("").str.strip() == "").sum())
-        # `url` is allowed to be blank when `source` is a computation rather than
-        # a document -- observances.csv computes Easter and cites the algorithm.
-        if blank and column != "url":
-            problems.append(f"{path.name}: {blank} rows without `{column}`")
-    return problems
-
-
-def _check_reference_tables(target: Path) -> list[str]:
-    """The CSVs must agree with the ADR constants the code compiles in."""
-
-    problems = []
-    try:
-        carriers.GroupTable.load(target / "groups.csv")
-    except ValueError as exc:
-        problems.append(f"groups.csv: {exc}")
-    declared = cause_codes.sets_from_file(target / "cause_codes.csv")
-    for name, expected in cause_codes.ARTICLE_SETS.items():
-        if declared.get(name, ()) != tuple(sorted(expected)):
-            problems.append(
-                f"cause_codes.csv: article set {name} is {declared.get(name)}, "
-                f"ADR-0005 declares {tuple(sorted(expected))}"
-            )
-    for name, expected_codes in cause_codes.CATEGORIES.items():
-        found = cause_codes.categories_from_file(target / "cause_codes.csv").get(name, ())
-        if found != tuple(sorted(expected_codes)):
-            problems.append(
-                f"cause_codes.csv: category {name} is {found}, ADR-0005 declares {tuple(sorted(expected_codes))}"
-            )
-    return problems
-
-
-def _reference_summary(target: Path) -> list[str]:
-    import pandas as pd
-
-    out = []
-    for path in sorted(target.glob("*.csv")):
-        frame = pd.read_csv(path, dtype=str, keep_default_na=False)
-        grades = ""
-        if "confidence" in frame.columns:
-            counts = frame["confidence"].value_counts().to_dict()
-            grades = "  " + " ".join(f"{grade}={count}" for grade, count in sorted(counts.items()))
-        out.append(f"{path.name:<20} {len(frame):>6,d} rows{grades}")
-    return out
 
 
 @app.command(name="fact")

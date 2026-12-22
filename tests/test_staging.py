@@ -321,17 +321,15 @@ class TestRegistry:
             "dtype",
             "unit",
             "definition_en",
-            "definition_pt",
             "source",
             "layer",
             "aggregation",
             "public",
         }
 
-    def test_definitions_are_filled_in_both_languages(self) -> None:
+    def test_definitions_are_filled_in(self) -> None:
         for column in schema.STAGED:
             assert len(column.definition_en) > 20, column.name
-            assert len(column.definition_pt) > 20, column.name
 
     def test_aggregation_vocabulary_is_closed(self) -> None:
         assert {c.aggregation for c in schema.STAGED} <= {"sum", "mean", "recompute", "none"}

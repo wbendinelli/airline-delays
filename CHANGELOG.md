@@ -11,6 +11,13 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Changed
 
+- **The checks on `data/external/` are a stage of their own, and the column
+  registry is split by table family.** `airline_delays.reference` holds what
+  `airline-delays reference` runs, with tests; the command prints the same
+  output. `src/airline_delays/schema/columns.py` falls from 2,655 lines to
+  233 and stays the one import point: the entries live in six private modules
+  beside it, one per family of tables. The public names, every built layer and
+  the order of every column list are unchanged.
 - **The second prediction horizon is called "inbound delay known" on every page a
   person reads (ADR-0026).** The README, the roadmap, Appendix A and Appendix D of
   the study, the prediction note and the generated
@@ -228,6 +235,15 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **`airline-delays reference` rejects a confidence grade other than A or B**,
+  the two that `data/external/README.md` defines. A blank grade was the only
+  one it refused before. Every committed row passes.
+- **20 column definitions were misspelt by the code that builds them**:
+  "arrivaed early", "departured early", "scheduled to arrivae" and "scheduled
+  to departure" are now "arrived early", "departed early", "scheduled to
+  arrive" and "scheduled to depart", in `docs/dictionary.md` and in
+  `datapackage.json`. The same pass replaces the em dash of 23 definitions by
+  a colon. No definition changes its meaning.
 - **The prediction's modelling table is written in a fixed row order.**
   DuckDB returned the joined rows of a year in an order that changed from
   one run to the next: three builds on the demonstration sample gave the
@@ -440,6 +456,12 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Removed
 
+- **The Portuguese definition of each column** (ADR-0024): the field
+  `x-definition-pt` leaves every field of `datapackage.json` (916 lines), the
+  second definition leaves the registry, and `docs/dictionary.md` loses its
+  Portuguese column. The 636 English definitions are the same set as before.
+  A consumer that read `x-definition-pt` finds it in the release tagged
+  `v1.1.0`.
 - **The Typst reports and the tracked PDFs** (ADR-0023): `reports/study.typ`,
   `reports/replication.typ`, `reports/prediction.typ`, the design package
   under `reports/sapians/`, the three files under `reports/pdf/`,

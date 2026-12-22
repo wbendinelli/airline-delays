@@ -35,14 +35,13 @@ def manifest() -> dict:
 
 
 class TestTheRegistryLayer:
-    def test_fifty_two_columns_with_distinct_bilingual_definitions(self) -> None:
+    def test_fifty_two_columns_each_with_a_definition(self) -> None:
         names = [column.name for column in ARTICLE_PANEL]
         assert len(names) == 52
         assert len(set(names)) == 52
         for column in ARTICLE_PANEL:
             assert column.layer == "article_panel"
-            assert column.definition_en and column.definition_pt
-            assert column.definition_en != column.definition_pt
+            assert column.definition_en
             assert column.public
 
     def test_the_layer_covers_the_estimation_contract(self) -> None:

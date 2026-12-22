@@ -43,7 +43,8 @@ A red job is fixed at its cause, never by weakening the check.
 
 ## The hard rules
 
-1. **No column without an entry in `src/airline_delays/schema/columns.py`.**
+1. **No column without an entry in the registry**
+   (`src/airline_delays/schema/columns.py` and the family modules beside it).
    The dictionary, `datapackage.json` and the schema tests are generated from
    the registry; `just panel` regenerates the first two.
 2. **No number on the entry pages that is not a value of `reports/summary.json`**

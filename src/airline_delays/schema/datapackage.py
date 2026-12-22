@@ -245,7 +245,6 @@ def _field(column: Column, primary_key: list[str], nullable: bool = True) -> dic
         "type": _FRICTIONLESS_TYPES.get(column.dtype, "any"),
         "title": column.unit,
         "description": column.definition_en,
-        "x-definition-pt": column.definition_pt,
         "x-aggregation": column.aggregation,
         "x-source": column.source,
     }
