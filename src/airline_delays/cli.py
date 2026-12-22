@@ -469,6 +469,16 @@ def theory(ctx: typer.Context) -> None:
     _passthrough(theory_run.main, ctx)
 
 
+@app.command(
+    name="learning", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
+)
+def learning(ctx: typer.Context) -> None:
+    """[Extension] Carriers that learn at the airport stage, a pilot -> reports/theory/."""
+    from airline_delays.theory import learning_report
+
+    _passthrough(learning_report.main, ctx)
+
+
 @app.command()
 def exhibits(
     out_dir: Annotated[

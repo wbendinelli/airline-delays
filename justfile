@@ -95,6 +95,11 @@ theory:
 discussions:
     uv run python discussions/2026-12-22/reproduce.py
 
+[group('8-theory')]
+[doc('[Extension] Carriers that learn at the airport stage, a pilot; `--render` writes the page from the JSON -> reports/theory/')]
+learning *args:
+    uv run airline-delays learning {{args}}
+
 [group('9-reporting')]
 [doc('The five evidence exhibits, figures and numbers -> reports/exhibits/ (a few seconds)')]
 exhibits:
