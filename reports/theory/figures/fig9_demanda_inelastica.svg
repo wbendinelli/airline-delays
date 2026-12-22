@@ -279,7 +279,7 @@ L 446.976 227.52
    </g>
    <g id="text_17">
     <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.600983)">Custo linear c = 1000 + 100F. Termos de (12) no ponto de Stackelberg: poder de mercado -28,5 e não</text>
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.564186)">internalizado 19 em dd = 0,015; -35,6 e 11,9 em dd = 0,03.</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.564186)">internalizado 38 em dd = 0,015; -35,6 e 23,8 em dd = 0,03.</text>
    </g>
    <g id="text_18">
     <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="50.688" y="27.36" transform="rotate(-0 50.688 27.36)">Com demanda inclinada, o tráfego de Stackelberg cai abaixo do ótimo</text>
@@ -287,7 +287,7 @@ L 446.976 227.52
   </g>
   <g id="text_19">
    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.63646)">As duas distorções de (12) puxam em sentidos opostos: a que retém tráfego (poder de mercado) e a que o excede (o</text>
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 280.188169)">dano não internalizado).</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 280.188169)">dano não internalizado). O sinal da soma é o sinal de F − F*.</text>
   </g>
  </g>
  <defs>

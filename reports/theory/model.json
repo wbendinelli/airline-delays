@@ -335,7 +335,8 @@
     "limit_slope_minus_one": "-c0/s + d0 - tau",
     "limit_slope_minus_half": "-c0/s - c1*f1/(2*s) + d0 + d1*f1*s/2 - tau",
     "market_power_term_at_minus_half": "d1*f1*s/2",
-    "uninternalised_term_at_minus_half": "c1*f1/(2*s)",
+    "internalised_term_at_minus_half": "c1*f1/(2*s)",
+    "uninternalised_term_at_minus_half": "c1*(f1/2 + f2)/s",
     "atomistic_toll_per_seat": "c1*(f1 + f2)/s",
     "slope_general": "(d1*s + d2*f2*s**2 - (c1 + c2*f2)/s)/(c1/s - 2*d1*s - d2*f2*s**2 + (c1 + c2*f2)/s)",
     "slope_A": "-d1*s - d2*f2*s**2 + (c1 + c2*f2)/s",
@@ -630,7 +631,8 @@
       },
       "equation_12_terms_at_stackelberg": {
         "market_power_term": -28.5,
-        "uninternalised_term": 19.0,
+        "internalised_term": 19.0,
+        "uninternalised_term": 38.0,
         "atomistic_toll_per_seat": 57.0,
         "F_star": 54.28571429,
         "F_exceeds_optimum_by": 2.714285714
@@ -710,7 +712,8 @@
         "price": 300.0,
         "lambda": 0.5,
         "market_power_term": 0.0,
-        "uninternalised_term": 22.5,
+        "internalised_term": 22.5,
+        "uninternalised_term": 45.0,
         "loss_share": 0.25
       },
       {
@@ -722,7 +725,8 @@
         "price": 352.5,
         "lambda": 0.5,
         "market_power_term": -15.83333333,
-        "uninternalised_term": 31.66666667,
+        "internalised_term": 31.66666667,
+        "uninternalised_term": 63.33333333,
         "loss_share": 0.0625
       },
       {
@@ -734,7 +738,8 @@
         "price": 314.5,
         "lambda": 0.5,
         "market_power_term": -28.5,
-        "uninternalised_term": 19.0,
+        "internalised_term": 19.0,
+        "uninternalised_term": 38.0,
         "loss_share": 0.0025
       },
       {
@@ -746,7 +751,8 @@
         "price": 293.125,
         "lambda": 0.5,
         "market_power_term": -35.625,
-        "uninternalised_term": 11.875,
+        "internalised_term": 11.875,
+        "uninternalised_term": 23.75,
         "loss_share": 0.00390625
       }
     ]

@@ -136,6 +136,7 @@ def build() -> dict[str, Any]:
             "limit_slope_minus_one": _sym(limits["slope_minus_one"]),
             "limit_slope_minus_half": _sym(limits["slope_minus_half"]),
             "market_power_term_at_minus_half": _sym(limits["market_power_term_at_minus_half"]),
+            "internalised_term_at_minus_half": _sym(limits["internalised_term_at_minus_half"]),
             "uninternalised_term_at_minus_half": _sym(limits["uninternalised_term_at_minus_half"]),
             "atomistic_toll_per_seat": _sym(limits["atomistic_toll_per_seat"]),
             "slope_general": _sym(pieces["slope"]),
@@ -263,7 +264,7 @@ def write_markdown(payload: dict[str, Any], figs: dict[str, Any]) -> str:
         if "equation_12_terms_at_stackelberg" in ex:
             e12 = ex["equation_12_terms_at_stackelberg"]
             add(
-                f"| equation (12) at the Stackelberg point: market-power term, uninternalised term, atomistic toll per seat | {_n(e12['market_power_term'])}, {_n(e12['uninternalised_term'])}, {_n(e12['atomistic_toll_per_seat'])} |"
+                f"| equation (12) at the Stackelberg point: market-power term, internalised term, uninternalised term, atomistic toll per seat | {_n(e12['market_power_term'])}, {_n(e12['internalised_term'])}, {_n(e12['uninternalised_term'])}, {_n(e12['atomistic_toll_per_seat'])} |"
             )
         add("")
     add("## 5. Comparative statics `[here]`")
@@ -281,11 +282,13 @@ def write_markdown(payload: dict[str, Any], figs: dict[str, Any]) -> str:
         "Demand slope `dd` in `d(Q) = 400 - dd Q`, linear cost `1000 + 100 F` (`dd = 0` is the perfectly elastic case):"
     )
     add("")
-    add("| dd | f1 | f2 | F | F* | price | market-power term | uninternalised term | loss share |")
-    add("|---|---|---|---|---|---|---|---|---|")
+    add(
+        "| dd | f1 | f2 | F | F* | price | market-power term | internalised term | uninternalised term | loss share |"
+    )
+    add("|---|---|---|---|---|---|---|---|---|---|")
     for row in payload["comparative_statics"]["demand_slope"]:
         add(
-            f"| {_n(row['dd'])} | {_n(row['f1'])} | {_n(row['f2'])} | {_n(row['F'])} | {_n(row['F_star'])} | {_n(row['price'])} | {_n(row['market_power_term'])} | {_n(row['uninternalised_term'])} | {_n(row['loss_share'])} |"
+            f"| {_n(row['dd'])} | {_n(row['f1'])} | {_n(row['f2'])} | {_n(row['F'])} | {_n(row['F_star'])} | {_n(row['price'])} | {_n(row['market_power_term'])} | {_n(row['internalised_term'])} | {_n(row['uninternalised_term'])} | {_n(row['loss_share'])} |"
         )
     add("")
     add("## 6. Extension of this repository: a low-cost entrant in a Cournot game")

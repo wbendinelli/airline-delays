@@ -40,6 +40,25 @@ dates mark progress until then.
   `tests/test_registry.py`, `tests/test_replication_kp.py`, `src/vra/`,
   `just features`).
 
+- **Theory, equation (12): the uninternalised term was the internalised one.**
+  `f1 c'(1 - lambda)/s` is the part of the marginal congestion damage the
+  leader counts, not the part she leaves out. Subtracting the efficient
+  condition from (12) leaves `s f1 d'(1 - lambda) + (f2 + lambda f1) c'/s`,
+  and the second term is the uninternalised damage. `theory/equilibrium.py`
+  (`equation_12_terms`), `theory/model.py` and `reports/theory/model.json`
+  now carry both: `internalised_term` keeps the old values and
+  `uninternalised_term` is the atomistic toll per seat minus it (38, not 19,
+  at the Stackelberg point of the linear example). With the corrected term
+  the sum of the two wedges has the sign of `F - F*` in every row of
+  `comparative_statics.demand_slope`; with the old one it was negative at
+  `dd = 0.015`, where traffic is above the optimum. Chapter 3 of the study,
+  `reports/study.typ`, Figure 9 and `reports/theory/results.md` follow. No
+  identity, equilibrium quantity or welfare number changes.
+- Figure 8: the title said the follower reacts less as marginal cost curves;
+  its own series shows `lambda*` rising from 0.50 to 0.58. Figure 11: the
+  title was cut off at the top of the canvas and an OLS label sat on the
+  axis; the canvas is taller, the subtitle shorter and the ticks use the
+  decimal comma of the labels.
 - Prose that the committed artefacts contradicted. `reports/prediction.typ`:
   the gain of H-1 over D-1 follows the share of flights with a linked inbound
   leg, not a low base rate (`reports/prediction/rolling.json`), and the
