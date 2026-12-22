@@ -20,6 +20,33 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
   ADR-0022 (4), the language clause of ADR-0006 and ADR-0021 (3). The pull
   requests that carry them out follow, in the order of `ROADMAP.md`. No
   definition in the code and no reported number changes.
+- **The study, the notes and the figures are English** (ADR-0024).
+  `docs/study/` and `docs/notes/` are translated whole, about 67,000 words,
+  and no claim is added or removed: what a translator found to question in
+  the Portuguese text is left as it was, to be measured and corrected in
+  changes of its own. The files take English names. The chapters:
+  `00-overview`, `01-the-economics-of-congestion`,
+  `02-game-theory-fundamentals`, `03-the-congestion-game`,
+  `04-from-the-model-to-the-hypotheses`, `05-the-data`,
+  `06-specification-and-identification`, `07-results-and-replication`,
+  `08-reception`, `appendix-a-delay-prediction`,
+  `appendix-b-how-to-reproduce`, `appendix-c-rights-and-licences`,
+  `appendix-d-extensions` and `bibliography`. The notes that change name:
+  `monograph-2013`, `review-panel-adr0012` and `esic-vra-licence`. Literal
+  excerpts of the 2013 monograph and of ANAC's texts stay in Portuguese, in
+  quotation marks, with an English gloss; the request to ANAC in
+  `docs/notes/esic-vra-licence.md` stays in the language it is filed in.
+  `d5c0da9` holds the Portuguese edition, and `v1.1.0` is the last release
+  that carries it (ADR-0025).
+- **The eleven figures are redrawn in English**, with a decimal point and
+  English file names (`fig1_efficient_level.svg` to
+  `fig11_sign_reversal.svg`). The curve symbols CMgP, CMgS, CMgE and BMg
+  become PMC, SMC, MEC and MB in the chapters, on the figures and in the
+  keys of `reports/theory/figures.json`. No number moves: the 771 numeric
+  values of `model.json` and the 148 of `figures.json` equal the ones before
+  the change.
+- `DECISIONS.md`: three file paths inside ADR-0017 and ADR-0019 follow the
+  renames, so the links stay live. No clause changes.
 
 ### Added
 
@@ -49,6 +76,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- `reports/theory/results.md`, the table that leads from the model to the
+  article: the column of expected signs printed a hyphen both for a negative
+  sign and for no expected sign, so `cshare` and `rthhi` (none) read like
+  `maxcthhi` (negative). It prints "none" now. The heading of the figures
+  section said five figures and listed eleven.
 - `docs/notes/replication.md` said the minima and maxima of Table 2 agree
   with the published ones to the fourth decimal. The article prints two
   decimals, and `reports/replication/results.json` gives 13 of 13 minima and
@@ -120,6 +152,9 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
   generated pages. What only a report stated moved to Markdown first.
   `d5c0da9` holds the files as they last stood, and `v1.1.0` is the last
   release that carries them (ADR-0025).
+- `theory_object_pt` from the rows of `bridge` in
+  `reports/theory/model.json`: a Portuguese label next to the English one,
+  and nothing read it.
 - `lightgbm` and the `learner="lightgbm"` path of
   `src/airline_delays/prediction/train.py`. Its advisory has no patched
   release, and no committed result was produced with it. XGBoost stays the

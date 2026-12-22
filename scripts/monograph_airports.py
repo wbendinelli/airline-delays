@@ -12,7 +12,7 @@ and 4.
 Three counts disagree in the document itself, and this script prints all three
 rather than reconciling them: 38 airports in the Lista de Siglas, 37 in Tables 3
 and 4, and "36 aeroportos" stated in the prose of section 5.2. The disagreement
-is the finding — see ``docs/notes/monografia-2013.md`` section 2.
+is the finding — see ``docs/notes/monograph-2013.md`` section 2.
 
 The join against ``data/external/nodes.csv`` says how much of the 2013 airport
 set survives into this repository's 27-node panel (ADR-0001).

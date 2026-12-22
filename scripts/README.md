@@ -16,7 +16,7 @@ tools around it, not stages of it:
 - `monograph_airports.py` -- joins `data/external/monograph_airports.csv`
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that
-  `docs/notes/monografia-2013.md` quotes.
+  `docs/notes/monograph-2013.md` quotes.
 - `check_docs_paths.py` -- the CI guard: every path and every `just` or
   `airline-delays` command quoted in the READMEs and under `docs/` exists
   (`just check`).

@@ -65,7 +65,7 @@ more, with cancellations over scheduled legs and delays over realised legs;
 the reconstruction panel's `fsc_prdelarr30m` is that 30-minute cut, and the
 article's 15-minute cut is the United States convention. The author's 2013
 monograph (source 15) is the earliest description of this composition in the
-project's material (`docs/notes/monografia-2013.md`).
+project's material (`docs/notes/monograph-2013.md`).
 
 **Restrictions.** ANAC's website footer states CC BY-ND 3.0 for "todo o
 conteúdo deste sítio"; no ANAC page for the VRA dataset declares its own
@@ -75,7 +75,7 @@ Attribution` for this exact dataset (catalogued 2019-03-01, metadata updated
 the catalogue's more specific and more recent declaration: CC BY, attributed
 as "ANAC, Voo Regular Ativo (VRA), via dados.gov.br" (`DECISIONS.md`
 ADR-0000). A written confirmation has been drafted for ANAC's e-SIC channel
-(`docs/notes/esic-licenca-vra.md`); nothing here blocks on that reply.
+(`docs/notes/esic-vra-licence.md`); nothing here blocks on that reply.
 
 **Redistributed here.** The derived tables under `data/analysis/` -- the
 fact table, the reconstruction panel and its two city projections, with their
@@ -208,7 +208,7 @@ The weather columns of the authors' base are excluded from the article's
 estimation panel, because they came from a cession and not from an open
 channel. The same records are independently obtainable from REDEMET today,
 at the station x hour grain the flight-level layer would want
-(`docs/study/apendice-d-extensoes.md`).
+(`docs/study/appendix-d-extensions.md`).
 
 **Redistributed here.** No.
 
@@ -296,7 +296,7 @@ among the 52 columns of the estimation panel, and the reconstruction panel's
 hub measure (`src/airline_delays/definitions/hubs.py`) is a structural
 measure built from VRA movement shares, published under its own name. The
 author's 2013 monograph (source 15) records why the underlying RPE series is
-not uniform across the window (`docs/notes/monografia-2013.md`).
+not uniform across the window (`docs/notes/monograph-2013.md`).
 
 ## 14. Published article (Elsevier)
 
@@ -330,7 +330,7 @@ redistributed and is read by nothing here.
 `data/external/monograph_airports.csv` (38 rows, confidence grade A: the
 verbatim transcription of the monograph's Lista de Siglas, with a flag for
 the airports that also appear in its Tables 3 and 4), and short quoted
-passages in `docs/notes/monografia-2013.md` and `docs/study/`. Its own
+passages in `docs/notes/monograph-2013.md` and `docs/study/`. Its own
 estimates are quoted there as an outside document, never as a result of
 this repository.
 

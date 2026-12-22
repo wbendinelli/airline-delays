@@ -54,7 +54,7 @@ L 0 3
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="123.688421" y="241.285625" transform="rotate(-0 123.688421 241.285625)">0,005</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="123.688421" y="241.285625" transform="rotate(-0 123.688421 241.285625)">0.005</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -64,7 +64,7 @@ L 0 3
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="227.974737" y="241.285625" transform="rotate(-0 227.974737 241.285625)">0,015</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="227.974737" y="241.285625" transform="rotate(-0 227.974737 241.285625)">0.015</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -74,11 +74,11 @@ L 0 3
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="384.404211" y="241.285625" transform="rotate(-0 384.404211 241.285625)">0,03</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="384.404211" y="241.285625" transform="rotate(-0 384.404211 241.285625)">0.03</text>
      </g>
     </g>
     <g id="text_5">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Inclinação da demanda dd em d(Q) = 400 − dd·Q (0 = perfeitamente elástica)</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Demand slope dd in d(Q) = 400 − dd·Q (0 = perfectly elastic)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -178,7 +178,7 @@ L 446.976 83.389091
      </g>
     </g>
     <g id="text_12">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="26.561145" y="145.44" transform="rotate(-90 26.561145 145.44)">Voos no total, F</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="26.561145" y="145.44" transform="rotate(-90 26.561145 145.44)">Total flights, F</text>
     </g>
    </g>
    <g id="line2d_17">
@@ -264,30 +264,30 @@ L 446.976 227.52
 " style="fill: none; stroke: #e5e0d8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="390.404211" y="228.968338" transform="rotate(-0 390.404211 228.968338)">F de Stackelberg</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="390.404211" y="222.968338" transform="rotate(-0 390.404211 222.968338)">Stackelberg F</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="390.404211" y="209.998884" transform="rotate(-0 390.404211 209.998884)">F* eficiente</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="390.404211" y="209.998884" transform="rotate(-0 390.404211 209.998884)">efficient F*</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(135.688421 75.624929)">acima do ótimo:</text>
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(135.688421 84.699636)">falha em internalizar</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(147.688421 75.624929)">above the optimum:</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(147.688421 84.699636)">failure to internalise</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(266.404211 173.998748)">abaixo do ótimo:</text>
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(266.404211 183.073455)">poder de mercado</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(296.404211 173.998748)">below the optimum:</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(296.404211 183.073455)">market power</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.600983)">Custo linear c = 1000 + 100F. Termos de (12) no ponto de Stackelberg: poder de mercado -28,5 e não</text>
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.564186)">internalizado 38 em dd = 0,015; -35,6 e 23,8 em dd = 0,03.</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.600983)">Linear cost c = 1,000 + 100F. Terms of (12) at the Stackelberg point: market power -28.5 and</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.564186)">uninternalised 38 at dd = 0.015; -35.6 and 23.8 at dd = 0.03.</text>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="50.688" y="27.36" transform="rotate(-0 50.688 27.36)">Com demanda inclinada, o tráfego de Stackelberg cai abaixo do ótimo</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="50.688" y="27.36" transform="rotate(-0 50.688 27.36)">With sloping demand, Stackelberg traffic falls below the optimum</text>
    </g>
   </g>
   <g id="text_19">
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.63646)">As duas distorções de (12) puxam em sentidos opostos: a que retém tráfego (poder de mercado) e a que o excede (o</text>
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 280.188169)">dano não internalizado). O sinal da soma é o sinal de F − F*.</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.677476)">The two distortions in (12) pull in opposite directions: one holds traffic back (market power), the other pushes it</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 279.90981)">too far (the uninternalised damage). The sign of the sum is the sign of F − F*.</text>
   </g>
  </g>
  <defs>

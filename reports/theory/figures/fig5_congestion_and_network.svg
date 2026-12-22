@@ -88,7 +88,7 @@ L 0 3
      </g>
     </g>
     <g id="text_3">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Voos no período de pico (Q)</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Flights in the peak period (Q)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -114,7 +114,7 @@ L -3 0
      </g>
     </g>
     <g id="text_5">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="26.087707" y="145.44" transform="rotate(-90 26.087707 145.44)">Preço de um voo (P)</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="26.087707" y="145.44" transform="rotate(-90 26.087707 145.44)">Price of a flight (P)</text>
     </g>
    </g>
    <g id="line2d_7">
@@ -149,24 +149,24 @@ L 446.976 227.52
 " style="fill: none; stroke: #e5e0d8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="402.309053" y="148.350156" transform="rotate(-0 402.309053 148.350156)">CMgP</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="402.309053" y="148.350156" transform="rotate(-0 402.309053 148.350156)">PMC</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="374.499368" y="82.686156" transform="rotate(-0 374.499368 82.686156)">CMgS</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="374.499368" y="82.686156" transform="rotate(-0 374.499368 82.686156)">SMC</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="238.430156" transform="rotate(-0 402.309053 238.430156)">BMg local</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="238.430156" transform="rotate(-0 402.309053 238.430156)">local MB</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="197.070156" transform="rotate(-0 402.309053 197.070156)">BMg social</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="197.070156" transform="rotate(-0 402.309053 197.070156)">social MB</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.334733)">BMg social = 120 − Q, desenhado para que o cruzamento de CMgS com o BMg social caia exatamente sobre</text>
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.443561)">o de CMgP com o BMg local, como a monografia descreve a sua Figura 5.</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.365983)">Social MB = 120 − Q, drawn so that SMC crosses the social MB exactly at the quantity where PMC</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.402311)">crosses the local MB, as the monograph describes its Figure 5.</text>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 14.05043)">Quando congestionamento e rede se compensam, o mercado já está no</text>
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 27.36)">ótimo</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 14.05043)">When congestion and network effects offset each other, the market is</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 27.36)">already at the optimum</text>
    </g>
    <g id="line2d_11">
     <defs>
@@ -210,18 +210,19 @@ z
     </g>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="265.260632" y="184.8" transform="rotate(-0 265.260632 184.8)">mercado</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="291.260632" y="177.8" transform="rotate(-0 291.260632 177.8)">market</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="265.260632" y="141.44" transform="rotate(-0 265.260632 141.44)">ótimo com as duas externalidades</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(286.260632 138.155332)">optimum with both</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(286.260632 148.44)">externalities</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="225.450947" y="153.856" transform="rotate(-0 225.450947 153.856)">só congestionamento</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="145.450947" y="165.856" transform="rotate(-0 145.450947 165.856)">congestion only</text>
    </g>
   </g>
   <g id="text_15">
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.436304)">Só congestionamento: Q_S = 52. Só rede: 73,3. Os dois juntos: Q* = 60 = Q₀. Fora desse caso especial, a prescrição</text>
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 279.914731)">depende de qual efeito é maior.</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.403491)">Congestion only: Q_S = 52. Network only: 73.3. Both together: Q* = 60 = Q₀. Outside this special case, the</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 279.873716)">prescription depends on which effect is larger.</text>
   </g>
  </g>
  <defs>

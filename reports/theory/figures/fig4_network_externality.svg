@@ -80,7 +80,7 @@ L 0 3
      </g>
     </g>
     <g id="text_3">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Voos no período de pico (Q)</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Flights in the peak period (Q)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -160,7 +160,7 @@ L -3 0
      </g>
     </g>
     <g id="text_11">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="23.623254" y="145.44" transform="rotate(-90 23.623254 145.44)">Preço de um voo (P)</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="23.623254" y="145.44" transform="rotate(-90 23.623254 145.44)">Price of a flight (P)</text>
     </g>
    </g>
    <g id="line2d_12">
@@ -189,28 +189,28 @@ L 446.976 227.52
 " style="fill: none; stroke: #e5e0d8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="402.309053" y="189.390156" transform="rotate(-0 402.309053 189.390156)">CMg</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="402.309053" y="189.390156" transform="rotate(-0 402.309053 189.390156)">MC</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="238.430156" transform="rotate(-0 402.309053 238.430156)">BMg local</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="238.430156" transform="rotate(-0 402.309053 238.430156)">local MB</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="203.910156" transform="rotate(-0 402.309053 203.910156)">BMg social</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e8752" x="402.309053" y="203.910156" transform="rotate(-0 402.309053 203.910156)">social MB</text>
    </g>
    <g id="patch_5">
-    <path d="M 319.815709 216.282936
-Q 332.188266 207.106678 344.560824 197.930421
+    <path d="M 330.25487 209.240569
+Q 337.423766 203.608293 344.592661 197.976018
 " style="fill: none; stroke: #a9a498; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
    <g id="text_15">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="286.165895" y="226.74" transform="rotate(-0 286.165895 226.74)">subsídio = 15</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="298.165895" y="219.74" transform="rotate(-0 298.165895 219.74)">subsidy = 15</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.417233)">CMg constante em 30; BMg local = 100 − Q; BMg social = 115 − Q (a rede acrescenta 15 por voo). Um</text>
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.443561)">subsídio igual à diferença leva o aeroporto de Q₀ a Q₁.</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.600983)">Marginal cost (MC) constant at 30; local marginal benefit (MB) = 100 − Q; social MB = 115 − Q (the</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.484811)">network adds 15 per flight). A subsidy equal to the gap takes the airport from Q₀ to Q₁.</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="50.688" y="27.36" transform="rotate(-0 50.688 27.36)">O aeroporto-spoke para em 70 voos; a rede justifica 85</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="50.688" y="27.36" transform="rotate(-0 50.688 27.36)">The spoke airport stops at 70 flights; the network justifies 85</text>
    </g>
    <g id="line2d_15">
     <path d="M 346.165895 207
@@ -242,8 +242,8 @@ z
    </g>
   </g>
   <g id="text_18">
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.480601)">O benefício de um voo a mais no spoke inclui as conexões que ele alimenta no hub; o aeroporto que só vê o benefício</text>
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 280.54856)">local subinveste.</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.439585)">The benefit of one more flight at the spoke includes the connections it feeds at the hub; an airport that sees only</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 280.584653)">the local benefit underinvests.</text>
   </g>
  </g>
  <defs>

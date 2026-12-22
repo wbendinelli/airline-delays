@@ -98,7 +98,7 @@ L 0 3
      </g>
     </g>
     <g id="text_7">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Curvatura q em c(F) = 1000 + 50F + qF²</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Curvature q in c(F) = 1,000 + 50F + qF²</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -198,7 +198,7 @@ L 446.976 63.36
      </g>
     </g>
     <g id="text_14">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="24.590051" y="145.44" transform="rotate(-90 24.590051 145.44)">Fração</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="24.590051" y="145.44" transform="rotate(-90 24.590051 145.44)">Share</text>
     </g>
    </g>
    <g id="line2d_19">
@@ -282,25 +282,26 @@ L 446.976 227.52
 " style="fill: none; stroke: #e5e0d8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="343.655172" y="170.519168" transform="rotate(-0 343.655172 170.519168)">λ*: reação da seguidora</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #315b86" x="343.655172" y="170.519168" transform="rotate(-0 343.655172 170.519168)">λ*: follower's reaction</text>
    </g>
    <g id="text_16">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="343.655172" y="101.978662" transform="rotate(-0 343.655172 101.978662)">T₁*/MCD*: tarifa da líder</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #c96f3f" x="343.655172" y="101.978662" transform="rotate(-0 343.655172 101.978662)">T₁*/MCD*: leader's toll</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6d675f" x="84.850759" y="219.312" transform="rotate(-0 84.850759 219.312)">linhas pontilhadas: 0,50 (Cournot) e 0,75 (líder sob custo linear)</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6d675f" x="84.850759" y="219.312" transform="rotate(-0 84.850759 219.312)">dotted lines: 0.50 (Cournot) and 0.75 (leader under linear cost)</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 40.145983)">Ótimo simétrico para q de 0 a 4; λ* sobe de 0,50 para 0,58 e a tarifa da líder de 0,75 para 0,79 do</text>
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.402311)">dano marginal.</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 39.407233)">Symmetric optimum for q from 0 to 4; λ* rises from 0.50 to 0.58 and the leader's toll from 0.75 to</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.443561)">0.79 of the marginal damage.</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="50.688" y="27.36" transform="rotate(-0 50.688 27.36)">Custo marginal mais curvo: a seguidora reage mais e a líder paga mais</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 14.05043)">A more curved marginal cost: the follower reacts more and the leader</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 27.36)">pays more</text>
    </g>
   </g>
   <g id="text_20">
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.63646)">No equilíbrio de Stackelberg a razão f₁/f₂ = 1/(1 − λ) vai de 2,00 para 2,26: a líder voa cada vez mais que a</text>
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 279.837622)">seguidora.</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 268.63646)">At the Stackelberg equilibrium the ratio f₁/f₂ = 1/(1 − λ) goes from 2.00 to 2.26: the leader flies more and more</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 280.584653)">relative to the follower.</text>
   </g>
  </g>
  <defs>

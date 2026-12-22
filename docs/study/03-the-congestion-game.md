@@ -1,0 +1,1079 @@
+# The congestion game: a Stackelberg leader, derived step by step
+
+This is chapter 3 of the study, the centre of Part II. Whoever reads it
+comes out able to derive, from an airline's profit to the toll that corrects
+congestion, the game-theoretic model on which the article replicated by this
+repository rests: Bendinelli, Bettini & Oliveira (2016, *Transportation
+Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001); from here on,
+"the article". The model is that of section 4 of the author's undergraduate
+monograph (USP, 2013), cited as an outside document and called "the
+monograph"; it follows Brueckner and Van Dender (2008) and, in the reference
+cases, Brueckner (2002). Chapter 2
+([02-game-theory-fundamentals.md](02-game-theory-fundamentals.md))
+teaches the concepts this chapter uses (best response, Nash equilibrium,
+Cournot, Stackelberg, backward induction and Pigouvian toll) with the same
+notation; chapter 4
+([04-from-the-model-to-the-hypotheses.md](04-from-the-model-to-the-hypotheses.md))
+takes the objects derived here to the article's regressors.
+
+Three labels say whose each statement is: **[BVD]**, a result of Brueckner
+and Van Dender (2008) restated; **[monograph]**, what the monograph states,
+quoted literally when it is a formal statement; **[here]**, what this
+repository's derivation adds. Equations (1)-(12) keep the monograph's
+numbering. Every algebraic identity is checked by `sympy` in
+`src/airline_delays/theory/model.py` and pinned by `tests/test_theory.py`;
+every number comes from `reports/theory/model.json`, with the key named in
+the same sentence or in the table, and none is recomputed in prose.
+
+## 1. What the model asks
+
+Two airlines share the peak hour of a crowded airport. Each extra flight
+that one of them schedules delays every flight of that hour, its own and its
+rival's, and the delay costs passenger time, fuel and crew on standby. The
+model's question is who pays that cost at the moment the airline decides how
+many flights to operate.
+
+The planner would say: the airline should pay the damage that the extra
+flight imposes on all the flights at the airport. The airline counts only a
+part, and the part depends on how many flights are its own and on how the
+rival reacts. Whoever flies half of the peak suffers, in its own delays,
+half of the damage it causes; it counts that half and ignores the other.
+Whoever knows that the rival will occupy the space it frees counts even
+less. A monopolist counts everything; an airline too small to move
+congestion counts nothing. That is why the answer depends on market
+structure, and the model compares four (monopoly, simultaneous duopoly
+(Cournot), sequential duopoly (Stackelberg) and atomistic behaviour) by the
+fraction of the marginal damage that each one leaves out of account. That
+fraction is the toll per flight that would take it to the efficient volume.
+
+**Intuition box.** *Marginal congestion damage is a tax that nobody
+collects. Whoever flies a lot in the peak already pays part of it in its own
+delays and therefore restrains itself; whoever flies little pays almost none
+of it and schedules as if the airport were empty. The efficient toll charges
+each one exactly the part it does not pay.*
+
+**What this means for the article.** The article tests whether the
+concentration of an airport in few airlines reduces delays, which is the
+sign of internalisation, and whether a low-cost carrier alters that effect;
+the passage from the objects of this chapter to those regressors is chapter
+4 ([04-from-the-model-to-the-hypotheses.md](04-from-the-model-to-the-hypotheses.md)).
+
+## 2. Assumptions and notation
+
+Before the equations, the game, in the terms of chapter 2. The **players**
+are two airlines, 1 and 2. The **strategy** of each is its volume of flights
+in the peak, $`f_i \ge 0`$; the **outcome** is total traffic
+$`F = f_1 + f_2`$, which determines congestion; the **payoff** is the profit
+$`\pi_i(f_1, f_2)`$ of section 3; **information** is complete. What
+distinguishes the cases is **timing**. In Cournot the two choose at the same
+time, and the solution concept is the Nash equilibrium: each one responds
+optimally to the other's volume. In Stackelberg airline 1 chooses first and
+airline 2 observes before choosing; the solution concept is the subgame
+perfect equilibrium, obtained by backward induction: first the follower's
+best response, then the choice of the leader that anticipates it.
+
+The symbols, with the name each one has in
+`src/airline_delays/theory/model.py`:
+
+| symbol | name in the code | what it is |
+|---|---|---|
+| $`f_1`$, $`f_2`$ | `f1`, `f2` | flights of the leader and of the follower in the peak |
+| $`F`$ | `F` | total traffic, $`f_1 + f_2`$ |
+| $`p`$ | `p` | full price paid by the passenger (horizontal demand in the basic case) |
+| $`s`$ | `s` | seats per aircraft, all sold |
+| $`\tau`$ | `tau` | cost per seat without congestion |
+| $`t(F)`$, $`g(F)`$ | inside `c` | time cost per passenger and extra operating cost per flight, both caused by congestion |
+| $`c(F)`$, $`c'`$, $`c''`$ | `c`, `c0`, `c1`, `c2` | $`s\,t(F) + g(F)`$, the congestion cost per flight, and its derivatives |
+| $`\lambda`$ | `lam` | $`-\partial f_2/\partial f_1`$: how many flights the follower cuts per extra flight of the leader |
+| $`x`$ | `x` | $`f_2 c''/c'`$: the only ratio on which every bound on $`\lambda`$ depends |
+| $`\partial f_2/\partial f_1`$ | `slope` | the follower's reaction, left free where the monograph leaves it free |
+| $`d(Q)`$, $`d'`$, $`d''`$ | `d`, `d0`, `d1`, `d2` | inverse demand over total seats $`Q = sF`$ (section 11) |
+| $`a`$, $`b`$, $`dd`$ | `a`, `b`, `dd` | the linear cost $`a + bF`$ and the slope of the linear demand $`d_0 - dd\,Q`$ of the examples |
+| $`f^{*}`$ | `f_star` | the symmetric efficient volume of (11) |
+
+What is assumed, and not proved, is in the `assumptions` list of
+`model.json`, with the status the derivation gives it:
+
+| id | assumption | status |
+|---|---|---|
+| A1 | demand perfectly elastic at the price $`p`$ in (1)-(11); consumer surplus zero and welfare equal to joint profit | assumed |
+| A2 | every seat is sold; $`s`$ is exogenous and equal in the two airlines | assumed |
+| A3 | $`c' > 0`$ and $`c'' \ge 0`$ (equation 5); every bound on $`\lambda`$ is conditional on this | assumed |
+| A4 | airline 1 leads and airline 2 follows by hypothesis; $`f_1 > f_2`$ follows from who leads, not from size | assumed |
+| A5 | the tolls of (10)-(11) are constants per flight evaluated at the efficient allocation and do not alter the follower's reaction | assumed |
+| A6 | "Pressuposição 2" (Assumption 2) needs $`-1 < \partial f_2/\partial f_1 \le -\tfrac12`$ | holds if and only if $`c''/s \ge s^2 d''`$; checked symbolically for $`d'' = 0`$ and numerically for linear demand (section 11) |
+| A7 | "Pressuposição 3" (Assumption 3): the entry of a low-cost carrier breaks the Stackelberg structure and the entrant has an incentive to internalise | verbal in the monograph; illustrated by this repository's Cournot extension (section 12) |
+| A8 | existence and uniqueness of an interior equilibrium | verified numerically only for the chosen parameters |
+
+**What this means for the article.** A1 and A4 are what the article relaxes
+in practice: prices vary by route and no airline is declared leader. What
+survives is the structure of incentives, and that is what the regressors
+measure.
+
+## 3. The profit function, term by term
+
+The passenger is willing to pay a full price $`p`$ for the trip. Since
+congestion imposes on the passenger a time cost $`t(F)`$, with $`t' > 0`$ and
+$`t'' \ge 0`$, the fare the airline can charge is the full price less that
+cost. With $`s`$ seats sold per flight, the revenue of airline
+$`i`$ is
+
+```math
+R_i = [\,p - t(f_1 + f_2)\,]\, s\, f_i, \qquad i = 1, 2 \tag{1}
+```
+
+**[monograph]** Revenue falls when total traffic rises, even with
+$`p`$ fixed: the passenger deducts from the fare the time lost. On the cost
+side, each seat costs $`\tau`$ to produce, and congestion adds an operating
+cost $`g(F)`$ per flight, with $`g \ge 0`$,
+$`g' > 0`$ and $`g'' \ge 0`$. Profit is revenue less cost:
+
+```math
+\pi_i = [\,p - t(f_1 + f_2)\,]\, s\, f_i - [\,\tau s + g(f_1 + f_2)\,]\, f_i \tag{2}
+```
+
+The two costs of congestion, the passenger's, $`s\,t(F)`$ per flight, and
+the airline's, $`g(F)`$, enter profit in the same way: by subtracting, per
+flight, an amount that grows with $`F`$. The monograph joins them in a
+single function, its equation (5); the order in which it presents the
+equations explains the numbering:
+
+```math
+c(F) \equiv s\, t(F) + g(F), \qquad c' > 0, \qquad c'' \ge 0 \tag{5}
+```
+
+Opening the brackets of (2) and substituting (5), profit takes the form used
+from here on:
+
+```math
+\pi_1 = (p - \tau)\, s\, f_1 - c(f_1 + f_2)\, f_1 \tag{3}
+```
+
+```math
+\pi_2 = (p - \tau)\, s\, f_2 - c(f_1 + f_2)\, f_2 \tag{4}
+```
+
+The first term is net revenue per flight without congestion,
+$`(p - \tau)s`$, times the flights; the second is the congestion cost per
+flight times the flights. What links the two airlines is only $`c(F)`$: the
+profit of each depends on what the other does only through total traffic. The
+signs of $`c'`$ and $`c''`$ are inherited from $`t`$ and $`g`$ and are
+assumption A3.
+
+**Intuition box.** *Why the curvature of $`c`$ matters. $`c' > 0`$
+says that each extra flight makes congestion more expensive for everyone;
+$`c'' \ge 0`$ says that this increase does not slow down. Everything that
+comes after (how much the follower reacts, how much the leader internalises,
+how much the toll is worth) depends on these two derivatives and on nothing
+else. That is why the symbolic verification works with a generic $`c`$, and
+the numerical examples use a linear $`c`$, where $`c'' = 0`$, and a quadratic
+one, where $`c'' > 0`$.*
+
+**What this means for the article.** $`c' > 0`$ is the reason to expect a
+positive sign on peak flights (`dailyflcong`) and on the airport's
+congestion state (`maxprdel`): more traffic in the congested hour, more
+delay for everyone.
+
+## 4. The social optimum
+
+With horizontal demand consumer surplus is zero: the passenger pays exactly
+what the trip is worth to them. Welfare is then joint profit,
+$`W = \pi_1 + \pi_2 = (p - \tau)\, s\, F - c(F)\, F`$, and the planner
+chooses $`F`$ to maximise it; the derivatives in $`f_1`$ and
+$`f_2`$ are identical, because the airlines enter $`W`$ only via $`F`$.
+Differentiating in $`F`$ and dividing by $`s`$, to read the condition per
+seat,
+
+```math
+p - \tau - \frac{F\, c'(F) + c(F)}{s} = 0 \tag{6}
+```
+
+**[monograph]** The volume is efficient when the full price equals the
+marginal social cost of a seat. Read the numerator. $`c(F)`$ is the
+congestion cost of the flight itself. $`F\,c'(F)`$ is the cost that this
+flight imposes on **all** the $`F`$ flights at the airport: each becomes
+$`c'`$ more expensive, and there are $`F`$ of them. The planner counts both
+because no flight is "someone else's" to the planner. The second term has a
+name: $`\mathrm{MCD} \equiv F\,c'(F)`$
+is the marginal congestion damage (`tolls.MCD`), the cost that one more
+flight imposes on the set of existing flights, its own included. It is as a
+fraction of $`\mathrm{MCD}`$ that every toll in this chapter will be measured.
+
+As a numerical line: in the linear example of `model.json`, with $`p = 300`$,
+$`\tau = 200`$, $`s = 100`$ and $`c(F) = 1000 + 100F`$
+(`examples.linear.primitives` and `.cost`), the optimum is $`F^{*} = 45`$, with
+$`\mathrm{MCD}^{*} = 4{,}500`$ (`examples.linear.social_optimum.F_star` and
+`examples.linear.tolls_at_symmetric_optimum.MCD_star`).
+
+**Intuition box.** *For the planner there is no "my delay" and "the other's
+delay": a minute lost on a flight of airline 2 weighs as much as on a flight
+of airline 1. The airline feels only the delay of its own flights. The whole
+difference between (6) and the private conditions of the following sections
+lies in how many of the $`F`$ flights the airline considers its own.*
+
+**What this means for the article.** The social optimum is the yardstick:
+what the article measures in delays is the distance between the observed
+behaviour of the airlines and that yardstick, market structure by market
+structure.
+
+## 5. The follower
+
+Backward induction starts from the end. Airline 2 observes $`f_1`$ and
+chooses $`f_2`$ to maximise (4), taking $`f_1`$ as given. Differentiating
+(4) in $`f_2`$ (the cost $`c(F)`$ rises by $`c'`$ and multiplies $`f_2`$
+flights) and dividing by $`s`$,
+
+```math
+p - \tau - \frac{f_2\, c' + c}{s} = 0 \tag{7}
+```
+
+**[monograph]** Compare with (6): where the social optimum carries $`F\,c'`$,
+the follower carries only $`f_2\,c'`$. It internalises the damage it imposes
+on its own flights and ignores what it imposes on the rival's flights. This
+is the condition of a Cournot duopolist (chapter 2), and the root of
+everything that comes after.
+
+What backward induction does with (7) is read it as a function: for each
+$`f_1`$, (7) determines the optimal $`f_2`$, which is the **reaction function**
+$`f_2(f_1)`$, and the model's central question is how much $`f_2`$ falls
+when $`f_1`$ rises. Write (7) before the division by $`s`$ as
+$`\Phi(f_1, f_2) = (p - \tau)s - c(F) - f_2\, c'(F)`$. One more flight by the
+leader moves $`\Phi`$ by $`\partial \Phi/\partial f_1 = -c' - f_2 c''`$,
+because $`c`$ rises by $`c'`$ and $`f_2 c'`$ rises by $`f_2 c''`$; one more
+flight by the follower itself moves $`\Phi`$ by
+$`\partial \Phi/\partial f_2 = -2c' - f_2 c''`$, with two $`c'`$, because
+$`f_2`$ moves $`F`$ and is also the multiplier of $`f_2 c'`$. For (7)
+to keep holding, the implicit function theorem gives
+
+```math
+\frac{\partial f_2}{\partial f_1} = -\,\frac{\partial \Phi/\partial f_1}{\partial \Phi/\partial f_2} = -\,\frac{c' + f_2\, c''}{2c' + f_2\, c''} \equiv -\lambda \tag{8}
+```
+
+(`reaction_slope.expression`): the follower reduces flights when the leader
+increases its own, and $`\lambda`$ is how many flights it cuts per extra
+flight of the leader.
+
+**[here]** All the information in (8) fits in one ratio. With
+$`x \equiv f_2\, c''/c' \ge 0`$ (`reaction_slope.x`), dividing numerator and
+denominator by $`c'`$ gives $`\lambda = (1 + x)/(2 + x)`$
+(`reaction_slope.lambda_of_x`), and the monograph's two bounds become one
+line of algebra each:
+
+```math
+\lambda - \tfrac12 = \frac{x}{2\,(2 + x)} \ge 0, \qquad 1 - \lambda = \frac{1}{2 + x} > 0
+```
+
+(`reaction_slope.lambda_minus_half` and `reaction_slope.one_minus_lambda`).
+Hence $`\tfrac12 \le \lambda < 1`$ (`reaction_slope.lambda_lower` is 0.5
+and `reaction_slope.lambda_upper_exclusive` is 1), with $`\lambda = \tfrac12`$
+if and only if $`c'' = 0`$ (`reaction_slope.lambda_linear_cost`, 0.5).
+
+**[monograph]** The follower cuts between half and the whole of each extra
+flight of the leader: exactly half under constant marginal cost, and more
+the more increasing that cost is. Each bound has its intuition:
+
+- **The lower bound, $`\tfrac12`$.** Under linear cost, one flight of the
+  leader raises the follower's marginal cost by $`c'`$; each flight the
+  follower cuts lowers it by $`2c'`$: $`c`$ falls by $`c'`$ and $`f_2 c'`$
+  falls by another $`c'`$. To return to its condition it cuts half a flight.
+  With $`c'' > 0`$ the leader's flight also raises $`c'`$, and with it the
+  term $`f_2 c'`$ that the follower already counts: the incentive to cut
+  grows, and it cuts more than half.
+- **The upper bound, 1, never reached.** If the follower cut a whole flight
+  per flight of the leader, $`F`$ and $`c(F)`$ would stay where they were, but
+  its own term $`f_2 c'`$ would have fallen by $`c'`$: it would be below its
+  optimum. Cutting relieves congestion, and part of the reason for cutting
+  disappears along the way.
+
+![Figure 6: The follower's reaction function and the equilibria (linear example)](../../reports/theory/figures/fig6_reaction_function.svg)
+
+*The follower's reaction in the linear example, $`f_2(f_1) = (D - b f_1)/(2b)`$,
+with slope $`-0.5`$ (`reports/theory/figures.json`, `fig6`, key
+`reaction_slope`), the symmetric reaction of airline 1 in the simultaneous
+game, and the three points that the following sections derive: the
+Stackelberg equilibrium at $`(45;\ 22.5)`$, the Cournot one at
+$`(30;\ 30)`$, where the two reactions cross, and the symmetric optimum at
+$`(22.5;\ 22.5)`$ (`fig6.points`).*
+
+As a numerical line: in the quadratic example, with
+$`c(F) = 1000 + 50F + F^2`$ (`examples.quadratic.cost`), the follower cuts
+$`\lambda = 0.5488`$ of a flight per extra flight of the leader in equilibrium
+(`examples.quadratic.stackelberg.lam`), above one half, because there
+$`c'' > 0`$.
+
+**What this means for the article.** The reaction function is the
+theoretical form of the compensation mechanism that Daniel and Harback
+(2008) describe: the space that one airline frees in the peak is partially
+occupied by the other. It is through it that airport concentration may
+reduce delays by less than own internalisation would suggest.
+
+## 6. The leader
+
+The leader knows the follower's reaction and chooses $`f_1`$ knowing that
+$`f_2`$ will respond. Substitute $`f_2 = f_2(f_1)`$ in (3) and differentiate
+by the chain rule: $`F`$ moves by $`1 + \partial f_2/\partial f_1`$ per extra
+flight of the leader, and not by 1, so that
+$`\partial c/\partial f_1 = c'\,(1 + \partial f_2/\partial f_1)`$.
+Dividing by $`s`$,
+
+```math
+p - \tau - \frac{1}{s}\left[\, f_1\, c' \left(1 + \frac{\partial f_2}{\partial f_1}\right) + c \,\right] = 0 \tag{9}
+```
+
+**[monograph]** The factor $`(1 + \partial f_2/\partial f_1) = 1 - \lambda`$
+is the heart of the model. Compared with Cournot, where this factor is 1, the
+leader internalises **less**: it anticipates that, if it cuts flights to
+relieve the peak, the follower will occupy part of the space (the
+compensation mechanism of Daniel and Harback (2008)), and its incentive to
+contain congestion shrinks in the proportion $`1 - \lambda`$. Since
+$`\tfrac12 \le \lambda < 1`$, the factor lies between 0 and $`\tfrac12`$.
+"Internalising less than Cournot" therefore has a precise meaning: a Cournot
+duopolist counts $`f_i\,c'`$, the damage its flights suffer; the leader
+counts $`f_1\,c'\,(1 - \lambda)`$, the same damage only on the fraction of
+the extra flight that survives the follower's reaction. The rest it knows the
+follower will undo, and it does not count it.
+
+**[here]** The monograph concludes from this that $`f_1 > f_2`$; more can be
+said. The same net revenue per seat appears in (7) and (9),
+$`p - \tau - c/s`$: the first equates it to $`f_2\,c'/s`$, the second to
+$`f_1\,c'\,(1 - \lambda)/s`$. Where both hold,
+$`f_2\,c' = f_1\,c'\,(1 - \lambda)`$, that is, $`f_1 = f_2/(1 - \lambda)`$
+(`leader_follower.f1`). Since $`1 - \lambda = 1/(2 + x)`$, it follows that
+$`f_1 = f_2\,(2 + x)`$ and therefore $`f_1 - 2f_2 = f_2\,x \ge 0`$
+(`leader_follower.f1_minus_2_f2`): the leader operates **at least twice** the
+follower's flights, and exactly twice under linear cost
+(`leader_follower.statement`). This is the monograph's inequality with the
+constant that was missing.
+
+As a numerical line: in the linear example the leader flies 45 and the
+follower 22.5 (`examples.linear.stackelberg.f1` and `.f2`), ratio 2; in the
+quadratic one, 39.2613 and 17.7163 (`examples.quadratic.stackelberg.f1` and
+`.f2`), ratio 2.2161 (`comparative_statics.cost_curvature`, row $`q = 1`$, key
+`f1_over_f2`), equal to $`1/(1 - \lambda)`$ with the $`\lambda`$ of 0.5488 of
+section 5.
+
+**Intuition box.** *The advantage of moving first. The leader is not larger
+because it is more efficient: the two have the same cost (A2). It is larger
+because it chooses first and knows that each flight of its own drives away
+half a flight of the rival's. The same knowledge that makes it large makes it
+internalise less: whoever knows that the rival fills the space has less
+reason to leave it empty.*
+
+**What this means for the article.** The factor $`1 - \lambda`$ is the
+theoretical reason to expect the dominant airline of an airport to
+internalise, but less than its share would suggest; it is the object behind
+the airport concentration regressor (`maxcthhi`) and the negative sign that
+chapter 4 expects of it.
+
+## 7. The tolls that restore the optimum
+
+Leader and follower err for different reasons, and the tolls that would take
+them to the optimum differ. A toll per flight enters (3) and (4) as one more
+cost, and the efficient one is the Pigouvian toll of chapter 2: the marginal
+damage that the airline leaves out of account. For the leader it is the
+difference between the term $`F\,c'`$ of (6) and the term
+$`f_1\,c'\,(1 - \lambda)`$ of (9):
+
+```math
+T_1 = F\, c' - f_1\, c'\,(1 - \lambda) = \left( f_2 - f_1\, \frac{\partial f_2}{\partial f_1} \right) c' = \frac{(f_2 + \lambda f_1)\; \mathrm{MCD}}{f_1 + f_2} \tag{10}
+```
+
+with $`\mathrm{MCD} = (f_1 + f_2)\,c'`$. The two forms coincide
+(`tolls.leader_difference_form` and `tolls.leader_share_form`; identity
+`eq10_two_forms`), and each says one thing. The difference form says where
+the toll comes from: the damage to the follower's flights, $`f_2\,c'`$, which
+the leader never counted, plus the damage to its own flights that it stops
+counting because of the reaction, $`\lambda f_1\,c'`$. The share form
+expresses it as a fraction of the marginal damage. For the follower, the same
+calculation with (7) in place of (9) gives
+$`T_2 = F\,c' - f_2\,c' = f_1\,c'`$ (`tolls.follower`): the pure Cournot
+toll, the **rival's** flights times the marginal cost. At the efficient
+allocation, symmetric because the airlines are equal,
+$`f_1 = f_2 = f^{*}`$, we have $`\mathrm{MCD}^{*} = 2f^{*}c'`$ and
+$`T_1^{*} = f^{*}(1 + \lambda^{*})\,c'`$:
+
+```math
+T_1^{*} = \tfrac12\,(1 + \lambda^{*})\, \mathrm{MCD}^{*}, \qquad T_2^{*} = \tfrac12\, \mathrm{MCD}^{*} \tag{11}
+```
+
+(`tolls.leader_symmetric_share` and `tolls.follower_over_MCD`, 0.5).
+**[BVD]** This is Proposition 1 of Brueckner and Van Dender (2008), which the
+monograph restates:
+
+> Proposição 1: Com um líder de Stackelberg e um seguidor, do seguidor é
+> cobrada tarifa de congestionamento ao estilo Cournot. Do líder é cobrada
+> uma tarifa que fica entre o valor de Cournot e da tarifa atomística (o
+> que equivale a 100 por cento do dado do congestionamento marginal de um
+> voo extra).
+>
+> (Proposition 1: With a Stackelberg leader and a follower, the follower is
+> charged a Cournot-style congestion toll. The leader is charged a toll that
+> lies between the Cournot value and that of the atomistic toll (which is
+> equivalent to 100 per cent of the marginal congestion damage of an extra
+> flight).)
+>
+> (monograph, section 4.3, outside document)
+
+The leader's behaviour pushes the toll towards the atomistic structure
+without reaching it: $`\tfrac12 \le (1 + \lambda^{*})/2 < 1`$,
+because $`\lambda^{*} < 1`$.
+
+**[here]** Under linear cost $`\lambda^{*} = \tfrac12`$, and (11) becomes a
+number: $`T_1^{*} = \tfrac34\,\mathrm{MCD}^{*}`$, with
+`tolls.leader_over_MCD_linear` equal to 0.75 (`leader_over_MCD_linear_exact`,
+3/4), **exactly halfway** between the Cournot toll
+(`tolls.cournot_over_MCD`, 0.5) and the atomistic one (`tolls.atomistic_over_MCD`,
+1). The monograph writes that the toll "situa-se entre a metade da tarifa
+de Cournot e a tarifa atomística" (lies between half of the Cournot toll and
+the atomistic toll) (section 4.3, outside document); the sentence is a
+truncated translation of *halfway between*, "a meio caminho entre", and not
+"a metade da tarifa de Cournot" (half of the Cournot toll), which would be
+$`\tfrac14\,\mathrm{MCD}^{*}`$ and would contradict Proposition 1 on the same
+page. The value is $`\tfrac34`$, which the identity `eq11_linear_3_4` checks.
+
+**[here]** Tolls (10) and (11) hold at the optimum. At the **Stackelberg
+equilibrium itself**, where $`f_2 = (1 - \lambda) f_1`$ by section 6, the
+share form collapses:
+$`T_1 = (f_2 + \lambda f_1)\,c' = [(1 - \lambda) f_1 + \lambda f_1]\,c' = f_1\,c' = T_2`$
+(identity `T1_equals_T2_at_stackelberg`). There the two need the
+**same** toll per flight, for different reasons: the follower because it
+ignores the leader's flights, the leader because it anticipates the
+compensation.
+
+![Figure 7: Tolls at the symmetric optimum by market structure](../../reports/theory/figures/fig7_tolls_by_market_structure.svg)
+
+*The tolls of (11) as a fraction of $`\mathrm{MCD}^{*}`$, by market
+structure: monopoly 0; Cournot and follower 0.5; Stackelberg leader 0.75
+under linear cost and 0.7835 under quadratic cost, where $`\lambda^{*}`$ is
+0.5670; atomistic 1 (`reports/theory/figures.json`, `fig7.quantities`).*
+
+The comparison that Figure 7 draws, read from the `tolls` block of `model.json`:
+
+| structure | what it internalises | toll ÷ $`\mathrm{MCD}^{*}`$ | key in `tolls` |
+|---|---|---|---|
+| monopoly | all the marginal damage | 0 | `monopoly_over_MCD` |
+| Cournot duopolist, and the Stackelberg follower | its own share, $`f_i/F`$ | 0.5 | `cournot_over_MCD`, `follower_over_MCD` |
+| Stackelberg leader | less than its own share | $`(1 + \lambda^{*})/2`$; 0.75 under linear cost | `leader_symmetric_share`, `leader_over_MCD_linear` |
+| atomistic | nothing | 1 | `atomistic_over_MCD` |
+
+As a numerical line, in the linear example: $`\mathrm{MCD}^{*} = 4{,}500`$,
+$`T_1^{*} = 3{,}375`$ and $`T_2^{*} = 2{,}250`$
+(`examples.linear.tolls_at_symmetric_optimum.MCD_star`, `.T1_star` and
+`.T2_star`); the ratio of 3,375 to 4,500 is the three quarters.
+
+**Intuition box.** *A toll is not a punishment, it is information: it puts on
+the bill of each flight the cost it imposes on those who do not belong to the
+airline. The monopolist, which already counts that cost by itself, does not
+need it; the atomistic airline, which counts nothing, needs all of it; the
+Stackelberg leader needs three quarters because it counts one quarter: half
+of its own share, which is half of the total.*
+
+**What this means for the article.** Proposition 1 orders market structures
+by the fraction of the damage they leave out of account. That is the order
+the article looks for in the data: less delay where the airport is more
+concentrated, with the caveat that a leader internalises less than its
+share.
+
+## 8. Reference cases: Cournot, atomistic, monopoly
+
+Three structures calibrate the scale, and their first-order conditions per
+seat are in the `benchmarks` block of `model.json`; the three cases are those
+of Brueckner (2002). Under **Cournot**, each airline maximises its own profit
+taking the other's volume as given, and (3) yields
+$`p - \tau - (f_1\,c' + c)/s = 0`$ (key `cournot`): airline 1 internalises
+$`f_1\,c'`$, the damage it imposes on its own flights, but not $`f_2\,c'`$,
+what it imposes on the rival's flights; the toll that closes the difference is
+the rival's flights times $`c'`$, at symmetry
+$`\tfrac12\,\mathrm{MCD}`$ (identity `cournot_toll_half_at_symmetry`).
+Under **atomistic** behaviour, the airline ignores that its flights cause
+congestion: $`p - \tau - c/s = 0`$ (key `atomistic`), with no
+$`c'`$ term at all, and the toll that corrects it is the whole marginal
+damage. Under **monopoly**, the airline maximises
+$`(p - \tau)\,s\,F - c(F)\,F`$, and its condition coincides with (6)
+(identity `monopoly_foc_is_social`; key `monopoly`): it internalises
+everything, and the toll is zero. Internalisation is not virtue, it is a
+consequence of owning all the flights.
+
+**[here]** With linear cost $`c(F) = a + bF`$ and
+$`D \equiv (p - \tau)\,s - a`$ (net revenue per flight without congestion
+less the fixed part of the cost) everything has a closed form
+(`linear_closed_forms`). The follower's reaction comes from (7):
+$`D - b f_1 - 2b f_2 = 0`$, or $`f_2 = (D - b f_1)/(2b)`$, the line of Figure
+6. The others are:
+
+| structure | closed form | key in `linear_closed_forms` | loss ÷ $`W^{*}`$ | key |
+|---|---|---|---|---|
+| social optimum | $`F^{*} = D/(2b)`$ | `F_star` | 0 | n/a |
+| monopoly | $`F = D/(2b)`$, the same as $`F^{*}`$ | n/a | 0 | n/a |
+| Cournot | $`f = D/(3b)`$ per airline | `f_cournot` | $`1/9`$ | `loss_share_cournot` |
+| Stackelberg | $`f_1 = D/(2b)`$, $`f_2 = D/(4b)`$ | `f1_stackelberg`, `f2_stackelberg` | $`1/4`$ | `loss_share_stackelberg` |
+| atomistic | $`F = D/b`$, twice the efficient one | `F_atomistic` | 1 | `loss_share_atomistic` |
+
+The losses are exact fractions of $`W^{*}`$ (identity
+`linear_welfare_losses`), and their order is the lesson: Stackelberg loses
+**more** than Cournot ($`1/4`$ against $`1/9`$, or 0.25 against 0.1111 in the
+keys `loss_share_stackelberg_float` and `loss_share_cournot_float`),
+because the $`1 - \lambda`$ of (9) erodes the leader's incentive to contain
+flights; and the atomistic total, $`D/b`$, is twice the efficient one and
+dissipates the whole surplus. As a numerical line, with $`D = 9{,}000`$ (the
+$`D`$ of the incumbents in `extension_lcc.duopoly_cournot.D`) and
+$`b = 100`$: each Cournot duopolist flies 30 and the atomistic airlines fly
+90 in total (`examples.linear.cournot.f1` and `.atomistic.F`).
+
+**What this means for the article.** The reference cases say that the effect
+of concentration on delay is not monotonic in general: whoever leads
+internalises less than a symmetric duopolist. The article, for that reason,
+separates route concentration from airport concentration.
+
+## 9. Complete numerical example
+
+The two examples without market power in `model.json` use the same
+primitives, $`p = 300`$, $`\tau = 200`$, $`s = 100`$, and differ in the
+cost: linear, $`c(F) = 1000 + 100F`$ (`examples.linear.cost`), and
+quadratic, $`c(F) = 1000 + 50F + F^2`$ (`examples.quadratic.cost`). Each
+row below is the block of the same name inside the example; welfare is the
+key `welfare` (`welfare_star` at the optimum) and the loss, the key
+`loss_share`.
+
+| structure (`examples.linear`) | $`f_1`$ | $`f_2`$ | $`F`$ | profit 1 | profit 2 | $`W`$ | loss ÷ $`W^{*}`$ |
+|---|---|---|---|---|---|---|---|
+| social optimum (`social_optimum`) | 22.5 | 22.5 | 45 | n/a | n/a | 202,500 | 0 |
+| monopoly (`monopoly`) | n/a | n/a | 45 | n/a | n/a | 202,500 | 0 |
+| Cournot (`cournot`) | 30 | 30 | 60 | 90,000 | 90,000 | 180,000 | 0.1111 |
+| Stackelberg (`stackelberg`) | 45 | 22.5 | 67.5 | 101,250 | 50,625 | 151,875 | 0.25 |
+| atomistic (`atomistic`) | n/a | n/a | 90 | n/a | n/a | 0 | 1 |
+
+The same table under quadratic cost, where $`c'' > 0`$ and nothing is an integer:
+
+| structure (`examples.quadratic`) | $`f_1`$ | $`f_2`$ | $`F`$ | profit 1 | profit 2 | $`W`$ | loss ÷ $`W^{*}`$ |
+|---|---|---|---|---|---|---|---|
+| social optimum (`social_optimum`) | 20.2926 | 20.2926 | 40.5852 | n/a | n/a | 216,058.6216 | 0 |
+| monopoly (`monopoly`) | n/a | n/a | 40.5852 | n/a | n/a | 216,058.6216 | 0 |
+| Cournot (`cournot`) | 25.4516 | 25.4516 | 50.9032 | 98,337.5346 | 98,337.5346 | 196,675.0692 | 0.0897 |
+| Stackelberg (`stackelberg`) | 39.2613 | 17.7163 | 56.9776 | 114,041.3555 | 51,460.1172 | 165,501.4727 | 0.2340 |
+| atomistic (`atomistic`) | n/a | n/a | 73.1071 | n/a | n/a | 0 | 1 |
+
+Now the linear Stackelberg equilibrium by hand, using only the closed forms
+of section 8 and the block's parameters; no new number appears:
+
+1. **Net revenue.** $`D = (p - \tau)\,s - a`$ with $`p = 300`$,
+   $`\tau = 200`$, $`s = 100`$ and $`a = 1000`$ gives $`D = 9{,}000`$
+   (`extension_lcc.duopoly_cournot.D`).
+2. **The follower's reaction.** From (7) with $`c = a + bF`$:
+   $`f_2(f_1) = (D - b f_1)/(2b)`$. Each flight of the leader costs the
+   follower half a flight: the $`\lambda = \tfrac12`$ of section 5.
+3. **The leader's choice.** Substituting the reaction in (9) with
+   $`1 - \lambda = \tfrac12`$: $`D - b(f_1 + f_2(f_1)) - \tfrac12\,b f_1 = 0`$,
+   which reduces to $`D - 2b f_1 = 0`$. Hence $`f_1 = D/(2b) = 45`$
+   (`examples.linear.stackelberg.f1`), the same number as the efficient
+   total $`F^{*} = D/(2b) = 45`$: the leader alone flies what the whole
+   airport should fly.
+4. **The follower's response.** $`f_2 = (D - b f_1)/(2b) = D/(4b) = 22.5`$
+   (`.f2`), and the total is $`F = 67.5`$ (`.F`), half as much again as the
+   optimum.
+5. **The damage and the tolls.** $`\mathrm{MCD} = F\,c' = 6{,}750`$ (`.MCD`);
+   $`T_1 = T_2 = f_1\,c' = 4{,}500`$ (`.T1`, `.T2`), or 0.6667 of the marginal
+   damage there (`.T1_over_MCD`), between 0.5 and 0.75, because the
+   equilibrium is not the optimum.
+6. **The loss.** $`W^{*} = 202{,}500`$ and $`W = 151{,}875`$
+   (`.social_optimum.welfare_star` and `.stackelberg.welfare`); the
+   difference, 50,625 (`.stackelberg.loss`), is $`1/4`$ of $`W^{*}`$
+   (`.stackelberg.loss_share`, 0.25), as the closed form predicted.
+
+**Intuition box.** *Read the linear table from bottom to top. The atomistic
+airlines fly 90 and dissipate everything; the leader and the follower fly
+67.5 and lose a quarter; the Cournot duopolists fly 60 and lose a ninth; the
+monopolist flies 45 and loses nothing. Each step is one more fraction of the
+marginal damage taken into account.*
+
+**What this means for the article.** The numbers are stylised, chosen in
+`src/airline_delays/theory/families.py` so that the linear case has integer
+equilibria, and not calibrated to any airport; what the article takes from
+them is the order of the structures, not the magnitudes.
+
+## 10. Comparative statics: the curvature of the cost
+
+**[here]** What changes when the marginal cost of congestion accelerates?
+The `comparative_statics.cost_curvature` block of `model.json` varies $`q`$
+in $`c(F) = 1000 + 50F + qF^2`$, with perfectly elastic demand and the
+same primitives; note that here $`b = 50`$, and for that reason the case
+$`q = 0`$ has $`F^{*} = 90`$, not the 45 of the linear example of section 9.
+
+| $`q`$ | $`F^{*}`$ | $`\lambda^{*}`$ | $`T_1^{*}/\mathrm{MCD}^{*}`$ | $`\lambda`$ in Stackelberg | $`f_1/f_2`$ | $`T_1/\mathrm{MCD}`$ | loss ÷ $`W^{*}`$ |
+|---|---|---|---|---|---|---|---|
+| 0 | 90 | 0.5 | 0.75 | 0.5 | 2 | 0.6667 | 0.25 |
+| 0.25 | 61.5692 | 0.5435 | 0.7717 | 0.5346 | 2.1489 | 0.6824 | 0.2394 |
+| 0.5 | 50.9941 | 0.5560 | 0.7780 | 0.5424 | 2.1856 | 0.6861 | 0.2365 |
+| 1 | 40.5852 | 0.5670 | 0.7835 | 0.5488 | 2.2161 | 0.6891 | 0.2340 |
+| 2 | 31.2829 | 0.5758 | 0.7879 | 0.5535 | 2.2399 | 0.6913 | 0.2320 |
+| 4 | 23.5346 | 0.5825 | 0.7912 | 0.5571 | 2.2576 | 0.6930 | 0.2305 |
+
+The columns are, in order, the keys `q`, `F_star`, `lambda_star`,
+`T1_star_over_MCD`, `stackelberg_lambda`, `f1_over_f2`, `T1_over_MCD` and
+`loss_share` of each row of the block.
+
+![Figure 8: Comparative statics in the curvature of the congestion cost](../../reports/theory/figures/fig8_cost_curvature.svg)
+
+*$`\lambda^{*}`$ and $`T_1^{*}/\mathrm{MCD}^{*}`$ at the symmetric optimum as
+$`q`$ goes from 0 to 4: from 0.5 to 0.5825 and from 0.75 to 0.7912
+(`reports/theory/figures.json`, `fig8.quantities`, keys `lambda_star` and
+`T1_star_over_MCD`).*
+
+Four readings. The more curved the cost, the more the follower retreats
+($`\lambda^{*}`$ rises), because a flight of the leader also raises $`c'`$ and
+with it the own term that the follower already counts. The leader
+internalises less, and its toll comes closer to the atomistic one, without
+reaching it, because $`\lambda < 1`$. The ratio $`f_1/f_2`$ rises from 2 in
+the direction of $`1/(1 - \lambda)`$. And the Stackelberg loss **falls** as a
+fraction of $`W^{*}`$, because the optimum also shrinks when congestion
+accelerates.
+
+**What this means for the article.** The difference between the Cournot toll
+and the leader's is larger precisely where congestion accelerates fastest:
+the saturated airports. It is there that the distinction between
+internalising one's own share and internalising less than it has the most
+empirical consequence.
+
+## 11. Inelastic demand and "Pressuposição 2"
+
+Up to here the airlines had no market power: the price was given. The
+monograph relaxes this in its section 4.4 with $`p = d(sF)`$, $`d' < 0`$: the
+price falls with total seats, and each airline knows that its flights bring
+it down. The leader's profit becomes
+$`\pi_1 = d\big(s(f_1 + f_2(f_1))\big)\, s f_1 - \tau s f_1 - c\big(f_1 + f_2(f_1)\big)\, f_1`$;
+now the chain rule reaches two places, the price and the cost, and each one
+carries the factor $`1 + \partial f_2/\partial f_1`$. Dividing by $`s`$:
+
+```math
+d + s\, f_1\, d' \left(1 + \frac{\partial f_2}{\partial f_1}\right) - \tau - \frac{1}{s}\left[\, f_1\, c' \left(1 + \frac{\partial f_2}{\partial f_1}\right) + c \,\right] = 0 \tag{12}
+```
+
+(`inelastic.leader_foc`). The efficient condition comes from maximising total
+surplus, $`\int_0^{sF} d(q)\,dq - \tau s F - c(F)\,F`$, and is (6) with $`d`$
+in place of $`p`$: $`d - \tau - [F\,c' + c]/s = 0`$ (`inelastic.social_foc`).
+**[monograph]** Comparing (12) with it reveals **two** distortions, of
+opposite signs. The term $`s f_1 d'(1 - \lambda) < 0`$ is market power
+exercised: it holds traffic back to sustain the price. **[here]** Of the
+marginal damage $`F c'/s`$ that the efficient condition charges, the leader
+accounts for $`f_1 c'(1 - \lambda)/s`$, the term that is in (12); what it does
+not internalise is the difference, $`(f_2 + \lambda f_1)\, c'/s > 0`$: too
+much traffic. Subtracting the efficient condition from (12) leaves exactly
+the two, $`s f_1 d'(1 - \lambda) + (f_2 + \lambda f_1)\, c'/s`$, and the sign
+of the sum is the sign of $`F - F^{*}`$. **[monograph]** The monograph reads
+the two extremes of the follower's reaction.
+If $`\partial f_2/\partial f_1 = -1`$, the terms with the factor vanish and (12)
+collapses to $`d - \tau - c/s = 0`$ (`inelastic.limit_slope_minus_one`), the
+atomistic condition: the leader internalises nothing **and** exercises no
+market power at all, and only the uninternalised part needs correction, by
+the whole atomistic toll. If $`\partial f_2/\partial f_1 = -\tfrac12`$,
+half of each remains, $`d + s f_1 d'/2 - \tau - (f_1 c'/2 + c)/s = 0`$
+(`inelastic.limit_slope_minus_half`): half of the market power, through the
+term $`s f_1 d'/2 < 0`$ (`inelastic.market_power_term_at_minus_half`), and
+half of the damage on its own flights internalised, through the term
+$`f_1 c'/(2s)`$ (`inelastic.internalised_term_at_minus_half`). What remains
+uninternalised is the other half and all the damage on the follower's flights,
+$`(f_2 + f_1/2)\, c'/s > 0`$
+(`inelastic.uninternalised_term_at_minus_half`). Hence the statement:
+
+> Pressuposição 2: O líder Stackelberg, quando enfrenta uma demanda
+> inelástica, maximiza seu lucro no intervalo que apresenta como limite
+> inferior o caso em que não explora seu poder de mercado mas falha na
+> internalização do congestionamento e, como limite superior, o caso em que
+> exerce metade do seu poder de mercado sendo incapaz também de
+> internalizar o congestionamento.
+>
+> (Assumption 2: The Stackelberg leader, when it faces an inelastic demand,
+> maximises its profit in the interval that has as its lower limit the case
+> in which it does not exploit its market power but fails to internalise
+> congestion and, as its upper limit, the case in which it exercises half of
+> its market power while also being unable to internalise congestion.)
+>
+> (monograph, section 4.4, outside document)
+
+Pressuposição 2 is not a new theorem: it is the reading of the extremes of
+(12), conditional on $`-1 < \partial f_2/\partial f_1 \le -\tfrac12`$ holding
+under inelastic demand, a bound that the monograph borrows from the elastic
+case, proved in (8), without proving it again. It is assumption A6.
+
+**[here]** The bound can be derived, and it does not always hold. Repeating
+for the follower under $`p = d(sF)`$ what section 5 did under a fixed price,
+$`\partial f_2/\partial f_1 = -A/B`$ with
+
+```math
+A = \frac{c' + f_2\, c''}{s} - s\, d' - s^2 f_2\, d'', \qquad B = A + \frac{c'}{s} - s\, d'
+```
+
+(`inelastic.slope_A` and `inelastic.slope_B`; the complete form is
+`inelastic.slope_general`), and the distance to the bound is one line:
+
+```math
+-\frac{\partial f_2}{\partial f_1} - \tfrac12 = \frac{f_2\left(c''/s - s^2 d''\right)}{2B}
+```
+
+so that $`\partial f_2/\partial f_1 \le -\tfrac12`$ holds if and only
+if $`c''/s \ge s^2 d''`$ (`inelastic.slope_bounds_condition`; identity
+`lambda_inelastic_general`): automatic for linear or concave demand, and
+**not** guaranteed for convex demand. With $`d'' = 0`$ the slope becomes
+$`-(k + f_2 c'')/(2k + f_2 c'')`$, with $`k = c' - s^2 d' > 0`$
+(`inelastic.slope_linear_demand`; identity `lambda_linear_demand`): the
+structure of (8) with $`k`$ in place of $`c'`$, and for that reason the same
+bounds.
+
+**[here]** With linear cost and linear demand $`d(Q) = d_0 - dd\,Q`$ everything
+has a closed form again (`inelastic.closed_forms`; identity
+`inelastic_linear_closed_forms`), in $`D_p \equiv s\,d_0 - s\,\tau - a`$ and
+$`m \equiv b + dd\,s^2`$:
+
+```math
+f_1 = \frac{D_p}{2m}, \qquad f_2 = \frac{D_p}{4m}, \qquad F^{*} = \frac{D_p}{2b + dd\,s^2}
+```
+
+These are the forms of section 8 with $`D_p`$ in place of $`D`$ and $`m`$ in
+place of $`b`$ in the airlines, but not in the optimum, whose denominator
+grows only by $`dd\,s^2`$. The example `examples.inelastic_linear_demand`, with
+$`c = 1000 + 100F`$, $`d_0 = 400`$ and $`dd = 0.015`$ (`.cost` and
+`.demand`), gives:
+
+| structure (`examples.inelastic_linear_demand`) | $`f_1`$ | $`f_2`$ | $`F`$ | price | loss ÷ $`W^{*}`$ |
+|---|---|---|---|---|---|
+| social optimum (`social_optimum`) | 27.1429 | 27.1429 | 54.2857 | 318.5714 | 0 |
+| monopoly (`monopoly`) | n/a | n/a | 38 | 343 | 0.09 |
+| Cournot (`cournot`) | 25.3333 | 25.3333 | 50.6667 | 324 | 0.0044 |
+| Stackelberg (`stackelberg`) | 38 | 19 | 57 | 314.5 | 0.0025 |
+| atomistic (`atomistic`) | n/a | n/a | 76 | 286 | 0.16 |
+
+With market power the monopolist no longer coincides with the optimum: it
+flies 38 against 54.2857 and loses 0.09 of $`W^{*}`$, because it holds traffic
+back to sustain the price. At the Stackelberg point market power is worth
+$`-28.5`$; of the atomistic toll per seat of 57, the leader internalises 19
+and leaves 38 uninternalised. The sum of the two distortions, $`-28.5 + 38`$,
+is positive, and the total exceeds the optimum by 2.7143 flights
+(`equation_12_terms_at_stackelberg.market_power_term`,
+`.internalised_term`, `.uninternalised_term`, `.atomistic_toll_per_seat` and
+`.F_exceeds_optimum_by`).
+
+![Figure 9: Inelastic demand, the Stackelberg total against the optimum](../../reports/theory/figures/fig9_inelastic_demand.svg)
+
+*The Stackelberg total against the efficient one as demand becomes steeper,
+$`dd`$ from 0 to 0.03, with linear cost $`1000 + 100F`$: 67.5 against 45;
+95 against 76; 57 against 54.2857; 35.625 against 38
+(`reports/theory/figures.json`, `fig9.quantities`, keys
+`F_stackelberg` and `F_star`).*
+
+**[here]** The two terms pull in opposite directions, and which one wins
+depends on the slope of demand. The `comparative_statics.demand_slope` block
+runs through $`dd`$ with the same linear cost:
+
+| $`dd`$ | $`f_1`$ | $`f_2`$ | $`F`$ | $`F^{*}`$ | price | market power | internalised | uninternalised | loss ÷ $`W^{*}`$ |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 45 | 22.5 | 67.5 | 45 | 300 | 0 | 22.5 | 45 | 0.25 |
+| 0.005 | 63.3333 | 31.6667 | 95 | 76 | 352.5 | -15.8333 | 31.6667 | 63.3333 | 0.0625 |
+| 0.015 | 38 | 19 | 57 | 54.2857 | 314.5 | -28.5 | 19 | 38 | 0.0025 |
+| 0.03 | 23.75 | 11.875 | 35.625 | 38 | 293.125 | -35.625 | 11.875 | 23.75 | 0.0039 |
+
+The columns are the keys `dd`, `f1`, `f2`, `F`, `F_star`, `price`,
+`market_power_term`, `internalised_term`, `uninternalised_term` and
+`loss_share`. The sum of market power and uninternalised is positive
+in the first three rows and negative in the last, like $`F - F^{*}`$. For $`dd = 0`$
+the Stackelberg total exceeds the optimum by half; for $`dd = 0.03`$ it
+falls to 35.625, **below** $`F^{*} = 38`$: demand that is steep enough
+makes market power dominate, and the leader flies too little. Pressuposição 2
+describes the interval of the two terms; it does not say that the sum has a
+fixed sign, and that is why the net distortion is an empirical question.
+
+**Intuition box.** *Market power and uninternalised congestion are two errors
+in opposite directions. The first makes the airline fly too little, to keep
+the price high; the second makes it fly too much, because the delay of others
+costs it nothing. A dominant airline at a saturated airport may therefore be
+closer to the optimum than either of the two errors in isolation would
+suggest.*
+
+**What this means for the article.** That is why the sign of route
+concentration (`rthhi`) is ambiguous in theory: $`d' < 0`$ reduces
+flights, and the uninternalised damage increases them. Chapter 4 shows how the
+article reads that regressor.
+
+## 12. The entry of a low-cost carrier and "Pressuposição 3"
+
+The last piece of section 4 of the monograph motivates the article's airline
+variables:
+
+> Pressuposição 3: A entrada de uma empresa aérea de baixo custo no
+> mercado quebra a estrutura do jogo em Stackelberg. Devido à estrutura do
+> modelo de negócios de uma empresa aérea de baixo custo, é coerente
+> pressupor que tais empresas procurem internalizar os custos do
+> congestionamento, uma vez que tais custos podem afetar o planejamento
+> estratégico de longo prazo da empresa que busca o crescimento de sua
+> participação de mercado.
+>
+> (Assumption 3: The entry of a low-cost carrier into the market breaks the
+> structure of the Stackelberg game. Owing to the structure of the business
+> model of a low-cost carrier, it is coherent to assume that such airlines
+> seek to internalise the costs of congestion, since those costs may affect
+> the long-term strategic planning of an airline that seeks growth in its
+> market share.)
+>
+> (monograph, section 4.5, outside document)
+
+**[monograph]** Pressuposição 3 is verbal: there is no equation behind
+it, and it has status A7 in `assumptions`. The economic ground of the
+low-cost business model is in chapter 1
+([01-the-economics-of-congestion.md](01-the-economics-of-congestion.md)).
+
+**[here]** This repository converts it into something printable; what follows
+is an **extension of this repository, not of the monograph** (`extension_lcc.label`).
+The breaking of the structure is taken literally: with the entrant the game no
+longer has a leader and becomes a three-airline Cournot, and the entrant
+costs less per seat. Under linear cost the condition of airline $`i`$ is
+$`D_i - b\,F - b\,f_i = 0`$, with $`D_i \equiv (p - \tau_i)\,s - a`$;
+summing over the $`n`$ airlines, $`\sum_i D_i - (n + 1)\,b\,F = 0`$, from
+which
+
+```math
+F = \frac{\sum_i D_i}{(n + 1)\, b}, \qquad f_i = \frac{D_i}{b} - F
+```
+
+and $`f_i/F`$ is the share of the marginal damage that $`i`$ internalises: the
+Cournot logic of section 8, now with unequal shares. With two
+incumbents at $`\tau = 200`$ and an entrant at $`\tau = 170`$
+(`extension_lcc.incumbent_tau` and `.entrant_tau`), net revenue per
+flight is 12,000 for the entrant and 9,000 for each incumbent
+(`extension_lcc.triopoly.D`), and:
+
+| quantity | Cournot duopoly | triopoly with the entrant | key in `extension_lcc` |
+|---|---|---|---|
+| total traffic $`F`$ | 60 | 75 | `duopoly_cournot.F`, `triopoly.F` |
+| flights per airline | 30 and 30 | 45 (entrant), 15 and 15 | `.flights` |
+| internalised share, $`f_i/F`$ | 0.5 and 0.5 | 0.6 (entrant), 0.2 and 0.2 | `.internalised_share` |
+| marginal damage $`\mathrm{MCD}`$ | 6,000 | 7,500 | `.MCD` |
+| welfare (joint profit) | 180,000 | 247,500 | `.welfare` |
+
+For comparison, the Stackelberg duopoly of the same incumbents flies
+67.5 (`extension_lcc.stackelberg_duopoly_F`).
+
+![Figure 10: The low-cost entrant and the internalised share](../../reports/theory/figures/fig10_low_cost_entrant.svg)
+
+*The internalised shares of the marginal damage, $`f_i/F`$, in the Cournot
+duopoly (0.5 and 0.5) and in the triopoly with the entrant (0.6; 0.2; 0.2),
+with the totals of 60 and 75 flights (`reports/theory/figures.json`,
+`fig10.quantities`).*
+
+The entrant internalises more **because it flies more**, and it flies more
+because its cost is lower. That is the precise sense, and the only one, in
+which "a low-cost carrier has incentives to internalise its own congestion"
+holds in this model: internalisation is a function of share, and share is a
+function of cost; it is an argument about size, not about business model.
+What the extension does **not** show: there is no time sequence, the breaking
+of the game is imposed and not deduced, and there is no airport to choose nor
+price to set.
+
+**[here]** The reading this repository proposes is that "to internalise" has
+at least **three margins**, and Pressuposição 3 does not say through which of
+them the entrant operates. The first is **rescheduling**: moving departures
+out of the peak without changing the number of flights (Ater 2012). The
+second is **traffic reduction via price**: charging more and flying less, the
+channel that section 13 measures. The third is the **choice of airport**:
+operating where congestion does not exist (Gudmundsson, Paleari and Redondi
+2014), the strategy of secondary airports that the monograph attributes to
+the Brazilian entrant of its period. Whoever internalises through the third
+margin does not need the second, and does not appear in a price regression.
+
+**What this means for the article.** The article's two low-cost variables,
+on the route (`lcc`) and at one of the endpoint cities (`maxalccfu`), are the
+empirical form of Pressuposição 3, and the negative sign expected for both
+comes from here; the reading by margins is what allows them to be reconciled
+with the price evidence of the next section.
+
+## 13. The formulation taken to prices: Guo, Jiang and Wan (2018)
+
+The Cournot own-internalisation term, the own share of the marginal damage,
+the $`f_i\,c'`$ of section 8, can be read inside the fare.
+That is what Guo, Jiang and Wan (2018) do, building explicitly on the
+separation between market concentration and airport concentration that the
+article introduced.
+
+**The model, in our notation.** An airline $`i`$ operates in several markets
+from an airport A, with own traffic $`q_{iA}`$ there and congestion delay
+$`D_A`$, valued at $`\beta`$ per unit of time. It
+maximises, market by market, $`(p - c - \beta D_A)\,q`$, and the first-order
+condition in each quantity is
+
+```math
+p = c + \beta D_A - p'\, q + \beta\, D'_A\, q_{iA}
+```
+
+The first three terms are an ordinary Cournot: cost, delay and the market
+power markup. The fourth, $`\beta\, D'_A\, q_{iA}`$, is the
+**own-internalisation markup**: the $`f_i\,c'`$ of section 8 written in
+passengers instead of flights, the marginal delay of the airport times the
+airline's own traffic **at that airport**. Whoever does not internalise does
+not have this term, and the authors summarise the two cases with an indicator
+that multiplies it, 1 with internalisation and 0 without. Hence the hypothesis
+testable without measuring delay as a dependent variable: the regression is of
+log-fare on log-delay, the log of the airline's passengers at the airport and
+the **interaction** of the two, with a positive coefficient under
+internalisation.
+
+**Data, design and finding.** Fares from the DB1B, traffic from the T-100 and
+delay from the AOTP, quarterly for 2014-2015, without the slot-controlled
+airports (JFK, LGA and DCA) and with airline, market and quarter fixed
+effects; against reverse causality (a high fare reduces traffic, which reduces
+delay), a one-year lag and an instrument from AIR-21. The interaction is
+positive and significant in the aggregate; by airline type, it is positive and
+significant for the full-service ones, between 0.0436 and 0.0564, and not
+significant for the low-cost ones, between $`-0.0190`$ and $`0.00833`$
+(Guo, Jiang and Wan 2018, Table 4, outside document). The authors' conclusion
+is that full-service carriers internalise airport congestion and low-cost
+carriers do not; the explanation they offer is not behavioural: low-cost
+carriers choose less congested airports (Gudmundsson, Paleari and Redondi
+2014).
+
+**The criticism of the article.** It is precise and falls on the design, not
+on the finding: controlling for traffic at the airport level removes the
+residual market effect, but removes **with it** the channel that operates
+through traffic reduction via a higher price; what is left measured in delay
+is rescheduling.
+
+**[here]** Read through the three margins of section 12, Pressuposição 3 and
+"low-cost carriers do not internalise via price" are no longer
+contradictory: the first states an incentive to internalise, the second
+measures a specific margin, and the two statements may be true at the same
+time. The reception of the article, where this reading is recorded as an open
+hypothesis, is chapter 8 ([08-reception.md](08-reception.md)).
+
+**What this means for the article.** The article measured internalisation in
+delay, controlling for airport traffic; 2018 measured it in price. They are
+different margins of the same theoretical object, and the comparison between
+them is the natural extension that Appendix D lists
+([appendix-d-extensions.md](appendix-d-extensions.md)).
+
+## 14. Symbolic and numerical verification
+
+The algebra of this chapter is not checked by hand. In
+`src/airline_delays/theory/model.py` each function (profit, first-order
+condition, slope of the reaction, toll) is a `sympy` expression with generic
+$`c(\cdot)`$ and $`d(\cdot)`$; the function `as_symbols` replaces the
+derivatives that appear when differentiating $`c(f_1 + f_2(f_1))`$ with the
+symbols `c0`, `c1`, `c2` and `slope`, and each identity is the statement that
+`simplify(lhs - rhs) == 0`, or, for the bounds on $`\lambda`$, that an
+expression has the declared sign under the assumptions. The `identities` list
+of `model.json` carries 29 statements (`meta.n_identities`), and all 29 hold
+(`reports/summary.json`, key `theory.n_holding`); the "origin" column says
+whose each one is:
+
+| id | eq. | origin | what it states |
+|---|---|---|---|
+| `eq6_social_foc` | (6) | monograph | the efficient condition is $`p - \tau - [F c' + c]/s = 0`$ |
+| `eq7_follower_foc` | (7) | monograph | the follower's condition is $`p - \tau - [f_2 c' + c]/s = 0`$ |
+| `eq8_reaction_slope` | (8) | monograph | $`\partial f_2/\partial f_1 = -(f_2 c'' + c')/(f_2 c'' + 2c')`$ |
+| `eq8_lambda_of_x` | (8) | here | $`\lambda = (1 + x)/(2 + x)`$ with $`x = f_2 c''/c'`$ |
+| `eq8_lambda_minus_half` | (8) | monograph | $`\lambda - \tfrac12 = x/(2(2 + x)) \ge 0`$, hence $`\lambda \ge \tfrac12`$ |
+| `eq8_one_minus_lambda` | (8) | monograph | $`1 - \lambda = 1/(2 + x) > 0`$, hence $`\lambda < 1`$ |
+| `eq8_lambda_half_when_linear` | (8) | monograph | $`\lambda = \tfrac12`$ exactly when $`c'' = 0`$ |
+| `eq9_leader_foc` | (9) | monograph | the leader's condition is $`p - \tau - [f_1 c'(1 + \partial f_2/\partial f_1) + c]/s = 0`$ |
+| `f1_over_f2` | (7), (9) | here | at one and the same point, $`f_1 = f_2/(1 - \lambda)`$ and $`f_1 - 2f_2 = f_2 x \ge 0`$ |
+| `eq10_gap` | (10) | monograph | $`F c' - f_1 c'(1 - \lambda) = (f_2 + \lambda f_1) c'`$ |
+| `eq10_two_forms` | (10) | monograph | $`(f_2 - f_1\, \partial f_2/\partial f_1) c' = (f_2 + \lambda f_1)\, \mathrm{MCD}/(f_1 + f_2)`$ |
+| `eq11_symmetric` | (11) | BVD | at $`f_1 = f_2 = f^{*}`$: $`T_1^{*} = \tfrac12 (1 + \lambda^{*})\, \mathrm{MCD}^{*}`$ |
+| `eq11_linear_3_4` | (11) | here | with $`c'' = 0`$ the leader's toll is $`\tfrac34`$ of $`\mathrm{MCD}^{*}`$, halfway between $`\tfrac12`$ and 1 |
+| `eq11_follower_half` | (11) | BVD | the follower's toll, $`F c' - f_2 c' = f_1 c'`$, is $`\tfrac12\, \mathrm{MCD}^{*}`$ at the symmetric optimum |
+| `monopoly_foc_is_social` | reference | Brueckner (2002) | the monopolist's condition coincides with the efficient one |
+| `cournot_toll_half_at_symmetry` | reference | Brueckner (2002) | the Cournot toll is the rival's flights times $`c'`$: $`\tfrac12\, \mathrm{MCD}`$ at symmetry |
+| `eq12_leader_foc` | (12) | monograph | with $`p = d(sF)`$: $`d + s f_1 d'(1 + \partial f_2/\partial f_1) - \tau - [f_1 c'(1 + \partial f_2/\partial f_1) + c]/s = 0`$ |
+| `eq12_social_foc` | (12) | monograph | the efficient condition under inelastic demand is $`d - \tau - [F c' + c]/s = 0`$ |
+| `eq12_limit_minus_1` | (12) | monograph | at $`\partial f_2/\partial f_1 = -1`$ the condition collapses to $`d - \tau - c/s = 0`$ |
+| `eq12_limit_minus_half` | (12) | monograph | at $`\partial f_2/\partial f_1 = -\tfrac12`$: $`d + s f_1 d'/2 - \tau - (f_1 c'/2 + c)/s = 0`$ |
+| `lambda_inelastic_general` | (12) | here | $`\partial f_2/\partial f_1 = -A/B`$ and $`-\partial f_2/\partial f_1 - \tfrac12 = f_2 (c''/s - s^2 d'')/(2B)`$: the bound holds if and only if $`c''/s \ge s^2 d''`$ |
+| `lambda_linear_demand` | (12) | here | with $`d'' = 0`$: $`\partial f_2/\partial f_1 = -(k + f_2 c'')/(2k + f_2 c'')`$, $`k = c' - s^2 d' > 0`$ |
+| `linear_F_star` | linear | here | $`c = a + bF`$: the efficient total is $`D/(2b)`$ |
+| `linear_cournot` | linear | here | $`c = a + bF`$: each Cournot duopolist flies $`D/(3b)`$ |
+| `linear_stackelberg` | linear | here | $`c = a + bF`$: the leader flies $`D/(2b)`$ and the follower $`D/(4b)`$ |
+| `linear_atomistic` | linear | here | $`c = a + bF`$: the atomistic airlines fly $`D/b`$ in total, twice the efficient one |
+| `linear_welfare_losses` | linear | here | $`c = a + bF`$: the loss is $`1/9`$ of $`W^{*}`$ under Cournot, $`1/4`$ under Stackelberg and everything under atomism |
+| `inelastic_linear_closed_forms` | (12) linear | here | $`c = a + bF`$, $`d = d_0 - dd\,Q`$: $`f_1 = D_p/(2m)`$, $`f_2 = D_p/(4m)`$, $`F^{*} = D_p/(s^2 dd + 2b)`$ |
+| `T1_equals_T2_at_stackelberg` | (10) | here | at any Stackelberg equilibrium $`f_2 = (1 - \lambda) f_1`$, hence $`T_1 = T_2 = f_1 c'`$ |
+
+The numbers come from `src/airline_delays/theory/equilibrium.py`, by another
+path. The follower comes from a bracketed root search: for a
+given $`f_1`$, the interval is doubled until (7) changes sign and the root
+comes from `brentq`, with the tolerance `XTOL` of that file. The leader is
+solved **on top of** that: for each candidate $`f_1`$ the follower is solved,
+the slope of the reaction is computed, (9) is evaluated and the root is sought
+in $`f_1`$, with no starting point and hence no sensitivity to one. Each
+equilibrium in `model.json` records whether the residuals of its first-order
+conditions were below the tolerance of $`10^{-8}`$
+(`foc_residuals_ok` and `foc_residual_tolerance` in the `stackelberg` and
+`cournot` blocks), and all were. `tests/test_theory.py` pins the two
+paths to each other and to the committed report:
+
+| test | what it pins |
+|---|---|
+| `test_holds`, parametrised over `IDENTITIES` | each of the 29 identities, by its own `check` |
+| `test_reaction_slope_is_minus_one_half_under_linear_cost` | equation (8) with $`c'' = 0`$, section 5 |
+| `test_leader_toll_at_symmetric_optimum_is_three_quarters_of_mcd_under_linear_cost` | the three quarters of (11), section 7 |
+| `test_follower_toll_has_the_cournot_form` | the Cournot form of the follower's toll, section 7 |
+| `test_inelastic_slope_bounds_hold_under_linear_demand` | the condition of A6 under linear demand, section 11 |
+| `test_linear_matches_the_closed_forms` | the numbers of the linear example against the closed forms of section 8 |
+| `test_quadratic_agrees_with_an_independent_nsolve` | the quadratic example solved again with `sympy.nsolve` and compared with `brentq` |
+| `TestTheCommittedReportIsNotStale` | `model.json`, `figures.json`, the SVGs and `results.md` rebuilt in memory and compared with the committed copy |
+
+The last group is what makes the chapter trustworthy: an edit in
+`src/airline_delays/theory/` without regenerating the report turns the suite
+red. To reproduce everything this chapter cites, two commands. The
+first is offline and deterministic, takes about one second and rewrites
+`reports/theory/model.json`, `reports/theory/figures.json`, the figures and
+`reports/theory/results.md` with no date or commit stamp, so that
+a second run changes nothing; the second runs the theory suite:
+
+```bash
+just theory
+uv run pytest tests/test_theory.py -q
+```
+
+**What this means for the article.** For an identity to "hold" means
+that the statement follows from the assumptions in `assumptions`; `sympy`
+proves algebra, not economics. Whether airlines behave as the model supposes
+is the question the article puts to the data, and chapters 4 to 7 answer it.
+
+## Scope and next steps
+
+The chapter covers the model of section 4 of the monograph with its limits
+made explicit, and each limit points to the next step. **One leader and one
+follower.** The monograph warns that "o modelo tal como está não se aplica
+diretamente ao caso brasileiro, onde a presença de dois possíveis líderes
+pode alterar os resultados" (the model as it stands does not apply directly
+to the Brazilian case, where the presence of two possible leaders may alter
+the results) (section 4, outside document); with two agents anticipating
+mutual reactions, the notion of reaction function changes and the bounds of
+section 5 call for a new proof. **No competitive fringe.** Daniel (1995)
+models a dominant airline plus an atomistic fringe and reaches different
+results: it is another game. **The symmetry of (11).** It holds because the
+airlines have the same cost and the same $`s`$ (A2 and A4); with different
+costs, as in section 12, the optimum is asymmetric and (11) does not apply.
+**The borrowed bound of Pressuposição 2.** The condition under which it
+holds, $`c''/s \ge s^2 d''`$, is from this derivation and can be violated by
+convex demand. **Pressuposição 3 is verbal, and the extension is
+illustrative.** Section 12 does not derive the breaking of the game, has no
+choice of airport and has no price. **No capacity financing and no price as a
+choice.** The model charges tolls and does not ask what is done with the
+revenue, and the price is given or a function of the total, never a strategy.
+The next step is chapter 4
+([04-from-the-model-to-the-hypotheses.md](04-from-the-model-to-the-hypotheses.md)):
+to turn the objects from here (peak traffic, the own share of the damage, the
+factor $`1 - \lambda`$, market power, the entrant) into the regressors the
+article estimated, with the sign each one should have.
+
+## Where to check
+
+- `src/airline_delays/theory/model.py`: the symbolic algebra, the 29
+  identities and the eight assumptions.
+- `src/airline_delays/theory/equilibrium.py` and
+  `src/airline_delays/theory/families.py`: the numerical examples and their
+  primitives.
+- `reports/theory/model.json`: every number cited, by the key named in the
+  text; `reports/theory/results.md` is its reading in tables.
+- `reports/theory/figures.json` and `reports/theory/figures/`: Figures 6
+  to 10 and the coordinates the captions cite.
+- `tests/test_theory.py`: what pins identities, numbers, figures and
+  report; `just theory` regenerates everything.
+- [bibliography.md](bibliography.md): the works cited, by author and year.

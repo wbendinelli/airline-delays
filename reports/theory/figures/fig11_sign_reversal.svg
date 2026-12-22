@@ -64,7 +64,7 @@ L 0 3
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="138.24" y="278.725625" transform="rotate(-0 138.24 278.725625)">-2,0</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="138.24" y="278.725625" transform="rotate(-0 138.24 278.725625)">-2.0</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -74,7 +74,7 @@ L 0 3
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="183.642353" y="278.725625" transform="rotate(-0 183.642353 278.725625)">-1,5</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="183.642353" y="278.725625" transform="rotate(-0 183.642353 278.725625)">-1.5</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -84,7 +84,7 @@ L 0 3
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="229.044706" y="278.725625" transform="rotate(-0 229.044706 278.725625)">-1,0</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="229.044706" y="278.725625" transform="rotate(-0 229.044706 278.725625)">-1.0</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -94,7 +94,7 @@ L 0 3
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="274.447059" y="278.725625" transform="rotate(-0 274.447059 278.725625)">-0,5</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="274.447059" y="278.725625" transform="rotate(-0 274.447059 278.725625)">-0.5</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -104,7 +104,7 @@ L 0 3
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="319.849412" y="278.725625" transform="rotate(-0 319.849412 278.725625)">0,0</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="319.849412" y="278.725625" transform="rotate(-0 319.849412 278.725625)">0.0</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -114,7 +114,7 @@ L 0 3
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="365.251765" y="278.725625" transform="rotate(-0 365.251765 278.725625)">0,5</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="365.251765" y="278.725625" transform="rotate(-0 365.251765 278.725625)">0.5</text>
      </g>
     </g>
     <g id="xtick_7">
@@ -124,11 +124,11 @@ L 0 3
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="410.654118" y="278.725625" transform="rotate(-0 410.654118 278.725625)">1,0</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="410.654118" y="278.725625" transform="rotate(-0 410.654118 278.725625)">1.0</text>
      </g>
     </g>
     <g id="text_8">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="292.608" y="294.769082" transform="rotate(-0 292.608 294.769082)">Coeficiente publicado sobre ODDS dos atrasos de chegada das FSC</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="292.608" y="294.769082" transform="rotate(-0 292.608 294.769082)">Published coefficient on the ODDS of FSC arrival delays</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -144,7 +144,7 @@ L -3 0
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="118.397464" transform="rotate(-0 131.74 118.397464)">HHI da rota (rthhi)</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="118.397464" transform="rotate(-0 131.74 118.397464)">Route HHI (rthhi)</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -154,7 +154,7 @@ L -3 0
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="158.449557" transform="rotate(-0 131.74 158.449557)">HHI máx. das cidades (maxcthhi)</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="158.449557" transform="rotate(-0 131.74 158.449557)">Max. city HHI (maxcthhi)</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -164,7 +164,7 @@ L -3 0
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="198.50165" transform="rotate(-0 131.74 198.50165)">LCC na rota (lcc)</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="198.50165" transform="rotate(-0 131.74 198.50165)">LCC on the route (lcc)</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -174,7 +174,7 @@ L -3 0
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="238.553743" transform="rotate(-0 131.74 238.553743)">LCC nas cidades (maxalccfu)</text>
+      <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="131.74" y="238.553743" transform="rotate(-0 131.74 238.553743)">LCC in the cities (maxalccfu)</text>
      </g>
     </g>
    </g>
@@ -212,10 +212,10 @@ z
     </g>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #315b86" x="394.236627" y="105.764651" transform="rotate(-0 394.236627 105.764651)">+0,819**</text>
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #315b86" x="394.236627" y="105.764651" transform="rotate(-0 394.236627 105.764651)">+0.819**</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="291.463861" y="127.764651" transform="rotate(-0 291.463861 127.764651)">OLS -0,313</text>
+    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="291.463861" y="127.764651" transform="rotate(-0 291.463861 127.764651)">OLS -0.313</text>
    </g>
    <g id="line2d_18">
     <g clip-path="url(#p2a40db41c3)">
@@ -223,10 +223,10 @@ z
     </g>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c96f3f" x="182.334765" y="145.816744" transform="rotate(-0 182.334765 145.816744)">-1,514***</text>
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c96f3f" x="182.334765" y="145.816744" transform="rotate(-0 182.334765 145.816744)">-1.514***</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="329.447469" y="167.816744" transform="rotate(-0 329.447469 167.816744)">OLS +0,106</text>
+    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6d675f" x="322.447469" y="167.816744" transform="rotate(-0 322.447469 167.816744)">OLS +0.106</text>
    </g>
    <g id="line2d_19">
     <g clip-path="url(#p2a40db41c3)">
@@ -234,10 +234,10 @@ z
     </g>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c96f3f" x="316.108258" y="185.868837" transform="rotate(-0 316.108258 185.868837)">-0,041</text>
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #c96f3f" x="316.108258" y="185.868837" transform="rotate(-0 316.108258 185.868837)">-0.041</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="304.993762" y="207.868837" transform="rotate(-0 304.993762 207.868837)">OLS -0,164</text>
+    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="311.993762" y="207.868837" transform="rotate(-0 311.993762 207.868837)">OLS -0.164</text>
    </g>
    <g id="line2d_20">
     <g clip-path="url(#p2a40db41c3)">
@@ -245,17 +245,17 @@ z
     </g>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c96f3f" x="281.402699" y="225.92093" transform="rotate(-0 281.402699 225.92093)">-0,423**</text>
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c96f3f" x="281.402699" y="225.92093" transform="rotate(-0 281.402699 225.92093)">-0.423**</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="303.568128" y="247.92093" transform="rotate(-0 303.568128 247.92093)">OLS -0,179</text>
+    <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6d675f" x="310.568128" y="247.92093" transform="rotate(-0 310.568128 247.92093)">OLS -0.179</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(138.24 68.816298)">2SGMM, Tabela 3 col. (2), em cor; OLS, Tabela 6 col. (2), em cinza.</text>
-    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(138.24 81.497001)">Coeficientes publicados no artigo.</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(138.24 68.654423)">2SGMM, Table 3 col. (2), in colour; OLS, Table 6 col. (2), in grey.</text>
+    <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(138.24 81.543876)">Coefficients published in the article.</text>
    </g>
    <g id="text_22">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="138.24" y="56.736" transform="rotate(-0 138.24 56.736)">O 2SGMM inverte o sinal das duas concentrações</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="138.24" y="56.736" transform="rotate(-0 138.24 56.736)">2SGMM reverses the sign of both concentrations</text>
    </g>
    <g id="line2d_21">
     <defs>
@@ -305,8 +305,8 @@ z
    </g>
   </g>
   <g id="text_23">
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 311.027679)">Azul: positivo (concentração na rota, canal concorrência–qualidade). Terracota: negativo (concentração no aeroporto,</text>
-   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 322.46181)">internalização; presença de LCC, negativa nos dois estimadores).</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 311.027679)">Blue: positive (route concentration, the competition-quality channel). Terracotta: negative (airport concentration,</text>
+   <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 322.46181)">internalisation; LCC presence, negative under both estimators).</text>
   </g>
  </g>
  <defs>

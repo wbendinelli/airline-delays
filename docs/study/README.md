@@ -1,45 +1,44 @@
 # docs/study/
 
-The final study of `airline-delays`, written in **Portuguese** (`DECISIONS.md`,
-ADR-0006): the microeconomics of airport congestion, the game-theoretic model
-of a Stackelberg leader derived and checked in `src/airline_delays/theory/`,
-and Bendinelli, Bettini & Oliveira (2016, *Transportation Research Part A* 85,
-39-52, doi 10.1016/j.tra.2016.01.001) -- its data, its specification, its
-results and the replication of Tables 2-7 made in this repository -- in one
-work of eight chapters and four appendices. Every number about the model is
-printed by `just theory` (`airline-delays theory`) into
-`reports/theory/model.json` and `reports/theory/figures.json`; every number
-about the article comes from `src/airline_delays/estimation/published.json` or
-from the replication's own outputs under `reports/replication/`; every headline
-number is a value of `reports/summary.json`; everything else is marked as an
-outside document.
+The final study of `airline-delays`: the microeconomics of airport congestion,
+the game-theoretic model of a Stackelberg leader derived and checked in
+`src/airline_delays/theory/`, and Bendinelli, Bettini & Oliveira (2016,
+*Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001),
+with its data, its specification, its results and the replication of Tables
+2-7 made in this repository, in one work of eight chapters and four
+appendices. Every number about the model is printed by `just theory`
+(`airline-delays theory`) into `reports/theory/model.json` and
+`reports/theory/figures.json`; every number about the article comes from
+`src/airline_delays/estimation/published.json` or from the replication's own
+outputs under `reports/replication/`; every headline number is a value of
+`reports/summary.json`; everything else is marked as an outside document.
 
-Português (ADR-0006). O estudo lê-se na ordem abaixo. Cada capítulo abre
-dizendo o que o leitor sai sabendo e fecha com "Onde conferir", os arquivos de
-onde saíram os seus números e figuras; a apresentação diz por onde entrar
-conforme o que se procura.
+The study is read in the order below. Each chapter opens by saying what the
+reader will come away knowing and closes with "Where to check", the files its
+numbers and figures came from; the overview says where to enter depending on
+what one is looking for.
 
-| Arquivo | Parte | Capítulo |
+| File | Part | Chapter |
 |---|---|---|
-| [`00-apresentacao.md`](00-apresentacao.md) | abertura | Apresentação: a pergunta, a tese e o mapa do estudo |
-| [`01-economia-do-congestionamento.md`](01-economia-do-congestionamento.md) | I | A economia do congestionamento aeroportuário |
-| [`02-teoria-dos-jogos-fundamentos.md`](02-teoria-dos-jogos-fundamentos.md) | II | Teoria dos jogos: os fundamentos de que o modelo precisa |
-| [`03-o-jogo-do-congestionamento.md`](03-o-jogo-do-congestionamento.md) | II | O jogo do congestionamento: um líder de Stackelberg, derivado passo a passo |
-| [`04-do-modelo-as-hipoteses.md`](04-do-modelo-as-hipoteses.md) | III | Do modelo às hipóteses: o que o artigo de 2016 foi testar |
-| [`05-os-dados.md`](05-os-dados.md) | III | Os dados: do registro de voo ao painel rota × mês |
-| [`06-especificacao-e-identificacao.md`](06-especificacao-e-identificacao.md) | III | Especificação e identificação: 2SGMM, instrumentos, HAC e Kleibergen–Paap |
-| [`07-resultados-e-replicacao.md`](07-resultados-e-replicacao.md) | III | Os resultados e a replicação das Tabelas 2–7 |
-| [`08-recepcao.md`](08-recepcao.md) | III | A recepção: o que o campo levou e o que continua em aberto |
-| [`apendice-a-previsao-de-atrasos.md`](apendice-a-previsao-de-atrasos.md) | apêndice | Apêndice A — Além do artigo: o preditor de atrasos por voo |
-| [`apendice-b-como-reproduzir.md`](apendice-b-como-reproduzir.md) | apêndice | Apêndice B — Como reproduzir cada número deste estudo |
-| [`apendice-c-direitos-e-licencas.md`](apendice-c-direitos-e-licencas.md) | apêndice | Apêndice C — Direitos, licenças e o que se publica onde |
-| [`apendice-d-extensoes.md`](apendice-d-extensoes.md) | apêndice | Apêndice D — Extensões que o repositório já sustenta |
-| [`bibliografia.md`](bibliografia.md) | apêndice | Bibliografia |
+| [`00-overview.md`](00-overview.md) | opening | Overview: the question, the thesis and the map of the study |
+| [`01-the-economics-of-congestion.md`](01-the-economics-of-congestion.md) | I | The economics of airport congestion |
+| [`02-game-theory-fundamentals.md`](02-game-theory-fundamentals.md) | II | Game theory: the fundamentals the model needs |
+| [`03-the-congestion-game.md`](03-the-congestion-game.md) | II | The congestion game: a Stackelberg leader, derived step by step |
+| [`04-from-the-model-to-the-hypotheses.md`](04-from-the-model-to-the-hypotheses.md) | III | From the model to the hypotheses: what the 2016 article set out to test |
+| [`05-the-data.md`](05-the-data.md) | III | The data: from the flight record to the route x month panel |
+| [`06-specification-and-identification.md`](06-specification-and-identification.md) | III | Specification and identification: 2SGMM, instruments, HAC and Kleibergen-Paap |
+| [`07-results-and-replication.md`](07-results-and-replication.md) | III | The results and the replication of Tables 2-7 |
+| [`08-reception.md`](08-reception.md) | III | Reception: what the field took up and what remains open |
+| [`appendix-a-delay-prediction.md`](appendix-a-delay-prediction.md) | appendix | Appendix A. Beyond the article: the flight-level delay predictor |
+| [`appendix-b-how-to-reproduce.md`](appendix-b-how-to-reproduce.md) | appendix | Appendix B. How to reproduce every number in this study |
+| [`appendix-c-rights-and-licences.md`](appendix-c-rights-and-licences.md) | appendix | Appendix C. Rights, licences and what is published where |
+| [`appendix-d-extensions.md`](appendix-d-extensions.md) | appendix | Appendix D. Extensions the repository already supports |
+| [`bibliography.md`](bibliography.md) | appendix | Bibliography |
 
-Três rótulos percorrem as Partes II e III. **[BVD]** marca um resultado de
-Brueckner e Van Dender (2008) reenunciado; **[monografia]** marca um enunciado
-da monografia de graduação do autor (USP, 2013), citada como documento
-externo, a única origem admitida da teoria antes do artigo; **[aqui]** marca o
-que a derivação deste repositório acrescenta. As equações (1)–(12) mantêm a
-numeração de Brueckner e Van Dender (2008) e da monografia. A nota de pesquisa
-sobre o lado de dados da monografia é `docs/notes/monografia-2013.md`.
+Three labels run through Parts II and III. **[BVD]** marks a result of
+Brueckner and Van Dender (2008) restated; **[monograph]** marks a statement of
+the author's undergraduate monograph (USP, 2013), cited as an outside document,
+the only admitted origin of the theory before the article; **[here]** marks
+what this repository's derivation adds. Equations (1)-(12) keep the numbering
+of Brueckner and Van Dender (2008) and of the monograph. The research note on
+the data side of the monograph is `docs/notes/monograph-2013.md`.

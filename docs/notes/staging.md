@@ -1,32 +1,32 @@
-# Staging do VRA — layouts brutos, mapeamento de campos e decisões de limpeza
+# VRA staging: raw layouts, field mapping and cleaning decisions
 
-Nota de pesquisa, em português (ADR-0006: código e nomes de coluna em inglês, notas
-e relatórios em português). Descreve o que os arquivos brutos da ANAC realmente são,
-ano a ano, e o que `src/airline_delays/staging/build.py` faz com cada campo. Todos os
-números foram medidos nos arquivos baixados, não estimados; a contagem exata por ano
-está em `data/staged/manifest.json`.
+This note describes what ANAC's raw files really are, year by year, and what
+`src/airline_delays/staging/build.py` does with each field. All the numbers were
+measured on the downloaded files, not estimated; the exact count per year is in
+`data/staged/manifest.json`.
 
-Fonte: `https://siros.anac.gov.br/siros/registros/diversos/vra/{ano}/`, listagem de
-diretório IIS. A listagem é a autoridade sobre quais arquivos existem —
-`airline-delays fetch` lê o índice e só cai nos padrões de nome conhecidos se o
-índice não abrir.
+Source: `https://siros.anac.gov.br/siros/registros/diversos/vra/{year}/`, an IIS
+directory listing. The listing is the authority on which files exist:
+`airline-delays fetch` reads the index and falls back on the known name patterns
+only if the index does not open.
 
-## 1. Dois layouts, não um
+## 1. Two layouts, not one
 
-Medido com `airline-delays layouts` (que roda `inspect_file()`, de
-`src/airline_delays/ingest/layouts.py`, no primeiro arquivo de cada ano). **Não são 12 nem 17 colunas em toda a série: são 12 até 2009 e 20 de
-2010 em diante.**
+Measured with `airline-delays layouts` (which runs `inspect_file()`, from
+`src/airline_delays/ingest/layouts.py`, on the first file of each year). **It is
+not 12 or 17 columns across the whole series: it is 12 up to 2009 and 20 from
+2010 onwards.**
 
-| Anos | Nome interno | Colunas | Separador | Encoding | Fim de linha | Aspas | Justificativa |
+| Years | Internal name | Columns | Separator | Encoding | Line ending | Quotes | Justification |
 |---|---|---|---|---|---|---|---|
-| 2000–2009 | `legacy_12col` | 12 | vírgula | latin-1 | CRLF | nenhuma | código de 2 letras |
-| 2010–2013 | `wide_20col` | 20 | ponto e vírgula | UTF-8 | LF | nenhuma | texto livre |
+| 2000-2009 | `legacy_12col` | 12 | comma | latin-1 | CRLF | none | 2-letter code |
+| 2010-2013 | `wide_20col` | 20 | semicolon | UTF-8 | LF | none | free text |
 
-Padrão de nome: `VRA_{ano}{mês}` sem zero à esquerda até 2009 (`VRA_20071.csv`,
-`VRA_200712.csv`); `VRA_{ano}_{MM}` de 2010 em diante (`VRA_2010_01.csv`). Doze
-arquivos por ano, 168 no total, sem lacuna.
+Name pattern: `VRA_{year}{month}` without a leading zero up to 2009
+(`VRA_20071.csv`, `VRA_200712.csv`); `VRA_{year}_{MM}` from 2010 onwards
+(`VRA_2010_01.csv`). Twelve files per year, 168 in total, with no gap.
 
-### 1.1 Layout antigo (2000–2009), cabeçalho literal
+### 1.1 Old layout (2000-2009), literal header
 
 ```
 ICAO Empresa Aérea,Número Voo,Código Autorização (DI),Código Tipo Linha,
@@ -34,12 +34,13 @@ ICAO Aeródromo Origem,ICAO Aeródromoo Destino,Partida Prevista,Partida Real,
 Chegada Prevista,Chegada Real,Situação Voo,Código Justificativa
 ```
 
-O erro de digitação "Aeródromoo" está no arquivo da ANAC e é preservado em
-`LAYOUT_LEGACY.columns` (`src/airline_delays/ingest/layouts.py`) — renomear aqui
-esconderia o que o arquivo é.
-O campo do DI chama-se "Código Autorização (DI)", não "Código DI".
+The typo "Aeródromoo" is in ANAC's file and is preserved in
+`LAYOUT_LEGACY.columns` (`src/airline_delays/ingest/layouts.py`): renaming it
+here would hide what the file is.
+The DI field is called "Código Autorização (DI)" (Authorisation Code (DI)), not
+"Código DI" (DI Code).
 
-### 1.2 Layout novo (2010–2013), cabeçalho literal
+### 1.2 New layout (2010-2013), literal header
 
 ```
 Sigla ICAO Empresa Aérea;Empresa Aérea;Número Voo;Código DI;Código Tipo Linha;
@@ -49,171 +50,185 @@ Sigla ICAO Aeroporto Destino;Descrição Aeroporto Destino;Chegada Prevista;
 Chegada Real;Situação Voo;Justificativa;Referência;Situação Partida;Situação Chegada
 ```
 
-São **20** campos, não os 19 que a página de metadados da ANAC lista: há uma coluna
-`Referência` (a data do voo em ISO) que a tabela oficial não documenta.
+There are **20** fields, not the 19 that ANAC's metadata page lists: there is a
+`Referência` column (the flight date in ISO) that the official table does not
+document.
 
-**A ordem das colunas muda entre os dois layouts.** No layout novo o aeroporto de
-destino fica *entre* os horários de partida e os de chegada. Uma leitura posicional
-com a ordem antiga colocaria um horário dentro de `dest_icao` sem erro nenhum — por
-isso `TestWideLayout::test_the_column_order_of_this_layout_is_respected`, em
-`tests/test_staging.py`, exige que mais de 99% dos códigos ICAO tenham quatro letras.
+**The order of the columns changes between the two layouts.** In the new layout
+the destination airport sits *between* the departure times and the arrival times.
+A positional read with the old order would put a time inside `dest_icao` without
+any error. That is why
+`TestWideLayout::test_the_column_order_of_this_layout_is_respected`, in
+`tests/test_staging.py`, requires more than 99% of the ICAO codes to have four
+letters.
 
-### 1.3 Quirks medidos
+### 1.3 Measured quirks
 
-* **Sem aspas em lugar nenhum.** Nomes de empresa com vírgula ("AMERICAN AIRLINES,
-  INC.") só existem no layout novo, onde o separador é `;` — não há campo citado em
-  nenhum dos dois layouts, e a leitura roda com `quote=''`.
-* **Sem separador decimal.** Nenhum campo numérico com casa decimal; não há vírgula
-  decimal para tratar.
-* **Sem separador sobrando no fim da linha.** O histograma de contagem de campos por
-  linha tem um único valor em cada layout (12 e 20).
-* **Fim de linha muda com o layout**: CRLF em 2000–2009, LF em 2010–2013. Medido com
-  `airline-delays layouts`, não presumido — a primeira versão desta nota declarava
-  CRLF para os dois e estava errada.
-* **Datas** em `DD/MM/AAAA HH:MM` nos dois layouts, horário de Brasília, sem segundos
-  e sem fuso.
-* **Ano errado na origem.** Existem carimbos com o ano digitado errado (por exemplo
-  `2088` no lugar de `2002` em voos da ARG em agosto de 2002). São erros da ANAC, não
-  do parser: o horário previsto está certo e o realizado vem com o ano trocado.
-  Nenhuma linha é descartada por isso; o atraso resultante fica absurdo e é problema
-  do filtro de outlier a jusante (ADR-0008), não do staging.
+* **No quotes anywhere.** Airline names with a comma ("AMERICAN AIRLINES,
+  INC.") exist only in the new layout, where the separator is `;`. There is no
+  quoted field in either of the two layouts, and the read runs with `quote=''`.
+* **No decimal separator.** No numeric field with decimal places; there is no
+  decimal comma to handle.
+* **No leftover separator at the end of the line.** The histogram of field
+  counts per line has a single value in each layout (12 and 20).
+* **The line ending changes with the layout**: CRLF in 2000-2009, LF in
+  2010-2013. Measured with `airline-delays layouts`, not presumed: the first
+  version of this note declared CRLF for both and was wrong.
+* **Dates** in `DD/MM/YYYY HH:MM` in both layouts, Brasília time, without
+  seconds and without a time zone.
+* **Wrong year at the source.** There are timestamps with the year mistyped (for
+  example `2088` in place of `2002` in ARG flights in August 2002). They are
+  ANAC's errors, not the parser's: the scheduled time is right and the actual
+  one comes with the year swapped. No row is dropped because of this; the
+  resulting delay is absurd and is a problem for the downstream outlier filter
+  (ADR-0008), not for staging.
 
-## 2. Mapeamento campo a campo
+## 2. Field-by-field mapping
 
-| Coluna staged | Layout antigo | Layout novo | Transformação |
+| Staged column | Old layout | New layout | Transformation |
 |---|---|---|---|
-| `airline` | col. 1 | col. 1 | `upper(trim(x))`, vazio vira nulo |
-| `flight_number` | col. 2 | col. 3 | `TRY_CAST` para inteiro; zeros à esquerda do layout novo caem; não numérico vira nulo |
-| `di` | col. 3 | col. 4 | dígito vira inteiro; `A`→10, `B`→11; qualquer outra coisa vira nulo |
-| `line_type` | col. 4 | col. 5 | `upper(trim(x))`; `NA`, `N/A`, `N/I`, `NI` e vazio viram nulo |
+| `airline` | col. 1 | col. 1 | `upper(trim(x))`, empty becomes null |
+| `flight_number` | col. 2 | col. 3 | `TRY_CAST` to integer; leading zeros of the new layout are dropped; non-numeric becomes null |
+| `di` | col. 3 | col. 4 | digit becomes integer; `A`→10, `B`→11; anything else becomes null |
+| `line_type` | col. 4 | col. 5 | `upper(trim(x))`; `NA`, `N/A`, `N/I`, `NI` and empty become null |
 | `origin_icao` | col. 5 | col. 8 | `upper(trim(x))` |
 | `dest_icao` | col. 6 | **col. 12** | `upper(trim(x))` |
 | `sched_dep` | col. 7 | col. 10 | `try_strptime(x, '%d/%m/%Y %H:%M')` |
-| `actual_dep` | col. 8 | col. 11 | idem |
-| `sched_arr` | col. 9 | col. 14 | idem |
-| `actual_arr` | col. 10 | col. 15 | idem |
-| `status` | col. 11 | col. 16 | `REALIZADO`→`realized`, `CANCELADO`→`cancelled`, resto→`other` |
-| `cause_code` | col. 12 | col. 17 | antigo: código validado contra `^[A-Z]{2}$`; novo: texto livre mapeado de volta ao código |
+| `actual_dep` | col. 8 | col. 11 | same |
+| `sched_arr` | col. 9 | col. 14 | same |
+| `actual_arr` | col. 10 | col. 15 | same |
+| `status` | col. 11 | col. 16 | `REALIZADO`→`realized`, `CANCELADO`→`cancelled`, rest→`other` |
+| `cause_code` | col. 12 | col. 17 | old: code validated against `^[A-Z]{2}$`; new: free text mapped back to the code |
 
-Campos do layout novo que **não** entram no staged: `Empresa Aérea` (nome),
-`Modelo Equipamento`, `Número de Assentos`, as duas `Descrição Aeroporto`,
-`Referência`, `Situação Partida` e `Situação Chegada`. Os dois últimos são faixas de
-atraso já classificadas pela ANAC; guardá-las convidaria a usar a classificação da
-agência em vez da definição declarada do projeto, e elas não existem antes de 2010,
-o que quebraria a série. `Modelo Equipamento` e `Número de Assentos` são candidatos
-naturais a uma extensão futura (só 2010+).
+Fields of the new layout that do **not** enter staged: `Empresa Aérea` (name),
+`Modelo Equipamento`, `Número de Assentos`, the two `Descrição Aeroporto`,
+`Referência`, `Situação Partida` and `Situação Chegada`. The last two are delay
+bands already classified by ANAC; keeping them would invite the use of the
+agency's classification instead of the project's declared definition, and they do
+not exist before 2010, which would break the series. `Modelo Equipamento` and
+`Número de Assentos` are natural candidates for a future extension (2010+ only).
 
-`group` e `class` vêm de `data/external/groups.csv` (ADR-0003), por intervalo datado
-ao mês. A tabela traz `start`/`end` no formato `AAAA-MM`; o join compara chaves
-`AAAAMM`, não datas — um `TRY_CAST` para `DATE` anularia todo `"2007-03"` e o teste de
-intervalo viraria "sempre verdadeiro", duplicando cada voo de empresa que trocou de
-grupo. `_register_groups` recusa a tabela se dois intervalos da mesma empresa se
-sobrepuserem, em vez de alargar o join. Trocas conferidas na saída: Varig→Gol em
-2007-04, Webjet→Gol em 2011-11, Trip→Azul em 2012-05. 1.536.481 linhas ficam com
-`group` nulo — empresas fora da tabela, sobretudo estrangeiras.
+`group` and `class` come from `data/external/groups.csv` (ADR-0003), by interval
+dated to the month. The table carries `start`/`end` in the format `YYYY-MM`; the
+join compares `YYYYMM` keys, not dates. A `TRY_CAST` to `DATE` would nullify
+every `"2007-03"` and the interval test would become "always true", duplicating
+each flight of an airline that changed group. `_register_groups` refuses the
+table if two intervals of the same airline overlap, instead of widening the
+join. Changes checked in the output: Varig→Gol in 2007-04, Webjet→Gol in
+2011-11, Trip→Azul in 2012-05. 1,536,481 rows are left with a null `group`:
+airlines outside the table, mostly foreign.
 
-Colunas derivadas: `flight_date` (data da partida prevista, com fallback na partida
-real), `year`, `month`, `ym`, `origin_node`, `dest_node`, `route` (ADR-0001),
-`dep_delay_min`, `arr_delay_min` (ADR-0008), `sched_block_min`, `actual_block_min`,
-`dep_hour`, `arr_hour`, `dow`, `universe_repl`, `universe_ml`, `is_realized`
-(ADR-0002). Definição de cada uma em `src/airline_delays/schema/columns.py`.
+Derived columns: `flight_date` (date of the scheduled departure, with a fallback
+to the actual departure), `year`, `month`, `ym`, `origin_node`, `dest_node`,
+`route` (ADR-0001), `dep_delay_min`, `arr_delay_min` (ADR-0008),
+`sched_block_min`, `actual_block_min`, `dep_hour`, `arr_hour`, `dow`,
+`universe_repl`, `universe_ml`, `is_realized` (ADR-0002). The definition of each
+one is in `src/airline_delays/schema/columns.py`.
 
-## 3. Justificativa: código em 2000–2009, texto em 2010–2013
+## 3. Justification: code in 2000-2009, text in 2010-2013
 
-Esta é a diferença de layout mais cara de descobrir e a mais fácil de ignorar.
+This is the layout difference that is most expensive to discover and easiest to
+ignore.
 
-Até 2009 o campo traz o código de duas letras da IAC 1504 direto (`RA`, `AR`, `XS`)
-ou o literal `N/A` quando o voo foi realizado sem ocorrência. De 2010 em diante o
-mesmo campo traz a **descrição por extenso**: `CONEXÃO DE AERONAVE`,
-`AEROPORTO COM RESTRIÇÕES OPERACIONAIS`, `ATRASOS NÃO ESPECÍFICOS, OUTROS`.
+Up to 2009 the field carries the two-letter code of IAC 1504 directly (`RA`,
+`AR`, `XS`) or the literal `N/A` when the flight was operated without an
+occurrence. From 2010 onwards the same field carries the **description in
+full**: `CONEXÃO DE AERONAVE` (aircraft connection),
+`AEROPORTO COM RESTRIÇÕES OPERACIONAIS` (airport with operational restrictions),
+`ATRASOS NÃO ESPECÍFICOS, OUTROS` (non-specific delays, others).
 
-`src/airline_delays/staging/clean.py` remapeia o texto para o código com a tabela do
-anexo 2 da IAC 1504 (`IAC1504_CODES`, 49 códigos transcritos do PDF da ANAC). A comparação é feita sobre
-uma chave normalizada — acentos removidos, tudo em maiúsculas, qualquer sequência de
-pontuação ou espaço colapsada em um espaço — porque a pontuação do arquivo difere da
-do PDF (vírgula onde o PDF tem travessão, por exemplo). A normalização existe em
-duas formas, `normalise_text` (Python) e `normalise_text_sql` (DuckDB); o staging usa
-a SQL para não fazer dez milhões de linhas cruzarem a fronteira do Python, e um teste
-exige que as duas concordem em todos os 49 textos.
+`src/airline_delays/staging/clean.py` remaps the text to the code with the table
+of annex 2 of IAC 1504 (`IAC1504_CODES`, 49 codes transcribed from ANAC's PDF).
+The comparison is made on a normalised key (accents removed, everything in upper
+case, any sequence of punctuation or space collapsed into one space) because the
+punctuation of the file differs from that of the PDF (a comma where the PDF has
+a dash, for example). The normalisation exists in two forms, `normalise_text`
+(Python) and `normalise_text_sql` (DuckDB); staging uses the SQL one so as not
+to make ten million rows cross the Python boundary, and a test requires the two
+to agree on all 49 texts.
 
-**Um texto é ambíguo**: `AUTORIZADO` é a descrição de dois códigos, `OA` (atraso
-autorizado) e `XB` (cancelamento autorizado). A desambiguação é pela situação do voo:
-cancelado → `XB`, caso contrário → `OA`. É uma decisão, não uma dedução; está isolada
-em `AMBIGUOUS_CAUSE_TEXTS` para poder ser revista.
+**One text is ambiguous**: `AUTORIZADO` (authorised) is the description of two
+codes, `OA` (authorised delay) and `XB` (authorised cancellation). The
+disambiguation is by flight status: cancelled → `XB`, otherwise → `OA`. It is a
+decision, not a deduction; it is isolated in `AMBIGUOUS_CAUSE_TEXTS` so that it
+can be revised.
 
-Cobertura medida: **todos** os textos distintos encontrados em 2010–2013 mapeiam para
-um código da IAC 1504 — nenhuma linha ficou sem código por falta de correspondência.
+Measured coverage: **all** the distinct texts found in 2010-2013 map to an IAC
+1504 code. No row was left without a code for lack of a match.
 
-## 4. Decisões de limpeza, com contagem
+## 4. Cleaning decisions, with counts
 
-Contagens medidas sobre os 168 arquivos brutos (2000–2013).
+Counts measured over the 168 raw files (2000-2013).
 
-| Decisão | Efeito | Linhas afetadas |
+| Decision | Effect | Rows affected |
 |---|---|---|
-| `DI` fora de `0–9`, `A`, `B` (`O`, `NA`, `?`, `I`, `C`, `D`, `E`, `U`, `S`) vira nulo | `di` nulo, fora do universo de replicação | ~105 no layout antigo |
-| `A`→10, `B`→11 | mantém o valor em vez de perdê-lo | 1.502 + 2.277 no layout antigo |
-| `line_type` igual a `NA`/`N/A`/`N/I` vira nulo | fora do universo | 582 no layout antigo |
-| `line_type` com dígito ou letra fora da IAC (`0`,`1`,`3`,`4`,`5`,`6`,`8`,`9`,`S`) é mantido como veio | não inventa valor; fica fora do universo por não ser N/R/E | ~41 no layout antigo |
-| `Código Justificativa` = `N/A` vira nulo | distingue "sem ocorrência" de "ocorrência desconhecida" | ~5,8 milhões no layout antigo |
-| `Código Justificativa` que não é duas letras (`00`, `M`, `X0`, `30`, …) vira nulo | idem | ~1.220 no layout antigo |
-| Carimbo que não parseia vira nulo | atraso construído sobre ele também fica nulo | conferir `rows_without_flight_date` no manifesto |
-| `flight_date` usa a partida prevista, com fallback na partida real | linhas sem partida prevista (DI 7 e 9, sobretudo) não perdem a data | ver manifesto |
-| Nenhum aeroporto é descartado | voos internacionais e aeródromos fora das capitais ficam na base | — |
-| Nenhum outlier é cortado no staging | o corte é decisão da camada de análise (ADR-0008) | — |
+| `DI` outside `0-9`, `A`, `B` (`O`, `NA`, `?`, `I`, `C`, `D`, `E`, `U`, `S`) becomes null | `di` null, outside the replication universe | ~105 in the old layout |
+| `A`→10, `B`→11 | keeps the value instead of losing it | 1,502 + 2,277 in the old layout |
+| `line_type` equal to `NA`/`N/A`/`N/I` becomes null | outside the universe | 582 in the old layout |
+| `line_type` with a digit or letter outside the IAC (`0`,`1`,`3`,`4`,`5`,`6`,`8`,`9`,`S`) is kept as it came | does not invent a value; stays outside the universe because it is not N/R/E | ~41 in the old layout |
+| `Código Justificativa` = `N/A` becomes null | distinguishes "no occurrence" from "unknown occurrence" | ~5.8 million in the old layout |
+| `Código Justificativa` that is not two letters (`00`, `M`, `X0`, `30`, …) becomes null | same | ~1,220 in the old layout |
+| Timestamp that does not parse becomes null | a delay built on it is also null | check `rows_without_flight_date` in the manifest |
+| `flight_date` uses the scheduled departure, with a fallback to the actual departure | rows without a scheduled departure (DI 7 and 9, mostly) do not lose the date | see manifest |
+| No airport is dropped | international flights and aerodromes outside the capitals stay in the dataset | n/a |
+| No outlier is cut in staging | the cut is a decision of the analysis layer (ADR-0008) | n/a |
 
-### 4.1 O achado que mais afeta interpretação: horário real vazio no layout antigo
+### 4.1 The finding that most affects interpretation: empty actual time in the old layout
 
-Em 2002, dos 785.546 voos com situação `REALIZADO`, apenas **152.104** têm
-`Partida Real` preenchida — e 154.341 têm código de justificativa. Os dois conjuntos
-quase coincidem. Isto é, **no layout antigo o horário realizado só é registrado
-quando houve ocorrência**; um voo realizado sem ocorrência vem com os dois campos
-"real" vazios.
+In 2002, of the 785,546 flights with status `REALIZADO`, only **152,104** have
+`Partida Real` filled in, and 154,341 have a justification code. The two sets
+almost coincide. That is, **in the old layout the actual time is recorded only
+when there was an occurrence**; a flight operated without an occurrence comes
+with both "actual" fields empty.
 
-A leitura natural é que campo vazio significa "operou no horário previsto", e no
-layout novo (2010–2013) é exatamente assim que aparece: o voo pontual traz
-`Partida Real` igual a `Partida Prevista` e `Situação Partida = Pontual`. Em 2010 mais
-de 99% dos voos realizados têm horário real preenchido.
+The natural reading is that an empty field means "operated at the scheduled
+time", and in the new layout (2010-2013) that is exactly how it appears: the
+on-time flight carries `Partida Real` equal to `Partida Prevista` and
+`Situação Partida = Pontual`. In 2010 more than 99% of the operated flights have
+the actual time filled in.
 
-**O staging não imputa.** A especificação é explícita: atraso nulo quando falta o
-horário realizado (ADR-0008), e imputar zero transformaria uma ausência em um dado.
-A consequência prática é grande e precisa estar na frente de quem for usar a base:
-médias e proporções de atraso calculadas sobre `dep_delay_min`/`arr_delay_min` em
-2000–2009 são calculadas sobre uma **amostra selecionada de voos com ocorrência**, que
-é fortemente enviesada para atraso. Em 2002 a mediana do atraso de chegada nessa
-amostra é de 35 minutos.
+**Staging does not impute.** The specification is explicit: null delay when the
+actual time is missing (ADR-0008), and imputing zero would turn an absence into
+a datum. The practical consequence is large and needs to be in front of whoever
+uses the dataset: delay means and proportions computed on
+`dep_delay_min`/`arr_delay_min` in 2000-2009 are computed on a **selected sample
+of flights with an occurrence**, which is strongly biased towards delay. In 2002
+the median arrival delay in that sample is 35 minutes.
 
-O painel de estimação do artigo adota a leitura "vazio = pontual" (ADR-0012); o
-staging mantém o nulo. Quem quiser tratar vazio como pontual deve fazê-lo
-explicitamente, numa camada acima, e declarar a escolha; ela muda toda média de
-atraso de 2000–2009. É o que o painel reconstruído faz, com o parâmetro
-`empty_actual_means_on_time` (`docs/notes/features.md`, seção 2).
+The article's estimation panel adopts the reading "empty = on time" (ADR-0012);
+staging keeps the null. Whoever wants to treat empty as on time must do so
+explicitly, in a layer above, and declare the choice; it changes every delay
+mean of 2000-2009. That is what the reconstruction panel does, with the
+parameter `empty_actual_means_on_time` (`docs/notes/features.md`, section 2).
 
-**E é o que a ADR-0017 passou a fazer, fora do staging.** Um colegiado de três
-revisores (ADR-0010, pareceres em `docs/notes/colegiado-adr0012.md`) leu a IAC 1504 e
-concluiu que o campo vazio é a ausência de Boletim de Alteração de Vôo, isto é, "sem
-alteração reportada": a camada de previsão passa a ler atraso 0 nesse caso, com a
-marca `on_time_no_bav`, e só para empresas de classe FSC, LCC ou regional. O staging
-continua sem imputar nada — a coluna crua fica nula, e a leitura mora na camada que
-declara qual convenção usa.
+**And it is what ADR-0017 started to do, outside staging.** A panel of three
+reviewers (ADR-0010, opinions in `docs/notes/review-panel-adr0012.md`) read IAC
+1504 and concluded that the empty field is the absence of a Boletim de Alteração
+de Vôo (Flight Change Bulletin), that is, "no change reported": the prediction
+layer now reads delay 0 in that case, with the mark `on_time_no_bav`, and only
+for airlines of class FSC, LCC or regional. Staging still imputes nothing: the
+raw column stays null, and the reading lives in the layer that declares which
+convention it uses.
 
-### 4.2 `actual_time_suspect`: erro de digitação de mês, não operação
+### 4.2 `actual_time_suspect`: a month typo, not an operation
 
-Os arquivos brutos trazem horários reais com o mês errado. O caso citado na ADR-0015 é
-o VSP 4374 de dezembro de 2003, cuja chegada real está datada de novembro: −43.170
-minutos. O staging não conserta e não descarta; marca. `actual_time_suspect` é
-verdadeiro quando o atraso de partida **ou** de chegada tem valor absoluto de um dia
-civil ou mais (|atraso| ≥ 1.440 minutos), e falso quando não há horário real nenhum —
-ausência não é horário suspeito. A camada de previsão exclui essas linhas dos alvos e
-conta quantas são por ano; a camada de análise nunca as vê num somatório de minutos,
-porque o corte de outlier da ADR-0015 é simétrico (|atraso| < 313,25).
+The raw files carry actual times with the wrong month. The case cited in
+ADR-0015 is VSP 4374 of December 2003, whose actual arrival is dated November:
+-43,170 minutes. Staging does not repair and does not drop; it flags.
+`actual_time_suspect` is true when the departure **or** arrival delay has an
+absolute value of one civil day or more (|delay| ≥ 1,440 minutes), and false
+when there is no actual time at all: absence is not a suspect time. The
+prediction layer excludes these rows from the targets and counts how many there
+are per year; the analysis layer never sees them in a sum of minutes, because
+the outlier cut of ADR-0015 is symmetric (|delay| < 313.25).
 
-## 5. Contagem por ano (staged)
+## 5. Count per year (staged)
 
-Medido em 2026-09-05, DuckDB 1.5.5, PyArrow
-25.0.1, Python 3.12.13. Fonte:
+Measured on 2026-09-05, DuckDB 1.5.5, PyArrow
+25.0.1, Python 3.12.13. Source:
 `data/staged/manifest.json`.
 
-| ano | layout | linhas | parquet (MB) | sem `flight_date` | ano derivado ≠ ano do arquivo |
+| year | layout | rows | parquet (MB) | without `flight_date` | derived year ≠ file year |
 |---|---|---|---|---|---|
 | 2000 | legacy_12col | 883,313 | 16.5 | 36 | 306 |
 | 2001 | legacy_12col | 927,440 | 17.0 | 136 | 204 |
@@ -230,60 +245,61 @@ Medido em 2026-09-05, DuckDB 1.5.5, PyArrow
 | 2012 | wide_20col | 1,289,283 | 28.2 | 1 | 85 |
 | 2013 | wide_20col | 1,255,633 | 27.3 | 0 | 70 |
 
-Total: **13,652,322 etapas de voo** em 168 arquivos, 265 MB de parquet
-a partir de 2,17 GB de CSV. As duas últimas colunas medem sujeira de data na origem:
-3.723 linhas no total (0,03%) têm o ano derivado diferente do ano do arquivo, e 2.100
-delas não têm data nenhuma. Nenhuma linha é descartada por isso.
+Total: **13,652,322 flight legs** in 168 files, 265 MB of parquet from 2.17 GB
+of CSV. The last two columns measure date dirt at the source: 3,723 rows in
+total (0.03%) have a derived year different from the file year, and 2,100 of
+them have no date at all. No row is dropped because of this.
 
-A maior parte dessas 3.723 é fronteira de calendário — um arquivo de dezembro que
-carrega etapas programadas para 1º de janeiro, e vice-versa —, e o resto são erros
-de digitação de ano: 136 linhas datadas de 2099, 88 de 2020, 7 de 2088 e mais nove
-espalhadas entre 2018 e 2071. **Nenhuma das linhas com ano tipográfico está no
-universo de replicação**; as de fronteira estão: 494 linhas ±1 ano, mais 18 linhas
-datadas de janeiro de 2014 nos arquivos de 2013.
+Most of these 3,723 are calendar boundary (a December file that carries legs
+scheduled for 1 January, and vice versa), and the rest are year typos: 136 rows
+dated 2099, 88 dated 2020, 7 dated 2088 and nine more scattered between 2018 and
+2071. **None of the rows with a typographical year is in the replication
+universe**; the boundary ones are: 494 rows ±1 year, plus 18 rows dated January
+2014 in the 2013 files.
 
-Foi exatamente essa divergência que produziu as chaves duplicadas da ADR-0016. O
-consumidor não pode ler o diretório como se fosse o ano: `build_fact()`
-(`src/airline_delays/fact/build.py`) seleciona `WHERE year = <alvo>` sobre a árvore
-inteira (`year_source_sql()`), afirma a unicidade das chaves e reporta as linhas
-datadas fora da janela construída em `rows_outside_years`
-(`data/analysis/manifest.json`). As 18 linhas de 2014-01 ficam de fora do painel,
-que passa a ter exatamente 168 meses, 2000-01 a 2013-12.
+It was exactly this divergence that produced the duplicate keys of ADR-0016. The
+consumer cannot read the directory as if it were the year: `build_fact()`
+(`src/airline_delays/fact/build.py`) selects `WHERE year = <target>` over the whole
+tree (`year_source_sql()`), asserts the uniqueness of the keys and reports the
+rows dated outside the constructed window in `rows_outside_years`
+(`data/analysis/manifest.json`). The 18 rows of 2014-01 stay out of the panel,
+which now has exactly 168 months, 2000-01 to 2013-12.
 
-## 6. Formato de saída
+## 6. Output format
 
-`data/staged/year=AAAA/part-0.parquet`, um arquivo por ano, zstd nível 9,
-`ROW_GROUP_SIZE` 262.144. Tipos apertados: `int8` para mês, DI, horas e dia da
-semana; `int16` para ano e tempos de bloco; `int32` para `ym` e número do voo;
-`float32` para os atrasos.
+`data/staged/year=YYYY/part-0.parquet`, one file per year, zstd level 9,
+`ROW_GROUP_SIZE` 262,144. Tight types: `int8` for month, DI, hours and day of
+the week; `int16` for year and block times; `int32` for `ym` and flight number;
+`float32` for the delays.
 
-Uma ressalva de formato: o registro declara `timestamp[s]` e o DuckDB carrega
-`TIMESTAMP_S`, mas o Parquet **não tem unidade de segundo** — as menores unidades do
-formato são milissegundos e microssegundos —, então o arquivo grava
-`timestamp[us]`. `dtype_matches()` (`src/airline_delays/schema/columns.py`) aceita as
-duas, e nenhuma precisão é perdida: a fonte tem resolução de minuto.
+One caveat on format: the registry declares `timestamp[s]` and DuckDB carries
+`TIMESTAMP_S`, but Parquet **has no second unit** (the smallest units of the
+format are milliseconds and microseconds), so the file stores `timestamp[us]`.
+`dtype_matches()` (`src/airline_delays/schema/columns.py`) accepts both, and no
+precision is lost: the source has minute resolution.
 
-O particionamento é pelo **ano do arquivo de origem**, e a coluna `year` é derivada de
-`flight_date`. As duas quase sempre coincidem; `rows_year_mismatch` no manifesto conta
-as exceções, e a seção 5 mostra o que elas causaram. Por isso `read_staged()`
-(`src/airline_delays/staging/build.py`) lê com `hive_partitioning=false`: senão o nome
-do diretório `year=AAAA` criaria uma segunda
-coluna `year` em conflito com a derivada — e o descasamento ficaria zero por
-construção, sem deixar de existir.
+The partitioning is by the **year of the source file**, and the `year` column is
+derived from `flight_date`. The two almost always coincide; `rows_year_mismatch`
+in the manifest counts the exceptions, and section 5 shows what they caused. For
+that reason `read_staged()` (`src/airline_delays/staging/build.py`) reads with
+`hive_partitioning=false`: otherwise the directory name `year=YYYY` would create
+a second `year` column in conflict with the derived one, and the mismatch would
+be zero by construction, without ceasing to exist.
 
-`data/staged/manifest.json` registra, por ano: linhas, arquivos de origem, layout,
-caminho, bytes, sha256, linhas sem data, linhas com ano divergente e o tempo gasto;
-e, no cabeçalho, `git_commit` e as versões de Python, DuckDB e PyArrow.
+`data/staged/manifest.json` records, per year: rows, source files, layout, path,
+bytes, sha256, rows without a date, rows with a divergent year and the time
+spent; and, in the header, `git_commit` and the versions of Python, DuckDB and
+PyArrow.
 
-## 7. Como reproduzir
+## 7. How to reproduce
 
 ```bash
-uv run airline-delays fetch      # 168 arquivos, 2,17 GB, sequencial e educado (~17 min)
-uv run airline-delays layouts    # mede o layout do primeiro arquivo de cada ano
-uv run airline-delays stage      # um ano por vez
-uv run airline-delays fixture    # regenera tests/fixtures a partir do real
+uv run airline-delays fetch      # 168 files, 2.17 GB, sequential and polite (~17 min)
+uv run airline-delays layouts    # measures the layout of the first file of each year
+uv run airline-delays stage      # one year at a time
+uv run airline-delays fixture    # regenerates tests/fixtures from the real data
 ```
 
-`just fetch` e `just stage` embrulham o primeiro e o terceiro comandos.
-`airline-delays fetch` é idempotente: um arquivo já em disco cujo sha256 bate com
-`data/raw/manifest.json` é pulado.
+`just fetch` and `just stage` wrap the first and third commands.
+`airline-delays fetch` is idempotent: a file already on disk whose sha256 matches
+`data/raw/manifest.json` is skipped.
