@@ -623,8 +623,10 @@ Four readings. The more curved the cost, the more the follower retreats
 ($`\lambda^{*}`$ rises), because a flight of the leader also raises $`c'`$ and
 with it the own term that the follower already counts. The leader
 internalises less, and its toll comes closer to the atomistic one, without
-reaching it, because $`\lambda < 1`$. The ratio $`f_1/f_2`$ rises from 2 in
-the direction of $`1/(1 - \lambda)`$. And the Stackelberg loss **falls** as a
+reaching it, because $`\lambda < 1`$. The ratio $`f_1/f_2`$ rises from 2 to
+2.2576 at $`q = 4`$ (`f1_over_f2`); in every row it equals
+$`1/(1 - \lambda)`$ with the $`\lambda`$ of the Stackelberg point
+(`stackelberg_lambda`), as section 6 shows. And the Stackelberg loss **falls** as a
 fraction of $`W^{*}`$, because the optimum also shrinks when congestion
 accelerates.
 
@@ -758,11 +760,17 @@ is positive, and the total exceeds the optimum by 2.7143 flights
 $`dd`$ from 0 to 0.03, with linear cost $`1000 + 100F`$: 67.5 against 45;
 95 against 76; 57 against 54.2857; 35.625 against 38
 (`reports/theory/figures.json`, `fig9.quantities`, keys
-`F_stackelberg` and `F_star`).*
+`F_stackelberg` and `F_star`). The total is above the optimum at the first
+three points and below it only at the last.*
 
 **[here]** The two terms pull in opposite directions, and which one wins
 depends on the slope of demand. The `comparative_statics.demand_slope` block
-runs through $`dd`$ with the same linear cost:
+runs through $`dd`$ with the same linear cost. The first row is the basic
+case, with the price fixed at 300; the three rows with $`dd > 0`$ use the
+linear demand of the example, $`d_0 = 400`$. The step from the first row to
+the second therefore changes the level of demand as well as its slope, which
+is why traffic rises from 67.5 to 95 before it falls. The comparison of slopes
+proper is among the last three rows:
 
 | $`dd`$ | $`f_1`$ | $`f_2`$ | $`F`$ | $`F^{*}`$ | price | market power | internalised | uninternalised | loss ÷ $`W^{*}`$ |
 |---|---|---|---|---|---|---|---|---|---|

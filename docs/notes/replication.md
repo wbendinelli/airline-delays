@@ -82,7 +82,7 @@ because the code reproduces them row by row
 |---|---|---|
 | Kernel | Bartlett, `bandwidth=4` | `linearmodels` weights lag *j* by `1 − j/(bw+1)`; `ivreg2` with `bw(5)` weights by `1 − j/5`, j = 0..4. **4 here is 5 there.** And `bw(5)` is the `T^(1/3)` with `T = 144` that the article states. |
 | Finite-sample correction | `debiased=True` | `ivreg2` without `small` divides by N; with `small`, by N-K, and only then prints an *F statistic*, which appears in the published tables. |
-| Seasonal dummies | **included** | `dummymonthreg` creates them and `gregcontrols` does not mention them (§4.6 of the specification); the `.ado` that would decide was not delivered. The article speaks of *seasonality controls*, and including them brings the coefficients measurably closer. The choice is declared and measured in both directions (§7). |
+| Seasonal dummies | **included** | `dummymonthreg` creates them and `gregcontrols` does not mention them (§4.6 of the specification); the `.ado` that would decide was not delivered. The article speaks of *seasonality controls*; including them brings `maxcthhi` closer to the published coefficients and takes `rthhi` further from them. The choice is declared and measured in both directions (§7). |
 | Fixed effects | explicit | The do-file uses neither `partial()` nor `xtivreg2`. 189 route dummies enter (one omitted against the constant) and `t_2..t_144`; exact collinearity is dropped by rank-revealing QR. |
 | Endogenous variables | only `rthhi` and `maxcthhi` | The LCC dummies are **exogenous**. This contradicts the introduction of the article, which speaks of instrumenting *"all of the market structure variables"*, but the code is unequivocal, and it is what reproduces the published degrees of freedom of the J. |
 | Instruments | two lists | 5 instruments in the ODDS block (J with 3 d.f.), 3 in the MINS block (J with 1 d.f.). **Do not unify.** Inverting the published (J, p-value) pairs, the implied degrees of freedom match exactly the lists of the do-files. This is the strongest evidence that the do-files delivered are the ones that generated the tables. |
@@ -119,9 +119,11 @@ The constants live in `src/airline_delays/estimation/specification.py`:
   prints for any robust estimator, and it is why the published J of Table 5 is
   almost equal to that of Table 3.
 * **Table 6 (OLS).** The article's own demonstration that ignoring endogeneity
-  **reverses the sign of the two HHIs**. It replicates without exception: in
-  ODDS, `rthhi` comes out negative in OLS and positive in 2SGMM, and `maxcthhi`
-  goes the opposite way. The central argument of the article holds.
+  **reverses the sign of the two HHIs** in columns (1) and (2), regressand
+  `ODDS`. The 4 published reversals all replicate
+  (`hhi.n_inversion_replicates`): `rthhi` comes out negative in OLS and positive
+  in 2SGMM, and `maxcthhi` goes the opposite way. The central argument of the
+  article holds.
 * **Table 7 (departures).** Table 3 with the departure regressands and the
   corresponding sample filter.
 

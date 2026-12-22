@@ -333,11 +333,12 @@ in the odds of a delay and not in its length; for H3b, a response on the route
 that is absent or significant only at 10%; and not enough evidence for the
 cost-cutting response of Prince and Simon (2015) (article, Section 4).
 
-**(c) The controls are stable.** Weather, incidents, rotation and the state of
-the airport come out positive at 1% with almost equal magnitudes in the two
-estimators; the volumes come out positive in both, with stars only in 2SGMM
-(article, Tables 3 and 6). This is what one expects of variables that are not in
-the game: the endogeneity of concentration does not contaminate them.
+**(c) The controls are stable.** In column (2) of each table, weather,
+incidents, rotation and the state of the airport come out positive at 1% with
+almost equal magnitudes in the two estimators; the volumes come out positive in
+both, with stars only in 2SGMM (article, Tables 3 and 6). This is what one
+expects of variables that are not in the game: the endogeneity of concentration
+does not contaminate them.
 
 ## 3. The logic of identification, in one page
 
@@ -416,8 +417,9 @@ Section 3.3). The table says where each object lives.
 
 What the reconstruction panel does not carry with a value is the list
 `reconstruction.article_columns_missing` of `reports/summary.json`, rendered in
-chapter 5 ([05-the-data.md](05-the-data.md)); the reason is the source, not the
-definition: the passenger HHIs and the instruments await ANAC's statistical
+chapter 5 ([05-the-data.md](05-the-data.md)); the reason is the source, except
+for `maxprdel`, whose exact definition was not recovered: the passenger HHIs
+and the instruments await ANAC's statistical
 data, the peak counts await the capacity declarations
 (`docs/data-availability.md`, sources 3 and 6).
 

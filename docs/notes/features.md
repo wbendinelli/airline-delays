@@ -241,7 +241,8 @@ proportions `fsc_prdelarr`/`fsc_prdeldep`, the three cause shares
 below the other. `rthhi`, `maxcthhi` and `gmchhi` exist in both, but in the
 reconstruction panel they are entirely null (section 5); likewise `prcongested` (ADR-0007).
 
-**The article's columns that the reconstruction panel does not carry with a value** are the list
+**The columns of the estimation contract (`REQUIRED_COLUMNS`) that the
+reconstruction panel does not carry with a value** are the list
 `reconstruction.article_columns_missing` of `reports/summary.json`: `cshare`,
 `dailyflcong`, `dailyflncong`, `maxprdel`, `rthhi`, `maxcthhi` and the seven
 instruments `h1_maxcthhi`, `h2_maxcthhi`, `h3_maxcthhi`, `lnh1_maxcthhi`,

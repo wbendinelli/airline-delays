@@ -553,8 +553,8 @@ strategies, repeated games and incomplete information, which the model does not
 use. The two-strategy game restricts each airline to two volumes cut out of the
 continuous example, and the Nash equilibrium of that game coincides with that
 of Cournot because the Cournot volume is a best response to itself and the
-efficient volume is not a best response to anything; Figure 6 shows the two
-points. The parameters of the example are stylised; nothing here was estimated.
+efficient volume is a best response to neither volume of that game; Figure 6
+shows the two points. The parameters of the example are stylised; nothing here was estimated.
 
 The next step is chapter 3
 ([03-the-congestion-game.md](03-the-congestion-game.md)), which

@@ -198,7 +198,7 @@ it matters if the project ever extends the time window beyond 2020.
 **How it was built.** `holidays.csv` applies literally the text of three laws
 read in full in `fontes-vra-anac.md` (Lei 662/1949, Lei 10.607/2002, Lei
 9.093/1995 (Lei = Law), all at `planalto.gov.br`): 5 fixed holidays per year
-(1/1, 1/5, 7/9, 15/11, 25/12, day/month) for 2000-2002, and 7 from 2003 (adding
+(1/1, 1/5, 7/9, 15/11, 25/12) for 2000-2002, and 7 from 2003 (adding
 Tiradentes 21/4 and Finados (All Souls' Day) 2/11). Lei 10.607/2002 is dated
 19/12/2002, too late in the year to apply to 21/4 and 2/11 of 2002 itself,
 which is why 2002 has 5, not 7. `observances.csv` covers Carnival (Monday and
@@ -207,8 +207,8 @@ Tuesday), Good Friday and Corpus Christi 2000-2013, computed from Easter Sunday
 not looked up year by year in some ready-made table).
 
 **Verified (A) vs. not (B).** `holidays.csv` is 100% grade A: the three laws
-were read in full in this session (not this one, but the session that generated
-`fontes-vra-anac.md`, with a literal quotation of Art. 1º reproduced there).
+were read in full, with a literal quotation of Art. 1º reproduced in
+`fontes-vra-anac.md`, and every row carries `retrieved_at` 2026-09-05.
 `observances.csv` is grade B: the date arithmetic itself is deterministic and
 can be checked by anyone (2000-03-07, 2001-02-27, 2002-02-12 match common
 knowledge about those Carnival dates), but the legal characterisation that
@@ -275,8 +275,7 @@ of the panel. The BNDES/McKinsey study (2010) that ADR-0007 cites gives
 passengers/year per airport in 2009 (VCP 3.5 million, CGH 12.0, SDU 8.5, GRU
 20.5, GIG 18.0), a unit different from the one the table asks for, so I
 deliberately did not include it in the numeric columns of `capacity.csv` (that
-would be "adjusting the definition to fill the table", which the `CLAUDE.md` of
-this repository explicitly forbids).
+would be adjusting the definition to fill the table).
 
 For `slots.csv`: the best lead came from opening and extracting text (via
 `pdftotext -layout`, the same technique `fontes-vra-anac.md` used for the BNDES

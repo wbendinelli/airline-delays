@@ -54,7 +54,7 @@ with two ANAC numbers: 33.6% of flights delayed in 2007 and 12.9% in 2012
 **[here]** The same object reappears in Part II under another name. There the
 traffic is $`F`$ flights and $`c(F)`$ is the congestion cost per flight; the
 marginal external cost of a flight is what it adds to the cost of all the
-others, $`F\,c'(F)`$, which chapter 3 calls the marginal congestion damage,
+flights at the airport, $`F\,c'(F)`$, which chapter 3 calls the marginal congestion damage,
 $`\mathrm{MCD}`$. This chapter speaks of $`\mathrm{MEC}`$; the model, of
 $`\mathrm{MCD}`$; it is the same quantity.
 
@@ -163,6 +163,8 @@ the quota, it is held at the old volume, too few flights.
 | efficient volume under $`\mathrm{MB}_R`$, point C: $`Q_S`$, $`P_S`$ | 58, 57 | `Q_S_efficient_under_MB_R`, `P_S` |
 | loss from the quota, triangle ABC | 45 | `triangle_ABC_area_quantity_regulation` |
 | loss from the toll, triangle CEF | 20 | `triangle_CEF_area_price_regulation` |
+| slope of the marginal external cost, $`\mathrm{SMC} - \mathrm{PMC}`$ | 1 | `slope_marginal_external_cost` |
+| slope of the net private marginal benefit, $`\mathrm{MB} - \mathrm{PMC}`$ | 1.5 | `slope_net_private_marginal_benefit` |
 
 > "Conforme a Figura 2, a área do triângulo CEF é menor que a área do
 > triângulo ABC. Portanto, a regulação via preços seria preferível à de
@@ -173,18 +175,28 @@ the quota, it is held at the old volume, too few flights.
 >
 > (monograph, section 2.3, outside document)
 
-**[here]** This is not an accident of the drawing. The social marginal cost is
-steeper than the marginal benefit,
-$`\lvert \mathrm{SMC}' \rvert = 1.5`$ against
-$`\lvert \mathrm{MB}' \rvert = 1`$ (`figures.fig2.note`), and the general rule
-has a name: Weitzman (1974). A marginal benefit steeper than the cost favours
-quantity; a flatter one favours price. The monograph reaches the conclusion
-through the geometry, without citing the rule, and one sentence of its section
-2.3 states it with the sign reversed; the figure holds, not the sentence.
+**[here]** This is not an accident of the drawing, and the general rule has a
+name: Weitzman (1974). Two slopes decide, and neither is a curve of the
+figure. One is the marginal external cost, the gap between
+$`\mathrm{SMC}`$ and $`\mathrm{PMC}`$, which rises by 1 per flight. The other
+is the airline's net private marginal benefit, $`\mathrm{MB}`$ less
+$`\mathrm{PMC}`$, which falls by 1.5 per flight. The toll leaves the volume to
+the airline, and the airline answers the surprise along its net private
+benefit; the quota holds the volume and ignores the surprise. While the
+external cost is the flatter of the two, as here, the toll errs less. When it
+is the steeper, the quota errs less, and at equal slopes the two tie. The
+slope of $`\mathrm{SMC}`$ against that of $`\mathrm{MB}`$ does not decide:
+with an $`\mathrm{SMC}`$ slope of 3 in place of 1.5, still steeper than the
+benefit, the same surprise costs 28.125 under the quota and 78.125 under the
+toll (`counter_example_loss_quota`, `counter_example_loss_toll`). The
+monograph reaches its conclusion through the geometry of the figure, without
+citing the rule.
 
 Four developments complete section 2.3 of the monograph. **Cost uncertainty.** If
-the doubt lies in $`\mathrm{SMC}`$, and not in $`\mathrm{MB}`$, price and
-quantity give the same result. **Tolls per airline.** The large airline already
+the doubt lies in the external cost, the part of $`\mathrm{SMC}`$ that the
+airline does not pay, and not in $`\mathrm{MB}`$, price and quantity give the
+same result: under the toll the airline's volume does not respond to a cost it
+does not bear. **Tolls per airline.** The large airline already
 suffers part of the queue it causes; with two airlines, the larger pays a
 **lower** toll than the smaller, a result that chapter 3 derives as Proposition
 1. **Quantity with trading.** Slots distributed free of charge and traded among
