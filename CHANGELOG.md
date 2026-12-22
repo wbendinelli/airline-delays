@@ -117,9 +117,9 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
   command and the `just report` recipe. Markdown is the only redaction now:
   `docs/study/` is the study, and `reports/theory/results.md`,
   `reports/replication/tables.md` and `reports/prediction/results.md` are the
-  generated pages. What only a report stated moved to Markdown first. The
-  last commit of `main` that holds the files is `d5c0da9`, and `v1.1.0` is
-  the last release that carries them (ADR-0025).
+  generated pages. What only a report stated moved to Markdown first.
+  `d5c0da9` holds the files as they last stood, and `v1.1.0` is the last
+  release that carries them (ADR-0025).
 - `lightgbm` and the `learner="lightgbm"` path of
   `src/airline_delays/prediction/train.py`. Its advisory has no patched
   release, and no committed result was produced with it. XGBoost stays the
