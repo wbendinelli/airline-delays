@@ -13,14 +13,20 @@ article's congestion model, and trains a flight-level delay predictor -- see
 
 ## Language
 
-**English** for `README.md`, code identifiers, column names, docstrings,
-comments, decision records and commit text. **Portuguese** for
-`README.pt-BR.md` and the other `.pt-BR` pages, `docs/notes/`, the study
-`docs/study/` and the Typst reports `reports/*.typ` (ADR-0006, ADR-0021 and
-ADR-0022). Mathematics in Markdown follows GitHub's renderer: inline as
-$`...`$, display inside a ```math fence (`scripts/check_markdown_math.py`). Do not "fix" the Portuguese to English. Column
-names, commands and paths are identical in both languages; the style guide
-is `docs/editorial/style-guide.md`.
+**English everywhere** (ADR-0024): the READMEs, the study `docs/study/`, the
+notes `docs/notes/`, figures, code identifiers, column names, docstrings,
+comments, decision records and commit text. Portuguese appears in two places
+only: `README.pt-BR.md`, a short summary for the Brazilian reader, and literal
+quotations of a source written in Portuguese, marked as quotations.
+**Markdown is the only format** (ADR-0023): no Typst source and no committed
+PDF. Mathematics in Markdown follows GitHub's renderer: inline as
+$`...`$, display inside a ```math fence (`scripts/check_markdown_math.py`).
+The style guide is `docs/editorial/style-guide.md`.
+
+**During the migration** a page that is still Portuguese stays Portuguese
+until the pull request that migrates it whole. Do not add a Portuguese page,
+do not leave a page half translated, and do not keep a retired file in a
+`legacy/` folder: the history keeps it (ADR-0025).
 
 ## What CI already guarantees (do not fight it, do not duplicate it)
 
@@ -57,7 +63,8 @@ A red CI is correct behaviour -- fix the cause, never weaken the check.
    `just publish` checks all four. They are never hand-edited.
 5. **Process raw data year by year**, never two full scans of `data/raw/` at
    once: one machine, 16 GB RAM, 10 cores (README, "Reproducing").
-6. **Edit both READMEs together.** `README.md` and `README.pt-BR.md` share one
+6. **Edit both READMEs together, until the mirrors are retired (ADR-0024).**
+   `README.md` and `README.pt-BR.md` share one
    outline (`docs/editorial/readme-outline.md`); `scripts/check_readme_parity.py`
    fails when they quote different numbers, paths or recipes. The same holds
    for `docs/README.md`, `data/README.md` and `CONTRIBUTING.md` with their
