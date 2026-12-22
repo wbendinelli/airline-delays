@@ -5,7 +5,7 @@ the game-theoretic model of a Stackelberg leader derived and checked in
 `src/airline_delays/theory/`, and Bendinelli, Bettini & Oliveira (2016,
 *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001),
 with its data, its specification, its results and the replication of Tables
-2-7 made in this repository, in one work of nine chapters and five
+2-7 made in this repository, in one work of nine chapters and six
 appendices. Every number about the model is printed by `just theory`
 (`airline-delays theory`) into `reports/theory/model.json` and
 `reports/theory/figures.json`; every number about the article comes from
@@ -15,12 +15,14 @@ outputs under `reports/replication/`; every headline number is a value of
 
 The study is read in the order below. Each chapter opens by saying what the
 reader will come away knowing and closes with "Where to check", the files its
-numbers and figures came from; the overview says where to enter depending on
-what one is looking for.
+numbers and figures came from; the overview says where to enter depending on what
+one is looking for. The key of a number, the path of a file or the decision
+behind a sentence stands in that closing section, in a table keyed by section;
+chapter 5 keeps each decision beside the data choice it explains.
 
 | File | Part | Chapter |
 |---|---|---|
-| [`00-overview.md`](00-overview.md) | opening | Overview: the question, the thesis and the map of the study |
+| [`00-overview.md`](00-overview.md) | opening | Overview: two literatures, one equation |
 | [`01-the-economics-of-congestion.md`](01-the-economics-of-congestion.md) | I | The economics of airport congestion |
 | [`02-game-theory-fundamentals.md`](02-game-theory-fundamentals.md) | II | Game theory: the fundamentals the model needs |
 | [`03-the-congestion-game.md`](03-the-congestion-game.md) | II | The congestion game: a Stackelberg leader, derived step by step |
@@ -35,6 +37,7 @@ what one is looking for.
 | [`appendix-c-rights-and-licences.md`](appendix-c-rights-and-licences.md) | appendix | Appendix C. Rights, licences and what is published where |
 | [`appendix-d-extensions.md`](appendix-d-extensions.md) | appendix | Appendix D. Extensions the repository already supports |
 | [`appendix-e-other-inference-choices.md`](appendix-e-other-inference-choices.md) | appendix | Appendix E. Beyond the article: the estimates under other inference choices |
+| [`appendix-f-supporting-figures.md`](appendix-f-supporting-figures.md) | appendix | Appendix F. Supporting figures |
 | [`bibliography.md`](bibliography.md) | appendix | Bibliography |
 
 Three labels run through Parts II and III. **[BVD]** marks a result of
@@ -46,3 +49,11 @@ what this repository's derivation adds. Part IV, the synthesis, has its own thre
 `reports/theory/unified.json`. Equations (1)-(12) keep the numbering
 of Brueckner and Van Dender (2008) and of the monograph. The research note on
 the data side of the monograph is `docs/notes/monograph-2013.md`.
+
+Two marks say where a transcribed number comes from: "(article, Table N)" for
+the published tables, "(monograph, outside document)" for what exists only in
+the monograph. "The article's estimation panel" is the one the authors
+estimated on, `data/analysis/article_panel_route_month.parquet`; "the
+reconstruction panel" is the open one built here from the ANAC files,
+`data/analysis/panel_route_month.parquet`. A path in backticks exists in the
+repository and a cited command runs: `scripts/check_docs_paths.py` checks both.

@@ -7,25 +7,22 @@ panel. By the end of it, the reader can read the four market-structure
 coefficients as economics: internalisation at the airport, competition on the
 route, the non-price spillover of a low-cost carrier and the sign reversal of
 OLS that justifies instrumenting; knows what "to replicate" means here and what
-the yardstick is; knows the scorecard of the five regression tables and of Table
-2, cell by cell where it matters; knows where the published and the re-estimated
-samples differ and what changes without the seasonal dummies; and knows why the
-estimation in the author's undergraduate monograph (USP, 2013) does not compare
-with the article's coefficient by coefficient. From here on, "the article".
-Every published number is a transcription of
-`src/airline_delays/estimation/published.json`, marked "(article, Table N)";
-every re-estimated number is a value of `reports/replication/` or of
-`reports/summary.json`, written by `airline-delays estimate` and
-`airline-delays summary`; nothing is typed by hand.
+the yardstick is; knows the scorecard of the five regression tables and of
+Table 2, cell by cell where it matters; knows where the published and the
+re-estimated samples differ and what changes without the seasonal dummies; and
+knows why the estimation in the author's undergraduate monograph (USP, 2013)
+does not compare with the article's coefficient by coefficient. From here on,
+"the article". Every published number is a transcription marked "(article,
+Table N)"; every re-estimated number is written by `airline-delays estimate`;
+"Where to check" gives the key of each, and nothing is typed by hand.
 
 ## 1. What the article found
 
 The baseline model is column (2) of Table 3: 2SGMM, regressand ODDS, with the
 two low-cost dummies; column (2) of Table 6 is the same specification by OLS.
 The table puts the four market-structure regressors side by side, with the
-standard errors in parentheses and the article's stars: \*\*\* 1%, \*\* 5%,
-\* 10% (`reports/summary.json`,
-`published.table3.col2` and `published.table6.col2`).
+standard errors in parentheses and the article's stars: \*\*\* 1%, \*\* 5%, \*
+10%.
 
 | Regressor | What it measures | 2SGMM (article, Table 3, col. 2) | OLS (article, Table 6, col. 2) |
 |---|---|---|---|
@@ -41,35 +38,33 @@ Four readings, in the order of chapter 4
 **Internalisation at the airport.** The coefficient of `maxcthhi` is negative at
 1% in 2SGMM: where one airline dominates the more concentrated endpoint city of
 the route, the odds that an arrival of the full-service carriers is more than
-fifteen minutes late are lower, all else constant. This is
-hypothesis H1 confirmed. The sign is also the one the argument of chapter 3
+fifteen minutes late are lower, all else constant. The article reads this as
+clear evidence for H1 (article, Section 4). The sign is also the one the argument of chapter 3
 predicts (whoever suffers most of the congestion it causes to itself schedules
 more carefully); the estimate does not measure its Proposition 1.
 
 **Competition on the route.** The coefficient of `rthhi` is positive at 5%: more
 concentration on the route itself comes with higher odds of delay. The game of
 chapter 3 leaves that sign open; the article does not. Its hypothesis H2, taken
-from the competition-quality literature, expects it positive, and this is H2
-confirmed. The separation between `rthhi` and `maxcthhi` is what allows the two
+from the competition-quality literature, expects it positive, and the article
+reads the estimate as evidence for H2. The separation between `rthhi` and `maxcthhi` is what allows the two
 channels to be measured at the same time: market power where the airline sells,
 internalisation where it congests.
 
 **The non-price spillover.** The presence of a low-cost carrier on the route,
 `lcc`, is not significant for the odds in 2SGMM; its presence in one of the
-endpoint cities, `maxalccfu`, lowers the odds of delay of the incumbents at
-5%. The effect operates through the city, on routes the entrant does not even
-fly: potential competition. It is the non-price *spillover* of the article's
-title. The article states it with a caution that this study keeps. It reports
-some evidence of extra internalisation after entry, for the odds of a delay
-and not for its length: in the two columns in minutes the coefficient has no
-star, -0.4861 (1.683) and -0.823 (1.706) (article, Table 3, columns (4) and
-(6); `published.table3.col4` and `.col6`). Beside it stands a fact of Table 2:
-the variable has a mean of 1.00 and a standard deviation of 0.04
-(`published.table2.maxalccfu`), a dummy that equals 1 in almost every
-route-month. On the route itself the response is not significant or
-significant only at 10%, and the article does not find enough evidence for the
-cost-cutting response of Prince and Simon (2015) (article, Section 4). The
-article gave its third
+endpoint cities, `maxalccfu`, lowers the odds of delay of the incumbents at 5%.
+The effect operates through the city, on routes the entrant does not even fly:
+potential competition. It is the non-price *spillover* of the article's title.
+The article states it with a caution that this study keeps. It reports some
+evidence of extra internalisation after entry, for the odds of a delay and not
+for its length: in the two columns in minutes the coefficient has no star,
+-0.4861 (1.683) and -0.823 (1.706) (article, Table 3, columns (4) and (6)).
+Beside it stands a fact of Table 2: the variable has a mean of 1.00 and a
+standard deviation of 0.04, a dummy that equals 1 in almost every route-month.
+On the route itself the response is not significant or significant only at 10%,
+and the article does not find enough evidence for the cost-cutting response of
+Prince and Simon (2015) (article, Section 4). The article gave its third
 hypothesis no expected sign; the sign it found is the one that the monograph's
 "Pressuposição 3" (Assumption 3) expected.
 
@@ -89,14 +84,12 @@ in column (4) of Table 3, `rthhi` is +30.0753 (8.853) \*\*\*, `maxcthhi` is
 ***[Extension]** This repository's reading of the article's coefficients: the
 article reports effects on the log-odds, not these magnitudes. Each coefficient
 of column (2) of Table 3 is passed through equation (6.1) of chapter 6 from the
-mean share of late arrivals of the full-service carriers, 23.8%
-(`reports/exhibits/magnitudes.json`, `mean_share_late`), with the other
-regressors held fixed. Every quantity is computed on the 20,450 route-months and
-190 routes of that re-estimated column (`sample`), for both sets of
-coefficients. The change is one within-route standard deviation, 0.116
-for `rthhi` and 0.061 for `maxcthhi`, or the interquartile range, 0.158 and
-0.092 (`regressors.<name>.effects.<change>.change`). Intervals are 95%, by the
-delta method on the coefficient's standard error.*
+mean share of late arrivals of the full-service carriers, 23.8%, with the other
+regressors held fixed. Every quantity is computed on the 20,450 route-months
+and 190 routes of that re-estimated column, for both sets of coefficients. The
+change is one within-route standard deviation, 0.116 for `rthhi` and 0.061 for
+`maxcthhi`, or the interquartile range, 0.158 and 0.092. Intervals are 95%, by
+the delta method on the coefficient's standard error.*
 
 With the re-estimated coefficients, one within-route standard deviation more
 concentration on the route comes with 1.95 percentage points more late flights
@@ -104,45 +97,41 @@ concentration on the route comes with 1.95 percentage points more late flights
 to 2.67); the published coefficients give +1.76 and -1.63. The significance of
 each effect is the article's test on the coefficient, 5% for the route and 1%
 for the city: the delta-method interval of the published route effect grazes
-zero (-0.01 to 3.54) only because it is symmetric on the share, and the interval
-of the coefficient sent through the same equation does not (0.03 to 3.58,
-`ci95_mapped_pp`).
+zero (-0.01 to 3.54) only because it is symmetric on the share, and the
+interval of the coefficient sent through the same equation does not (0.03 to
+3.58).
 
 ## 2. What "to replicate" means here
 
 The re-estimation runs on the same panel on which the authors estimated, the
-article's estimation panel, published in this repository (ADR-0020; chapter 5,
+article's estimation panel, published in this repository (chapter 5,
 [05-the-data.md](05-the-data.md)), with the sample filters in the order of the
 authors' code and the specification of chapter 6
 ([06-specification-and-identification.md](06-specification-and-identification.md)),
 ported from Stata to Python (`linearmodels`), with the dummies rebuilt by the
 code. `airline-delays estimate` (`just estimate`) estimates the six tables in
-39.3 s (`estimation.seconds`) and compares each coefficient with the published
-one.
+39.3 s and compares each coefficient with the published one.
 
 There is a single yardstick: the difference between the re-estimated and the
-published coefficient, measured in published standard errors
-(`difference_in_se`). It is the column that decides whether two estimates are
-materially different: above about two standard errors they would be; at less than
-half, they tell the same story. The result is read with three measures per
-table: how many coefficients have the published sign, how many lie within half a
-published standard error, and the median and the maximum of the difference.
-"Follows closely" means exactly this: the same sign and the same order of
-magnitude in almost all the cells, and no cell more than one published standard
-error away. It does not mean "reproduces exactly": the re-estimated sample is
-larger than the published one (section 9), the HAC kernel and the finite-sample
-correction follow software conventions that are translated, not copied, and one
-specification decision, the seasonal dummies, had to be taken and measured
-(section 10).
+published coefficient, measured in published standard errors. It is the column
+that decides whether two estimates are materially different: above about two
+standard errors they would be; at less than half, they tell the same story. The
+result is read with three measures per table: how many coefficients have the
+published sign, how many lie within half a published standard error, and the
+median and the maximum of the difference. "Follows closely" means exactly this:
+the same sign and the same order of magnitude in almost all the cells, and no
+cell more than one published standard error away. It does not mean "reproduces
+exactly": the re-estimated sample is larger than the published one (section 9),
+the HAC kernel and the finite-sample correction follow software conventions
+that are translated, not copied, and one specification decision, the seasonal
+dummies, had to be taken and measured (section 10).
 
 ## 3. Table 2: the descriptive statistics identify the variables
 
 Table 2 is `corr` plus `summ` of 13 variables on the estimation sample: 20,630
-route-months of 190 routes (`estimation.sample.n_after_singleton_cut`,
-`routes`). Reproducing it is what proves that the variable named in the code is
-the column printed in the article: the minima and maxima are distinctive enough
-to identify each one (article, Table 2; `reports/replication/results.json`,
-`table2.comparison.univariate`).
+route-months of 190 routes. Reproducing it is what proves that the variable
+named in the code is the column printed in the article: the minima and maxima
+are distinctive enough to identify each one (article, Table 2).
 
 | Variable | published min. | re-estimated min. | published max. | re-estimated max. |
 |---|---|---|---|---|
@@ -155,23 +144,19 @@ to identify each one (article, Table 2; `reports/replication/results.json`,
 | `fsc_minsarr` (MINS) | -9.80 | -9.8000 | 131.91 | 131.9118 |
 
 The triangle of correlations closes: 91 cells compared, with a median absolute
-difference of 0.0023 and a maximum of 0.0123 (`estimation.table2.n_correlations`,
-`median_abs_correlation_difference`, `max_abs_correlation_difference`). The
-means and the standard deviations differ by less than 0.01 except in three
-variables, `dailyflcong`, `dailyflncong` and `fsc_minsarr`; the largest
-differences are those of `dailyflncong`, mean 7.87 against 7.7359 and standard
-deviation 11.29 against 11.0434 (article, Table 2;
-`table2.comparison.univariate`, `mean` and `sd`), for the same reason that the N
-differ (section 9).
+difference of 0.0023 and a maximum of 0.0123. The means and the standard
+deviations differ by less than 0.01 except in three variables, `dailyflcong`,
+`dailyflncong` and `fsc_minsarr`; the largest differences are those of
+`dailyflncong`, mean 7.87 against 7.7359 and standard deviation 11.29 against
+11.0434 (article, Table 2), for the same reason that the N differ (section 9).
 
 ## 4. The scorecard
 
-The five regression tables, with the numbers of `reports/summary.json`, block
-`estimation.tables`: coefficients compared, how many with the published sign, how
-many with the published verdict at 5%, how many within half a published standard
-error, the median and the maximum of the difference in published standard
-errors, and the median of the ratio between the re-estimated and the published
-standard error.
+The five regression tables: coefficients compared, how many with the published
+sign, how many with the published verdict at 5%, how many within half a
+published standard error, the median and the maximum of the difference in
+published standard errors, and the median of the ratio between the re-estimated
+and the published standard error.
 
 | Table | Estimator | Coefficients | Same sign | Same verdict at 5% | Within ½ s.e. | Median difference | Maximum difference | Median s.e. ratio |
 |---|---|---|---|---|---|---|---|---|
@@ -182,24 +167,21 @@ standard error.
 | Table 7 | 2SGMM, departures | 60 | 59 | 59 | 51 | 0.241 | 0.660 | 0.941 |
 | **Total** (`estimation.totals`) | | **306** | **302** | **296** | **259 (84.6%)** | | **0.94** | |
 
-The sign is a generous ruler: a coefficient can keep its sign and lose its star.
-Read by the article's own ruler, the stars at 5%, 296 of the 306 coefficients
-keep the published verdict (`estimation.totals.same_verdict_5pct`). Section 7
-lists the 10 that do not.
+The sign is a generous ruler: a coefficient can keep its sign and lose its
+star. Read by the article's own ruler, the stars at 5%, 296 of the 306
+coefficients keep the published verdict. Section 7 lists the 10 that do not.
 
-The largest single difference in the whole set is 0.94 published standard error
-(`estimation.totals.max_difference_in_se`): `lcc` in column (2) of Table 6,
--0.1636 (0.033) published against -0.1325 re-estimated (article, Table 6;
-`reports/replication/tables.md`). No cell reaches one standard error. The median
-ratio of the standard errors is below 1 in every table: the re-estimated
-standard errors are systematically smaller than the published ones, which is
-consistent with a larger sample.
+The largest single difference in the whole set is 0.94 published standard
+error: `lcc` in column (2) of Table 6, -0.1636 (0.033) published against
+-0.1325 re-estimated (article, Table 6). No cell reaches one standard error.
+The median ratio of the standard errors is below 1 in every table: the
+re-estimated standard errors are systematically smaller than the published
+ones, which is consistent with a larger sample.
 
 ## 5. Cell by cell, where it matters
 
 The cells that support the reading of section 1, published and re-estimated,
-with the difference in published standard errors
-(`reports/replication/tables.md`).
+with the difference in published standard errors.
 
 | Table, column | Regressor | Published [s.e.] | Re-estimated [s.e.] | Difference in s.e. |
 |---|---|---|---|---|
@@ -224,21 +206,17 @@ whose re-estimated one is even closer to zero. In the columns in minutes the
 re-estimated coefficients of the two concentrations are smaller in absolute
 value than the published ones, with the same sign; the difference lies between
 0.44 and 0.69 published standard error in the eight HHI cells of columns (3) to
-(6) of Table 3 (`reports/replication/tables.md`).
+(6) of Table 3.
 
 ## 6. The sign reversal of the HHIs, comparison by comparison
 
 The article's central argument is a statement about 12 comparisons: two HHIs
-times six columns, OLS (Table 6) against 2SGMM (Table 3). The block
-`estimation.hhi` of `reports/summary.json` counts: 4 reversals in the published
-tables, 4 in the re-estimation, the 4 published ones reproduced, and agreement
-on whether or not there is a reversal in 12 of 12 (`n_inverted_published`,
-`n_inverted_replicated`, `n_inversion_replicates`, `n_pattern_agrees`). The
-reversals are in columns (1) and (2), regressand ODDS
-(`columns_with_inversion`); in the columns in minutes OLS and 2SGMM already come
-out with the same sign in the article, and only the magnitude changes, and the
-same happens here (`reports/replication/summary.json`,
-`hhi_sign_inversions.detail`).
+times six columns, OLS (Table 6) against 2SGMM (Table 3). The count is 4
+reversals in the published tables, 4 in the re-estimation, the 4 published ones
+reproduced, and agreement on whether or not there is a reversal in 12 of 12.
+The reversals are in columns (1) and (2), regressand ODDS; in the columns in
+minutes OLS and 2SGMM already come out with the same sign in the article, and
+only the magnitude changes, and the same happens here.
 
 | Column | Regressand | Variable | Published OLS | Published 2SGMM | Reverses? | Re-estimated OLS | Re-estimated 2SGMM | Reverses? |
 |---|---|---|---|---|---|---|---|---|
@@ -261,11 +239,10 @@ article says it does, and nowhere else.
 
 ## 7. The four cells with a different sign
 
-Of the 306 coefficients, 4 come out with a sign different from the published one
-(`estimation.totals.sign_agreement` = 302). All four are coefficients of at most
-0.38 of their own published standard error (`lcc` in column (2) of Table 5),
-with no star in the article, and the difference lies between 0.09 and 0.52
-standard error (`reports/replication/tables.md`).
+Of the 306 coefficients, 4 come out with a sign different from the published
+one. All four are coefficients of at most 0.38 of their own published standard
+error (`lcc` in column (2) of Table 5), with no star in the article, and the
+difference lies between 0.09 and 0.52 standard error.
 
 | Table, column | Regressor | Published [s.e.] | Re-estimated | Difference in s.e. |
 |---|---|---|---|---|
@@ -281,12 +258,10 @@ four is a market-structure regressor with a star.
 
 ### The ten cells with a different verdict at 5%
 
-The article prints two stars for p < 0.05. The re-estimated verdict is the ratio
-of the coefficient to its standard error against the normal quantile, 1.96. In
-10 of the 306 cells one side reaches 5% and the other does not
-(`estimation.totals.verdict_5pct_changes`): 6 reach it here and not in the
-article, 4 reach it in the article and not here (`verdict_5pct_gains`,
-`verdict_5pct_losses`; the cells are in `reports/replication/tables.md`).
+The article prints two stars for p < 0.05. The re-estimated verdict is the
+ratio of the coefficient to its standard error against the normal quantile,
+1.96. In 10 of the 306 cells one side reaches 5% and the other does not: 6
+reach it here and not in the article, 4 reach it in the article and not here.
 
 | Table, column | Regressor | Published [s.e.] | Stars | Re-estimated [s.e.] | Ratio | At 5% here |
 |---|---|---|---|---|---|---|
@@ -313,14 +288,14 @@ statement about its `ODDS` columns, (1) and (2), which are not in the list.
 
 ## 8. Identification statistics and standard errors
 
-**Hansen's J.** In the 24 columns that report it (the whole of Tables 3, 5 and 7
-and six columns of Table 4), the verdict at 5% is the same in the published and
-in the re-estimated tables in every one: columns (3) and (5) of Table 4 reject
-orthogonality in both cases, with published p-values of 0.0178 and 0.0047
-(article, Table 4), and the other 22 do not reject in either
-(`reports/replication/tables.md`, rows "J p-value"). The two rejections are the
-columns that remove `maxcthhi` or the delay controls from the specification, the
-ones that the article itself presents as incomplete specifications.
+**Hansen's J.** In the 24 columns that report it (the whole of Tables 3, 5 and
+7 and six columns of Table 4), the verdict at 5% is the same in the published
+and in the re-estimated tables in every one: columns (3) and (5) of Table 4
+reject orthogonality in both cases, with published p-values of 0.0178 and
+0.0047 (article, Table 4), and the other 22 do not reject in either. The two
+rejections are the columns that remove `maxcthhi` or the delay controls from
+the specification, the ones that the article itself presents as incomplete
+specifications.
 
 **Kleibergen-Paap.** The identification statistics are in chapter 6, section 8:
 in the ODDS columns the re-estimation gets the level right to within a few per
@@ -328,8 +303,7 @@ cent; in the columns in minutes the distance is larger, and the reason is the
 sample.
 
 **Standard errors.** The median of the ratio between the re-estimated and the
-published standard error is 0.946 in Table 3 and is below 1 in every table
-(`estimation.tables.<table>.median_se_ratio`).
+published standard error is 0.946 in Table 3 and is below 1 in every table.
 
 **Other inference choices.** **[Extension]** The article chose Newey-West
 errors after testing its residuals, and every number of this chapter uses that
@@ -339,32 +313,27 @@ strength of its first stage. The two concentration terms have the article's
 sign under all seven; their level of significance depends on the choice.
 
 **F statistic.** It is not reproduced. The F of the published tables is the
-joint Wald of `ivreg2` over all the regressors, including the dummies, under its
-own convention; the `linearmodels` analogue does not measure the same thing, and
-the cell is left empty on purpose (`src/airline_delays/estimation/estimators.py`).
-The adjusted R², the RMSE and the J of each column are in
-`reports/replication/tables.md`, published and re-estimated side by side.
+joint Wald of `ivreg2` over all the regressors, including the dummies, under
+its own convention; the `linearmodels` analogue does not measure the same
+thing, and the cell is left empty on purpose. The adjusted R², the RMSE and the
+J of each column are printed published and re-estimated side by side.
 
 ## 9. Note on the sample
 
-The published tables report N between 19,408 and 19,590
-(`estimation.n_obs_published_range`). The re-estimation on the published panel,
-with the filters of chapter 6 in the order in which the authors' code applies
-them, gives N between 20,447 and 20,630 (`estimation.n_obs_replicated_range`),
-5.3% more (`estimation.n_obs_excess_pct`). The two N are recorded side by side
-in each column of `reports/replication/tables.md` and in
-`reports/replication/summary.json` (`n_obs`), and no filter is reconstructed to
-bring them closer: ADR-0020 fixes that the scorecard of the re-estimated tables
-against the published ones is the result of the replication, and that the two
-sample sizes are reported as they are.
+The published tables report N between 19,408 and 19,590. The re-estimation on
+the published panel, with the filters of chapter 6 in the order in which the
+authors' code applies them, gives N between 20,447 and 20,630, 5.3% more. The
+two N are recorded side by side for each column, and no filter is reconstructed
+to bring them closer: by decision, the scorecard of the re-estimated tables
+against the published ones is the result of the replication, and the two sample
+sizes are reported as they are.
 
 ## 10. Sensitivity: the seasonal dummies
 
 The authors' code creates the 60 region × month seasonal dummies, and the
 program that would decide whether they enter the regression was not delivered;
 the article speaks of *seasonality controls*. The decision to include them was
-taken and measured both ways, in columns (1) and (2) of Table 3
-(`reports/replication/sensitivity.json`).
+taken and measured both ways, in columns (1) and (2) of Table 3.
 
 | Column | Seasonal dummies | N | Parameters | `rthhi` [s.e.] | `maxcthhi` [s.e.] | Adjusted R² | J |
 |---|---|---|---|---|---|---|---|
@@ -375,8 +344,8 @@ taken and measured both ways, in columns (1) and (2) of Table 3
 
 No sign changes, and the differences are in the second decimal place; including
 them brings `maxcthhi` closer to the published coefficients and takes `rthhi`
-further from them. The delay outlier threshold (ADR-0008) does not vary here: it
-acts at the flight level, before aggregation, and the article's estimation panel
+further from them. The delay outlier threshold does not vary here: it acts at
+the flight level, before aggregation, and the article's estimation panel
 arrives aggregated; that parameter belongs to the reconstruction chain of
 chapter 5.
 
@@ -399,24 +368,55 @@ The coefficients do not compare: unit of observation, basis of the HHI,
 estimator, regressand and delay threshold differ between the two studies. What
 compares is the question, and it is the same. That is why the monograph's
 regression is not re-estimated here, nor is its concentration sign placed next
-to the article's as if it were the same quantity
-(`docs/notes/monograph-2013.md`). What the reconstruction panel offers that is
-comparable is the construction: `rthhi_flights` is the route HHI over scheduled
-flights, the same operation as the monograph's `hhi`, and `fsc_prdelarr30m`
-carries the 30-minute cut ([appendix-d-extensions.md](appendix-d-extensions.md),
-sections 3 and 9).
+to the article's as if it were the same quantity. What the reconstruction panel
+offers that is comparable is the construction: `rthhi_flights` is the route HHI
+over scheduled flights, the same operation as the monograph's `hhi`, and
+`fsc_prdelarr30m` carries the 30-minute cut
+([appendix-d-extensions.md](appendix-d-extensions.md), sections 3 and 9).
 
 ## Scope and next steps
 
-This chapter reads the published results and their re-estimation on the article's
-estimation panel; it does not estimate the reconstruction panel, which carries
-neither the passenger HHIs nor the instruments (chapter 5, section 9). The next
-step of the replication is the same as that of the Kleibergen-Paap statistic: a
-synthetic panel with statistics known in closed form (`ROADMAP.md`). The next
-step of the study is chapter 8 ([08-reception.md](08-reception.md)): what the
-field took from these results and what remains open.
+This chapter reads the published results and their re-estimation on the
+article's estimation panel; it does not estimate the reconstruction panel,
+which carries neither the passenger HHIs nor the instruments (chapter 5,
+section 9). The next step of the replication is the same as that of the
+Kleibergen-Paap statistic: a synthetic panel with statistics known in closed
+form. The next step of the study is chapter 8
+([08-reception.md](08-reception.md)): what the field took from these results
+and what remains open.
 
 ## Where to check
+
+The key or file behind each sentence, in order. Keys are of
+`reports/summary.json` unless another file is named:
+
+| Section | What it supports | Where |
+|---|---|---|
+| 1 | the four market-structure coefficients | `published.table3.col2`, `published.table6.col2` |
+| 1 | the city dummy in the columns in minutes; its mean and standard deviation | `published.table3.col4`, `published.table3.col6`; `published.table2.maxalccfu` |
+| 1 | Exhibit 2: the mean share of 23.8%, the sample, the changes | `mean_share_late`, `sample`, `regressors.<name>.effects.<change>.change` of `reports/exhibits/magnitudes.json` |
+| 1 | the interval of 0.03 to 3.58 | `ci95_mapped_pp` in the same file |
+| 2 | the panel, published by decision | `DECISIONS.md` ADR-0020 |
+| 2 | 39.3 s for the six tables | `estimation.seconds` |
+| 2 | the yardstick | `difference_in_se` of `reports/replication/results.json` |
+| 3 | 20,630 route-months of 190 routes | `estimation.sample`: `n_after_singleton_cut`, `routes` |
+| 3 | the minima, maxima, means and standard deviations | `table2.comparison.univariate` of `reports/replication/results.json` |
+| 3 | 91 correlations, 0.0023 and 0.0123 | `estimation.table2`: `n_correlations`, `median_abs_correlation_difference`, `max_abs_correlation_difference` |
+| 4 | the scorecard | `estimation.tables`, `estimation.totals` |
+| 4 | 296 of 306 verdicts; the largest difference, 0.94, and its cell | `estimation.totals`: `same_verdict_5pct`, `max_difference_in_se`; `reports/replication/tables.md` |
+| 5 | the cells, and the eight HHI cells in minutes | `reports/replication/tables.md` |
+| 6 | 4 reversals, 12 of 12 | `estimation.hhi`: `n_inverted_published`, `n_inverted_replicated`, `n_inversion_replicates`, `n_pattern_agrees`, `columns_with_inversion` |
+| 6 | the twelve comparisons | `hhi_sign_inversions.detail` of `reports/replication/summary.json` |
+| 7 | the four cells with a different sign | `estimation.totals.sign_agreement` (302); `reports/replication/tables.md` |
+| 7 | the ten cells with a different verdict: 6 and 4 | `estimation.totals`: `verdict_5pct_changes`, `verdict_5pct_gains`, `verdict_5pct_losses`; `reports/replication/tables.md` |
+| 8 | Hansen's J in 24 columns | rows "J p-value" of `reports/replication/tables.md` |
+| 8 | the ratio of the standard errors | `estimation.tables.<table>.median_se_ratio` |
+| 8 | the F left empty; the adjusted R², the RMSE and the J | `src/airline_delays/estimation/estimators.py`; `reports/replication/tables.md` |
+| 9 | the two ranges of N and the 5.3% | `estimation`: `n_obs_published_range`, `n_obs_replicated_range`, `n_obs_excess_pct` |
+| 9 | the two N side by side; the decision to report them as they are | `reports/replication/tables.md`; `n_obs` of `reports/replication/summary.json`; `DECISIONS.md` ADR-0020 |
+| 10 | the grid with and without the seasonal dummies; the outlier threshold | `reports/replication/sensitivity.json`; `DECISIONS.md` ADR-0008 |
+| 11 | what the monograph estimated | `docs/notes/monograph-2013.md` |
+| Scope | the synthetic panel as next step | `ROADMAP.md` |
 
 - `reports/summary.json`: `published.table3`, `published.table6`;
   `estimation.tables`, `totals`, `hhi`, `table2`, `sample`,

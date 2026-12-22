@@ -316,10 +316,16 @@ From model.json extension_lcc; labelled as this repository's extension.
 |---|---|
 | variables | ['rthhi', 'maxcthhi', 'lcc', 'maxalccfu'] |
 | ols_table6_col2 | [-0.3126, 0.1057, -0.1636, -0.1793] |
+| ols_se | [0.068, 0.196, 0.033, 0.137] |
+| ols_ci95 | [[-0.445878, -0.179322], [-0.278453, 0.489853], [-0.228279, -0.0989212], [-0.447815, 0.0892151]] |
+| stars_table6_col2 | ['***', '', '***', ''] |
 | gmm_table3_col2 | [0.8192, -1.5144, -0.0412, -0.4234] |
+| gmm_se | [0.41, 0.527, 0.072, 0.179] |
+| gmm_ci95 | [[0.0156148, 1.62279], [-2.5473, -0.481499], [-0.182317, 0.0999174], [-0.774234, -0.0725664]] |
 | stars_table3_col2 | ['**', '***', '', '**'] |
+| reversal_with_both_intervals_off_zero | [True, False, False, False] |
 
-Published coefficients only (src/airline_delays/estimation/published.json); nothing re-estimated.
+Published coefficients and standard errors only (src/airline_delays/estimation/published.json); nothing re-estimated. The 95% intervals are b -/+ 1.96 s.e. under the normal approximation. Both HHI point estimates change sign; only for the route HHI do both intervals exclude zero.
 
 ## 9. The primer's 2 x 2 game `[here]`
 

@@ -11,6 +11,19 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Changed
 
+- **The study is edited as ADR-0027 decided.** The overview is a front door of
+  859 words, down from 1,543: two literatures, one equation, the three
+  hypotheses, the baseline column beside the two columns of Table 4 that leave
+  out one concentration at a time, and the way into the study. Chapters 1 to 7
+  no longer carry file names inside their sentences: what each sentence rests
+  on is a keyed table under "Where to check" at the end of the chapter.
+  Chapter 2 loses the two toll derivations and the toll table that chapter 3
+  repeats, and keeps both games. Each figure is shown once. Figure 11 carries
+  95% intervals and a title that claims a sign reversal only for route
+  concentration, the one the least-squares interval supports. The study no
+  longer says in its own voice that a hypothesis is confirmed: it says how the
+  article reads its estimates, with the section. The overview joins the pages
+  whose numbers `scripts/check_prose_numbers.py` checks.
 - **The checks on `data/external/` are a stage of their own, and the column
   registry is split by table family.** `airline_delays.reference` holds what
   `airline-delays reference` runs, with tests; the command prints the same
@@ -85,6 +98,10 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Appendix F of the study, the supporting figures**
+  (`docs/study/appendix-f-supporting-figures.md`): Figures 2, 3, 4, 5 and 8,
+  each with what to look for and the section it supports. The figures keep
+  their numbers and their files; the other six stay in the chapters.
 - **[Extension] Implications for policy**
   (`docs/extensions/implications-for-policy.md`). The repository derived no
   policy reading from its results, although `data/external/events.csv`

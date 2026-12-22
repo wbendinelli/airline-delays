@@ -11,7 +11,7 @@ and every toll is a number computed from the curve formulas and written to
 Figures 6-11 show the model of section 4 and the bridge to the 2016 article:
 the follower's reaction function, the tolls by market structure, the
 comparative statics in cost curvature and demand slope, the low-cost entrant,
-and the OLS-to-2SGMM sign inversion of the published coefficients. Their
+and the published OLS and 2SGMM coefficients with their 95% intervals. Their
 numbers come from :mod:`theory.equilibrium` and :mod:`theory.bridge`, the
 same functions that write ``model.json``.
 
@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from pathlib import Path
+from statistics import NormalDist
 from typing import Any
 
 import numpy as np
@@ -840,92 +841,93 @@ def fig10() -> tuple[Any, dict[str, Any]]:
     return fig, payload
 
 
-def _side_of_zero(value: float) -> str:
-    """Alignment that keeps the label of a coefficient near zero off the zero line."""
-    if abs(value) >= 0.2:
-        return "center"
-    return "right" if value < 0 else "left"
+Z95 = NormalDist().inv_cdf(0.975)
+
+
+def _interval(b: float, se: float) -> tuple[float, float]:
+    """The 95% interval of a published coefficient, from its published standard error."""
+    return b - Z95 * se, b + Z95 * se
 
 
 def fig11() -> tuple[Any, dict[str, Any]]:
-    """The published coefficients: OLS against 2SGMM for the four market-structure regressors."""
-    br = bridge_module.bridge()
-    variables = ["rthhi", "maxcthhi", "lcc", "maxalccfu"]
+    """The published coefficients with 95% intervals: OLS against 2SGMM, market-structure regressors."""
+    tables = bridge_module.bridge()["tables"]
     names = {
         "rthhi": "Route HHI (rthhi)",
         "maxcthhi": "Max. city HHI (maxcthhi)",
         "lcc": "LCC on the route (lcc)",
         "maxalccfu": "LCC in the cities (maxalccfu)",
     }
-    ols = [br["tables"]["table6"]["variables"][v]["columns"]["2"]["b"] for v in variables]
-    gmm = [br["tables"]["table3"]["variables"][v]["columns"]["2"]["b"] for v in variables]
-    stars = [
-        br["tables"]["table3"]["variables"][v]["columns"]["2"]["stars"] or "" for v in variables
+    variables = list(names)
+    ols = [tables["table6"]["variables"][v]["columns"]["2"] for v in variables]
+    gmm = [tables["table3"]["variables"][v]["columns"]["2"] for v in variables]
+    ols_ci = [_interval(c["b"], c["se"]) for c in ols]
+    gmm_ci = [_interval(c["b"], c["se"]) for c in gmm]
+    # A reversal is claimed only where both intervals leave zero out, on opposite sides.
+    reverses = [
+        max(o[1], g[1]) > 0 > min(o[0], g[0]) and o[0] * o[1] > 0 and g[0] * g[1] > 0
+        for o, g in zip(ols_ci, gmm_ci, strict=True)
     ]
+    if reverses != [True, False, False, False]:
+        raise ValueError("the title of Figure 11 no longer describes the published cells")
     y = np.arange(len(variables))[::-1]
     fig, ax = new_figure(6.4, 4.6)
     fig.subplots_adjust(left=0.30, top=0.72, bottom=0.20)
     ax.axvline(0, color=COLORS["dark"], linewidth=0.9)
-    for yi, o, g, s in zip(y, ols, gmm, stars, strict=True):
-        ax.plot([o, g], [yi, yi], color=COLORS["muted_light"], linewidth=1.0, zorder=1)
-        ax.plot(
-            [o], [yi], marker="o", color=COLORS["muted"], markersize=6, linestyle="none", zorder=3
-        )
-        ax.plot(
-            [g],
-            [yi],
-            marker="o",
-            color=COLORS["terracotta"] if g < 0 else COLORS["blue"],
-            markersize=7,
-            linestyle="none",
-            zorder=4,
-        )
-        ax.annotate(
-            f"{num(g, 3, sign=True)}{s}",
-            xy=(g, yi),
-            xytext=(0, 9),
-            textcoords="offset points",
-            ha=_side_of_zero(g),
-            fontsize=7.5,
-            fontweight="bold",
-            color=COLORS["terracotta"] if g < 0 else COLORS["blue"],
-        )
-        ax.annotate(
-            f"OLS {num(o, 3, sign=True)}",
-            xy=(o, yi),
-            xytext=({"center": 0, "right": 7, "left": -7}[_side_of_zero(o)], -13),
-            textcoords="offset points",
-            ha=_side_of_zero(o),
-            fontsize=7,
-            color=COLORS["muted"],
-        )
+    series = (("", gmm, gmm_ci, 0.15, 7.5), ("OLS ", ols, ols_ci, -0.23, 7.0))
+    for prefix, cells, intervals, offset, size in series:
+        for yi, cell, (lo, hi) in zip(y, cells, intervals, strict=True):
+            b = cell["b"]
+            sign_color = COLORS["terracotta"] if b < 0 else COLORS["blue"]
+            color = COLORS["muted"] if prefix else sign_color
+            ax.plot([lo, hi], [yi + offset] * 2, color=color, linewidth=1.5, zorder=2)
+            ax.plot([b], [yi + offset], marker="o", color=color, markersize=6, zorder=3)
+            left = hi < 0  # the label stays off the zero line
+            ax.annotate(
+                f"{prefix}{num(b, 3, sign=True)}{cell['stars'] or ''}",
+                xy=(lo if left else hi, yi + offset),
+                xytext=(-6 if left else 6, 0),
+                textcoords="offset points",
+                ha="right" if left else "left",
+                va="center",
+                fontsize=size,
+                fontweight="normal" if prefix else "bold",
+                color=color,
+            )
     ax.set_yticks(y, labels=[names[v] for v in variables])
-    ax.set_xlabel("Published coefficient on the ODDS of FSC arrival delays")
+    ax.set_xlabel("Published coefficient on the ODDS of FSC arrival delays, with 95% interval")
     ax.grid(False)
-    ax.set_xlim(-2.0, 1.4)
-    ax.set_ylim(-0.75, len(variables) - 0.45)
-    ticks = [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0]
+    ax.set_xlim(-3.5, 2.5)
+    ax.set_ylim(-0.6, len(variables) - 0.45)
+    ticks = [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0]
     ax.set_xticks(ticks, labels=[num(t, 1) for t in ticks])
+    insight = "2SGMM reverses the sign of the route HHI; the OLS city HHI is not distinguishable from zero"
     insight_title(
         ax,
-        "2SGMM reverses the sign of both concentrations",
-        "2SGMM, Table 3 col. (2), in colour; OLS, Table 6 col. (2), in grey. Coefficients published in the article.",
+        insight,
+        "2SGMM, Table 3 col. (2), in colour; OLS, Table 6 col. (2), in grey. Coefficients and standard errors published in the article; 95% intervals computed here, normal approximation.",
     )
     footnote(
         fig,
-        "Blue: positive (route concentration, the competition-quality channel). Terracotta: negative (airport concentration, internalisation; LCC presence, negative under both estimators).",
+        "Blue: positive 2SGMM coefficient. Terracotta: negative. Stars are the article's: *** 1%, ** 5%, * 10%.",
     )
     payload = {
         "file": "figures/fig11_sign_reversal.svg",
         "title": "Figure 11. OLS against 2SGMM on the market-structure regressors",
-        "insight": "2SGMM reverses the sign of both concentrations",
+        "insight": insight,
         "quantities": {
             "variables": variables,
-            "ols_table6_col2": ols,
-            "gmm_table3_col2": gmm,
-            "stars_table3_col2": stars,
+            "ols_table6_col2": [c["b"] for c in ols],
+            "ols_se": [c["se"] for c in ols],
+            "ols_ci95": ols_ci,
+            "stars_table6_col2": [c["stars"] or "" for c in ols],
+            "gmm_table3_col2": [c["b"] for c in gmm],
+            "gmm_se": [c["se"] for c in gmm],
+            "gmm_ci95": gmm_ci,
+            "stars_table3_col2": [c["stars"] or "" for c in gmm],
+            "reversal_with_both_intervals_off_zero": reverses,
         },
-        "note": "Published coefficients only (src/airline_delays/estimation/published.json); nothing re-estimated.",
+        "note": "Published coefficients and standard errors only (src/airline_delays/estimation/published.json); nothing re-estimated. The 95% intervals are b -/+ 1.96 s.e. under the normal approximation. Both HHI point estimates change sign; only for the route HHI do both intervals exclude zero.",
     }
     return fig, payload
 

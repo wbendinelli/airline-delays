@@ -130,17 +130,19 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | Chapter | Artefact | Command |
 |---|---|---|
 | Overview | `reports/summary.json`; `src/airline_delays/estimation/published.json` | `just summary`; `just estimate` |
-| 1. The economics of congestion | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 1 to 5) | `just theory` |
-| 2. Game theory: fundamentals | `reports/theory/model.json`, block `primer` | `just theory` |
-| 3. The congestion game | `reports/theory/model.json` (`identities`, `reaction_slope`, `leader_follower`, `tolls`, `benchmarks`, `linear_closed_forms`, `inelastic`, `examples`, `comparative_statics`, `extension_lcc`); Figures 6 to 10 | `just theory` |
+| 1. The economics of congestion | `reports/theory/figures.json` and `reports/theory/figures/` (Figure 1; Figures 2 to 5 are shown in Appendix F) | `just theory` |
+| 2. Game theory: fundamentals | `reports/theory/model.json`, block `primer`; Figure 6 | `just theory` |
+| 3. The congestion game | `reports/theory/model.json` (`identities`, `reaction_slope`, `leader_follower`, `tolls`, `benchmarks`, `linear_closed_forms`, `inelastic`, `examples`, `comparative_statics`, `extension_lcc`); Figures 7, 9 and 10 (Figure 8 is shown in Appendix F) | `just theory` |
 | 4. From the model to the hypotheses | `reports/theory/model.json`, block `bridge`; `src/airline_delays/estimation/published.json`; Figure 11 | `just theory` |
 | 5. The data | `data/analysis/manifest.json`, `panel_manifest.json`, `article_panel_manifest.json`; `reports/summary.json` (`reconstruction`, `article_panel`) | `just fact`, `just panel`, `just summary` |
 | 6. Specification and identification | `src/airline_delays/estimation/specification.py` (the constants of the specification); `reports/replication/results.json` (the identification statistics) | `just estimate` |
 | 7. Results and replication | `reports/replication/results.json`, `summary.json`, `sensitivity.json`, `tables.md`; `src/airline_delays/estimation/published.json`; `reports/summary.json` (`estimation`, `published`) | `just estimate`, `just summary` |
 | 8. The reception | no number measured here; the works cited are in [`bibliography.md`](bibliography.md) | n/a |
+| 9. One game for two literatures | `reports/theory/unified.json`, rendered in `unified.md`; `reports/theory/figures/unified_two_concentrations.svg` | `just theory` |
 | Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`) | `just predict-dataset`, `just predict`, `just summary` |
 | Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
 | Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md` and in the tables of the appendix | `just robustness` |
+| Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
 
 The numbers marked "(article, Table N)" are transcriptions of the published
 tables; those marked "(monograph, outside document)" exist only in the author's
@@ -226,8 +228,8 @@ report, give another directory:
 | `docs/dictionary.md` and `datapackage.json` | `src/airline_delays/schema/dictionary.py`, `datapackage.py` | `uv run airline-delays dictionary`; `uv run airline-delays datapackage` | yes |
 | `.zenodo.json` | `src/airline_delays/schema/zenodo.py` | `uv run airline-delays zenodo-json` | yes |
 
-The figures of chapters 1 to 4 are drawings of the model, numbered by this
-study. None of them is a figure of the article.
+The figures of chapters 1 to 4 and of Appendix F are drawings of the model,
+numbered by this study. None of them is a figure of the article.
 
 ## 10. Computational requirements
 

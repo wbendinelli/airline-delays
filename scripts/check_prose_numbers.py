@@ -31,6 +31,7 @@ ENTRY_PAGES = [
     "docs/README.md",
     "data/README.md",
     "CONTRIBUTING.md",
+    "docs/study/00-overview.md",
 ]
 
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
