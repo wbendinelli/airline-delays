@@ -91,6 +91,6 @@ review a change.
     a paragraph on what the reader gets, cites the
     article in full on first mention, cross-references other chapters by
     number with a relative link (never a module code), embeds its figures from
-    `reports/theory/figures/` with a caption, labels theory statements [BVD],
+    `reports/theory/figures/` or `reports/exhibits/figures/` with a caption, labels theory statements [BVD],
     [monograph] or [here], and closes with "Where to check" naming the
     artefacts its numbers come from.

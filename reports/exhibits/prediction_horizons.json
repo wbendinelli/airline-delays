@@ -1,0 +1,153 @@
+{
+ "target": "late15_arr",
+ "caveat": "The result with the inbound delay known is a bound on what this feature adds in this model, because it uses the inbound leg's delay even where that leg had not landed.",
+ "years": {
+  "2006": {
+   "flights": 465175,
+   "base_rate": 0.30170366,
+   "D-1": {
+    "auc": 0.72758587,
+    "pr_auc": 0.52065925
+   },
+   "H-1": {
+    "auc": 0.8209168,
+    "pr_auc": 0.72287647
+   },
+   "gain_auc": 0.09333092,
+   "gain_pr_auc": 0.20221722,
+   "linked_share": 0.35069812,
+   "inbound_landed_one_hour_before_share": 0.02843976
+  },
+  "2007": {
+   "flights": 477330,
+   "base_rate": 0.41059854,
+   "D-1": {
+    "auc": 0.74113174,
+    "pr_auc": 0.64472213
+   },
+   "H-1": {
+    "auc": 0.82415986,
+    "pr_auc": 0.78840788
+   },
+   "gain_auc": 0.08302812,
+   "gain_pr_auc": 0.14368575,
+   "linked_share": 0.34313368,
+   "inbound_landed_one_hour_before_share": 0.02901928
+  },
+  "2008": {
+   "flights": 574534,
+   "base_rate": 0.28618498,
+   "D-1": {
+    "auc": 0.72901413,
+    "pr_auc": 0.51763783
+   },
+   "H-1": {
+    "auc": 0.79331589,
+    "pr_auc": 0.65755308
+   },
+   "gain_auc": 0.06430176,
+   "gain_pr_auc": 0.13991525,
+   "linked_share": 0.30134161,
+   "inbound_landed_one_hour_before_share": 0.02786646
+  },
+  "2009": {
+   "flights": 665407,
+   "base_rate": 0.2024355,
+   "D-1": {
+    "auc": 0.72793785,
+    "pr_auc": 0.45005215
+   },
+   "H-1": {
+    "auc": 0.78597653,
+    "pr_auc": 0.5690706
+   },
+   "gain_auc": 0.05803869,
+   "gain_pr_auc": 0.11901845,
+   "linked_share": 0.29249767,
+   "inbound_landed_one_hour_before_share": 0.05564969
+  },
+  "2010": {
+   "flights": 796359,
+   "base_rate": 0.24308635,
+   "D-1": {
+    "auc": 0.72411572,
+    "pr_auc": 0.46046872
+   },
+   "H-1": {
+    "auc": 0.78992451,
+    "pr_auc": 0.60953315
+   },
+   "gain_auc": 0.06580879,
+   "gain_pr_auc": 0.14906443,
+   "linked_share": 0.29363767,
+   "inbound_landed_one_hour_before_share": 0.02970977
+  },
+  "2011": {
+   "flights": 898116,
+   "base_rate": 0.24540037,
+   "D-1": {
+    "auc": 0.71614385,
+    "pr_auc": 0.46383513
+   },
+   "H-1": {
+    "auc": 0.77710189,
+    "pr_auc": 0.59891163
+   },
+   "gain_auc": 0.06095804,
+   "gain_pr_auc": 0.1350765,
+   "linked_share": 0.28742056,
+   "inbound_landed_one_hour_before_share": 0.0319328
+  },
+  "2012": {
+   "flights": 942102,
+   "base_rate": 0.21467845,
+   "D-1": {
+    "auc": 0.7190913,
+    "pr_auc": 0.42580111
+   },
+   "H-1": {
+    "auc": 0.76521916,
+    "pr_auc": 0.54069493
+   },
+   "gain_auc": 0.04612786,
+   "gain_pr_auc": 0.11489382,
+   "linked_share": 0.24986573,
+   "inbound_landed_one_hour_before_share": 0.03854074
+  },
+  "2013": {
+   "flights": 893670,
+   "base_rate": 0.16280394,
+   "D-1": {
+    "auc": 0.7149274,
+    "pr_auc": 0.34826726
+   },
+   "H-1": {
+    "auc": 0.7567743,
+    "pr_auc": 0.46429664
+   },
+   "gain_auc": 0.0418469,
+   "gain_pr_auc": 0.11602938,
+   "linked_share": 0.19835622,
+   "inbound_landed_one_hour_before_share": 0.05472782
+  }
+ },
+ "gain_auc_min": 0.0418469,
+ "gain_auc_max": 0.09333092,
+ "gain_pr_auc_min": 0.11489382,
+ "gain_pr_auc_max": 0.20221722,
+ "inbound_landed_one_hour_before_share_min": 0.02786646,
+ "inbound_landed_one_hour_before_share_max": 0.05564969,
+ "inbound_landed_one_hour_before_recorded_years": {
+  "years": [
+   2010,
+   2013
+  ],
+  "share_min": 0.02970977,
+  "share_max": 0.05472782
+ },
+ "inputs": [
+  "reports/prediction/rolling.json",
+  "reports/prediction/dataset.json"
+ ],
+ "generated_by": "airline-delays exhibits"
+}

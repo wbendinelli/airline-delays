@@ -513,6 +513,19 @@ def theory(ctx: typer.Context) -> None:
 
 
 @app.command()
+def exhibits(
+    out_dir: Annotated[
+        Path | None, typer.Option(help="Destination; defaults to reports/exhibits.")
+    ] = None,
+) -> None:
+    """The three evidence exhibits, their numbers and their figures -> reports/exhibits/."""
+    from airline_delays.reporting import exhibits as exhibits_mod
+
+    for path in exhibits_mod.write(out_dir):
+        typer.echo(f"exhibits -> {path}")
+
+
+@app.command()
 def summary(
     out: Annotated[
         Path | None, typer.Option(help="Destination; defaults to reports/summary.json.")

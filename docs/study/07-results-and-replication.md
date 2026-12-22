@@ -84,6 +84,30 @@ in column (4) of Table 3, `rthhi` is +30.0753 (8.853) \*\*\*, `maxcthhi` is
 -19.1045 (6.514) \*\*\*, `lcc` comes out positive at 10%, +2.4889 (1.464), and
 `maxalccfu` is -0.4861 (1.683), with no star (article, Table 3).
 
+![Exhibit 2: The two concentration coefficients read in percentage points of late flights](../../reports/exhibits/figures/magnitudes.svg)
+
+***[Extension]** This repository's reading of the article's coefficients: the
+article reports effects on the log-odds, not these magnitudes. Each coefficient
+of column (2) of Table 3 is passed through equation (6.1) of chapter 6 from the
+mean share of late arrivals of the full-service carriers, 23.8%
+(`reports/exhibits/magnitudes.json`, `mean_share_late`), with the other
+regressors held fixed. Every quantity is computed on the 20,450 route-months and
+190 routes of that re-estimated column (`sample`), for both sets of
+coefficients. The change is one within-route standard deviation, 0.116
+for `rthhi` and 0.061 for `maxcthhi`, or the interquartile range, 0.158 and
+0.092 (`regressors.<name>.effects.<change>.change`). Intervals are 95%, by the
+delta method on the coefficient's standard error.*
+
+With the re-estimated coefficients, one within-route standard deviation more
+concentration on the route comes with 1.95 percentage points more late flights
+(0.21 to 3.68), and one more at the endpoint city with 1.60 points fewer (0.52
+to 2.67); the published coefficients give +1.76 and -1.63. The significance of
+each effect is the article's test on the coefficient, 5% for the route and 1%
+for the city: the delta-method interval of the published route effect grazes
+zero (-0.01 to 3.54) only because it is symmetric on the share, and the interval
+of the coefficient sent through the same equation does not (0.03 to 3.58,
+`ci95_mapped_pp`).
+
 ## 2. What "to replicate" means here
 
 The re-estimation runs on the same panel on which the authors estimated, the
@@ -404,6 +428,8 @@ field took from these results and what remains open.
   `hhi_sign_inversions.detail`; `reports/replication/results.json`: each cell
   and each statistic; `reports/replication/sensitivity.json`: the grid of
   section 10. All written by `just estimate`.
+- `reports/exhibits/magnitudes.json`: the percentage points of Exhibit 2, with
+  the definition of each change; written by `airline-delays exhibits`.
 - `src/airline_delays/estimation/published.json`: Tables 2-7 transcribed from
   the article by `src/airline_delays/estimation/published.py`.
 - `docs/notes/replication.md`: the research note on the replication;

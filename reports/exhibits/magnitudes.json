@@ -1,0 +1,186 @@
+{
+ "status": "[Extension] This repository's reading of the article's coefficients. The article reports coefficients on the log-odds, not these percentage points.",
+ "specification": "Table 3, column (2): 2SGMM, regressand ODDS, HAC standard errors",
+ "functional_form": "ODDS = ln[p / (1 - p)]; p1 = L(ln[p / (1 - p)] + b * change)",
+ "interval": "95%, delta method on b: se(p1) = |change| * p1 * (1 - p1) * se(b)",
+ "interval_mapped": "the two ends of the 95% interval of b sent through the same form; it excludes zero exactly when b differs from zero at 5%, the article's own test",
+ "share": "arrivals of the full-service carriers more than 15 minutes late",
+ "definitions": {
+  "within_route_sd": "standard deviation of the measure after subtracting each route's own mean, over the estimation sample of the column; calendar months are not subtracted",
+  "interquartile_range": "75th minus 25th percentile over all route-months of the column's estimation sample",
+  "average_over_route_months_pp": "the same change applied to each route-month's own share, then averaged"
+ },
+ "sample": {
+  "n_obs": 20450,
+  "routes": 190,
+  "note": "the re-estimated column (2) of Table 3; the published coefficients are read on the same route-months, because the article's own sample is not recorded row by row"
+ },
+ "mean_share_late": 0.23829874,
+ "regressors": {
+  "rthhi": {
+   "label": "Concentration on the route",
+   "article_label": "HHI city-pair",
+   "article_stars": "**",
+   "mean": 0.47815989,
+   "p25": 0.36944564,
+   "p75": 0.52741291,
+   "effects": {
+    "within_route_sd": {
+     "change": 0.11576029,
+     "re_estimated": {
+      "b": 0.90276195,
+      "se": 0.39930631,
+      "share_after": 0.25778265,
+      "change_pp": 1.94839084,
+      "se_pp": 0.88440377,
+      "ci95_pp": [
+       0.21499131,
+       3.68179036
+      ],
+      "ci95_mapped_pp": [
+       0.25334687,
+       3.71944343
+      ],
+      "average_over_route_months_pp": 1.63855019
+     },
+     "published": {
+      "b": 0.8192,
+      "se": 0.41,
+      "share_after": 0.25593622,
+      "change_pp": 1.76374768,
+      "se_pp": 0.90382717,
+      "ci95_pp": [
+       -0.00772103,
+       3.53521639
+      ],
+      "ci95_mapped_pp": [
+       0.03282516,
+       3.57503315
+      ],
+      "average_over_route_months_pp": 1.4840543
+     }
+    },
+    "interquartile_range": {
+     "change": 0.15796727,
+     "re_estimated": {
+      "b": 0.90276195,
+      "se": 0.39930631,
+      "share_after": 0.26513991,
+      "change_pp": 2.68411669,
+      "se_pp": 1.2290033,
+      "ci95_pp": [
+       0.27531448,
+       5.0929189
+      ],
+      "ci95_mapped_pp": [
+       0.34617503,
+       5.1617022
+      ],
+      "average_over_route_months_pp": 2.25264717
+     },
+     "published": {
+      "b": 0.8192,
+      "se": 0.41,
+      "share_after": 0.26257599,
+      "change_pp": 2.42772447,
+      "se_pp": 1.25407425,
+      "ci95_pp": [
+       -0.03021589,
+       4.88566483
+      ],
+      "ci95_mapped_pp": [
+       0.04480116,
+       4.95854275
+      ],
+      "average_over_route_months_pp": 2.03890882
+     }
+    }
+   }
+  },
+  "maxcthhi": {
+   "label": "Concentration at the endpoint city",
+   "article_label": "HHI max endpoint cities",
+   "article_stars": "***",
+   "mean": 0.39602239,
+   "p25": 0.3443127,
+   "p75": 0.43612778,
+   "effects": {
+    "within_route_sd": {
+     "change": 0.06067092,
+     "re_estimated": {
+      "b": -1.48385861,
+      "se": 0.52117234,
+      "share_after": 0.22234437,
+      "change_pp": -1.59543715,
+      "se_pp": 0.54673315,
+      "ci95_pp": [
+       -2.66701443,
+       -0.52385988
+      ],
+      "ci95_mapped_pp": [
+       -2.6485559,
+       -0.50545287
+      ],
+      "average_over_route_months_pp": -1.35675704
+     },
+     "published": {
+      "b": -1.5144,
+      "se": 0.527,
+      "share_after": 0.22202414,
+      "change_pp": -1.62745996,
+      "se_pp": 0.55227772,
+      "ci95_pp": [
+       -2.7099044,
+       -0.54501551
+      ],
+      "ci95_mapped_pp": [
+       -2.69102906,
+       -0.52619188
+      ],
+      "average_over_route_months_pp": -1.38414233
+     }
+    },
+    "interquartile_range": {
+     "change": 0.09181508,
+     "re_estimated": {
+      "b": -1.48385861,
+      "se": 0.52117234,
+      "share_after": 0.21445633,
+      "change_pp": -2.38424127,
+      "se_pp": 0.8061291,
+      "ci95_pp": [
+       -3.96422527,
+       -0.80425726
+      ],
+      "ci95_mapped_pp": [
+       -3.92191879,
+       -0.76200208
+      ],
+      "average_over_route_months_pp": -2.03320079
+     },
+     "published": {
+      "b": -1.5144,
+      "se": 0.527,
+      "share_after": 0.21398431,
+      "change_pp": -2.43144367,
+      "se_pp": 0.81383768,
+      "ci95_pp": [
+       -4.02653621,
+       -0.83635114
+      ],
+      "ci95_mapped_pp": [
+       -3.98328042,
+       -0.7931406
+      ],
+      "average_over_route_months_pp": -2.07380613
+     }
+    }
+   }
+  }
+ },
+ "inputs": [
+  "reports/replication/results.json",
+  "data/analysis/article_panel_route_month.parquet"
+ ],
+ "generated_by": "airline-delays exhibits"
+}

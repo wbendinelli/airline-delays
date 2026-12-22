@@ -419,6 +419,40 @@ def _theory() -> dict[str, Any]:
     }
 
 
+def _exhibits() -> dict[str, Any]:
+    from airline_delays.reporting.exhibits import CHANGES, EXHIBITS_REPORTS
+
+    years = _json(EXHIBITS_REPORTS / "delay_by_year.json")
+    points = _json(EXHIBITS_REPORTS / "magnitudes.json")
+    horizons = _json(EXHIBITS_REPORTS / "prediction_horizons.json")
+    return {
+        "share_late_by_year": {
+            year: round(cell["share_late"], 4) for year, cell in years["years"].items()
+        },
+        "mean_share_late": round(points["mean_share_late"], 4),
+        "concentration_pp": {
+            name: {
+                key: {
+                    "change": round(block["effects"][key]["change"], 4),
+                    **{
+                        estimate: {
+                            "points": round(block["effects"][key][estimate]["change_pp"], 2),
+                            "ci95": [
+                                round(end, 2) for end in block["effects"][key][estimate]["ci95_pp"]
+                            ],
+                        }
+                        for estimate in ("re_estimated", "published")
+                    },
+                }
+                for key in CHANGES
+            }
+            for name, block in points["regressors"].items()
+        },
+        "inbound_delay_known_gain_auc_min": round(horizons["gain_auc_min"], 3),
+        "inbound_delay_known_gain_auc_max": round(horizons["gain_auc_max"], 3),
+    }
+
+
 def _registry() -> dict[str, Any]:
     from airline_delays.schema import built_layers
 
@@ -469,6 +503,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
         "robustness": _robustness(),
         "prediction": _prediction(),
         "theory": _theory(),
+        "exhibits": _exhibits(),
         "registry": _registry(),
         "external": _external(),
         "fixture": _fixture(),
@@ -488,6 +523,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "reports/replication/{summary,results,robustness}.json",
             "reports/prediction/{dataset,rolling,fixed,leakage}.json",
             "reports/theory/{model,figures}.json",
+            "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
             "data/external/*.csv",
             "tests/fixtures/vra_sample.parquet",
             "DECISIONS.md",
