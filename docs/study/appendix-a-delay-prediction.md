@@ -66,7 +66,7 @@ The classic error of the delay prediction literature is to mix day-before
 information with gate information and report a single number. Here they are two
 declared problems (ADR-0009), and the second contains the first.
 
-**D-1, the day before.** 46 features (`prediction.features_d1`), all known on
+**Day ahead (key `D-1`).** 46 features (`prediction.features_d1`), all known on
 the day before the flight, listed by name in `reports/prediction/dataset.json`
 (`features_d1`):
 
@@ -79,8 +79,8 @@ the day before the flight, listed by name in `reports/prediction/dataset.json`
 | airline | `airline`, `group`, `class`, `airline_route_share_l1`, `airline_origin_share_l1`, `months_on_route`, `is_new_on_route` |
 | closed-window history | `route_late15_l1`, `route_obs_l1`, `route_late15_l12`, `group_late15_l1`, `flight_no_late15_l3`, `flight_no_obs_l3`, `origin_late15_l1`, `dest_late15_l1`, `origin_weather_l1`, `dest_weather_l1` |
 
-**H-1, the gate.** The same 46 plus three (`prediction.features_h1_only`), all
-about the **previous leg** of the same flight number on the same day:
+**Inbound delay known (key `H-1`).** The same 46 plus three
+(`prediction.features_h1_only`), all about the **previous leg** of the same flight number on the same day:
 `prev_arr_delay_min`, `prev_late15` and `prev_cancelled`. Nothing about the
 flight itself. The link between legs is a scheduled one (same day, same
 airline, same number, scheduled arrival at the origin airport before the
@@ -105,7 +105,7 @@ the result in `reports/prediction/leakage.json`:
 |---|---|
 | `features_exclude_post_departure` | no post-departure feature name enters any horizon |
 | `targets_are_not_features` | the five targets and the six diagnostics stay out of both horizons |
-| `horizons_are_nested` | H-1 is D-1 plus the three previous-leg features, and nothing else |
+| `horizons_are_nested` | the second horizon is the first plus the three previous-leg features, and nothing else |
 | `lag_windows_closed` | every lagged rate matches the rate at t-1 and not the one at t, in the cells where the two differ |
 | `movements_from_schedule` | the count of movements per airport-day-hour is rebuilt from the scheduled times only |
 | `previous_leg_precedes_departure` | every linked inbound leg arrives, as scheduled, before the scheduled departure of the flight |
@@ -134,8 +134,8 @@ evaluation design, not a tuned model. The target is `late15_arr`.
 
 | Horizon | Information | AUC over the eight folds | Median AUC | Median PR-AUC | Median Brier |
 |---|---|---|---|---|---|
-| D-1, day before | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 | 0.726 | 0.462 | 0.163 |
-| H-1, gate (an upper bound, limit 2 below) | D-1 plus the realised arrival of the previous leg | 0.757-0.824 | 0.788 | 0.604 | 0.143 |
+| Day ahead (`D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 | 0.726 | 0.462 | 0.163 |
+| Inbound delay known (`H-1`), a bound: limit 2 below | the day-ahead features plus the realised arrival of the previous leg | 0.757-0.824 | 0.788 | 0.604 | 0.143 |
 | baseline: route prevalence at t-1 | the rate of the route in the previous month | 0.608-0.673 | n/a | n/a | n/a |
 | baseline: group prevalence at t-1 | the rate of the group in the previous month | 0.549-0.641 | n/a | n/a | n/a |
 
@@ -144,9 +144,9 @@ Keys: `prediction.rolling.horizons.D-1` and `.H-1` (`auc_min`, `auc_max`,
 `prediction.rolling.baselines.route_prevalence_l1` and `.group_prevalence_l1`
 (`auc_min`, `auc_max`).
 
-Three readings. H-1 beats D-1 in every year, and the gain is the value of the
-inbound delay once it is known, which is rarely one hour before departure
-(limit 2 below). The baselines are not straw men: the prevalence of the route
+Three readings. The second horizon beats the first in every year, and the gain
+is the value of the inbound delay once it is known, which is rarely one hour
+before departure (limit 2 below). The baselines are not straw men: the prevalence of the route
 in the previous month already ranks the flights well above chance, and the
 model is read as a gain over it, not over 0.5. The eight folds are comparable
 with one another because training and test measure the same quantity over the
@@ -172,25 +172,25 @@ the dashed line of its own year and not across years.
 
 ## 5. Where a linked inbound leg exists
 
-H-1 only says something where the previous leg exists. The two horizons are
-re-evaluated on exactly those rows, so that the difference is the horizon and
+The inbound delay only says something where the previous leg exists. The two
+horizons are re-evaluated on exactly those rows, so that the difference is the horizon and
 not the population.
 
 | Horizon | AUC on the linked subset, eight folds | Key |
 |---|---|---|
-| D-1 | 0.705-0.760 | `prediction.rolling.horizons.D-1.linked_subset_auc_min`, `linked_subset_auc_max` |
-| H-1 | 0.869-0.934 | `prediction.rolling.horizons.H-1.linked_subset_auc_min`, `linked_subset_auc_max` |
+| Day ahead | 0.705-0.760 | `prediction.rolling.horizons.D-1.linked_subset_auc_min`, `linked_subset_auc_max` |
+| Inbound delay known | 0.869-0.934 | `prediction.rolling.horizons.H-1.linked_subset_auc_min`, `linked_subset_auc_max` |
 
-Measured on the same population, the gate is worth a good deal more than the
-table of section 4 suggests: there H-1 is diluted by the flights with no
-identifiable link, to which it adds nothing. Permutation importance tells the
+Measured on the same population, the inbound delay is worth a good deal more
+than the table of section 4 suggests: there it is diluted by the flights with
+no identifiable link, to which it adds nothing. Permutation importance tells the
 same story from the other side: in the 2013 fold, `flight_no_late15_l3` (the
 history of the flight number itself over the three previous months) is the
 strongest single feature at both horizons, followed by `sched_block_min` and
 `distance_km` (`reports/prediction/importance.json`); `prev_arr_delay_min`
-appears behind them at H-1 because `prev_late15` is the same signal in binary
+appears behind them at the second horizon because `prev_late15` is the same signal in binary
 form, and shuffling one while leaving the other intact underestimates both. The
-calibration of D-1 in the same fold is in
+calibration of the day-ahead model in the same fold is in
 `reports/prediction/calibration.json`: good in the low and intermediate
 probability bins, which hold almost all the rows, and overconfident in the high
 bins, in the direction expected of a model trained in a period with a higher
@@ -203,7 +203,7 @@ uses, reported because it is comparable, not because it answers better. A
 single number does not show how performance moves along the series, and that is
 why the rolling origin is the main result.
 
-| Target | AUC D-1 | AUC H-1 |
+| Target | AUC, day ahead | AUC, inbound delay known |
 |---|---|---|
 | `late15_arr` | 0.720 | 0.762 |
 | `late30_arr` | 0.704 | 0.765 |
@@ -212,8 +212,8 @@ why the rolling origin is the main result.
 
 Keys: `prediction.fixed.<target>.D-1` and `.H-1`. The target `cancelled` is the
 only one defined over the whole schedule, without the exclusions of ADR-0015
-and ADR-0017; its H-1 calls for caution, because at the gate the cancellation
-has often already been decided.
+and ADR-0017; its second column calls for caution, because by the time the
+inbound delay is known the cancellation has often already been decided.
 
 ## 7. Cost
 
@@ -235,23 +235,27 @@ The flight-level table, `data/derived/ml/`, is regenerated and not versioned
 ## Scope and next steps
 
 The predictor covers 2000-2013 and what the VRA allows one to know on the day
-before and at the gate. Four limits of scope, each with its next step:
+before and once the inbound delay is known. Four limits of scope, each with its next step:
 
 1. **Reading B is a floor and the instrument changes in 2010.** Before 2010 the
    target comes from an exception bulletin; afterwards, from a universal stamp.
    The flag `on_time_no_bav` by year and the sensitivity under the superseded
    reading (`reports/prediction/rolling_reading_A.json`) leave the switch
    visible.
-2. **H-1 is the horizon of ADR-0009, not a clock.** The previous leg may land
-   after the cut-off of one hour before departure; `prev_arr_known_h1`
-   measures, by year, the fraction in which the arrival was already known in
-   time. It is small in every year: 2.0% to 5.6% of the links with a readable
-   arrival over 2000-2013 (`prediction.inbound_landed_one_hour_before`), and
-   2.8% to 5.6% in the eight test years
-   (`prediction.rolling.inbound_landed_one_hour_before_share_min` and
-   `_max`; by year in `reports/prediction/results.md`). The H-1 row is
-   therefore an upper bound on what the inbound leg adds. It is not the score
-   of a forecast issued one hour ahead.
+2. **The second horizon is named for what it knows, not for a clock**
+   (ADR-0026). The previous leg may land after the cut-off of one hour before
+   departure; `prev_arr_known_h1` measures, by year, the fraction in which the
+   arrival was already known in time. It is small in every year: 2.0% to 5.6%
+   of the links with a readable arrival over 2000-2013
+   (`prediction.inbound_landed_one_hour_before`), 3.0% to 5.5% over 2010-2013,
+   the years in which the arrival is recorded for every flight
+   (`reports/exhibits/prediction_horizons.json`,
+   `inbound_landed_one_hour_before_recorded_years`), and 2.8% to 5.6% in the
+   eight test years
+   (`prediction.rolling.inbound_landed_one_hour_before_share_min` and `_max`;
+   by year in `reports/prediction/results.md`). The row is therefore a bound
+   on what the inbound delay adds in this model. It is not the score of a
+   forecast issued one hour ahead with whatever else is known by then.
 3. **No meteorology, declared capacity or aircraft type.** The weather signal
    is the share of weather codes in the previous month; the busy hour is the
    p90 proxy of ADR-0007; seats and equipment exist only in the layout from

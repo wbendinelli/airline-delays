@@ -88,7 +88,7 @@ what reading B admits: 52% to 75% of the realised flights of each year between 2
 2009, zero from 2010 onwards, because the new layout stamps an actual time on
 practically every flight. **"previous arrival known"** is the fraction of links whose previous leg
 has a readable arrival, 73% to 87% before 2010 against 91% to 92% after: even under
-reading B the gate information is more complete in the new layout.
+reading B the information on the inbound leg is more complete in the new layout.
 
 The rate of "more than 15 minutes" now lies between 16% and 41% across the whole series, without the
 2009 → 2010 step that reading A produced (88% against 24%). The 2007 peak
@@ -103,7 +103,7 @@ The classic error of the delay prediction literature is to mix day-before
 information with gate information and report a single number. Here they are two declared
 problems (ADR-0009):
 
-**D-1, the day before.** 46 features: calendar (month, day of the week, weekend,
+**Day ahead (key `D-1`).** 46 features: calendar (month, day of the week, weekend,
 holiday under federal law, optional public holiday, holiday window, high season),
 scheduled network (scheduled departure and arrival hour, scheduled block, position
 of the leg in the day's chain), geography (ICAO and node of origin and destination, type of
@@ -113,7 +113,7 @@ day, on both sides, and the p90 peak-hour flag), carrier (carrier, group,
 class, share of the route and of the airport in the previous month, months on the route), and
 closed-window history.
 
-**H-1, the gate.** The same 46 plus three, all about the **previous leg** of the same
+**Inbound delay known (key `H-1`; ADR-0026 gave it this name, for what it knows and not for a clock).** The same 46 plus three, all about the **previous leg** of the same
 flight number on the same day: the delay with which it arrived, whether it exceeded 15 minutes,
 whether it was cancelled. Nothing from the flight itself. The delay of the previous leg follows the same
 reading B as the target (ADR-0017): if it is a realised pre-2010 flight of a carrier in
@@ -129,7 +129,7 @@ Guarulhos.
 
 The scheduled turnaround (`prev_turnaround_min`) and the flag for the existence of the leg
 (`prev_leg`) belong to the **day before**: they are already in the published schedule. Only the outcome of the
-previous leg belongs to the gate.
+previous leg belongs to the second horizon.
 
 ## 3. The leakage rule, and the nine checks that enforce it
 
@@ -187,7 +187,7 @@ naive baselines use the prevalence of the previous month and fall back to the
 base rate of the training years where the previous month observed nothing: filling in
 with the rate of the test year itself would give the baseline a look at the answer.
 
-| test year | n test | base rate | D-1 AUC | D-1 PR-AUC | D-1 Brier | H-1 AUC | H-1 PR-AUC | H-1 Brier | route t-1 AUC | route t-1 Brier | group t-1 AUC | group t-1 Brier |
+| test year | n test | base rate | day ahead AUC | day ahead PR-AUC | day ahead Brier | inbound delay known AUC | inbound delay known PR-AUC | inbound delay known Brier | route t-1 AUC | route t-1 Brier | group t-1 AUC | group t-1 Brier |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2006 | 465,175 | 0.302 | 0.728 | 0.521 | 0.191 | 0.821 | 0.723 | 0.148 | 0.673 | 0.195 | 0.641 | 0.200 |
 | 2007 | 477,330 | 0.411 | 0.741 | 0.645 | 0.206 | 0.824 | 0.788 | 0.167 | 0.647 | 0.227 | 0.609 | 0.232 |
@@ -200,11 +200,11 @@ with the rate of the test year itself would give the baseline a look at the answ
 
 Four readings.
 
-**The H-1 horizon gains in every year**, between 0.04 and 0.09 points of AUC: in
+**The horizon with the inbound delay known gains in every year**, between 0.04 and 0.09 points of AUC: in
 2006 it goes from 0.728 to 0.821, in 2013 from 0.715 to 0.757. It is the same finding as in the
 recent literature (FlightSense, 2026: AUC 0.732 with the schedule, 0.875 with
 propagation), obtained here without a *tail number*, only with the flight number, and diluted
-by the 65% to 80% of flights without an identifiable link, for which H-1 adds
+by the 65% to 80% of flights without an identifiable link, for which the inbound delay adds
 nothing. The table in section 4.1 shows the effect without that dilution. The gain follows
 the fraction of flights with a link, which falls from 35.1% in 2006 to 19.8% in 2013: it is larger
 in the first test years and smaller in the last ones. These are eight folds, and this is an
@@ -214,8 +214,8 @@ observed pattern, not a test.
 month returns an AUC of 0.61 to 0.67 and already ranks the flights well above chance. The
 model has to be read as a gain over it, not over 0.5.
 
-**The eight folds are now comparable with one another.** D-1 lies between 0.715 and 0.741
-and H-1 between 0.757 and 0.824 in the eight years, without the collapse that reading A produced
+**The eight folds are now comparable with one another.** The day-ahead model lies between 0.715 and 0.741
+and the one with the inbound delay known between 0.757 and 0.824 in the eight years, without the collapse that reading A produced
 in 2010 and 2011 (0.638 and 0.636). That collapse did not belong to the model: it was the first
 test year whose sample was the complete schedule while the training set was still a
 sample selected on the outcome. With reading B, training and test measure the same
@@ -228,11 +228,11 @@ to prevalence, is the column that can be compared directly.
 
 ### 4.1. Only where a linked inbound leg exists
 
-H-1 only says something where the previous leg exists. The two horizons are
+The inbound delay only says something where the previous leg exists. The two horizons are
 re-evaluated on exactly those rows, so that the difference is the horizon and not
 the population.
 
-| year | linked share | n linked | D-1 AUC | H-1 AUC | D-1 Brier | H-1 Brier |
+| year | linked share | n linked | day ahead AUC | inbound delay known AUC | day ahead Brier | inbound delay known Brier |
 |---|---|---|---|---|---|---|
 | 2006 | 35.1% | 163,136 | 0.730 | 0.924 | 0.199 | 0.086 |
 | 2007 | 34.3% | 163,788 | 0.760 | 0.934 | 0.203 | 0.091 |
@@ -243,9 +243,9 @@ the population.
 | 2012 | 25.0% | 235,399 | 0.713 | 0.869 | 0.159 | 0.101 |
 | 2013 | 19.8% | 177,265 | 0.705 | 0.870 | 0.138 | 0.086 |
 
-Here H-1 appears for what it is: in 2013 the AUC rises from 0.705 to 0.870 and the Brier
+Here the inbound delay appears for what it is: in 2013 the AUC rises from 0.705 to 0.870 and the Brier
 falls from 0.138 to 0.086 over the same 177,265 rows. Across the whole series the AUC
-gain in the linked subset lies between 0.16 and 0.19 points, in favour of the gate
+gain in the linked subset lies between 0.16 and 0.19 points, in favour of the second horizon
 against the day before, measured on the same population.
 
 ### 4.2. Fixed split (illustrative)
@@ -253,7 +253,7 @@ against the day before, measured on the same population.
 Training 2002-2010, validation 2011, test 2012-2013: the design that the literature
 uses. Reported because it is comparable, not because it answers better.
 
-| target | n test | base rate | D-1 AUC | D-1 PR-AUC | D-1 Brier | H-1 AUC | H-1 PR-AUC | H-1 Brier |
+| target | n test | base rate | day ahead AUC | day ahead PR-AUC | day ahead Brier | inbound delay known AUC | inbound delay known PR-AUC | inbound delay known Brier |
 |---|---|---|---|---|---|---|---|---|
 | `late15_arr` | 1,835,772 | 0.189 | 0.720 | 0.396 | 0.137 | 0.762 | 0.506 | 0.126 |
 | `late30_arr` | 1,835,772 | 0.090 | 0.704 | 0.207 | 0.078 | 0.765 | 0.373 | 0.069 |
@@ -261,7 +261,7 @@ uses. Reported because it is comparable, not because it answers better.
 | `cancelled` | 2,008,933 | 0.085 | 0.723 | 0.233 | 0.073 | 0.791 | 0.392 | 0.065 |
 
 The target `cancelled` is the only one defined over the whole schedule, without the exclusions of
-ADR-0015 or ADR-0017; H-1 on it must be read with care, because at the gate
+ADR-0015 or ADR-0017; the second horizon on it must be read with care, because by then
 the cancellation has often already been decided. The fixed split returns, for
 `late15_arr`, an AUC of 0.720 on the day before against 0.715 to 0.741 for the eight folds of the
 rolling origin: a single number, without the information on how performance moves
@@ -274,7 +274,7 @@ Reading A, superseded by ADR-0017, treated an empty actual time as
 `reports/prediction/rolling_reading_A.json`; nothing was re-estimated under the superseded
 convention, because re-estimating gives the impression that the two are live alternatives.
 
-| test year | n A | n B | base rate A | base rate B | D-1 AUC A | D-1 AUC B | H-1 AUC A | H-1 AUC B | D-1 Brier A | D-1 Brier B |
+| test year | n A | n B | base rate A | base rate B | day ahead AUC A | day ahead AUC B | inbound delay known AUC A | inbound delay known AUC B | day ahead Brier A | day ahead Brier B |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2006 | 154,073 | 465,175 | 0.911 | 0.302 | 0.810 | 0.728 | 0.864 | 0.821 | 0.065 | 0.191 |
 | 2007 | 209,328 | 477,330 | 0.936 | 0.411 | 0.788 | 0.741 | 0.840 | 0.824 | 0.050 | 0.206 |
@@ -311,7 +311,7 @@ two measures answer different questions: gain rewards the feature that the
 trees use, permutation rewards the feature on which the metric depends. That is why
 the two rankings can diverge.
 
-| # | D-1 feature | AUC drop | H-1 feature | AUC drop |
+| # | day ahead feature | AUC drop | inbound delay known feature | AUC drop |
 |---|---|---|---|---|
 | 1 | `flight_no_late15_l3` | 0.1060 | `flight_no_late15_l3` | 0.0728 |
 | 2 | `sched_block_min` | 0.0607 | `sched_block_min` | 0.0710 |
@@ -327,8 +327,8 @@ the two rankings can diverge.
 The ranking says four things.
 
 The first: the history of the **flight number itself** over the three previous months is
-the strongest single feature in both horizons (a drop of 0.106 in the AUC of D-1 and
-0.073 in that of H-1). A schedule carries structural delay by time of day and by segment, and
+the strongest single feature in both horizons (a drop of 0.106 in the AUC of the day-ahead model and
+0.073 in that of the model with the inbound delay known). A schedule carries structural delay by time of day and by segment, and
 the flight number is the finest identifier available without aircraft type.
 
 The second: `sched_block_min` and `distance_km` come right behind in both horizons.
@@ -336,7 +336,7 @@ They are almost the same information (the scheduled block is distance plus the c
 and it is the **buffer** that carries the signal: a segment with a generous block absorbs
 departure delay before arrival.
 
-The third is methodological. `prev_arr_delay_min` appears 4th in H-1, with a drop
+The third is methodological. `prev_arr_delay_min` appears 4th at the second horizon, with a drop
 of 0.048, far below what section 4.1 shows (0.16 to 0.19 points of AUC in the
 linked subset). The reason is known: `prev_late15` is the same signal
 binarised, and shuffling one feature while leaving its substitute intact underestimates
@@ -351,8 +351,8 @@ the hour (`origin_p90_hour` drops 0.0001, `origin_slot_coordinated`, `origin_met
 and `dest_p90_hour` about zero or negative). This is consistent with ADR-0007 (the
 p90 proxy is internal to the VRA and does not replace declared capacity) and with the fact that
 the origin ICAO already carries what is structural about that airport. Scheduled
-congestion does contribute, through `origin_movements_hour`: 5th at D-1 (0.0119) and
-6th at H-1 (0.0155).
+congestion does contribute, through `origin_movements_hour`: 5th on the day ahead (0.0119) and
+6th with the inbound delay known (0.0155).
 
 ### 5.1. Calibration
 
@@ -369,14 +369,14 @@ congestion does contribute, through `origin_movements_hour`: 5th at D-1 (0.0119)
 | 0.8-0.9 | 757 | 0.1% | 0.840 | 0.696 |
 | 0.9-1.0 | 230 | 0.0% | 0.936 | 0.543 |
 
-Test fold 2013, horizon D-1. Up to 0.6 of predicted probability (99.1% of the
+Test fold 2013, day-ahead horizon. Up to 0.6 of predicted probability (99.1% of the
 rows) the calibration is good: the difference between predicted and observed lies at 0.005
 to 0.023. Above that the model becomes overconfident, and increasingly so: it predicts 0.740
 where it observes 0.679 (2,369 flights), 0.840 where it observes 0.696 (757) and 0.936 where
 it observes 0.543 (230). It is not a practical problem at this volume (the three bins together
 are 0.4% of the rows), but it is the direction of the error that should be expected from a model
 trained in a period with a higher base rate, and it is the kind of thing that the AUC
-alone does not show. The H-1 bins are in
+alone does not show. The bins of the second horizon are in
 `reports/prediction/calibration.json`.
 
 ## 6. Cost
@@ -412,15 +412,16 @@ stays at 1.8 GB because `src/airline_delays/prediction/split.py` reads and filte
    almost every realised flight has an actual time. The table in section 1 gives the flag
    `on_time_no_bav` by year precisely so that the change of instrument is
    visible, and section 4.3 gives the metrics under reading A alongside.
-2. **H-1 is the horizon of ADR-0009, not a clock.** The previous leg may
+2. **The second horizon is named for what it knows, not for a clock (ADR-0026).** The previous leg may
    land after the cut-off of one hour before the scheduled departure. The dataset carries
    `prev_arr_known_h1` (1 when the actual arrival of the previous leg occurred at
    least 60 minutes before) and the manifest reports the fraction by year: 2.0% to 5.6% of the
    links with a readable arrival over the fourteen years (`reports/prediction/dataset.json`,
-   `by_year`, `prev_arr_known_h1_share`). H-1 is therefore an upper bound on what the inbound
-   leg adds, not the score of a forecast issued one hour ahead. The feature
+   `by_year`, `prev_arr_known_h1_share`), and 3.0% to 5.5% over 2010-2013, the years in which
+   the arrival is recorded for every flight. The result is therefore a bound on what the inbound
+   delay adds in this model, not the score of a forecast issued one hour ahead. The feature
    is **not** set to null, because the definition of the horizon is a recorded decision and not
-   an estimate; but the number is in front of whoever uses H-1 as an operational
+   an estimate; but the number is in front of whoever uses this horizon as an operational
    forecast. Under reading B the arrival of the previous leg is readable in 73% to
    87% of the links before 2010 and in 91% to 92% after (column "previous arrival
    known" of section 1): for a flight without a BAV, "arrived at the scheduled time" is

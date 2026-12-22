@@ -121,9 +121,9 @@ rolling-origin evaluation from 2006 to 2013, the nine leakage checks) is fixed
 in ADR-0009 and described in
 [`appendix-a-delay-prediction.md`](appendix-a-delay-prediction.md). The
 headline numbers (`reports/summary.json`, block `prediction.rolling`): AUC of
-0.715 to 0.741 on the day before and of 0.757 to 0.824 at the gate, an upper
-bound, over the eight folds, against 0.608 to 0.673 for the route's prevalence in the previous
-month; in the subset with a linked inbound leg, the gate reaches 0.869-0.934.
+0.715 to 0.741 on the day ahead and of 0.757 to 0.824 with the inbound delay
+known, a bound on what that feature adds, over the eight folds, against 0.608 to 0.673 for the route's prevalence in the previous
+month; in the subset with a linked inbound leg, the second horizon reaches 0.869-0.934.
 
 **What is missing.** Meteorology (section 4), declared capacity by airport
 (`data/external/capacity.csv` has one row, `external.capacity`, and one row
