@@ -30,7 +30,8 @@ from airline_delays.theory.sapians_style import COLORS, apply, footnote, save
 
 FIGURE = "figures/learning_punishment.svg"
 NOTE = "docs/notes/learning-punishment-2026-12-22.md"
-TITLE = "What rivals do after a carrier leaves for one period"
+#: The finding, which `tests/test_theory_punishment.py` holds against the JSON.
+TITLE = "Rivals add flights after a carrier leaves, but not in the control"
 SHADES = (COLORS["muted_light"], COLORS["blue"], COLORS["sage"], COLORS["terracotta"])
 LINES = ("s", "s_less_control", "r", "r_less_control")
 
@@ -148,7 +149,39 @@ def assemble(
         "paths": drawn,
         "cells": cells,
     }
-    return _round(payload)
+    payload = _round(payload)
+    payload["after_the_fact"] = after_the_fact(payload["cells"])
+    return payload
+
+
+def after_the_fact(cells: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The middle of ``r`` over the runs, which the protocol did not ask for. No gate reads it.
+
+    ``r`` divides by what period 0 earned, so a small gain makes it large, of
+    either sign, and a mean follows the largest. The runs are those of the nine
+    cells of a (n, rho) that did not stop at the cap.
+    """
+
+    def middle(carriers: int, rho: float, delta: float) -> dict[str, Any]:
+        found = [
+            value
+            for cell in cells
+            if (cell["carriers"], cell["rho"]) == (carriers, rho)
+            for seed, value in enumerate(cell["by_seed"][f"r at {delta:g}"])
+            if value is not None and seed not in cell["by_seed"]["seeds_at_the_cap"]
+        ]
+        return {
+            "runs": len(found),
+            "median_r": float(np.median(found)),
+            "share_below_zero": float(np.mean(np.array(found) < 0)),
+        }
+
+    rows = []
+    for carriers in lab.CARRIERS:
+        for rho in pun.DISCOUNTS:
+            control = {f"control_{k}": v for k, v in middle(carriers, 0.0, rho).items()}
+            rows.append({"carriers": carriers, "rho": rho, **middle(carriers, rho, rho), **control})
+    return _round(rows)
 
 
 # -------------------------------------------------------------------- the figure
@@ -311,6 +344,7 @@ def tables(payload: dict[str, Any]) -> dict[str, list[str]]:
                 for row in payload["counts_by_patience"]
             ]
         ),
+        "after_the_fact": _show(payload["after_the_fact"]),
         "run": _show([payload["meta"]["run"]]),
         "cells_s": _show(
             [
@@ -414,6 +448,14 @@ def write_markdown(payload: dict[str, Any]) -> str:
         "The control has one row for each discount factor it is set beside.",
         "",
         *shown["gains"],
+        "## Added after the fact",
+        "",
+        (
+            "Not in the protocol, and no gate reads it. The median of `r` over the runs, and the "
+            "share of runs with `r` below zero, at the discount factor of the row."
+        ),
+        "",
+        *shown["after_the_fact"],
         "## The deviations behind the numbers",
         "",
         "Runs at the cap are counted and set aside. Every carrier of the other runs is tried.",
@@ -488,6 +530,7 @@ def main(argv: list[str] | None = None) -> int:
     outdir = Path(args.outdir) if args.outdir else REPORT_DIR
     if args.render:
         payload = json.loads((outdir / "punishment.json").read_text(encoding="utf-8"))
+        payload["after_the_fact"] = after_the_fact(payload["cells"])
     else:
         started = time.perf_counter()
         if not all(pun.gate_0(carriers)["passes"] for carriers in lab.CARRIERS):

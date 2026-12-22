@@ -213,6 +213,12 @@ def test_the_committed_grid_is_the_design(payload: dict[str, Any]) -> None:
     assert payload["gate_r"]["passes"]
 
 
+def test_the_title_of_the_figure_holds(payload: dict[str, Any]) -> None:
+    assert "but not in the control" in punishment_report.TITLE
+    for row in payload["by_patience"]:
+        assert (row["s"]["low"] > 0) == (row["rho"] > 0)
+
+
 def test_the_markdown_is_the_one_the_json_renders(payload: dict[str, Any]) -> None:
     committed = (REPORT / "punishment.md").read_text(encoding="utf-8")
     assert committed == punishment_report.write_markdown(payload)

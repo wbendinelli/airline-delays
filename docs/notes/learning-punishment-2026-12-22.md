@@ -227,3 +227,313 @@ Runs made to debug the code use seeds from 1,000,000 on and are listed under
 
 *The sections above are the protocol, committed before the code. The sections
 below are written after the run.*
+
+## Results
+
+Rivals answer a carrier that leaves with more flights, in every cell with rho
+above zero, and more than in the control. That leaving costs more than it earned
+is not shown in every cell. Gate 1 passes and gate 2 does not. By the rule fixed
+above, the pilot delivers one paragraph and the work on carriers that learn
+stops.
+
+![Flights of the deviator and of its rivals, less the undisturbed path, in periods 0 to 10](../../reports/theory/figures/learning_punishment.svg)
+
+*Simulated at round numbers, not calibrated and not estimated. The tables below
+are written by `airline-delays punishment` in `reports/theory/punishment.md`,
+which also has every cell.*
+
+**The answer of the rivals.** The mean of $`s`$ and its interval over the seeds,
+then the difference to the control. Each seed is averaged over the nine cells of
+learning rate and exploration in which it gives a number.
+
+<!-- table: answers -->
+
+| carriers | rho | s | s low | s high | less control | less control low | less control high |
+|---|---|---|---|---|---|---|---|
+| 2 | 0 | -0.116422 | -0.206361 | -0.0264819 | -- | -- | -- |
+| 2 | 0.5 | 0.460934 | 0.369233 | 0.552635 | 0.55516 | 0.414369 | 0.695951 |
+| 2 | 0.75 | 0.570892 | 0.489029 | 0.652755 | 0.652632 | 0.539711 | 0.765553 |
+| 2 | 0.95 | 0.566401 | 0.515678 | 0.617124 | 0.676055 | 0.568774 | 0.783335 |
+| 3 | 0 | 0.0333937 | -0.00520657 | 0.0719941 | -- | -- | -- |
+| 3 | 0.5 | 0.44238 | 0.375893 | 0.508867 | 0.395885 | 0.319165 | 0.472605 |
+| 3 | 0.75 | 0.632107 | 0.566578 | 0.697636 | 0.600058 | 0.522315 | 0.677801 |
+| 3 | 0.95 | 0.528993 | 0.478889 | 0.579098 | 0.505158 | 0.436336 | 0.573981 |
+
+<!-- end -->
+
+Pooled over its cells, the control shows no added flights. With two carriers its
+rivals fly less in the period after the deviation, so there the difference to the control is larger than
+the answer itself.
+
+**The net gain of leaving.** The mean of $`r(\delta)`$ and its difference to the
+control. The control has one row for each discount factor it is set beside.
+
+<!-- table: gains -->
+
+| carriers | rho | delta | r | r low | r high | less control | less control low | less control high |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 0 | 0.5 | 7.29462 | -0.255731 | 14.845 | -- | -- | -- |
+| 2 | 0 | 0.75 | 10.4097 | -3.48262 | 24.302 | -- | -- | -- |
+| 2 | 0 | 0.95 | 17.7742 | -7.04632 | 42.5946 | -- | -- | -- |
+| 2 | 0.5 | 0.5 | -4.66291 | -11.183 | 1.85721 | -8.7893 | -18.4304 | 0.851852 |
+| 2 | 0.75 | 0.75 | -19.87 | -32.6661 | -7.07391 | -24.7585 | -44.6009 | -4.91622 |
+| 2 | 0.95 | 0.95 | -22.3745 | -30.1673 | -14.5816 | -41.0819 | -69.1316 | -13.0322 |
+| 3 | 0 | 0.5 | 0.417777 | -0.178331 | 1.01388 | -- | -- | -- |
+| 3 | 0 | 0.75 | 0.211918 | -0.921063 | 1.3449 | -- | -- | -- |
+| 3 | 0 | 0.95 | 1.48846 | -1.22634 | 4.20326 | -- | -- | -- |
+| 3 | 0.5 | 0.5 | -2.15529 | -3.44874 | -0.861841 | -2.30012 | -3.73065 | -0.869598 |
+| 3 | 0.75 | 0.75 | -11.4261 | -14.6249 | -8.22737 | -11.7859 | -15.1627 | -8.40899 |
+| 3 | 0.95 | 0.95 | -19.1627 | -22.5581 | -15.7672 | -21.0989 | -25.8201 | -16.3776 |
+
+<!-- end -->
+
+Every mean with rho above zero is below zero. With two carriers at rho = 0.5 the
+interval holds zero, for the gain and for its difference to the control. These
+rows pool the nine cells. The gates read each cell alone, and most cells with two
+carriers have wide intervals.
+
+**The deviations behind the numbers.** Runs at the cap are counted and set
+aside. Every carrier of the other runs is tried.
+
+<!-- table: deviations -->
+
+| carriers | rho | runs | runs at the cap | runs with a number | carriers tried | no reason to leave | fewer flights | read |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 0 | 900 | 0 | 802 | 1800 | 151 | 108 | 1541 |
+| 2 | 0.5 | 900 | 0 | 856 | 1800 | 80 | 78 | 1642 |
+| 2 | 0.75 | 900 | 0 | 886 | 1800 | 48 | 33 | 1719 |
+| 2 | 0.95 | 900 | 26 | 872 | 1748 | 17 | 6 | 1725 |
+| 3 | 0 | 900 | 0 | 887 | 2700 | 97 | 27 | 2576 |
+| 3 | 0.5 | 900 | 0 | 890 | 2700 | 104 | 44 | 2552 |
+| 3 | 0.75 | 900 | 0 | 893 | 2700 | 113 | 36 | 2551 |
+| 3 | 0.95 | 900 | 81 | 819 | 2457 | 17 | 7 | 2433 |
+
+<!-- end -->
+
+Most carriers have a one-period reason to leave, so there is something to keep.
+The runs at the cap are all at rho = 0.95.
+
+**What follows a deviation.** Shares of the read deviations. In the first share
+every rival plays in period 1 the action of the first values. In the second at
+least one does.
+
+<!-- table: what_follows -->
+
+| carriers | rho | read | share first value answers | share with one such rival | share that come back | median period of return |
+|---|---|---|---|---|---|---|
+| 2 | 0 | 1541 | 0.0292018 | 0.0292018 | 0.983777 | 3 |
+| 2 | 0.5 | 1642 | 0.089525 | 0.089525 | 0.918392 | 3 |
+| 2 | 0.75 | 1719 | 0.118092 | 0.118092 | 0.931937 | 4 |
+| 2 | 0.95 | 1725 | 0.147246 | 0.147246 | 0.793623 | 4 |
+| 3 | 0 | 2576 | 0.0011646 | 0.0640528 | 0.99573 | 11 |
+| 3 | 0.5 | 2552 | 0.0133229 | 0.217476 | 0.951019 | 11 |
+| 3 | 0.75 | 2551 | 0.0125441 | 0.252058 | 0.872991 | 10 |
+| 3 | 0.95 | 2433 | 0.0197287 | 0.252363 | 0.698726 | 10 |
+
+<!-- end -->
+
+The answer is the action of the first values in a minority of the read
+deviations. With two carriers that share rises with rho. With three carriers it is
+rare for both rivals at once, and at least one rival plays that action in about a
+quarter of the deviations at rho = 0.75 and 0.95.
+
+Play does not always come back. The share that comes back is lowest at rho = 0.95,
+for both numbers of carriers. The other deviations were not back on the
+undisturbed cycle within the 200 periods.
+
+**Added after the fact, and no gate reads it.** The measure $`r`$ divides by what
+period 0 earned. When that gain is small, $`r`$ is large in either direction, and
+a mean follows the largest values. The table gives the median of $`r`$ over the
+runs of the nine cells, and the share of runs with $`r`$ below zero.
+
+<!-- table: after_the_fact -->
+
+| carriers | rho | runs | median r | share below zero | control runs | control median r | control share below zero |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.5 | 856 | 0.31991 | 0.400701 | 802 | 1.05495 | 0.234414 |
+| 2 | 0.75 | 886 | -0.810331 | 0.632054 | 802 | 1.11152 | 0.32419 |
+| 2 | 0.95 | 872 | -5.75544 | 0.886468 | 802 | 1.06152 | 0.381546 |
+| 3 | 0.5 | 890 | 0.353465 | 0.380899 | 887 | 0.938998 | 0.219842 |
+| 3 | 0.75 | 893 | -1.6533 | 0.793953 | 887 | 0.871415 | 0.32018 |
+| 3 | 0.95 | 819 | -9.81192 | 0.973138 | 887 | 0.822472 | 0.414882 |
+
+<!-- end -->
+
+At rho = 0.75 and 0.95 the median is below zero and leaving loses in most runs. At
+rho = 0.5 the median is between 0 and 1, and leaving still pays in most runs. In
+the control the median stays near 1. None of this changes gate 2, which was
+written on means and reads as it reads.
+
+## Gate 0
+
+The gate passes. Each hand-written policy gives its closed form.
+
+<!-- table: gate_0 -->
+
+| carriers | largest gap in s | largest gap in r | answer once | never answer | nothing to leave | passes |
+|---|---|---|---|---|---|---|
+| 2 | 0 | 5.55112e-17 | yes | yes | yes | yes |
+| 3 | 0 | 1.11022e-16 | yes | yes | yes | yes |
+
+<!-- end -->
+
+## Gate R
+
+The gate passes. The runs made again are the runs of the first pilot.
+
+<!-- table: gate_r -->
+
+| passes | tolerance | cells | cells that match | largest gap in the index | largest gap in the share at the cap | largest gap before rounding |
+|---|---|---|---|---|---|---|
+| yes | 1e-09 | 72 | 72 | 0 | 0 | 4.75e-07 |
+
+<!-- end -->
+
+The JSON of the first pilot keeps six significant digits. The new means were
+written the same way before the comparison. The last column is the largest gap
+without that step.
+
+## Gate 1
+
+The gate passes. Both lines hold in all 54 cells. The table has the two lines of
+both gates.
+
+<!-- table: gates -->
+
+| gate | line | reads | cells that pass | zero inside the interval | the other sign | too few seeds | lowest cell mean | highest cell mean |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | s | 54 | 0 | 0 | 0 | 0.262002 | 0.791396 |
+| 1 | 2 | s less control | 54 | 0 | 0 | 0 | 0.197297 | 1.02131 |
+| 2 | 1 | r | 28 | 24 | 2 | 0 | -57.6467 | 9.97382 |
+| 2 | 2 | r less control | 19 | 35 | 0 | 0 | -90.5031 | 24.8609 |
+
+<!-- end -->
+
+Cells that pass each line, out of the nine of each row:
+
+<!-- table: passing -->
+
+| carriers | rho | s | s less control | r | r less control | cells |
+|---|---|---|---|---|---|---|
+| 2 | 0.5 | 9 | 9 | 0 | 0 | 9 |
+| 2 | 0.75 | 9 | 9 | 2 | 0 | 9 |
+| 2 | 0.95 | 9 | 9 | 5 | 1 | 9 |
+| 3 | 0.5 | 9 | 9 | 3 | 2 | 9 |
+| 3 | 0.75 | 9 | 9 | 9 | 8 | 9 |
+| 3 | 0.95 | 9 | 9 | 9 | 8 | 9 |
+
+<!-- end -->
+
+## Gate 2
+
+The gate does not pass. The first line holds in 28 of the 54 cells and the second
+in 19. Every cell that passes the second line also passes the first.
+
+- *First line.* In 24 cells the interval holds zero. In 2 cells the mean is above
+  zero and so is its interval: two carriers, rho = 0.5, a = 0.05, with 4 and with
+  9 visits. Leaving pays there, though less than if nothing followed it.
+- *Second line.* In all 35 cells that do not pass, the interval holds zero. Of
+  them, 26 have two carriers and 9 have three.
+- *Seeds.* No cell has fewer than 20 seeds, on either line.
+
+With the runs at the cap put back, the same lines read as follows. This is a
+reading and not a gate.
+
+<!-- table: put_back -->
+
+| gate | line | reads | cells that pass | zero inside the interval | the other sign | too few seeds | lowest cell mean | highest cell mean |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | s | 54 | 0 | 0 | 0 | 0.262002 | 0.791396 |
+| 1 | 2 | s less control | 53 | 1 | 0 | 0 | 0.192872 | 1.02131 |
+| 2 | 1 | r | 28 | 24 | 2 | 0 | -57.6467 | 9.97382 |
+| 2 | 2 | r less control | 19 | 35 | 0 | 0 | -90.5031 | 24.8609 |
+
+<!-- end -->
+
+Gate 2 reads the same. The second line of gate 1 no longer holds in one cell:
+three carriers, rho = 0.95, a = 0.05 and 4 visits. That is the cell with the most
+runs at the cap.
+
+## Departures from the protocol
+
+- **Running time.** No departure. The run finished inside the 60 minutes it was
+  meant to take.
+
+<!-- table: run -->
+
+| minutes | processor minutes | processes |
+|---|---|---|
+| 34.7269 | 244.156 | 10 |
+
+<!-- end -->
+
+- **Runs to debug.** One, before the grid: two carriers, a = 0.15, 4 visits,
+  rho = 0.5 and rho = 0, seeds 1,000,000 and 1,000,001. Its output showed that
+  the four runs had stopped before the cap, and the shapes of the arrays. No
+  $`s`$ and no $`r`$ was printed. The report was tried on random policies that
+  no learner produced. The tests also run learners for 20,000 periods, on seeds
+  7, 8 and 9 among others, and compare outcomes and policies, never $`s`$ or
+  $`r`$.
+- **One run of the grid.** The full grid ran once. No line of a gate was seen on
+  seeds 0 to 99 before it.
+- **One reading added after the results**: the median of $`r`$ and the share of
+  runs below zero.
+- **The title of the figure** was written after the results.
+
+**Points the protocol left open.** Each was settled in the code before the grid
+ran.
+
+- *Gate R at 1e-9.* The first pilot's JSON is rounded to six significant digits,
+  so the new mean is rounded the same way before it is compared.
+- *An answer that is the action of the first values, with two rivals.* It counts
+  when every rival plays that action. The share with at least one is beside it.
+- *Back on the undisturbed cycle.* The period of return is the first one, from
+  period 1 on, whose joint action belongs to the cycle the undisturbed path
+  reaches. A path that is on the cycle at another phase counts as back.
+- *Fewer than 20 seeds.* The rule is applied to each line with its own seeds:
+  those that give a number for the first, and the pairs for the second.
+- *Runs at the cap in a pair.* A pair is set aside when either run stopped at
+  the cap.
+- *The tables by carriers and rho.* A seed is averaged over the cells in which
+  it gives a number, and the interval is over the seeds.
+- *The counts of deviations* leave out the runs at the cap.
+
+## What this cannot show
+
+- That the learners coordinate. The rivals answer, and the test does not show in
+  every cell that the answer makes leaving a loss.
+- That leaving pays. An interval that holds zero says that these seeds do not
+  settle the sign.
+- Why the rivals answer. In some deviations the answer is the action every learner
+  started with, and the test cannot say of the others what taught them.
+- What a longer, a smaller or a repeated deviation would meet, or a deviation from
+  another state of the same cycle.
+- What other learners would do. The control differs in patience alone.
+- Anything about airlines or about the article. The numbers are round.
+
+## Draft paragraph
+
+*A proposal. It is not part of the study, and no page of the study carries it.*
+
+> **[Extension]** Carriers that learn by repeated play were simulated at the
+> airport stage, at round numbers. When one of them leaves the outcome for one
+> period, its rivals add flights in the next. They do so in all 54 combinations of
+> learning rate, exploration, patience and number of carriers that were tried, and
+> more than carriers with no patience do. Whether the answer makes leaving a loss
+> depends on the combination: the loss is shown in 28 of the 54, and it is larger
+> than in the control in 19. The simulation shows an answer to a carrier that
+> leaves. It does not show that the answer is what keeps traffic below the
+> one-period Cournot outcome.
+
+## Where to check
+
+- `reports/theory/punishment.json`: `gate_0`, `gate_r`, `gate_1`, `gate_2`,
+  `decision` and `put_back` for the gates; `by_patience`, `counts_by_patience`
+  and `paths` for the tables and the figure; `cells` for each cell, with the
+  numbers of each seed under `by_seed`.
+- `reports/theory/punishment.md`: every cell, line by line.
+- `src/airline_delays/theory/punishment.py` for the test, and
+  `tests/test_theory_punishment.py`, which counts the cells of both gates again
+  from the numbers of each seed.
+- `airline-delays punishment` runs the grid. With `--render` it writes the page,
+  the figure and the tables of this note from the JSON.
