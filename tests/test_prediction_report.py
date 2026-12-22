@@ -6,6 +6,7 @@ import json
 import shutil
 from pathlib import Path
 
+from airline_delays.prediction import leakage as lk
 from airline_delays.prediction import run as prediction_run
 
 REPORT_DIR = Path(__file__).resolve().parents[1] / "reports" / "prediction"
@@ -22,25 +23,40 @@ def test_the_committed_page_is_a_rebuild_of_the_committed_json(tmp_path: Path) -
     assert _rendered(tmp_path) == (REPORT_DIR / "results.md").read_text(encoding="utf-8")
 
 
-def test_the_page_prints_the_calibration_of_the_last_fold(tmp_path: Path) -> None:
+def test_the_page_prints_the_calibration_of_every_fold(tmp_path: Path) -> None:
+    """Every stored bin of every fold and horizon, and the year's own late share beside it."""
     page = _rendered(tmp_path)
     rolling = json.loads((REPORT_DIR / "rolling.json").read_text(encoding="utf-8"))
     calibration = json.loads((REPORT_DIR / "calibration.json").read_text(encoding="utf-8"))
-    name = rolling["folds"][-1]["name"]
-    section = page.split(f"## Calibration, {name}")[1].split("\n## ")[0]
-    rows = [line for line in section.splitlines() if line.startswith("| 0.")]
-    assert len(rows) == len(calibration[name]["D-1"])
-    first = calibration[name]["H-1"][0]
-    assert f"{first['n']:,d}" in rows[0]
+    block = page.split("## Calibration, every fold")[1].split("\n## ")[0]
+    assert len(rolling["folds"]) == len(calibration) == 8
+    for fold in rolling["folds"]:
+        summary = next(
+            line for line in block.splitlines() if line.startswith(f"| {fold['test_years'][0]} |")
+        )
+        assert f"| {fold['base_rate_test']:.3f} |" in summary
+        section = block.split(f"### {fold['name']}\n")[1].split("\n### ")[0]
+        rows = [line for line in section.splitlines() if line.startswith("| 0.")]
+        for bins in calibration[fold["name"]].values():
+            for cell in bins:
+                row = next(line for line in rows if line.startswith(f"| {cell['bin_low']:.1f}-"))
+                assert f"| {cell['n']:,d} | {cell['share']:.3f} |" in row
 
 
-def test_the_page_prints_every_leakage_check_with_its_result(tmp_path: Path) -> None:
+def test_the_page_prints_every_check_under_its_family(tmp_path: Path) -> None:
     page = _rendered(tmp_path)
     leakage = json.loads((REPORT_DIR / "leakage.json").read_text(encoding="utf-8"))
-    section = page.split("## Leakage checks (ADR-0009)")[1].split("\n## ")[0]
+    section = page.split("## Leakage and integrity checks (ADR-0009)")[1].split("\n## ")[0]
+    tables = {
+        "leakage": section.split("### Leakage checks")[1].split("### Integrity checks")[0],
+        "integrity": section.split("### Integrity checks")[1],
+    }
     for check in leakage["checks"]:
-        row = next(line for line in section.splitlines() if f"`{check['name']}`" in line)
+        rows = tables[lk.FAMILY[check["name"]]].splitlines()
+        row = next(line for line in rows if line.startswith(f"| `{check['name']}`"))
         assert ("| passed |" in row) is bool(check["passed"])
+    for name in set(lk.FAMILY) - {check["name"] for check in leakage["checks"]}:
+        assert f"`{name}`" in section.split("predates")[1].split("\n\n")[0]
     assert f"{leakage['rows']:,d} rows" in section
 
 

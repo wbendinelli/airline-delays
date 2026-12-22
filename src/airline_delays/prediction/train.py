@@ -39,14 +39,15 @@ HORIZONS: dict[str, tuple[str, ...]] = {
 }
 """The two horizons of ADR-0009, as feature lists.
 
-``D-1`` is the evening before: schedule, calendar, market structure and closed
-historical windows. ``H-1`` adds the three columns of the *inbound* leg's
-outcome and nothing else.
+``D-1`` is the day ahead: schedule, calendar, market structure and closed
+historical windows. ``H-1`` is the horizon the pages call "inbound delay known"
+(ADR-0026): it adds the three columns of the *inbound* leg's outcome and nothing
+else, whether or not that leg had landed at any given clock.
 """
 
 HORIZON_LABEL: dict[str, str] = {
     "D-1": "day before (schedule and closed history only)",
-    "H-1": "at the gate (adds the inbound leg's realised arrival)",
+    "H-1": "inbound delay known (adds the inbound leg's realised arrival)",
 }
 
 DEFAULT_PARAMS: dict[str, Any] = {

@@ -359,12 +359,16 @@ def _curve_counts() -> dict[str, Any]:
 
 
 def _prediction() -> dict[str, Any]:
+    from airline_delays.prediction.leakage import FAMILY
+
     dataset = _json(paths.PREDICTION_REPORTS / "dataset.json")
     rolling = _json(paths.PREDICTION_REPORTS / "rolling.json")
     fixed = _json(paths.PREDICTION_REPORTS / "fixed.json")
     leakage_path = paths.PREDICTION_REPORTS / "leakage.json"
     leakage = _json(leakage_path) if leakage_path.exists() else {}
-    checks = leakage.get("checks", leakage) if isinstance(leakage, dict) else leakage
+    # Two names for two things: `prediction.leakage.FAMILY` says which check is which. The counts
+    # are of the stored run; a check added after it is counted apart until a full run stores it.
+    families = [FAMILY[check["name"]] for check in leakage.get("checks", [])]
     horizons: dict[str, Any] = {}
     for horizon in rolling["meta"]["horizons"]:
         aucs = [fold["models"][horizon]["auc"] for fold in rolling["folds"]]
@@ -382,7 +386,7 @@ def _prediction() -> dict[str, Any]:
         aucs = [fold["baselines"][name]["auc"] for fold in rolling["folds"]]
         baselines[name] = {"auc_min": min(aucs), "auc_max": max(aucs)}
     linked_share = [fold["linked_share_test"] for fold in rolling["folds"]]
-    # How often the at-gate feature was really observable: the share of linked
+    # How often the inbound delay was really observable: the share of linked
     # flights, with a recorded inbound arrival, whose inbound leg had landed at
     # least one hour before the scheduled departure (``prev_arr_known_h1``).
     known_h1 = {
@@ -403,7 +407,9 @@ def _prediction() -> dict[str, Any]:
         "features_d1": len(dataset["features_d1"]),
         "features_h1_only": len(dataset["features_h1_only"]),
         "targets": len(dataset["targets"]),
-        "leakage_checks": len(checks) if hasattr(checks, "__len__") else None,
+        "leakage_checks": families.count("leakage"),
+        "integrity_checks": families.count("integrity"),
+        "checks_not_in_the_stored_run": len(FAMILY) - len(families),
         "rolling": {
             "target": rolling["target"],
             "test_years": [fold["test_years"][0] for fold in rolling["folds"]],

@@ -1,12 +1,12 @@
 """The leakage rule of ADR-0009, run on the committed fixture.
 
 Fixture only, offline, and fast: the whole module builds the fact table and the
-modelling table from `tests/fixtures/vra_sample.parquet` once and then asks nine
-questions of them. Nothing here reads `data/staged/`, `data/derived/` or the
+modelling table from `tests/fixtures/vra_sample.parquet` once and then asks the
+questions of `prediction.leakage` of them. Nothing here reads `data/staged/`, `data/derived/` or the
 network, so it runs in CI exactly as it runs locally.
 
 The checks themselves live in `src/airline_delays/prediction/leakage.py` -- they are part of the
-pipeline, not of the test suite, because `src/airline_delays/prediction/run.py` runs the same nine against
+pipeline, not of the test suite, because `src/airline_delays/prediction/run.py` runs the same ones against
 the *real* dataset and writes the answers to `reports/prediction/leakage.json`.
 This module is the guarantee that they keep passing on data small enough to
 reason about.
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from airline_delays import schema
@@ -27,35 +28,25 @@ from airline_delays.prediction import train as tx
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _run_all(ml_dataset, external_dir: Path) -> list[lk.Check]:
+    parts = (ml_dataset[key] for key in ("frame", "fact", "staged", "flight_months"))
+    return lk.run_all(*parts, external_dir)
+
+
 class TestLeakage:
     """Every check of `prediction.leakage`, one test each, with its own message."""
 
-    @pytest.mark.parametrize(
-        "name",
-        [
-            "features_exclude_post_departure",
-            "targets_are_not_features",
-            "horizons_are_nested",
-            "lag_windows_closed",
-            "movements_from_schedule",
-            "previous_leg_precedes_departure",
-            "targets_null_without_actual",
-            "first_year_has_no_p90",
-            "calendar_matches_the_table",
-        ],
-    )
+    @pytest.mark.parametrize("name", list(lk.FAMILY))
     def test_check(self, ml_dataset, external_dir: Path, name: str) -> None:
-        checks = lk.run_all(
-            ml_dataset["frame"], ml_dataset["fact"], ml_dataset["staged"], external_dir
-        )
+        checks = _run_all(ml_dataset, external_dir)
         found = {check.name: check for check in checks}
         assert name in found, f"{name} is not among {sorted(found)}"
         assert found[name].passed, str(found[name])
 
     def test_all_of_them_pass_together(self, ml_dataset, external_dir: Path) -> None:
-        lk.assert_all(
-            lk.run_all(ml_dataset["frame"], ml_dataset["fact"], ml_dataset["staged"], external_dir)
-        )
+        checks = _run_all(ml_dataset, external_dir)
+        lk.assert_all(checks)
+        assert [check.name for check in checks] == list(lk.FAMILY), "a check without a family"
 
     def test_a_planted_leak_is_caught(self, ml_dataset) -> None:
         """The checks are not vacuous: replacing t-1 with t must fail.
@@ -80,6 +71,124 @@ class TestLeakage:
             how="left",
         )
         assert not lk.check_lag_windows_closed(frame, ml_dataset["fact"]).passed
+
+
+class TestNoLaterFlight:
+    """The lagged features see earlier months only, `flight_no_late15_l3` included."""
+
+    def test_a_later_outcome_moves_no_day_ahead_feature(
+        self, ml_dataset, staged_tree: Path, groups_csv: Path, external_dir: Path, tmp_path: Path
+    ) -> None:
+        """Rewrite every outcome from June 2009 on and rebuild everything from the staged rows.
+
+        The flights of June and before must keep all 46 day-ahead features. Those of July must
+        not, or the test would be blind. In June itself only the inbound leg's outcome moves,
+        and that is the second horizon.
+        """
+        from airline_delays import fact as fact_mod
+
+        month, shift = 200906, 200
+        staged = tmp_path / "staged"
+        for source in staged_tree.glob("year=*/part-0.parquet"):
+            rows = pd.read_parquet(source)
+            later = (rows["ym"] >= month) & rows["is_realized"]
+            for side in ("dep", "arr"):
+                planted = rows[f"sched_{side}"] + pd.to_timedelta(f"{shift}min")
+                rows[f"actual_{side}"] = rows[f"actual_{side}"].mask(later, planted)
+                rows[f"{side}_delay_min"] = rows[f"{side}_delay_min"].mask(later, float(shift))
+            target = staged / source.parent.name / source.name
+            target.parent.mkdir(parents=True)
+            rows.to_parquet(target, index=False)
+        fact_mod.build_fact(
+            staged, tmp_path / "a", tmp_path / "d", groups_path=groups_csv, verbose=False
+        )
+        ds.build_dataset(
+            staged,
+            tmp_path / "ml",
+            fact_path=tmp_path / "a" / "fact_group_route_month.parquet",
+            external_dir=external_dir,
+            groups_path=groups_csv,
+            verbose=False,
+        )
+        before, after = ml_dataset["frame"], ds.read_dataset(tmp_path / "ml")
+
+        def part(frame: pd.DataFrame, of: int, columns: tuple[str, ...]) -> pd.DataFrame:
+            chosen = frame[frame["ym"] == of]
+            return chosen[[*ds.KEY_COLUMNS, *columns]].reset_index(drop=True).astype(object)
+
+        for ym in sorted(before.loc[before["ym"] <= month, "ym"].unique()):
+            pd.testing.assert_frame_equal(
+                part(before, ym, ds.FEATURES_D1), part(after, ym, ds.FEATURES_D1)
+            )
+        june = after[(after["ym"] == month) & after["is_realized"]]
+        assert june["late15_arr"].dropna().eq(1).all(), "the planted outcomes did not arrive"
+        for name in ("flight_no_late15_l3", "route_late15_l1", "origin_late15_l1"):
+            july = [part(frame, month + 1, (name,))[name] for frame in (before, after)]
+            assert not july[0].equals(july[1]), f"{name} ignores the month it should read"
+
+    def test_a_window_that_reads_its_own_month_is_caught_in_every_feature(
+        self, ml_dataset, staged_tree: Path, built, groups_csv: Path, external_dir: Path, tmp_path
+    ) -> None:
+        """Shift every window one month forward in the build: all the lagged features offend."""
+        true_shift = ds._shift_ym
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(ds, "_shift_ym", lambda ym, months: true_shift(ym, months - 1))
+            ds.build_dataset(
+                staged_tree,
+                tmp_path,
+                fact_path=built["analysis"] / "fact_group_route_month.parquet",
+                external_dir=external_dir,
+                groups_path=groups_csv,
+                verbose=False,
+            )
+        check = lk.check_lagged_features_use_earlier_months(
+            ds.read_dataset(tmp_path), ml_dataset["fact"], ml_dataset["flight_months"]
+        )
+        assert not check.passed
+        assert [name for name in lk.LAGGED_FEATURES if f"'{name}'" not in check.detail] == []
+
+    def test_the_strongest_feature_alone_is_caught(self, ml_dataset) -> None:
+        """The leak the older check could not see: only `flight_no_late15_l3` reads month t."""
+        frame, months = ml_dataset["frame"].copy(), ml_dataset["flight_months"]
+        own = months.assign(own=months["late"] / months["obs"].where(months["obs"] > 0))
+        keys = ["airline", "flight_number", "ym"]
+        joined = frame[keys].astype({"airline": str}).merge(own, on=keys, how="left")
+        frame["flight_no_late15_l3"] = joined["own"].to_numpy(dtype="float32")
+        assert lk.check_lag_windows_closed(frame, ml_dataset["fact"]).passed
+        check = lk.check_lagged_features_use_earlier_months(frame, ml_dataset["fact"], months)
+        assert not check.passed
+        assert "offenders: ['flight_no_late15_l3']" in check.detail
+
+    def test_the_flights_of_a_window_departed_before_the_flight(self, ml_dataset) -> None:
+        """Windows close by scheduled month; in the fixture that also closes them by take-off."""
+        staged = ml_dataset["staged"]
+        staged = staged[staged["universe_repl"] & staged["sched_dep"].notna()]
+        usable = staged[staged["actual_dep"].notna() & ~staged["actual_time_suspect"]]
+        first = staged.groupby("ym")["sched_dep"].min()
+        last = usable.groupby("ym")["actual_dep"].max()
+        pairs = [(ym, ds._shift_ym(ym, -1)) for ym in first.index]
+        compared = [(first[ym], last[before]) for ym, before in pairs if before in last.index]
+        assert compared and all(took_off < scheduled for scheduled, took_off in compared)
+
+
+class TestInboundDelayKnown:
+    """ADR-0026: the second horizon carries the inbound leg's actual delay, landed or not."""
+
+    def test_most_inbound_legs_had_not_landed_and_carry_their_delay(self, ml_dataset) -> None:
+        frame = ml_dataset["frame"]
+        airborne = frame[frame["prev_arr_known_h1"] == 0]
+        assert len(airborne) and airborne["prev_arr_delay_min"].notna().all()
+
+    def test_withholding_the_delay_of_a_leg_still_in_the_air_is_caught(self, ml_dataset) -> None:
+        """A feature cut at the one-hour clock would be another horizon under this name."""
+        frame = ml_dataset["frame"].copy()
+        frame.loc[frame["prev_arr_known_h1"] == 0, "prev_arr_delay_min"] = float("nan")
+        assert not lk.check_inbound_delay_ignores_the_clock(frame).passed
+
+    def test_a_delay_that_is_not_the_inbound_legs_is_caught(self, ml_dataset) -> None:
+        frame = ml_dataset["frame"].copy()
+        frame["prev_arr_delay_min"] = frame["prev_arr_delay_min"] + 1
+        assert not lk.check_inbound_delay_ignores_the_clock(frame).passed
 
 
 class TestDatasetShape:

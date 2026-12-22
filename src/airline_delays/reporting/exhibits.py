@@ -1,4 +1,4 @@
-"""The evidence exhibits: ``reports/exhibits/``, three figures and the numbers behind them.
+"""The evidence exhibits: ``reports/exhibits/``, four figures and the numbers behind them.
 
 ``airline-delays exhibits`` reads committed files only (the fact table, the
 article's estimation panel, ``reports/replication/results.json``,
@@ -15,6 +15,8 @@ deterministic: no timestamp and no commit reaches the files.
    article reports ``b``. The percentage points are this repository's reading.
 3. **What the predictor knows, and when.** The two horizons by test year, as
    stored by ``airline-delays predict``; nothing is refitted.
+4. **Calibration by test year.** Predicted probability against the observed share of
+   late flights in all eight folds, from the stored ``calibration.json``.
 """
 
 from __future__ import annotations
@@ -334,6 +336,34 @@ def prediction_horizons() -> dict[str, Any]:
     return out
 
 
+# ------------------------------------------------------------- exhibit 4
+def prediction_calibration() -> dict[str, Any]:
+    """Every stored calibration table, with its overall predicted and observed shares."""
+    from airline_delays.prediction.evaluate import calibration_summary
+
+    rolling = _json(paths.PREDICTION_REPORTS / "rolling.json")
+    stored = _json(paths.PREDICTION_REPORTS / "calibration.json")
+    fields = ("bin_low", "n", "share", "mean_predicted", "observed")
+    years = {
+        str(fold["test_years"][0]): {
+            "late_in_training": fold["base_rate_train"],
+            **{
+                horizon: calibration_summary(rows)
+                | {"bins": [{key: row[key] for key in fields} for row in rows]}
+                for horizon, rows in stored[fold["name"]].items()
+            },
+        }
+        for fold in rolling["folds"]
+    }
+    return {
+        "target": rolling["target"],
+        "gap": "observed minus mean predicted, as a share of the test flights",
+        "years": years,
+        "widest_day_ahead_gap_year": int(max(years, key=lambda y: abs(years[y]["D-1"]["gap"]))),
+        "inputs": ["reports/prediction/calibration.json", "reports/prediction/rolling.json"],
+    }
+
+
 # ------------------------------------------------------------- drawing
 WIDTH = 7.2
 LEFT, RIGHT = 0.085, 0.97
@@ -649,22 +679,92 @@ def draw_prediction_horizons(data: dict[str, Any]) -> tuple[Any, str]:
     return fig, title
 
 
+def draw_prediction_calibration(data: dict[str, Any]) -> tuple[Any, str]:
+    from airline_delays.theory.sapians_style import COLORS
+
+    height = 5.6
+    widest = data["widest_day_ahead_gap_year"]
+    cell = data["years"][str(widest)]["D-1"]
+    title = (
+        f"In {widest} the day-ahead forecast expected {100 * cell['mean_predicted']:.0f}% of "
+        f"flights to be late and {100 * cell['observed']:.0f}% were: how far a probability can be "
+        "trusted depends on the year"
+    )
+    fig, ax = _frame(
+        height,
+        title,
+        "Share of flights that arrived more than 15 minutes late, against the probability the model "
+        "gave them, by test year. On the dashed line the two are equal.",
+        "Above the line the model expected too few late flights; below it, too many. Each dot is a "
+        "tenth of the probability scale; its area follows the share of the year's flights it holds, "
+        "so the small dots on the right rest on few flights. The model with the inbound delay known "
+        "is not a forecast made at a fixed time before departure.",
+        _source("prediction_calibration"),
+    )
+    series = (("H-1", COLORS["terracotta"]), ("D-1", COLORS["muted"]))
+    columns, gap = 4, 0.022
+    width = (RIGHT - LEFT - gap * (columns - 1)) / columns
+    for index, (year, block) in enumerate(data["years"].items()):
+        row, column = divmod(index, columns)
+        axis = ax if index == 0 else fig.add_axes((0, 0, 1, 1))
+        left = LEFT + column * (width + gap)
+        bottom = 2.95 - 1.75 * row
+        _place(axis, height, bottom, bottom + 1.35, left, left + width)
+        axis.plot([0, 1], [0, 1], color=COLORS["muted_light"], linewidth=0.9, linestyle="--")
+        for horizon, color in series:
+            bins = block[horizon]["bins"]
+            predicted = [item["mean_predicted"] for item in bins]
+            observed = [item["observed"] for item in bins]
+            axis.plot(predicted, observed, color=color, linewidth=1.1)
+            axis.scatter(
+                predicted,
+                observed,
+                s=[3 + 90 * item["share"] for item in bins],
+                color=color,
+                zorder=3,
+                linewidth=0,
+            )
+        axis.set_title(year, fontsize=8.5, loc="left", pad=4)
+        axis.set_xlim(0, 1)
+        axis.set_ylim(0, 1)
+        ticks = [0, 0.5, 1]
+        axis.set_xticks(ticks, labels=["0", "50", "100%"] if row else [])
+        if row:  # the end labels lean inwards, clear of the next panel's
+            for label, side in zip(
+                axis.get_xticklabels(), ("left", "center", "right"), strict=True
+            ):
+                label.set_ha(side)
+        axis.set_yticks(ticks, labels=["0", "50", "100%"] if column == 0 else [])
+        axis.tick_params(labelsize=7.5)
+    fig.text((LEFT + RIGHT) / 2, 0.83 / height, "Predicted probability", fontsize=8, ha="center")
+    fig.text(0.012, 2.75 / height, "Arrived late", fontsize=8, rotation=90, va="center")
+    key_y = 4.58 / height
+    for x, color, text in (
+        (LEFT + 0.005, COLORS["muted"], "day ahead"),
+        (LEFT + 0.14, COLORS["terracotta"], "inbound delay known"),
+    ):
+        fig.add_artist(_dot(fig, x, key_y, color))
+        fig.text(x + 0.014, key_y, text, fontsize=8, va="center", color=COLORS["muted"])
+    return fig, title
+
+
 EXHIBITS: dict[str, tuple[Any, Any]] = {
     "delay_by_year": (delay_by_year, draw_delay_by_year),
     "magnitudes": (magnitudes, draw_magnitudes),
     "prediction_horizons": (prediction_horizons, draw_prediction_horizons),
+    "prediction_calibration": (prediction_calibration, draw_prediction_calibration),
 }
 
 
 # ------------------------------------------------------------- the page
 def render_page(data: dict[str, Any], titles: dict[str, str]) -> str:
-    """``results.md``: the three exhibits and the tables behind them, for reading."""
-    years, points, horizons = (data[name] for name in EXHIBITS)
+    """``results.md``: the four exhibits and the tables behind them, for reading."""
+    years, points, horizons, calibration = (data[name] for name in EXHIBITS)
     lines = [
         "# The evidence exhibits",
         "",
         (
-            f"Written by `{GENERATED_BY}`; never edited by hand. All three go beyond the article "
+            f"Written by `{GENERATED_BY}`; never edited by hand. All four go beyond the article "
             "(Bendinelli, Bettini & Oliveira, 2016, *Transportation Research Part A* 85, 39-52, doi "
             "10.1016/j.tra.2016.01.001): they are this repository's **[Extension]**."
         ),
@@ -761,6 +861,30 @@ def render_page(data: dict[str, Any], titles: dict[str, str]) -> str:
         f"| {cell['H-1']['pr_auc']:.3f} | {cell['inbound_landed_one_hour_before_share']:.1%} |"
         for year, cell in horizons["years"].items()
     ]
+    lines += [
+        "",
+        "## 4. Calibration by test year",
+        "",
+        f"![{titles['prediction_calibration']}](figures/prediction_calibration.svg)",
+        "",
+        (
+            "Gap: observed minus predicted, in percentage points; positive where the model expected "
+            "too few late flights. The bins of each year are in `prediction_calibration.json` and in "
+            "`reports/prediction/results.md`."
+        ),
+        "",
+        (
+            "| Test year | Late in the training years | Observed | Predicted, day ahead | Gap | "
+            "Predicted, inbound delay known | Gap |"
+        ),
+        "|---|---|---|---|---|---|---|",
+    ]
+    lines += [
+        f"| {year} | {cell['late_in_training']:.1%} | {cell['D-1']['observed']:.1%} "
+        f"| {cell['D-1']['mean_predicted']:.1%} | {100 * cell['D-1']['gap']:+.1f} "
+        f"| {cell['H-1']['mean_predicted']:.1%} | {100 * cell['H-1']['gap']:+.1f} |"
+        for year, cell in calibration["years"].items()
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -773,7 +897,7 @@ def _name_svg(path: Path, title: str) -> None:
 
 
 def write(out_dir: Path | None = None) -> list[Path]:
-    """Compute, draw and write the three exhibits; returns the files written."""
+    """Compute, draw and write the four exhibits; returns the files written."""
     from airline_delays.theory.sapians_style import save
 
     target = Path(out_dir) if out_dir is not None else EXHIBITS_REPORTS

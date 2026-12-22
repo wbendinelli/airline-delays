@@ -103,6 +103,26 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Calibration of all eight test years.** `reports/prediction/results.md` and
+  Appendix A, section 6, set the mean predicted probability beside the observed
+  share of late flights in each fold, for both horizons, and a fourth evidence
+  exhibit draws it (`reports/exhibits/prediction_calibration.json`, built from
+  the stored `reports/prediction/calibration.json`). In 2006 the day-ahead
+  model expected 22.1% of the flights to be late and 30.2% were; from 2009 on
+  the yearly gap stays within 2.2 points. Nothing was refitted.
+- **Two leakage checks.** `lagged_features_use_earlier_months` rebuilds each of
+  the 14 features read from earlier months, the strongest one included, with
+  the month itself and everything later removed.
+  `inbound_delay_ignores_the_clock` tests that the second horizon carries the
+  inbound leg's own delay whether or not that leg had landed an hour before
+  departure. Both pass on the versioned sample. The stored run predates them,
+  and the pages say so (`prediction.checks_not_in_the_stored_run`). Companion
+  tests plant a leak and require each check to fail.
+- **`docs/editorial/number-keys.toml`.** It maps a page and a heading to the
+  keys of `reports/summary.json` that the section may quote. In a mapped
+  section a value of any other key fails `scripts/check_prose_numbers.py`,
+  which then names the keys that do hold the number. Twenty sections of four
+  entry pages are mapped; the script prints how many remain.
 - **Eight more symbolic checks and two diagrams.** The checks cover the split of
   the efficient total between the two airlines and the rotated demand line
   (`supplementary_checks` in `reports/theory/model.json`); they stand beside the
@@ -295,6 +315,19 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **The nine "leakage checks" were three.** The stored run holds 3 leakage
+  checks, which read the values of a feature, and 6 integrity checks on names,
+  keys, targets and the calendar. `prediction.leakage_checks` in
+  `reports/summary.json` is now 3 and `prediction.integrity_checks` is 6.
+  Appendix A, the prediction note and the generated report print the two kinds
+  under their own names.
+- **Appendix A no longer puts the calibration error down to the training base
+  rate.** The late rate of the training years was below the test year's in
+  2008, when the model expected too many late flights, and above it in 2010,
+  when it expected too few.
+- **No docstring of the prediction package calls the second horizon "at the
+  gate"** (ADR-0026). One hour before departure is the clock of a diagnostic,
+  not the definition of the horizon.
 - **The congestion game is background, not the article's model.** Chapter 3, the
   docstring of the theory package and the contributing guide said that the
   article rests on the leader and follower model of Brueckner and Van Dender

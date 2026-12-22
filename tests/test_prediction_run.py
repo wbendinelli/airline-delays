@@ -6,7 +6,7 @@ years after, so the folds of ADR-0009 do not exist in it: two folds over the
 years it does hold take their place, and the trees are few and shallow. The
 scores mean nothing here and none is asserted; what is asserted is that every
 artefact is written, agrees with the others, and is not written at all when a
-leakage check fails.
+leakage or integrity check fails.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import pytest
 
 from airline_delays.prediction import dataset as ds
 from airline_delays.prediction import evaluate as ev
+from airline_delays.prediction import leakage as lk
 from airline_delays.prediction import run as prediction_run
 from airline_delays.prediction import split as sp
 from airline_delays.prediction import train as tx
@@ -112,7 +113,9 @@ def test_the_accounting_adds_up(artefacts) -> None:
 
 def test_the_leakage_checks_ran_and_passed(artefacts) -> None:
     checks = artefacts["leakage.json"]["checks"]
-    assert checks and all(check["passed"] for check in checks)
+    assert [check["name"] for check in checks] == list(lk.FAMILY)
+    assert all(check["passed"] for check in checks)
+    assert "predates" not in (artefacts["dir"] / "results.md").read_text(encoding="utf-8")
 
 
 def test_the_page_is_a_rendering_of_the_json(artefacts, tmp_path: Path) -> None:

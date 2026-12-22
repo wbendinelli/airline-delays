@@ -3,7 +3,7 @@
 This appendix leaves the route × month panel and goes down to the flight. By
 the end of it, the reader knows what this repository's delay predictor
 predicts, with what information at each of two horizons, how information
-leakage was prevented and measured, how performance was evaluated year by year
+leakage was prevented and tested, how performance was evaluated year by year
 from 2006 to 2013, and how much it costs to redo it. Nothing here is in
 Bendinelli, Bettini & Oliveira (2016, *Transportation Research Part A* 85,
 39-52, doi 10.1016/j.tra.2016.01.001): the article estimates an aggregate
@@ -91,36 +91,68 @@ exists for 19.8% to 35.1% of the flights of each test year
 publish the aircraft registration, and the chain of the day is that of the
 flight number.
 
-## 3. The leakage rule and the nine checks
+## 3. The leakage rule, and what the checks test
 
 The rule was written before the first feature (ADR-0009): no feature may
 contain information later than the moment of the horizon. In
-`src/airline_delays/prediction/leakage.py` it is executable: nine checks
-(`prediction.leakage_checks`) that run on the versioned sample of
-`tests/fixtures/` at every `pytest` and, at every `just predict`, on the first
-and the last year of the real dataset, with the years, the number of rows and
-the result in `reports/prediction/leakage.json`:
+`src/airline_delays/prediction/leakage.py` it is executable. The checks are of
+two kinds, and only the first tests the rule. A **leakage check** reads the
+values of a feature and asks whether they use only information available when the
+forecast is made. An **integrity check** reads names, keys, targets or the
+calendar: it says that the table is what it claims to be, and a leak could still
+sit inside a column that passes.
 
-| Check | What it imposes |
+The stored run of `just predict` holds nine: 3 leakage checks
+(`prediction.leakage_checks`) and 6 integrity checks
+(`prediction.integrity_checks`), run on the first and the last year of the real
+dataset, with the years, the number of rows and the result in
+`reports/prediction/leakage.json`.
+
+| Leakage check | What it imposes |
+|---|---|
+| `lag_windows_closed` | the route's lagged late rate matches the rate at t-1 and not the one at t, in the cells where the two differ |
+| `movements_from_schedule` | the count of movements per airport-day-hour is rebuilt from the scheduled times only |
+| `first_year_has_no_p90` | the busy-hour flag uses the p90 of the previous calendar year; the first year does not have it |
+
+| Integrity check | What it imposes |
 |---|---|
 | `features_exclude_post_departure` | no post-departure feature name enters any horizon |
 | `targets_are_not_features` | the five targets and the six diagnostics stay out of both horizons |
 | `horizons_are_nested` | the second horizon is the first plus the three previous-leg features, and nothing else |
-| `lag_windows_closed` | every lagged rate matches the rate at t-1 and not the one at t, in the cells where the two differ |
-| `movements_from_schedule` | the count of movements per airport-day-hour is rebuilt from the scheduled times only |
 | `previous_leg_precedes_departure` | every linked inbound leg arrives, as scheduled, before the scheduled departure of the flight |
 | `targets_null_without_actual` | the target follows exactly the three rules of section 1 |
-| `first_year_has_no_p90` | the busy-hour flag uses the p90 of the previous calendar year; the first year does not have it |
 | `calendar_matches_the_table` | the holiday flags match `data/external/holidays.csv` |
 
-Two deserve an explanation. `movements_from_schedule` exists because the staged
-layer computes `dep_hour` on the scheduled time, falling back on the actual one
-when the scheduled one is missing; reusing it would put a post-departure hour
-into a day-before feature without anything breaking. `lag_windows_closed` is
-the executable form of a leakage that this repository measured in itself, in
-the panel, when a rate of the same month entered as a regressor; a companion
-test plants the leakage on purpose and requires the check to fail
-(`tests/test_prediction_leakage.py`).
+The three leakage checks left two questions open: the strongest feature,
+`flight_no_late15_l3`, was tested by none of them, and neither was the clock of
+the second horizon. Two more leakage checks now ask them. The stored run predates
+both (`prediction.checks_not_in_the_stored_run`), so they have passed on the
+versioned sample of `tests/fixtures/` and not yet on the real dataset; the next
+full run stores their result.
+
+| Leakage check, added after the stored run | What it imposes |
+|---|---|
+| `lagged_features_use_earlier_months` | each of the 14 features read from earlier months, `flight_no_late15_l3` included, can be rebuilt for month t with month t and everything later removed |
+| `inbound_delay_ignores_the_clock` | the second horizon carries the inbound leg's own arrival delay, whether or not that leg had landed one hour before departure |
+
+The second does not say that the feature is available one hour ahead. It says
+that this page describes it correctly (limit 2 below). All eleven checks run on
+the sample at every `pytest`. There, companion tests plant the leak and require
+the check to fail, and one rewrites every outcome from a given month on, rebuilds
+the table, and requires the day-ahead features of that month and the earlier ones
+not to move (`tests/test_prediction_leakage.py`).
+
+Two of the older checks deserve an explanation. `movements_from_schedule` exists
+because the staged layer computes `dep_hour` on the scheduled time, falling back
+on the actual one when the scheduled one is missing; reusing it would put a
+post-departure hour into a day-before feature without anything breaking.
+`lag_windows_closed` is the executable form of a leakage that this repository
+measured in itself, in the panel, when a rate of the same month entered as a
+regressor.
+
+One case stays outside every check. The monthly windows close by scheduled date,
+so for a flight on the first day of a month they include the evening before,
+which a forecast issued on the previous day had not seen in full.
 
 ## 4. The evaluation design: rolling origin
 
@@ -189,14 +221,49 @@ history of the flight number itself over the three previous months) is the
 strongest single feature at both horizons, followed by `sched_block_min` and
 `distance_km` (`reports/prediction/importance.json`); `prev_arr_delay_min`
 appears behind them at the second horizon because `prev_late15` is the same signal in binary
-form, and shuffling one while leaving the other intact underestimates both. The
-calibration of the day-ahead model in the same fold is in
-`reports/prediction/calibration.json`: good in the low and intermediate
-probability bins, which hold almost all the rows, and overconfident in the high
-bins, in the direction expected of a model trained in a period with a higher
-base rate.
+form, and shuffling one while leaving the other intact underestimates both.
 
-## 6. The fixed split, for comparison
+## 6. Calibration, year by year
+
+A ranking can be good while the probabilities are wrong. The table sets the mean
+predicted probability beside the share of flights that did arrive late, in each
+of the eight folds. The gap is observed minus predicted, in percentage points.
+
+| Test year | Late in the training years | Observed | Predicted, day ahead | Gap | Predicted, inbound delay known | Gap |
+|---|---|---|---|---|---|---|
+| 2006 | 0.199 | 0.302 | 0.221 | +8.0 | 0.252 | +5.0 |
+| 2007 | 0.213 | 0.411 | 0.350 | +6.1 | 0.367 | +4.3 |
+| 2008 | 0.231 | 0.286 | 0.321 | -3.5 | 0.306 | -1.9 |
+| 2009 | 0.262 | 0.202 | 0.219 | -1.6 | 0.212 | -1.0 |
+| 2010 | 0.266 | 0.243 | 0.222 | +2.2 | 0.216 | +2.7 |
+| 2011 | 0.256 | 0.245 | 0.245 | +0.1 | 0.241 | +0.4 |
+| 2012 | 0.254 | 0.215 | 0.231 | -1.7 | 0.225 | -1.0 |
+| 2013 | 0.252 | 0.163 | 0.173 | -1.0 | 0.169 | -0.6 |
+
+Calibration depends on the year, and 2013 is among the good ones. In 2006 the
+day-ahead model expected 22.1% of the flights to be late and 30.2% were; in 2007,
+the peak of the air traffic crisis, 35.0% against 41.1%. In 2006 the miss runs
+through the bins that hold most of the flights: where the model said 0.247, 0.358
+were late, and where it said 0.344, 0.485 were. In 2008 it erred the other way,
+32.1% against 28.6%. From 2009 on the yearly gap stays within 2.2 points, and in
+2011 it closes to 0.1. Knowing the inbound delay narrows the gap in six of the
+eight years and widens it in 2010 and 2011. The late rate of the training years
+does not account for the sign: it was below the test year's in 2008, when the
+model expected too many late flights, and above it in 2010, when it expected too
+few. The highest day-ahead bins hold few flights and can be far off: in 2013,
+230 flights were given a mean probability of 0.936 and a share of 0.543 were late. A
+user of these probabilities, and not only of the ranking, would have to
+recalibrate them on recent months; this repository does not.
+
+![Exhibit 4: Predicted probability against the observed share of late flights, by test year](../../reports/exhibits/figures/prediction_calibration.svg)
+
+*Each dot is a tenth of the probability scale, and its area follows the share of
+the year's flights in it. On the dashed line predicted and observed are equal;
+above it the model expected too few late flights
+(`reports/exhibits/prediction_calibration.json`, `years`; every bin in
+`reports/prediction/results.md`).*
+
+## 7. The fixed split, for comparison
 
 Training 2002-2010, validation 2011, test 2012-2013: the design the literature
 uses, reported because it is comparable, not because it answers better. A
@@ -215,7 +282,7 @@ only one defined over the whole schedule, without the exclusions of ADR-0015
 and ADR-0017; its second column calls for caution, because by the time the
 inbound delay is known the cancellation has often already been decided.
 
-## 7. Cost
+## 8. Cost
 
 One DuckDB scan per calendar year of `data/staged/` builds the whole dataset,
 with the year read from the `year` column of the flight and not from the source
@@ -269,14 +336,16 @@ before and once the inbound delay is known. Four limits of scope, each with its 
 ## Where to check
 
 - `reports/summary.json`: block `prediction`, with `rows`, `years`,
-  `features_d1`, `features_h1_only`, `targets`, `leakage_checks`, `rolling`,
-  `fixed`, `legacy_window`, `runtime_seconds`, `dataset_build_seconds`.
+  `features_d1`, `features_h1_only`, `targets`, `leakage_checks`,
+  `integrity_checks`, `checks_not_in_the_stored_run`, `rolling`, `fixed`, `legacy_window`, `runtime_seconds`, `dataset_build_seconds`.
 - `reports/prediction/rolling.json`, `fixed.json`, `leakage.json`,
   `dataset.json`, `calibration.json`, `importance.json` and `results.md`:
   written by `airline-delays predict`; `rolling_reading_A.json` and
   `dataset_reading_A.json`, the sensitivity under the superseded reading.
 - `reports/exhibits/prediction_horizons.json`: the values of Exhibit 3, copied
   from `rolling.json` and `dataset.json` by `airline-delays exhibits`.
+- `reports/exhibits/prediction_calibration.json`: the values of Exhibit 4 and of
+  the table of section 6, computed from `calibration.json` by the same command.
 - `docs/notes/prediction.md`: the research note, with the year-by-year tables;
   `docs/notes/review-panel-adr0012.md`, the review panel that decided reading B.
 - `src/airline_delays/prediction/`: the prediction layer; `just predict-dataset`

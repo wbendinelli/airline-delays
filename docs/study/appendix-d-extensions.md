@@ -117,7 +117,7 @@ exists today; only the per-flight table carries the right key.
 ## 8. Delay prediction per flight
 
 **Done.** The design (the scheduled flight as the unit, the two horizons, the
-rolling-origin evaluation from 2006 to 2013, the nine leakage checks) is fixed
+rolling-origin evaluation from 2006 to 2013, the leakage and integrity checks) is fixed
 in ADR-0009 and described in
 [`appendix-a-delay-prediction.md`](appendix-a-delay-prediction.md). The
 headline numbers (`reports/summary.json`, block `prediction.rolling`): AUC of

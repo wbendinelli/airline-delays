@@ -473,7 +473,7 @@ def exhibits(
         Path | None, typer.Option(help="Destination; defaults to reports/exhibits.")
     ] = None,
 ) -> None:
-    """The three evidence exhibits, their numbers and their figures -> reports/exhibits/."""
+    """The four evidence exhibits, their numbers and their figures -> reports/exhibits/."""
     from airline_delays.reporting import exhibits as exhibits_mod
 
     for path in exhibits_mod.write(out_dir):

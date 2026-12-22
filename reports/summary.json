@@ -1087,7 +1087,9 @@
   "features_d1": 46,
   "features_h1_only": 3,
   "targets": 5,
-  "leakage_checks": 9,
+  "leakage_checks": 3,
+  "integrity_checks": 6,
+  "checks_not_in_the_stored_run": 2,
   "rolling": {
    "target": "late15_arr",
    "test_years": [
@@ -1376,7 +1378,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "103e1f7",
+  "git_commit": "c6fd131",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

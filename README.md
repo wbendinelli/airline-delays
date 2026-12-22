@@ -153,8 +153,10 @@ Table 2's 13 descriptive variables and 91 correlations are recovered; the larges
 | Inbound delay known (key `H-1`), a bound | the day-ahead features plus the inbound leg's actual delay | 0.757-0.824 |
 
 The target is `late15_arr`, an arrival more than fifteen minutes late, over
-10,200,560 scheduled flights of 2000-2013, with 46 day-ahead features and 9
-leakage checks. The previous month's route prevalence scores 0.608-0.673 on
+10,200,560 scheduled flights of 2000-2013, with 46 day-ahead features. The
+stored run passed 3 leakage checks, which test what a feature's values may
+know, and 6 integrity checks on names, keys, targets and the calendar. The
+previous month's route prevalence scores 0.608-0.673 on
 the same folds. On the 20-35% of flights with a linked inbound leg, the
 second model reaches 0.87-0.93. Its horizon is named for what it knows, not
 for a clock (ADR-0026): in the test years the inbound leg had landed an hour before
