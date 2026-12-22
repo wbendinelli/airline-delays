@@ -1,11 +1,16 @@
-"""The theory behind the replicated article, derived and checked.
+"""Congestion games around the replicated article, derived and checked.
 
-The 2016 article this repository replicates rests on a theory it does not
-derive: airlines with market power internalise part of the congestion they
+The 2016 article this repository replicates has no formal model. It takes its
+first hypothesis, that concentration at the airport strengthens the incentive
+to internalise congestion, from the airport literature of Daniel (1995) and
+Brueckner (2002). The leader and follower model of this package is a standard
+model of that literature, set out as background and as an extension of that
+hypothesis: airlines with market power internalise part of the congestion they
 cause, and a Stackelberg leader facing a follower internalises less of it than
-a Cournot duopolist. That theory was worked out in the author's 2013
+a Cournot duopolist. It was worked out in the author's 2013
 undergraduate monograph (USP), section 4, following Brueckner and Van
-Dender (2008, *Journal of Urban Economics* 64, 288-295) and Brueckner (2002,
+Dender (2008, *Journal of Urban Economics* 64, 288-295), which the article does
+not cite, and Brueckner (2002,
 *American Economic Review* 92, 1357-1375). This package re-derives it
 symbolically, checks every identity, solves numeric examples, redraws the five
 congestion-economics diagrams of the monograph's section 2, and joins the

@@ -124,6 +124,28 @@ they are.
 | `l1h2_maxcthhi` | `h2_maxcthhi` in the previous month; null in the route's first month | yes | n/a |
 | `h2_rthhi` | the route concentration of the neighbouring pairs, band 2 | yes | n/a |
 
+Read as a diagram, the table shows what each list has to work with:
+
+```mermaid
+flowchart LR
+  subgraph ODDS["ODDS columns: five instruments"]
+    O1["City concentration of other pairs<br/>band 3; band 1 in logarithm;<br/>bands 1 and 2 one month earlier"]
+    O2["Route concentration of neighbouring pairs<br/>band 2"]
+  end
+  subgraph MINS["MINS columns: three instruments"]
+    M1["City concentration of other pairs<br/>bands 1, 2 and 3, same month"]
+  end
+  O1 --> E1["rthhi and maxcthhi<br/>two endogenous, 3 to spare"]
+  O2 --> E1
+  M1 --> E2["rthhi and maxcthhi<br/>two endogenous, 1 to spare"]
+```
+
+*What to see: only the ODDS list has an instrument built from route
+concentration. In the MINS columns both concentrations, the one of the route
+included, are identified from the city concentration of other pairs alone. The
+arrows do not pair one instrument with one regressor: every instrument of a list
+enters the first stage of both concentrations.*
+
 There are two lists: five excluded instruments for the ODDS and ODDSD columns,
 three for the columns in minutes. The article presents a single identification
 strategy and does not explain the difference; it is not unified here. The

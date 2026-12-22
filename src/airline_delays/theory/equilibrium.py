@@ -382,16 +382,22 @@ def comparative_statics() -> dict[str, Any]:
                 "loss_share": welfare_loss(stack, opt)["loss_share"],
             }
         )
+    # One market at every slope: the line turns around the efficient point of the base case,
+    # so the efficient total, its price and its marginal damage are the same in every row.
+    cost = LinearCost()
+    base = social_optimum(prim, cost)
+    pivot = {"F": base["F_star"], "Q": prim.s * base["F_star"], "price": base["price"]}
     slopes = []
     for dd in (0.0, 0.005, 0.015, 0.03):
-        demand = None if dd == 0.0 else LinearDemand(dd=dd)
-        cost = LinearCost()
+        line = LinearDemand.through(pivot["Q"], pivot["price"], dd)
+        demand = None if dd == 0.0 else line
         opt = social_optimum(prim, cost, demand)
         stack = stackelberg(prim, cost, demand)
         terms = equation_12_terms(prim, cost, demand, stack)
         slopes.append(
             {
                 "dd": dd,
+                "d0": line.d0,
                 "f1": stack.f1,
                 "f2": stack.f2,
                 "F": stack.F,
@@ -404,4 +410,8 @@ def comparative_statics() -> dict[str, Any]:
                 "loss_share": welfare_loss(stack, opt)["loss_share"],
             }
         )
-    return {"cost_curvature": curvature, "demand_slope": slopes}
+    return {
+        "cost_curvature": curvature,
+        "demand_slope": slopes,
+        "demand_slope_pivot": pivot | {"crossing_dd": 2.0 * cost.b / prim.s**2},
+    }

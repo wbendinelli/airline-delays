@@ -2,13 +2,18 @@
 
 This is chapter 3 of the study, the centre of Part II. Whoever reads it
 comes out able to derive, from an airline's profit to the toll that corrects
-congestion, the game-theoretic model on which the article replicated by this
-repository rests: Bendinelli, Bettini & Oliveira (2016, *Transportation
-Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001); from here on,
-"the article". The model is that of section 4 of the author's undergraduate
-monograph (USP, 2013), cited as an outside document and called "the
-monograph"; it follows Brueckner and Van Dender (2008) and, in the reference
-cases, Brueckner (2002). Chapter 2
+congestion, a standard model of the airport literature that Bendinelli,
+Bettini & Oliveira (2016, *Transportation Research Part A* 85, 39-52, doi
+10.1016/j.tra.2016.01.001) join to the literature on the route; from here on,
+"the article". It is not the article's own model. The article has no formal
+model: it takes its first hypothesis, internalisation at the airport, from the
+line that starts with Daniel (1995) and Brueckner (2002) (article, Section
+2.1). The game is set out here as background to that hypothesis and as an
+**[Extension]** of it. It is the model of section 4 of the author's
+undergraduate monograph (USP, 2013), cited as an outside document and called
+"the monograph"; it follows Brueckner and Van Dender (2008), which the article
+does not cite, and, in the reference cases, Brueckner (2002), which it does.
+Chapter 2
 ([02-game-theory-fundamentals.md](02-game-theory-fundamentals.md))
 teaches the concepts this chapter uses (best response, Nash equilibrium,
 Cournot, Stackelberg, backward induction and Pigouvian toll) with the same
@@ -42,8 +47,9 @@ less. A monopolist counts everything; an airline too small to move
 congestion counts nothing. That is why the answer depends on market
 structure, and the model compares four (monopoly, simultaneous duopoly
 (Cournot), sequential duopoly (Stackelberg) and atomistic behaviour) by the
-fraction of the marginal damage that each one leaves out of account. That
-fraction is the toll per flight that would take it to the efficient volume.
+fraction of the marginal damage that each one leaves out of account. Measured
+at the efficient allocation, that fraction is the toll per flight that would
+take it there.
 
 **Intuition box.** *Marginal congestion damage is a tax that nobody
 collects. Whoever flies a lot in the peak already pays part of it in its own
@@ -103,10 +109,10 @@ What is assumed, and not proved, with the status the derivation gives it:
 | A7 | "Pressuposição 3" (Assumption 3): the entry of a low-cost carrier breaks the Stackelberg structure and the entrant has an incentive to internalise | verbal in the monograph; illustrated by this repository's Cournot extension (section 12) |
 | A8 | existence and uniqueness of an interior equilibrium | verified numerically only for the chosen parameters |
 
-**What this means for the article.** A1 and A4 are what the article relaxes
-in practice: prices vary by route and no airline is declared leader. What
-survives is the structure of incentives, and that is what the regressors
-measure.
+**What this means for the article.** The article does not start from these
+assumptions, and its setting departs from A1 and A4: prices vary by route and
+no airline is declared leader. What the two share is an incentive, that an
+airline counts the delay of its own flights.
 
 ## 3. The profit function, term by term
 
@@ -178,7 +184,9 @@ With horizontal demand consumer surplus is zero: the passenger pays exactly
 what the trip is worth to them. Welfare is then joint profit,
 $`W = \pi_1 + \pi_2 = (p - \tau)\, s\, F - c(F)\, F`$, and the planner
 chooses $`F`$ to maximise it; the derivatives in $`f_1`$ and
-$`f_2`$ are identical, because the airlines enter $`W`$ only via $`F`$.
+$`f_2`$ are identical, because the airlines enter $`W`$ only via $`F`$. The
+planner therefore fixes the total and not who flies it: with equal costs, every
+split of $`F^{*}`$ between the two airlines is efficient.
 Differentiating in $`F`$ and dividing by $`s`$, to read the condition per
 seat,
 
@@ -282,7 +290,8 @@ Figure 6, in chapter 2, section 3
 reaction in the linear example, $`f_2(f_1) = (D - b f_1)/(2b)`$, with slope
 $`-0.5`$, and the three points that the following sections derive: the
 Stackelberg equilibrium at $`(45;\ 22.5)`$, the Cournot one at $`(30;\ 30)`$,
-where the two reactions cross, and the symmetric optimum at $`(22.5;\ 22.5)`$.
+where the two reactions cross, and the symmetric optimum at $`(22.5;\ 22.5)`$,
+the equal split among the efficient ones.
 
 As a numerical line: in the quadratic example, with
 $`c(F) = 1000 + 50F + F^2`$, the follower cuts $`\lambda = 0.5488`$ of a flight
@@ -344,9 +353,9 @@ reason to leave it empty.*
 
 **What this means for the article.** The factor $`1 - \lambda`$ is the
 theoretical reason to expect the dominant airline of an airport to
-internalise, but less than its share would suggest; it is the object behind
-the airport concentration regressor (`maxcthhi`) and the negative sign that
-chapter 4 expects of it.
+internalise, but less than its share would suggest. The article does not use it:
+the negative sign it expects of airport concentration (`maxcthhi`) comes from the
+literature of its Section 2.1 (chapter 4).
 
 ## 7. The tolls that restore the optimum
 
@@ -368,8 +377,12 @@ damage to its own flights that it stops counting because of the reaction,
 $`\lambda f_1\,c'`$. The share form expresses it as a fraction of the marginal
 damage. For the follower, the same calculation with (7) in place of (9) gives
 $`T_2 = F\,c' - f_2\,c' = f_1\,c'`$: the pure Cournot toll, the **rival's**
-flights times the marginal cost. At the efficient allocation, symmetric because
-the airlines are equal, $`f_1 = f_2 = f^{*}`$, we have
+flights times the marginal cost.
+
+Both tolls depend on who flies what, and the optimum does not say: welfare fixes
+$`F^{*}`$ and leaves its split free (section 4). Proposition 1 is stated at one
+split, the symmetric one, $`f_1 = f_2 = f^{*}`$. That is a selection, natural
+between equal airlines, and not a consequence of their being equal. There
 $`\mathrm{MCD}^{*} = 2f^{*}c'`$ and $`T_1^{*} = f^{*}(1 + \lambda^{*})\,c'`$:
 
 ```math
@@ -397,32 +410,63 @@ The leader's behaviour pushes the toll towards the atomistic structure
 without reaching it: $`\tfrac12 \le (1 + \lambda^{*})/2 < 1`$,
 because $`\lambda^{*} < 1`$.
 
-**[here]** Under linear cost $`\lambda^{*} = \tfrac12`$, and (11) becomes a
-number: $`T_1^{*} = \tfrac34\,\mathrm{MCD}^{*}`$, or 0.75, **exactly halfway**
-between the Cournot toll (0.5) and the atomistic one (1). The monograph writes
-that the toll "situa-se entre a metade da tarifa de Cournot e a tarifa
-atomística" (lies between half of the Cournot toll and the atomistic toll)
-(section 4.3, outside document); the sentence is a truncated translation of
-*halfway between*, "a meio caminho entre", and not "a metade da tarifa de
-Cournot" (half of the Cournot toll), which would be
+**[here]** Under linear cost $`\lambda^{*} = \tfrac12`$, and at the symmetric
+optimum (11) becomes a number: $`T_1^{*} = \tfrac34\,\mathrm{MCD}^{*}`$, or
+0.75, **exactly halfway** between the Cournot toll (0.5) and the atomistic one
+(1). The monograph writes that the toll "situa-se entre a metade da tarifa de
+Cournot e a tarifa atomística" (lies between half of the Cournot toll and the
+atomistic toll) (section 4.3, outside document); the sentence is a truncated
+translation of *halfway between*, "a meio caminho entre", and not "a metade da
+tarifa de Cournot" (half of the Cournot toll), which would be
 $`\tfrac14\,\mathrm{MCD}^{*}`$ and would contradict Proposition 1 on the same
 page. The value is $`\tfrac34`$.
 
-**[here]** Tolls (10) and (11) hold at the optimum. At the **Stackelberg
-equilibrium itself**, where $`f_2 = (1 - \lambda) f_1`$ by section 6, the share
-form collapses:
-$`T_1 = (f_2 + \lambda f_1)\,c' = [(1 - \lambda) f_1 + \lambda f_1]\,c' = f_1\,c' = T_2`$.
-There the two need the **same** toll per flight, for different reasons: the
-follower because it ignores the leader's flights, the leader because it
-anticipates the compensation.
+**[here]** The three quarters depend on the selection. Let the leader fly a
+share $`\sigma`$ of $`F^{*}`$. Then (10) gives
+
+```math
+\frac{T_1}{\mathrm{MCD}^{*}} = 1 - \sigma\,(1 - \lambda), \qquad \frac{T_2}{\mathrm{MCD}^{*}} = \sigma
+```
+
+and (11) is the case $`\sigma = \tfrac12`$. Under linear cost the leader's toll
+is $`1 - \sigma/2`$: three quarters at the equal split and at no other. Each
+pair of tolls makes the airlines fly its own split, and all of them reach the
+same $`F^{*}`$. The leader pays more than the follower only where it flies less
+than two thirds of the total. At $`\sigma = \tfrac23`$ the two tolls are equal,
+and both are two thirds of $`\mathrm{MCD}^{*}`$: that split needs no distinction
+between the airlines. This is the **single toll**, derived in
+[one toll, a toll per carrier, or slots](../extensions/one-toll-a-toll-per-carrier-or-slots.md)
+**[Extension]**.
+
+**[here]** At the **Stackelberg equilibrium itself**, before any toll, the same
+expression measures something else: the **share left out**, the part of the
+marginal damage there that an airline does not count. Since
+$`f_2 = (1 - \lambda) f_1`$ by section 6, it is the same for both:
+$`(f_2 + \lambda f_1)\,c' = [(1 - \lambda) f_1 + \lambda f_1]\,c' = f_1\,c'`$,
+two thirds of the damage under linear cost. The follower leaves it out because
+it ignores the leader's flights, the leader because it anticipates the
+compensation. This is not a toll that restores the optimum. The damage is larger
+at the equilibrium than at the optimum, and under linear cost charging that
+amount would cut traffic to three quarters of $`F^{*}`$. The single toll is the
+same fraction of a smaller damage, $`\mathrm{MCD}^{*}`$.
+
+The fractions keep these names on every page:
+
+| name | over which damage | under linear cost |
+|---|---|---|
+| the share left out, at the Stackelberg equilibrium | the damage at the equilibrium | 2/3 for each airline |
+| the leader's toll, at the symmetric optimum | $`\mathrm{MCD}^{*}`$ | 3/4 |
+| the follower's toll, at the symmetric optimum, and the Cournot toll | $`\mathrm{MCD}^{*}`$ | 1/2 |
+| the single toll for leader and follower | $`\mathrm{MCD}^{*}`$ | 2/3 |
 
 ![Figure 7: Tolls at the symmetric optimum by market structure](../../reports/theory/figures/fig7_tolls_by_market_structure.svg)
 
 *The tolls of (11) as a fraction of $`\mathrm{MCD}^{*}`$, by market structure:
 monopoly 0; Cournot and follower 0.5; Stackelberg leader 0.75 under linear cost
-and 0.7835 under quadratic cost, where $`\lambda^{*}`$ is 0.5670; atomistic 1.*
+and 0.7835 under quadratic cost, where $`\lambda^{*}`$ is 0.5670; atomistic 1.
+The bars of the leader and the follower belong to the equal split.*
 
-The comparison that Figure 7 draws:
+The comparison that Figure 7 draws, at the equal split:
 
 | structure | what it internalises | toll ÷ $`\mathrm{MCD}^{*}`$ | key in `tolls` |
 |---|---|---|---|
@@ -439,8 +483,8 @@ the three quarters.
 the bill of each flight the cost it imposes on those who do not belong to the
 airline. The monopolist, which already counts that cost by itself, does not
 need it; the atomistic airline, which counts nothing, needs all of it; the
-Stackelberg leader needs three quarters because it counts one quarter: half
-of its own share, which is half of the total.*
+Stackelberg leader needs three quarters at the equal split because it counts one
+quarter there: half of its own share, which is half of the total.*
 
 **What this means for the article.** Proposition 1 orders market structures
 by the fraction of the damage they leave out of account. The article does not
@@ -488,8 +532,9 @@ atomistic airlines fly 90 in total.
 
 **What this means for the article.** The reference cases say that the effect
 of concentration on delay is not monotonic in general: whoever leads
-internalises less than a symmetric duopolist. The article, for that reason,
-separates route concentration from airport concentration.
+internalises less than a symmetric duopolist. The article separates route
+concentration from airport concentration for another reason: each comes from a
+literature of its own (chapter 4).
 
 ## 9. Complete numerical example
 
@@ -530,9 +575,10 @@ of section 8 and the block's parameters; no new number appears:
    flies what the whole airport should fly.
 4. **The follower's response.** $`f_2 = (D - b f_1)/(2b) = D/(4b) = 22.5`$, and
    the total is $`F = 67.5`$, half as much again as the optimum.
-5. **The damage and the tolls.** $`\mathrm{MCD} = F\,c' = 6{,}750`$;
-   $`T_1 = T_2 = f_1\,c' = 4{,}500`$, or 0.6667 of the marginal damage there,
-   between 0.5 and 0.75, because the equilibrium is not the optimum.
+5. **The damage and the share left out.** $`\mathrm{MCD} = F\,c' = 6{,}750`$, and
+   each airline leaves out $`f_1\,c' = 4{,}500`$ of it, a share of 0.6667. This
+   is not the toll to charge: the single toll is the same share of
+   $`\mathrm{MCD}^{*} = 4{,}500`$, the damage at the optimum (section 7).
 6. **The loss.** $`W^{*} = 202{,}500`$ and $`W = 151{,}875`$; the difference,
    50,625, is $`1/4`$ of $`W^{*}`$, as the closed form predicted.
 
@@ -543,8 +589,9 @@ monopolist flies 45 and loses nothing. Each step is one more fraction of the
 marginal damage taken into account.*
 
 **What this means for the article.** The numbers are stylised, chosen so that
-the linear case has integer equilibria, and not calibrated to any airport; what
-the article takes from them is the order of the structures, not the magnitudes.
+the linear case has integer equilibria, and not calibrated to any airport. The
+article uses none of them; what they show is the order of the structures, not
+magnitudes.
 
 ## 10. Comparative statics: the curvature of the cost
 
@@ -552,9 +599,11 @@ the article takes from them is the order of the structures, not the magnitudes.
 table varies $`q`$ in $`c(F) = 1000 + 50F + qF^2`$, with perfectly elastic
 demand and the same primitives; note that here $`b = 50`$, and for that reason
 the case $`q = 0`$ has $`F^{*} = 90`$, not the 45 of the linear example of
-section 9.
+section 9. The columns $`\lambda^{*}`$ and $`T_1^{*}/\mathrm{MCD}^{*}`$ are at the
+equal split of the optimum. The column "share left out" is at the Stackelberg
+equilibrium, and it is not a toll (section 7).
 
-| $`q`$ | $`F^{*}`$ | $`\lambda^{*}`$ | $`T_1^{*}/\mathrm{MCD}^{*}`$ | $`\lambda`$ in Stackelberg | $`f_1/f_2`$ | $`T_1/\mathrm{MCD}`$ | loss ÷ $`W^{*}`$ |
+| $`q`$ | $`F^{*}`$ | $`\lambda^{*}`$ | $`T_1^{*}/\mathrm{MCD}^{*}`$ | $`\lambda`$ in Stackelberg | $`f_1/f_2`$ | share left out | loss ÷ $`W^{*}`$ |
 |---|---|---|---|---|---|---|---|
 | 0 | 90 | 0.5 | 0.75 | 0.5 | 2 | 0.6667 | 0.25 |
 | 0.25 | 61.5692 | 0.5435 | 0.7717 | 0.5346 | 2.1489 | 0.6824 | 0.2394 |
@@ -689,31 +738,47 @@ and the total exceeds the optimum by 2.7143 flights.
 
 ![Figure 9: Inelastic demand, the Stackelberg total against the optimum](../../reports/theory/figures/fig9_inelastic_demand.svg)
 
-*The Stackelberg total against the efficient one as demand becomes steeper,
-$`dd`$ from 0 to 0.03, with linear cost $`1000 + 100F`$: 67.5 against 45; 95
-against 76; 57 against 54.2857; 35.625 against 38. The total is above the
-optimum at the first three points and below it only at the last.*
+*The Stackelberg total as one demand line becomes steeper, $`dd`$ from 0 to
+0.03, with linear cost $`1000 + 100F`$: 67.5, 56.25, 47.25 and 42.1875 flights,
+against an efficient total of 45 at every slope. The total is above the optimum
+at the first three points and below it only at the last.*
 
 **[here]** The two terms pull in opposite directions, and which one wins
-depends on the slope of demand. The table runs through $`dd`$ with the same
-linear cost. The first row is the basic case, with the price fixed at 300; the
-three rows with $`dd > 0`$ use the linear demand of the example, $`d_0 = 400`$.
-The step from the first row to the second therefore changes the level of demand
-as well as its slope, which is why traffic rises from 67.5 to 95 before it
-falls. The comparison of slopes proper is among the last three rows:
+depends on the slope of demand. To compare slopes, the market has to stay the
+same, so the table turns one demand line around a fixed point. The point is the
+efficient one of the basic case, 45 flights (4,500 seats) at a price of 300. It
+is chosen because the optimum is the yardstick: at every slope the efficient
+total, its price and its marginal damage stay where they were, and whatever
+moves in the table is the behaviour of the airlines. The intercept is then
+$`d_0 = 300 + 4{,}500\,dd`$, and the first row is the basic case, a flat line:
 
-| $`dd`$ | $`f_1`$ | $`f_2`$ | $`F`$ | $`F^{*}`$ | price | market power | internalised | uninternalised | loss ÷ $`W^{*}`$ |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | 45 | 22.5 | 67.5 | 45 | 300 | 0 | 22.5 | 45 | 0.25 |
-| 0.005 | 63.3333 | 31.6667 | 95 | 76 | 352.5 | -15.8333 | 31.6667 | 63.3333 | 0.0625 |
-| 0.015 | 38 | 19 | 57 | 54.2857 | 314.5 | -28.5 | 19 | 38 | 0.0025 |
-| 0.03 | 23.75 | 11.875 | 35.625 | 38 | 293.125 | -35.625 | 11.875 | 23.75 | 0.0039 |
+| $`dd`$ | $`d_0`$ | $`f_1`$ | $`f_2`$ | $`F`$ | $`F^{*}`$ | price | market power | internalised | uninternalised | loss ÷ $`W^{*}`$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 300 | 45 | 22.5 | 67.5 | 45 | 300 | 0 | 22.5 | 45 | 0.25 |
+| 0.005 | 322.5 | 37.5 | 18.75 | 56.25 | 45 | 294.375 | -9.375 | 18.75 | 37.5 | 0.0625 |
+| 0.015 | 367.5 | 31.5 | 15.75 | 47.25 | 45 | 296.625 | -23.625 | 15.75 | 31.5 | 0.0025 |
+| 0.03 | 435 | 28.125 | 14.0625 | 42.1875 | 45 | 308.4375 | -42.1875 | 14.0625 | 28.125 | 0.0039 |
 
 The sum of market power and uninternalised is positive in the first three rows
 and negative in the last, like $`F - F^{*}`$. For $`dd = 0`$ the Stackelberg
-total exceeds the optimum by half; for $`dd = 0.03`$ it falls to 35.625,
-**below** $`F^{*} = 38`$: demand that is steep enough makes market power
-dominate, and the leader flies too little. Pressuposição 2 describes the
+total exceeds the optimum by half; for $`dd = 0.03`$ it falls to 42.1875,
+**below** $`F^{*} = 45`$: demand that is steep enough makes market power
+dominate, and the airlines together fly too little.
+
+Where the sign changes does not depend on the point chosen. The closed forms
+above give
+
+```math
+\frac{F}{F^{*}} = \frac{3\,(2b + dd\,s^2)}{4\,(b + dd\,s^2)}
+```
+
+with no $`d_0`$ in it. Traffic is above the optimum while $`dd < 2b/s^2`$ and
+below it after that, and here $`2b/s^2 = 0.02`$. The example with $`d_0 = 400`$
+is a larger market than the row with the same slope, 57 flights against 47.25,
+and has the same loss, 0.0025. What the fixed point settles is the size of the
+numbers in each row, not where the sign changes.
+
+Pressuposição 2 describes the
 interval of the two terms; it does not say that the sum has a fixed sign, and
 that is why the net distortion is an empirical question.
 
@@ -732,8 +797,8 @@ competition and quality, not from this game (chapter 4).
 
 ## 12. The entry of a low-cost carrier and "Pressuposição 3"
 
-The last piece of section 4 of the monograph motivates the article's airline
-variables:
+The last piece of section 4 of the monograph is about the entrant, which the
+article studies from the side of the incumbents (chapter 4):
 
 > Pressuposição 3: A entrada de uma empresa aérea de baixo custo no
 > mercado quebra a estrutura do jogo em Stackelberg. Devido à estrutura do
@@ -893,7 +958,9 @@ derivatives that appear when differentiating $`c(f_1 + f_2(f_1))`$ with the
 symbols `c0`, `c1`, `c2` and `slope`, and each identity is the statement that
 `simplify(lhs - rhs) == 0`, or, for the bounds on $`\lambda`$, that an
 expression has the declared sign under the assumptions. There are 29
-statements, and all 29 hold; the "origin" column says whose each one is:
+statements, and all 29 hold; the "origin" column says whose each one is. Eight
+further statements of this repository, on the split of the optimum and on the
+rotated demand, are checked in the same way and listed after them:
 
 | id | eq. | origin | what it states |
 |---|---|---|---|
@@ -925,7 +992,18 @@ statements, and all 29 hold; the "origin" column says whose each one is:
 | `linear_atomistic` | linear | here | $`c = a + bF`$: the atomistic airlines fly $`D/b`$ in total, twice the efficient one |
 | `linear_welfare_losses` | linear | here | $`c = a + bF`$: the loss is $`1/9`$ of $`W^{*}`$ under Cournot, $`1/4`$ under Stackelberg and everything under atomism |
 | `inelastic_linear_closed_forms` | (12) linear | here | $`c = a + bF`$, $`d = d_0 - dd\,Q`$: $`f_1 = D_p/(2m)`$, $`f_2 = D_p/(4m)`$, $`F^{*} = D_p/(s^2 dd + 2b)`$ |
-| `T1_equals_T2_at_stackelberg` | (10) | here | at any Stackelberg equilibrium $`f_2 = (1 - \lambda) f_1`$, hence $`T_1 = T_2 = f_1 c'`$ |
+| `T1_equals_T2_at_stackelberg` | (10) | here | at any Stackelberg equilibrium $`f_2 = (1 - \lambda) f_1`$, hence both leave out $`f_1 c'`$, written $`T_1 = T_2`$ in the code |
+
+| id | eq. | what it states |
+|---|---|---|
+| `split_welfare_total_only` | (6) | with equal costs, welfare has the same derivative in $`f_1`$ and in $`f_2`$, with or without sloping demand: it fixes $`F^{*}`$ and not its split |
+| `split_tolls` | (10) | where the leader flies $`\sigma F^{*}`$, the tolls over $`\mathrm{MCD}^{*}`$ are $`1 - \sigma(1 - \lambda)`$ and $`\sigma`$; $`\sigma = \tfrac12`$ gives (11) |
+| `split_three_quarters_needs_symmetry` | (11) | under linear cost the leader's toll is $`\tfrac34`$ at $`\sigma = \tfrac12`$ and at no other split |
+| `split_tolls_deliver` | (10) linear | the pair of tolls of a split makes the airlines fly that split |
+| `split_single_toll` | (10) linear | the two tolls are equal only at $`\sigma = \tfrac23`$, and there both are $`\tfrac23`$ |
+| `split_unequal_costs` | (6) | with unequal seat costs the planner gives every flight to the cheaper airline |
+| `rotation_keeps_the_optimum` | (12) linear | with the demand line turned around the efficient point, $`F^{*} = D/(2b)`$ at every slope |
+| `rotation_crossing` | (12) linear | $`F/F^{*}`$ does not depend on $`d_0`$ and crosses 1 at $`dd = 2b/s^2`$ |
 
 The numbers come from `src/airline_delays/theory/equilibrium.py`, by another
 path. The follower comes from a bracketed root search: for a given $`f_1`$, the
@@ -943,6 +1021,9 @@ other and to the committed report:
 | `test_holds`, parametrised over `IDENTITIES` | each of the 29 identities, by its own `check` |
 | `test_reaction_slope_is_minus_one_half_under_linear_cost` | equation (8) with $`c'' = 0`$, section 5 |
 | `test_leader_toll_at_symmetric_optimum_is_three_quarters_of_mcd_under_linear_cost` | the three quarters of (11), section 7 |
+| `test_the_supplement_holds`, parametrised over `SUPPLEMENT` | each of the eight further statements, by its own `check` |
+| `test_the_efficient_split_is_free_and_three_quarters_belongs_to_one_of_them` | three splits, three pairs of tolls and one total, section 7 |
+| `test_the_demand_table_is_one_market_at_four_slopes` | the fixed point of the table of section 11, and the crossing at other levels of demand |
 | `test_follower_toll_has_the_cournot_form` | the Cournot form of the follower's toll, section 7 |
 | `test_inelastic_slope_bounds_hold_under_linear_demand` | the condition of A6 under linear demand, section 11 |
 | `test_linear_matches_the_closed_forms` | the numbers of the linear example against the closed forms of section 8 |
@@ -979,9 +1060,14 @@ the results) (section 4, outside document); with two agents anticipating
 mutual reactions, the notion of reaction function changes and the bounds of
 section 5 call for a new proof. **No competitive fringe.** Daniel (1995)
 models a dominant airline plus an atomistic fringe and reaches different
-results: it is another game. **The symmetry of (11).** It holds because the
-airlines have the same cost and the same $`s`$ (A2 and A4); with different
-costs, as in section 12, the optimum is asymmetric and (11) does not apply.
+results: it is another game. **The symmetry of (11).** It is a selection. With
+the same cost and the same $`s`$ in the two airlines, the equal split is one of
+many efficient ones, and the three quarters of the leader, the half of the
+follower and the $`\lambda^{*}`$ of section 10 belong to it (section 7). So does
+the statement that the leader pays more than the follower. The efficient total
+and the losses do not depend on it.
+With different costs, as in section 12, the split is no longer free: every
+efficient flight belongs to the cheaper airline, and (11) does not apply.
 **The borrowed bound of Pressuposição 2.** The condition under which it
 holds, $`c''/s \ge s^2 d''`$, is from this derivation and can be violated by
 convex demand. **Pressuposição 3 is verbal, and the extension is
@@ -1017,7 +1103,9 @@ of the table of section 14:
 | 7 | the follower's toll | `tolls.follower` |
 | 7 | the tolls of (11) | `tolls.leader_symmetric_share`, `tolls.follower_over_MCD` (0.5) |
 | 7 | three quarters, halfway between 0.5 and 1 | `tolls`: `leader_over_MCD_linear` (0.75), `leader_over_MCD_linear_exact` (3/4), `cournot_over_MCD`, `atomistic_over_MCD`; identity `eq11_linear_3_4` |
-| 7 | the same toll for both at the Stackelberg equilibrium | identity `T1_equals_T2_at_stackelberg` |
+| 4, 7 | the split of the optimum is free; the tolls at each split; the single toll | `efficient_split`; `split_welfare_total_only`, `split_tolls`, `split_three_quarters_needs_symmetry`, `split_tolls_deliver` and `split_single_toll` in `supplementary_checks` |
+| 7 | the same share left out by both at the Stackelberg equilibrium, two thirds | identity `T1_equals_T2_at_stackelberg`; `examples.linear.stackelberg.T1_over_MCD` |
+| 7 | charging that amount cuts traffic to three quarters of the optimum; the single toll | checks `X3-two-thirds-base` and `X3-two-thirds` of `reports/theory/extensions.json` |
 | 7 | the bars of Figure 7 | `figures.fig7.quantities` of `reports/theory/figures.json` |
 | 7 | 4,500, 3,375 and 2,250 | `examples.linear.tolls_at_symmetric_optimum`: `MCD_star`, `T1_star`, `T2_star` |
 | 8 | the first-order conditions of the three reference cases | `benchmarks`: `cournot`, `atomistic`, `monopoly`; identities `cournot_toll_half_at_symmetry`, `monopoly_foc_is_social` |
@@ -1037,16 +1125,18 @@ of the table of section 14:
 | 11 | the example with $`dd = 0.015`$ | `examples.inelastic_linear_demand`: `cost`, `demand` |
 | 11 | the terms of (12): -28.5, 19, 38, 57, and the excess of 2.7143 | `examples.inelastic_linear_demand.equation_12_terms_at_stackelberg`: `market_power_term`, `internalised_term`, `uninternalised_term`, `atomistic_toll_per_seat`, `F_exceeds_optimum_by` |
 | 11 | the points of Figure 9 | `figures.fig9.quantities` of `reports/theory/figures.json`: `F_stackelberg`, `F_star` |
-| 11 | the table over $`dd`$ | `comparative_statics.demand_slope`: `dd`, `f1`, `f2`, `F`, `F_star`, `price`, `market_power_term`, `internalised_term`, `uninternalised_term`, `loss_share`, in the order of the columns |
+| 11 | the fixed point, 45 flights at 300, and the crossing at 0.02 | `comparative_statics.demand_slope_pivot`; `inelastic.rotated_demand`; `rotation_keeps_the_optimum` and `rotation_crossing` in `supplementary_checks` |
+| 11 | the table over $`dd`$ | `comparative_statics.demand_slope`: `dd`, `d0`, `f1`, `f2`, `F`, `F_star`, `price`, `market_power_term`, `internalised_term`, `uninternalised_term`, `loss_share`, in the order of the columns |
 | 12 | an extension of this repository, not of the monograph | `extension_lcc.label` |
 | 12 | the costs per seat, 200 and 170; net revenues, 12,000 and 9,000 | `extension_lcc`: `incumbent_tau`, `entrant_tau`, `triopoly.D` |
 | 12 | the Stackelberg duopoly flies 67.5 | `extension_lcc.stackelberg_duopoly_F` |
 | 12 | the bars and totals of Figure 10 | `figures.fig10.quantities` of `reports/theory/figures.json` |
 | 14 | 29 statements, all holding | `identities`, `meta.n_identities`; `theory.n_holding` in `reports/summary.json` |
+| Scope | with different costs every efficient flight belongs to the cheaper airline | `split_unequal_costs` in `supplementary_checks` |
 | 14 | the residuals below the tolerance | `foc_residuals_ok`, `foc_residual_tolerance` in the `stackelberg` and `cournot` blocks |
 
-- `src/airline_delays/theory/model.py`: the symbolic algebra, the 29 identities
-  and the eight assumptions.
+- `src/airline_delays/theory/model.py`: the symbolic algebra, the 29 identities,
+  the eight further statements and the eight assumptions.
 - `src/airline_delays/theory/equilibrium.py` and
   `src/airline_delays/theory/families.py`: the numerical examples and their
   primitives.

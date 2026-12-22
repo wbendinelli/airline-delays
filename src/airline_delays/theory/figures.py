@@ -669,7 +669,7 @@ def fig7() -> tuple[Any, dict[str, Any]]:
             "atomistic": 1.0,
             "lambda_star_quadratic": quad["lambda_star"],
         },
-        "note": "Proposition 1 of Brueckner and Van Dender (2008) as numbers; the quadratic bar is where lambda* > 1/2 lifts the leader's toll above three quarters.",
+        "note": "Proposition 1 of Brueckner and Van Dender (2008) as numbers; the quadratic bar is where lambda* > 1/2 lifts the leader's toll above three quarters. The equal split f1 = f2 is a selection: welfare fixes F* and not who flies it, and another split has another pair of tolls.",
     }
     return fig, payload
 
@@ -719,46 +719,56 @@ def fig8() -> tuple[Any, dict[str, Any]]:
 
 
 def fig9() -> tuple[Any, dict[str, Any]]:
-    """Inelastic demand: Stackelberg total against the optimum as demand steepens."""
-    rows = equilibrium.comparative_statics()["demand_slope"]
+    """Sloping demand: Stackelberg total against the optimum as one demand line turns."""
+    statics = equilibrium.comparative_statics()
+    rows, pivot = statics["demand_slope"], statics["demand_slope_pivot"]
     dd = [r["dd"] for r in rows]
     F = [r["F"] for r in rows]
     Fs = [r["F_star"] for r in rows]
     mp = [r["market_power_term"] for r in rows]
     un = [r["uninternalised_term"] for r in rows]
     fig, ax = new_figure()
-    ax.plot(dd, F, marker="o", color=COLORS["blue"])
+    grid = [dd[-1] * i / 60 for i in range(1, 61)]
+    curve = [
+        equilibrium.stackelberg(
+            Primitives(), LinearCost(), LinearDemand.through(pivot["Q"], pivot["price"], x)
+        ).F
+        for x in grid
+    ]
+    ax.plot([dd[0], *grid], [F[0], *curve], color=COLORS["blue"])
+    ax.plot(dd, F, marker="o", color=COLORS["blue"], linestyle="none")
     label_series(ax, dd[-1], F[-1], "Stackelberg F", COLORS["blue"], dx=6, dy=0)
     ax.plot(dd, Fs, marker="o", color=COLORS["sage"], linestyle="--")
-    label_series(ax, dd[-1], Fs[-1], "efficient F*", COLORS["sage"], dx=6, dy=7)
+    label_series(ax, dd[-1], Fs[-1], "efficient F*", COLORS["sage"], dx=6, dy=0)
     for x, a, b_ in zip(dd, F, Fs, strict=True):
         ax.plot([x, x], [a, b_], color=COLORS["muted_light"], linewidth=0.8, linestyle=":")
     ax.annotate(
-        "above the optimum:\nfailure to internalise",
-        xy=(dd[1], (F[1] + Fs[1]) / 2),
-        xytext=(24, 10),
+        "above the optimum:\nfailure to internalise dominates",
+        xy=(dd[1], F[1]),
+        xytext=(14, 12),
         textcoords="offset points",
         fontsize=7.5,
         color=COLORS["muted"],
     )
     ax.annotate(
-        "below the optimum:\nmarket power",
-        xy=(dd[3], (F[3] + Fs[3]) / 2),
-        xytext=(-88, 34),
+        "below the optimum:\nmarket power dominates",
+        xy=(dd[3], F[3]),
+        xytext=(-104, -22),
         textcoords="offset points",
         fontsize=7.5,
         color=COLORS["muted"],
     )
     ax.set_xlim(-0.002, 0.036)
+    ax.set_ylim(35, 71)
     ax.set_xticks(dd, labels=[short_num(x) for x in dd])
     ax.set_xlabel(
-        f"Demand slope dd in d(Q) = {num(LinearDemand().d0, 0)} − dd·Q (dd = 0: price fixed at {num(Primitives().p, 0)})"
+        f"Demand slope dd in d(Q) = {num(pivot['price'], 0)} − dd·(Q − {num(pivot['Q'], 0)}), Q in seats"
     )
     ax.set_ylabel("Total flights, F")
     insight_title(
         ax,
         "As demand steepens, Stackelberg traffic goes from above the optimum to below it",
-        f"Linear cost c = 1,000 + 100F. Terms of (12) at the Stackelberg point: market power {num(mp[2], 1)} and uninternalised {num(un[2], 0)} at dd = 0.015; {num(mp[3], 1)} and {num(un[3], 1)} at dd = 0.03.",
+        f"One market at four slopes: every demand line passes through the efficient point, {num(pivot['F'], 0)} flights at a price of {num(pivot['price'], 0)}. Linear cost c = 1,000 + 100F. The two totals are equal at dd = {short_num(pivot['crossing_dd'])}.",
     )
     footnote(
         fig,
@@ -770,13 +780,15 @@ def fig9() -> tuple[Any, dict[str, Any]]:
         "insight": "As demand steepens, Stackelberg traffic goes from above the optimum to below it",
         "quantities": {
             "dd": dd,
+            "d0": [r["d0"] for r in rows],
             "F_stackelberg": F,
             "F_star": Fs,
             "market_power_term": mp,
             "internalised_term": [r["internalised_term"] for r in rows],
             "uninternalised_term": un,
+            "crossing_dd": pivot["crossing_dd"],
         },
-        "note": "From model.json comparative_statics.demand_slope. The point at dd = 0 is the basic case, with the price fixed; the points with dd > 0 use the linear demand of the example, so the first step changes the level of demand as well as its slope.",
+        "note": "From model.json comparative_statics.demand_slope. Every line passes through the efficient point of the elastic case, so the points are one market at four slopes and the efficient total does not move.",
     }
     return fig, payload
 

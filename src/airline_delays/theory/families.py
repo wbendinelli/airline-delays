@@ -96,6 +96,11 @@ class LinearDemand:
     dd: float = 0.015
     label: str = "linear demand"
 
+    @classmethod
+    def through(cls, Q: float, price: float, dd: float) -> LinearDemand:
+        """The line of slope ``-dd`` that passes through ``(Q, price)``: one market, rotated."""
+        return cls(d0=price + dd * Q, dd=dd)
+
     def d(self, Q: float) -> float:
         return self.d0 - self.dd * Q
 

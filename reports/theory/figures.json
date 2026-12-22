@@ -234,7 +234,7 @@
         "atomistic": 1.0,
         "lambda_star_quadratic": 0.566989
       },
-      "note": "Proposition 1 of Brueckner and Van Dender (2008) as numbers; the quadratic bar is where lambda* > 1/2 lifts the leader's toll above three quarters."
+      "note": "Proposition 1 of Brueckner and Van Dender (2008) as numbers; the quadratic bar is where lambda* > 1/2 lifts the leader's toll above three quarters. The equal split f1 = f2 is a selection: welfare fixes F* and not who flies it, and another split has another pair of tolls."
     },
     "fig8": {
       "file": "figures/fig8_cost_curvature.svg",
@@ -287,38 +287,45 @@
           0.015,
           0.03
         ],
+        "d0": [
+          300.0,
+          322.5,
+          367.5,
+          435.0
+        ],
         "F_stackelberg": [
           67.5,
-          95.0,
-          57.0,
-          35.625
+          56.25,
+          47.25,
+          42.1875
         ],
         "F_star": [
           45.0,
-          76.0,
-          54.2857,
-          38.0
+          45.0,
+          45.0,
+          45.0
         ],
         "market_power_term": [
           0.0,
-          -15.8333,
-          -28.5,
-          -35.625
+          -9.375,
+          -23.625,
+          -42.1875
         ],
         "internalised_term": [
           22.5,
-          31.6667,
-          19.0,
-          11.875
+          18.75,
+          15.75,
+          14.0625
         ],
         "uninternalised_term": [
           45.0,
-          63.3333,
-          38.0,
-          23.75
-        ]
+          37.5,
+          31.5,
+          28.125
+        ],
+        "crossing_dd": 0.02
       },
-      "note": "From model.json comparative_statics.demand_slope. The point at dd = 0 is the basic case, with the price fixed; the points with dd > 0 use the linear demand of the example, so the first step changes the level of demand as well as its slope."
+      "note": "From model.json comparative_statics.demand_slope. Every line passes through the efficient point of the elastic case, so the points are one market at four slopes and the efficient total does not move."
     },
     "fig10": {
       "file": "figures/fig10_low_cost_entrant.svg",

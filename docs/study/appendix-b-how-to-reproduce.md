@@ -223,7 +223,7 @@ report, give another directory:
 | `reports/prediction/dataset.json`, the accounting of the modelling table | `src/airline_delays/prediction/dataset.py`, written by `run.py` | `just predict` | no: `data/staged/` |
 | `reports/prediction/leakage.json`, the leakage checks | `src/airline_delays/prediction/leakage.py` | `just predict` | no: `data/staged/` |
 | `reports/prediction/rolling.json`, `fixed.json`, `calibration.json`, `importance.json` | `src/airline_delays/prediction/run.py`, with `train.py`, `split.py` and `evaluate.py` | `just predict` | no: `data/staged/` |
-| `reports/prediction/results.md` | `src/airline_delays/prediction/run.py` | `just predict` | no: `data/staged/` |
+| `reports/prediction/results.md` | `src/airline_delays/prediction/run.py` | `uv run airline-delays predict --render` | yes: re-rendered from the committed JSON; `just predict` also rebuilds that JSON |
 | `reports/prediction/null_actual_by_carrier.csv` | `scripts/null_actual_by_carrier.py` | `uv run python scripts/null_actual_by_carrier.py` | no: `data/staged/` |
 | `reports/prediction/rolling_reading_A.json`, `dataset_reading_A.json` | an earlier run, kept for comparison (`docs/notes/prediction.md`) | none: the current code does not rewrite them | no |
 | `reports/requirements.json`, the measurements of section 10 | `scripts/measure_requirements.py` | `uv run python scripts/measure_requirements.py` | yes |

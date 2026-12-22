@@ -3,9 +3,10 @@
 `airline-delays` publishes the estimation panel of Bendinelli, Bettini &
 Oliveira (2016, *Transportation Research Part A* 85, 39-52, doi
 10.1016/j.tra.2016.01.001), re-estimates its tables, reconstructs ANAC's flight
-records into an open panel, derives the article's theory and trains a delay
-predictor. Corrections, extensions and independent re-estimations are welcome.
-This page is the practical guide; CI checks most of it on every pull request.
+records into an open panel, derives congestion games around the article's
+hypotheses and trains a delay predictor. Corrections, extensions and
+independent re-estimations are welcome. This page is the practical guide; CI
+checks most of it on every pull request.
 
 ## Your first contribution
 

@@ -37,6 +37,8 @@ MODEL_KEYS = {
     "meta",
     "assumptions",
     "identities",
+    "supplementary_checks",
+    "efficient_split",
     "reaction_slope",
     "leader_follower",
     "tolls",
@@ -62,6 +64,26 @@ class TestSymbolicIdentities:
         origins = {item.origin for item in model.IDENTITIES}
         assert origins == {"monograph", "BVD", "Brueckner (2002)", "here"}
         assert len({item.id for item in model.IDENTITIES}) == len(model.IDENTITIES)
+
+    @pytest.mark.parametrize("check", model.SUPPLEMENT, ids=lambda item: item.id)
+    def test_the_supplement_holds(self, check: model.Identity) -> None:
+        assert check.check(), check.statement
+        assert check.id not in {item.id for item in model.IDENTITIES}
+
+    def test_the_efficient_split_is_free_and_three_quarters_belongs_to_one_of_them(self) -> None:
+        """Three efficient splits, three pairs of tolls, one total."""
+        split = model.tolls_at_split()
+        optimum = model.linear_closed_forms()["F_star"]
+        for share, leader, follower in (
+            ("1/2", "3/4", "1/2"),
+            ("2/3", "2/3", "2/3"),
+            ("1/3", "5/6", "1/3"),
+        ):
+            at = {model.sigma: sp.Rational(share)}
+            tolls = (split["leader_linear_cost"].subs(at), split["follower"].subs(at))
+            assert tolls == (sp.Rational(leader), sp.Rational(follower))
+            flights = model.tolled_flights_linear(*(t * model.b * optimum for t in tolls))
+            assert sp.simplify(sum(flights) - optimum) == 0
 
     def test_reaction_slope_is_minus_one_half_under_linear_cost(self) -> None:
         assert sp.simplify(model.reaction_slope().subs(model.c2, 0)) == -sp.Rational(1, 2)
@@ -204,9 +226,27 @@ class TestNumericExamples:
             wedge = row["market_power_term"] + row["uninternalised_term"]
             gap = row["F"] - row["F_star"]
             assert wedge * gap > 0, row
+        assert [row["F"] > row["F_star"] for row in rows] == [True, True, True, False]
         middle = rows[2]
         assert abs(middle["market_power_term"]) > middle["internalised_term"]
         assert middle["F"] > middle["F_star"]
+
+    def test_the_demand_table_is_one_market_at_four_slopes(self) -> None:
+        """Every row shares the efficient point; the crossing does not depend on where it turns."""
+        statics = equilibrium.comparative_statics()
+        rows, pivot = statics["demand_slope"], statics["demand_slope_pivot"]
+        prim, cost = Primitives(), LinearCost()
+        for row in rows:
+            assert row["F_star"] == pytest.approx(pivot["F"])
+            assert row["d0"] - row["dd"] * pivot["Q"] == pytest.approx(pivot["price"])
+        for d0 in (350.0, 400.0, 500.0):
+            for factor, sign in ((0.9, 1), (1.1, -1)):
+                line = LinearDemand(d0=d0, dd=factor * pivot["crossing_dd"])
+                gap = (
+                    equilibrium.stackelberg(prim, cost, line).F
+                    - equilibrium.social_optimum(prim, cost, line)["F_star"]
+                )
+                assert sign * gap > 0
 
     def test_lcc_extension_shares(self) -> None:
         ext = equilibrium.lcc_extension()
