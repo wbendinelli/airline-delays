@@ -9,7 +9,20 @@ dates mark progress until then.
 
 ## [Unreleased]
 
-Nothing yet.
+### Security
+
+- `uv.lock`: Pillow 13.0.0, filelock 4.7.0, virtualenv 21.19.0, urllib3 2.8.1
+  and certifi 2026.11.20, the patched releases for the open Dependabot alerts
+  on those packages.
+- `.github/dependabot.yml`: the Python entry uses the `uv` ecosystem, so a
+  version update rewrites `uv.lock` together with `pyproject.toml`.
+
+### Removed
+
+- `lightgbm` and the `learner="lightgbm"` path of
+  `src/airline_delays/prediction/train.py`. Its advisory has no patched
+  release, and no committed result was produced with it. XGBoost stays the
+  one learner; `--learner` keeps its name and accepts `xgboost`.
 
 ## [1.1.0] - 2026-09-05
 
