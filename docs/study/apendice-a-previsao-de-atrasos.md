@@ -95,8 +95,9 @@ A regra foi escrita antes da primeira variável (ADR-0009): nenhuma variável
 pode conter informação posterior ao momento do horizonte. Em
 `src/airline_delays/prediction/leakage.py` ela é executável — nove checagens
 (`prediction.leakage_checks`) que rodam sobre a amostra versionada de
-`tests/fixtures/` a cada `pytest` e sobre a base completa a cada
-`just predict`, com o resultado em `reports/prediction/leakage.json`:
+`tests/fixtures/` a cada `pytest` e, a cada `just predict`, sobre o primeiro
+e o último ano da base real, com os anos, o número de linhas e o resultado em
+`reports/prediction/leakage.json`:
 
 | Checagem | O que impõe |
 |---|---|

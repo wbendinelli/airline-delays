@@ -33,8 +33,8 @@ the data, code and theory behind that article, published by its first author.
 
 Scheduled domestic flights in the replication universe -- line types N, R and
 E, DI 0, every airport -- grew from 659,301 in 2000 to 984,956 in 2013, a rise
-of 49.4 per cent. The 2006-2007 crisis --
-two fatal accidents and the *apagão aéreo* that followed -- made airport
+of 49.4 per cent. The 2006-2007 crisis, the *apagão aéreo* that began after one
+fatal accident and was still running when the second happened, made airport
 congestion a matter of national policy (`data/external/events.csv`). Two
 hypotheses compete: a dominant carrier internalises the congestion it imposes
 on its own flights, or rivalry disciplines delays better than dominance does.
@@ -80,7 +80,8 @@ the article states one and declares its own where it does not.
 ## Quickstart
 
 Python 3.12 through `uv`. The smallest reproduction runs offline on the
-committed fixture of 19,910 flight legs in about a second; the re-estimation
+committed fixture of 19,910 flight legs in about a second once the environment
+exists (the first `uv run` builds it, which takes longer); the re-estimation
 of Tables 2-7 on the committed article panel takes under a minute.
 
 ```bash
@@ -248,8 +249,9 @@ the Zenodo deposit.
 MIT for code (`src/`, `scripts/`, `tests/`, `.github/`) in `LICENSE`. CC BY 4.0
 for text and curated data -- this page, `docs/`, the prose of `reports/`, both
 panels, the fact table, the city projections and `data/external/` -- in
-`LICENSE-CC-BY-4.0.md`. The raw VRA records are ANAC's, redistributed with
-attribution as "ANAC, Voo Regular Ativo (VRA), via dados.gov.br".
+`LICENSE-CC-BY-4.0.md`. The raw VRA records are ANAC's: they are refetched from
+ANAC's servers, not redistributed here, and the derived tables carry the
+attribution "ANAC, Voo Regular Ativo (VRA), via dados.gov.br".
 
 ## Use and limits
 

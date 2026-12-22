@@ -40,6 +40,20 @@ dates mark progress until then.
   `tests/test_registry.py`, `tests/test_replication_kp.py`, `src/vra/`,
   `just features`).
 
+- Prose that the committed artefacts contradicted. `reports/prediction.typ`:
+  the gain of H-1 over D-1 follows the share of flights with a linked inbound
+  leg, not a low base rate (`reports/prediction/rolling.json`), and the
+  flight-number history is the strongest single feature in both horizons, not
+  the second in H-1 (`reports/prediction/importance.json`).
+  `docs/study/apendice-a-previsao-de-atrasos.md`: the leakage checks run on
+  the first and last year of the real dataset, not on all of it
+  (`reports/prediction/leakage.json`). Both READMEs: the *apagão aéreo* began
+  after the first of the two accidents, not after both
+  (`data/external/events.csv`), and the raw VRA files are refetched, not
+  redistributed (`docs/data-availability.md`). `ROADMAP.md` and
+  `data/README.md`: `v1.0.0` and `v1.1.0` are released and no Zenodo record
+  exists.
+
 ### Removed
 
 - `lightgbm` and the `learner="lightgbm"` path of

@@ -69,9 +69,10 @@ reconstrói os arquivos brutos (168 arquivos, 2,17 GB) e a tabela de voos
 da ANAC; `just fact` escreve dois intermediários sob `data/derived/`;
 `just predict-dataset` escreve a tabela de modelagem por voo sob
 `data/derived/ml/` (10.200.560 linhas x 65 colunas); `just demo` escreve sob
-`data/derived/demo/`. O registro no Zenodo da publicação v1.0.0 arquiva o
-repositório com suas tabelas versionadas; as camadas regeneradas são
-reconstruídas a partir dos arquivos da ANAC.
+`data/derived/demo/`. Ainda não existe registro no Zenodo
+(`ROADMAP.md`); quando uma publicação for depositada, o registro arquivará o
+repositório com suas tabelas versionadas, e as camadas regeneradas continuam
+sendo reconstruídas a partir dos arquivos da ANAC.
 
 ## Qual painel?
 
