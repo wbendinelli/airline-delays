@@ -46,6 +46,13 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Fixed
 
+- **The times of the offline recipes are measured again**, because the ones on
+  the pages predated Appendix G. `reports/requirements.json` now has
+  `just demo` 1.7 s, `just estimate` 39.0 s, `just robustness` 44.5 s,
+  `just event-study` 8.2 s, `just theory` 19.3 s and `just test` 152.5 s at the
+  median of three runs. Appendix B, section 10, and the three chapters that
+  quote the time of `just theory` follow, and `estimation.seconds` of
+  `reports/summary.json` with them.
 - **Sixteen statements of the theory modules now say where they hold.** Each
   check proved its result under conditions its code imposes, and the sentence
   that reports it left some of them out. No result changes and every check

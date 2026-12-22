@@ -73,7 +73,7 @@ It derives the model with `sympy`, checks the 29 identities
 (`theory.n_identities`, `theory.n_holding`), draws the 11 figures
 (`theory.n_figures`) and writes `reports/theory/model.json`, `figures.json`,
 `figures/*.svg` and `results.md`, with no timestamp: a second run on an
-unchanged tree changes nothing. About twelve seconds for the whole recipe
+unchanged tree changes nothing. About twenty seconds for the whole recipe
 (section 10); no data are read.
 
 ```bash
@@ -251,15 +251,16 @@ any single process.
 
 | Recipe | What it does | Median time | Range | Peak memory |
 |---|---|---|---|---|
-| `just demo` | fixture to Table 2 | 1.9 s | 1.9 to 2.0 s | 734 MB |
-| `just estimate` | Tables 2-7 and the sensitivity grid | 37.2 s | 37.2 to 37.5 s | 2,634 MB |
-| `just robustness` | Appendix E: the columns under other choices | 44.0 s | 43.7 to 45.6 s | 1,740 MB |
-| `just event-study` | the low-cost carrier's arrival as an event | 8.8 s | 8.6 to 9.1 s | 1,042 MB |
-| `just theory` | the model, the game and its extensions, with their figures | 11.6 s | 11.6 to 11.6 s | 177 MB |
-| `just test` | the test suite | 126.1 s | 125.1 to 126.7 s | 2,746 MB |
+| `just demo` | fixture to Table 2 | 1.7 s | 1.6 to 2.3 s | 737 MB |
+| `just estimate` | Tables 2-7 and the sensitivity grid | 39.0 s | 38.2 to 39.2 s | 2,517 MB |
+| `just robustness` | Appendix E: the columns under other choices | 44.5 s | 44.3 to 44.8 s | 1,731 MB |
+| `just event-study` | the low-cost carrier's arrival as an event | 8.2 s | 8.2 to 8.8 s | 1,044 MB |
+| `just theory` | the model, the game, its extensions and its discussions, with their figures | 19.3 s | 18.9 to 21.6 s | 182 MB |
+| `just test` | the test suite | 152.5 s | 152.0 to 154.7 s | 2,646 MB |
 
 The keys are `recipes.<name>.median_seconds`, `runs` and `max_peak_memory_mb`.
-Nothing else was running on the machine. The times in sections 3, 4 and 6
+No other job was started on the machine, and `runs` keeps the load average
+before each run. The times in sections 3, 4 and 6
 come from inside the programs, on earlier runs, and leave out the start-up. The
 six recipes together take about four minutes at their median
 times. The full chain is longer by its two
@@ -270,8 +271,8 @@ section 6.
 (`machine`). Continuous integration runs the suite on Linux. Windows is not
 tested.
 
-**Storage.** The tracked files take 51 MB and the Python environment
-606 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
+**Storage.** The tracked files take 53 MB and the Python environment
+616 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
 (`reconstruction.raw.gigabytes`), and the tables built from them.
 
 **Software.** Python 3.12.13, uv 0.11.26 and just 1.59.0. `uv sync` installs the
