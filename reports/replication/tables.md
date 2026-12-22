@@ -16,6 +16,31 @@ HAC: Bartlett kernel, bandwidth 4 in the `linearmodels` convention (= Stata `bw(
 | Table 6 - Estimation results (OLS) | 60 | 59/60 | 51/60 (85%) | 0.120 | 0.941 | 0.971 |
 | Table 7 - Estimation results (departures) | 60 | 59/60 | 51/60 (85%) | 0.241 | 0.660 | 0.941 |
 
+### The verdict at 5%
+
+Equal signs are a generous ruler: a coefficient can keep its sign and lose its star. The article prints three stars for p < 0.01, two for p < 0.05 and one for p < 0.10; the re-estimated verdict is the ratio of the coefficient to its standard error against the normal quantiles. **296** of 306 coefficients keep the article's verdict at 5%. Of the 10 that change, 6 reach 5% here and not in the article, and 4 reach it in the article and not here.
+
+| Table | coefficients | same verdict at 5% | reach 5% only here | only in the article |
+|---|---:|---:|---:|---:|
+| Table 3 - Estimation results (2SGMM) | 60 | 59 | 1 | 0 |
+| Table 4 - Robustness checks (2SGMM) | 66 | 62 | 3 | 1 |
+| Table 5 - Estimation results (LIML) | 60 | 60 | 0 | 0 |
+| Table 6 - Estimation results (OLS) | 60 | 56 | 1 | 3 |
+| Table 7 - Estimation results (departures) | 60 | 59 | 1 | 0 |
+
+| Table | Column | Variable | published [s.e.] | stars | re-estimated [s.e.] | ratio | at 5% here |
+|---|---|---|---:|---|---:|---:|---|
+| Table 3 | (2) | `dailyflcong` | 0.0043 [0.002] | * | 0.0046 [0.0023] | 2.00 | yes |
+| Table 4 | (1) | `dailyflcong` | 0.0043 [0.002] | * | 0.0046 [0.0023] | 2.00 | yes |
+| Table 4 | (3) | `dailyflncong` | 0.0043 [0.002] | ** | 0.0040 [0.0021] | 1.88 | no |
+| Table 4 | (6) | `rthhi` | 0.6491 [0.350] | * | 0.7257 [0.3388] | 2.14 | yes |
+| Table 4 | (7) | `rthhi` | 0.6535 [0.350] | * | 0.7317 [0.3391] | 2.16 | yes |
+| Table 6 | (4) | `maxcthhi` | -2.9092 [1.378] | ** | -2.0808 [1.3368] | 1.56 | no |
+| Table 6 | (5) | `dailyflncong` | -0.0257 [0.013] | * | -0.0279 [0.0133] | 2.11 | yes |
+| Table 6 | (5) | `maxcthhi` | -2.9449 [1.391] | ** | -2.0368 [1.3483] | 1.51 | no |
+| Table 6 | (6) | `maxcthhi` | -3.3809 [1.384] | ** | -2.5603 [1.3438] | 1.91 | no |
+| Table 7 | (1) | `dailyflcong` | 0.0043 [0.002] | * | 0.0046 [0.0022] | 2.04 | yes |
+
 ### HHI sign inversion, OLS (Table 6) against 2SGMM (Table 3)
 
 12 comparisons (2 HHI terms x 6 columns). An inversion occurs in **4** of them in the published tables and in **4** here; the published inversion replicates in **4** (columns 1, 2). Replication and article agree on *whether* the sign flips in **12** of 12.

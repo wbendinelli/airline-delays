@@ -143,18 +143,24 @@ differ (section 9).
 
 The five regression tables, with the numbers of `reports/summary.json`, block
 `estimation.tables`: coefficients compared, how many with the published sign, how
-many within half a published standard error, the median and the maximum of the
-difference in published standard errors, and the median of the ratio between the
-re-estimated and the published standard error.
+many with the published verdict at 5%, how many within half a published standard
+error, the median and the maximum of the difference in published standard
+errors, and the median of the ratio between the re-estimated and the published
+standard error.
 
-| Table | Estimator | Coefficients | Same sign | Within ½ s.e. | Median difference | Maximum difference | Median s.e. ratio |
-|---|---|---|---|---|---|---|---|
-| Table 3 | 2SGMM | 60 | 60 | 53 | 0.240 | 0.691 | 0.946 |
-| Table 4 | 2SGMM, robustness | 66 | 65 | 51 | 0.221 | 0.907 | 0.992 |
-| Table 5 | LIML | 60 | 59 | 53 | 0.229 | 0.675 | 0.942 |
-| Table 6 | OLS | 60 | 59 | 51 | 0.120 | 0.941 | 0.971 |
-| Table 7 | 2SGMM, departures | 60 | 59 | 51 | 0.241 | 0.660 | 0.941 |
-| **Total** (`estimation.totals`) | | **306** | **302** | **259 (84.6%)** | | **0.94** | |
+| Table | Estimator | Coefficients | Same sign | Same verdict at 5% | Within ½ s.e. | Median difference | Maximum difference | Median s.e. ratio |
+|---|---|---|---|---|---|---|---|---|
+| Table 3 | 2SGMM | 60 | 60 | 59 | 53 | 0.240 | 0.691 | 0.946 |
+| Table 4 | 2SGMM, robustness | 66 | 65 | 62 | 51 | 0.221 | 0.907 | 0.992 |
+| Table 5 | LIML | 60 | 59 | 60 | 53 | 0.229 | 0.675 | 0.942 |
+| Table 6 | OLS | 60 | 59 | 56 | 51 | 0.120 | 0.941 | 0.971 |
+| Table 7 | 2SGMM, departures | 60 | 59 | 59 | 51 | 0.241 | 0.660 | 0.941 |
+| **Total** (`estimation.totals`) | | **306** | **302** | **296** | **259 (84.6%)** | | **0.94** | |
+
+The sign is a generous ruler: a coefficient can keep its sign and lose its star.
+Read by the article's own ruler, the stars at 5%, 296 of the 306 coefficients
+keep the published verdict (`estimation.totals.same_verdict_5pct`). Section 7
+lists the 10 that do not.
 
 The largest single difference in the whole set is 0.94 published standard error
 (`estimation.totals.max_difference_in_se`): `lcc` in column (2) of Table 6,
@@ -247,6 +253,38 @@ A coefficient worth less than half its standard error has no sign in the
 statistical sense; what these four cells record is that the re-estimation puts
 it on the other side of zero, a fraction of the standard error away. None of the
 four is a market-structure regressor with a star.
+
+### The ten cells with a different verdict at 5%
+
+The article prints two stars for p < 0.05. The re-estimated verdict is the ratio
+of the coefficient to its standard error against the normal quantile, 1.96. In
+10 of the 306 cells one side reaches 5% and the other does not
+(`estimation.totals.verdict_5pct_changes`): 6 reach it here and not in the
+article, 4 reach it in the article and not here (`verdict_5pct_gains`,
+`verdict_5pct_losses`; the cells are in `reports/replication/tables.md`).
+
+| Table, column | Regressor | Published [s.e.] | Stars | Re-estimated [s.e.] | Ratio | At 5% here |
+|---|---|---|---|---|---|---|
+| 3, (2) | `dailyflcong` | +0.0043 [0.002] | \* | +0.0046 [0.0023] | 2.00 | yes |
+| 4, (1) | `dailyflcong` | +0.0043 [0.002] | \* | +0.0046 [0.0023] | 2.00 | yes |
+| 4, (3) | `dailyflncong` | +0.0043 [0.002] | \*\* | +0.0040 [0.0021] | 1.88 | no |
+| 4, (6) | `rthhi` | +0.6491 [0.350] | \* | +0.7257 [0.3388] | 2.14 | yes |
+| 4, (7) | `rthhi` | +0.6535 [0.350] | \* | +0.7317 [0.3391] | 2.16 | yes |
+| 6, (4) | `maxcthhi` | -2.9092 [1.378] | \*\* | -2.0808 [1.3368] | 1.56 | no |
+| 6, (5) | `dailyflncong` | -0.0257 [0.013] | \* | -0.0279 [0.0133] | 2.11 | yes |
+| 6, (5) | `maxcthhi` | -2.9449 [1.391] | \*\* | -2.0368 [1.3483] | 1.51 | no |
+| 6, (6) | `maxcthhi` | -3.3809 [1.384] | \*\* | -2.5603 [1.3438] | 1.91 | no |
+| 7, (1) | `dailyflcong` | +0.0043 [0.002] | \* | +0.0046 [0.0022] | 2.04 | yes |
+
+Three readings. None of the market-structure coefficients of Table 3, the table
+on which the article's hypotheses rest, changes its verdict: the only cell of
+that table in the list is a control, `dailyflcong`, which the article marks at
+10% and the re-estimation puts at 5%. In the robustness table, `rthhi` moves
+from 10% to 5% in columns (6) and (7), in the direction of H2. And three of the
+four losses are `maxcthhi` in the columns in minutes of Table 6: negative with
+two stars in the article, negative with a ratio between 1.51 and 1.91 here.
+Table 6 is the uninstrumented benchmark, and the sign reversal of section 6 is a
+statement about its `ODDS` columns, (1) and (2), which are not in the list.
 
 ## 8. Identification statistics and standard errors
 

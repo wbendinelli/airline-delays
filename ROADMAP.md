@@ -139,6 +139,10 @@ The result on the low-cost carrier is stated with the article's own caution:
 some evidence, for the odds of a delay and not for its length, on a variable
 that Table 2 shows to equal 1 almost everywhere.
 
-Next: **the scoreboard read at the 5% verdict**. Counting the route-months
-where the low-cost variable is zero, and re-estimating without them, would be
-an extension of the article and waits for the owner.
+The scoreboard of the replication is read by the article's own ruler as well:
+296 of the 306 coefficients keep the published verdict at 5%, and the 10 that
+do not are listed in chapter 7.
+
+Counting the route-months where the low-cost variable is zero, re-estimating
+without them, and the sensitivity of the inference to the standard error would
+be extensions of the article. They wait for the owner.

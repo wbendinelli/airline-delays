@@ -262,7 +262,8 @@
     "within_half_se": 53,
     "median_difference_in_se": 0.24045809260607834,
     "max_difference_in_se": 0.691485871146235,
-    "median_se_ratio": 0.9464661275236322
+    "median_se_ratio": 0.9464661275236322,
+    "same_verdict_5pct": 59
    },
    "table4": {
     "n_coefficients": 66,
@@ -270,7 +271,8 @@
     "within_half_se": 51,
     "median_difference_in_se": 0.22101303505676234,
     "max_difference_in_se": 0.9069070596302974,
-    "median_se_ratio": 0.9922087980260978
+    "median_se_ratio": 0.9922087980260978,
+    "same_verdict_5pct": 62
    },
    "table5": {
     "n_coefficients": 60,
@@ -278,7 +280,8 @@
     "within_half_se": 53,
     "median_difference_in_se": 0.22853243096533565,
     "max_difference_in_se": 0.6745907194841212,
-    "median_se_ratio": 0.9424219446919284
+    "median_se_ratio": 0.9424219446919284,
+    "same_verdict_5pct": 60
    },
    "table6": {
     "n_coefficients": 60,
@@ -286,7 +289,8 @@
     "within_half_se": 51,
     "median_difference_in_se": 0.11964170405851908,
     "max_difference_in_se": 0.9413303101213228,
-    "median_se_ratio": 0.971220075501664
+    "median_se_ratio": 0.971220075501664,
+    "same_verdict_5pct": 56
    },
    "table7": {
     "n_coefficients": 60,
@@ -294,7 +298,8 @@
     "within_half_se": 51,
     "median_difference_in_se": 0.24112090413789777,
     "max_difference_in_se": 0.660166107492968,
-    "median_se_ratio": 0.9411288789701324
+    "median_se_ratio": 0.9411288789701324,
+    "same_verdict_5pct": 59
    }
   },
   "totals": {
@@ -302,7 +307,12 @@
    "sign_agreement": 302,
    "within_half_se": 259,
    "max_difference_in_se": 0.9413303101213228,
-   "within_half_se_pct": 84.6
+   "within_half_se_pct": 84.6,
+   "same_verdict_5pct": 296,
+   "verdict_5pct_changes": 10,
+   "verdict_5pct_gains": 6,
+   "verdict_5pct_losses": 4,
+   "same_stars": 279
   },
   "hhi": {
    "n_comparisons": 12,
@@ -491,7 +501,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "f2518f7",
+  "git_commit": "1b231ce",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

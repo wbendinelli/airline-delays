@@ -43,6 +43,7 @@ from airline_delays.estimation.compare import (
     compare_table2,
     hhi_sign_inversions,
     score,
+    verdicts,
 )
 from airline_delays.estimation.loader import ARTICLE_PANEL_MANIFEST, resolve_panel
 from airline_delays.estimation.published import PUBLISHED_JSON
@@ -132,6 +133,7 @@ def run(
             "comparison": comparison,
         }
         summary[name] = score(comparison)
+        summary[name]["verdict_5pct"] = verdicts(comparison, published_columns)
 
     # The article's headline: does instrumenting flip the sign of the two HHI
     # terms, and does that flip replicate? Computed, never typed.
@@ -180,6 +182,9 @@ def rescore(outdir: Path) -> dict[str, Any]:
         block = results.get(name)
         if block and "comparison" in block:
             summary[name] = score(block["comparison"])
+            summary[name]["verdict_5pct"] = verdicts(
+                block["comparison"], block["published"]["columns"]
+            )
     summary["hhi_sign_inversions"] = hhi_sign_inversions(results)
     (outdir / "summary.json").write_text(dump(summary), encoding="utf-8")
     (outdir / "tables.md").write_text(write_markdown(results, summary, grid), encoding="utf-8")

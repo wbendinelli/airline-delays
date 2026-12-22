@@ -220,6 +220,7 @@ def _estimation() -> dict[str, Any]:
                 "median_se_ratio",
             )
         }
+        tables[name]["same_verdict_5pct"] = block["verdict_5pct"]["same_verdict_5pct"]
         for cell in block["n_obs"].values():
             if cell["published"] is not None:
                 published_n.append(cell["published"])
@@ -232,6 +233,13 @@ def _estimation() -> dict[str, Any]:
         "max_difference_in_se": max(t["max_difference_in_se"] for t in tables.values()),
     }
     totals["within_half_se_pct"] = round(100 * totals["within_half_se"] / totals["coefficients"], 1)
+    # The same cells by the article's own ruler: the stars at 5%.
+    verdict = [summary[name]["verdict_5pct"] for name in tables]
+    totals["same_verdict_5pct"] = sum(block["same_verdict_5pct"] for block in verdict)
+    totals["verdict_5pct_changes"] = totals["coefficients"] - totals["same_verdict_5pct"]
+    totals["verdict_5pct_gains"] = sum(block["gains_5pct"] for block in verdict)
+    totals["verdict_5pct_losses"] = sum(block["loses_5pct"] for block in verdict)
+    totals["same_stars"] = sum(block["same_stars"] for block in verdict)
     hhi = summary["hhi_sign_inversions"]
     table2 = results["table2"]
     meta = results["meta"]
