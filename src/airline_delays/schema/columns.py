@@ -50,10 +50,6 @@ class Column:
         return asdict(self)
 
 
-_RAW_LEGACY = "ANAC VRA raw CSV 2000-2009 (12 columns, comma, latin-1)"
-
-_RAW_2010 = "ANAC VRA raw CSV 2010-2013 (20 columns, semicolon, UTF-8)"
-
 _RAW_BOTH = "ANAC VRA raw CSV (both layouts)"
 
 _DERIVED = "derived in airline_delays.staging"
@@ -434,7 +430,9 @@ def to_frame(columns: list[Column] | None = None) -> pd.DataFrame:
 
 
 DTYPE_ALIASES: dict[str, tuple[str, ...]] = {
-    "date32": ("date32[day]", "date32", "date"),
+    # pandas has no date dtype: a DATE column arrives there as a midnight
+    # timestamp, in whichever unit the reader chose. Same logical type.
+    "date32": ("date32[day]", "date32", "date", "datetime64"),
     "int8": ("int8", "int08", "tinyint"),
     "int16": ("int16", "smallint"),
     "int32": ("int32", "integer", "int"),
@@ -463,10 +461,18 @@ def _normalise(dtype: str) -> str:
 
 
 def dtype_matches(declared: str, actual: str) -> bool:
-    """True when an observed physical dtype is compatible with the declared one."""
+    """True when an observed physical dtype is the declared one or an alias of it.
+
+    An alias matches whole, or as the head of a parametrised type
+    (``dictionary<values=string, ...>``, ``timestamp[us, tz=UTC]``). A bare
+    prefix is not a match: ``float64`` is not ``float`` and ``int64`` is not
+    ``int``, so a column declared 32-bit cannot pass as 64-bit.
+    """
     actual_n = _normalise(actual)
     aliases = DTYPE_ALIASES.get(declared, (declared,))
-    return any(actual_n == alias or actual_n.startswith(alias) for alias in aliases)
+    return any(
+        actual_n == alias or actual_n.startswith((f"{alias}[", f"{alias}<")) for alias in aliases
+    )
 
 
 def validate_schema(
@@ -1801,8 +1807,9 @@ ML_NAMES: tuple[str, ...] = (
 
 Kept here rather than imported from `airline_delays.prediction.dataset` so that `airline_delays.schema`
 never depends on the modelling package that depends on it;
-`tests/test_leakage.py` asserts the two lists are identical, in order, which
-is the same closed loop `tests/test_registry.py` runs for the fact table.
+`tests/test_prediction_leakage.py` asserts the two lists are identical, in
+order, which is the same closed loop `tests/test_schema.py` runs for the fact
+table.
 """
 
 _ML_DOCS: dict[str, _Doc] = {
@@ -2642,8 +2649,6 @@ ARTICLE_PANEL: list[Column] = [
     for name, doc in _ARTICLE_PANEL_DOCS.items()
 ]
 
-_BY_NAME_ALL: dict[str, Column] = {column.name: column for column in (*STAGED, *FACT, *ML)}
-
 
 def describe(name: str, layer: Layer = "panel") -> Column:
     """The registry entry a table column would get, resolved by name and layer."""
@@ -2663,7 +2668,7 @@ def describe_frame(frame: Any, layer: Layer, source: str | None = None) -> list[
 
     This is how the panel, the city tables and the dictionary stay in step with
     the code that builds them: the names come from the table, the definitions
-    from this module, and `tests/test_registry.py` fails if any name has none.
+    from this module, and `tests/test_schema.py` fails if any name has none.
     """
     names, _ = _schema_of(frame)
     chosen = source or {

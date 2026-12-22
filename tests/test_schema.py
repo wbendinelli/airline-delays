@@ -181,6 +181,35 @@ class TestTheStagedLayerStillValidates:
         assert "universe_repl" in schema.STAGED_NAMES
 
 
+class TestADtypeMatchesWholeOrNotAtAll:
+    """A declared width is a width: the prefix of a name is not an alias of it."""
+
+    @pytest.mark.parametrize(
+        ("declared", "actual"),
+        [
+            ("float32", "float"),
+            ("float64", "double"),
+            ("int32", "int32"),
+            ("string", "dictionary<values=string, indices=int32, ordered=0>"),
+            ("timestamp[s]", "timestamp[us]"),
+            ("timestamp[s]", "datetime64[ns]"),
+            ("date32", "date32[day]"),
+            ("date32", "datetime64[ms]"),
+        ],
+    )
+    def test_an_alias_or_a_parametrised_form_of_it_matches(
+        self, declared: str, actual: str
+    ) -> None:
+        assert schema.dtype_matches(declared, actual)
+
+    @pytest.mark.parametrize(
+        ("declared", "actual"),
+        [("float32", "float64"), ("int32", "int64"), ("int32", "int8"), ("int8", "int16")],
+    )
+    def test_another_width_does_not(self, declared: str, actual: str) -> None:
+        assert not schema.dtype_matches(declared, actual)
+
+
 def test_the_repository_dictionary_is_in_step_with_the_registry() -> None:
     """`docs/dictionary.md` is generated; a stale copy is a failing check."""
     path = ROOT / "docs" / "dictionary.md"

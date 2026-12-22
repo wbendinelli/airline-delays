@@ -41,6 +41,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import requests
+from airline_delays import __version__
 from airline_delays.ingest.manifest import (
     BASE_URL,
     CHUNK_BYTES,
@@ -51,7 +52,9 @@ from airline_delays.ingest.manifest import (
 
 YEARS = tuple(range(2000, 2014))
 
-USER_AGENT = "airline-delays/0.1 (research; https://github.com/wbendinelli/airline-delays)"
+USER_AGENT = (
+    f"airline-delays/{__version__} (research; https://github.com/wbendinelli/airline-delays)"
+)
 
 REQUEST_DELAY_S = 0.5
 

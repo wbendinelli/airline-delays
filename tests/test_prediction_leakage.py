@@ -50,7 +50,7 @@ def ml_dataset(tmp_path_factory, staged_tree: Path, built, groups_csv: Path, ext
 
 
 class TestLeakage:
-    """Every check of `ml.leakage_tests`, one test each, with its own message."""
+    """Every check of `prediction.leakage`, one test each, with its own message."""
 
     @pytest.mark.parametrize(
         "name",

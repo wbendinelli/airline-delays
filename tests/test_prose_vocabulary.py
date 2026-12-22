@@ -98,6 +98,15 @@ def test_the_retired_paths_are_gone() -> None:
     assert hits == [], "\n".join(hits[:40])
 
 
+def test_no_tracked_file_lives_under_a_retired_path() -> None:
+    """A binary under a retired path has no text to scan, so the name is checked too."""
+    names = subprocess.run(
+        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    pattern = re.compile("|".join(RETIRED_PATHS), flags=re.IGNORECASE)
+    assert [name for name in names if pattern.search(name)] == []
+
+
 def test_benchmark_only_in_its_economics_sense() -> None:
     hits = []
     for path in _tracked_text_files():

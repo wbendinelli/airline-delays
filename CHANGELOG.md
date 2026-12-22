@@ -17,12 +17,42 @@ dates mark progress until then.
 - `.github/dependabot.yml`: the Python entry uses the `uv` ecosystem, so a
   version update rewrites `uv.lock` together with `pyproject.toml`.
 
+### Fixed
+
+- `airline-delays fact`: `--from` or `--to` alone now selects a window; before,
+  either one alone was ignored without a message. A partial window is refused
+  when the destination is `data/analysis/`, so a slice can no longer replace
+  the tracked full-sample tables; `--out-dir` writes it elsewhere.
+- `schema.dtype_matches` compares an alias whole, or as the head of a
+  parametrised type. A name prefix no longer passes, so `float64` is not
+  accepted where the registry declares `float32`, nor `int64` for `int32`.
+  The pandas form of a date (`datetime64`) is now an explicit alias of
+  `date32`; it used to pass only because the two names share a prefix.
+- `airline_delays.__version__` is read from the installed package metadata
+  (it said `0.1.0`), and the download User-Agent carries it. The package
+  docstring describes `airline_delays` and its stages, not the retired `vra`
+  layout (ADR-0021).
+- `prediction/dataset.py`: the flight query calls `bav_scope_sql` and
+  `effective_delay_sql` instead of repeating the ADR-0017 rule inline. The
+  generated SQL is the same text.
+- Docstrings, `ruff.toml` and `.gitignore` named modules, tests and a recipe
+  that no longer exist (`ml.leakage_tests`, `replication.published`,
+  `tests/test_registry.py`, `tests/test_replication_kp.py`, `src/vra/`,
+  `just features`).
+
 ### Removed
 
 - `lightgbm` and the `learner="lightgbm"` path of
   `src/airline_delays/prediction/train.py`. Its advisory has no patched
   release, and no committed result was produced with it. XGBoost stays the
   one learner; `--learner` keeps its name and accepts `xgboost`.
+- `reports/build/prediction.pdf` and `reports/build/replication.pdf`, compiled
+  before ADR-0020 and ADR-0022 and left behind when the reports moved to
+  `reports/pdf/`. `tests/test_prose_vocabulary.py` now checks tracked file
+  names against the retired paths, not only the text of tracked files.
+- `statsmodels` and `tqdm` as direct dependencies: nothing imports them.
+  `statsmodels` stays in the lock as a dependency of `linearmodels`.
+- Three unused private names in `schema/columns.py`.
 
 ## [1.1.0] - 2026-09-05
 

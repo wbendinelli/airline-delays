@@ -22,7 +22,7 @@ Outputs, all under ``reports/prediction/``:
     The same headline run under the superseded reading A, kept so the
     sensitivity block in ``results.md`` can print both. Not regenerated.
 ``leakage.json``
-    `ml.leakage_tests` run against the real dataset, not only the fixture.
+    `prediction.leakage` run against the real dataset, not only the fixture.
 ``results.md``
     The same content as Markdown. `reports/prediction.typ` reads the JSON, so
     no number in the report is typed by hand.
