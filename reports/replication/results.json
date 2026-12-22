@@ -1063,8 +1063,8 @@
       "kp_p": 1.934409909690273e-33,
       "kp_df": 4,
       "kp_wald": 181.45390214511454,
-      "weak_kp_f": 36.29078042902291,
-      "weak_cd_f": 102.97499544928914,
+      "weak_kp_f": 35.58271092334173,
+      "weak_cd_f": 100.96585006130545,
       "cd_lambda_min": 0.024558933826471598
      },
      "n_dropped_collinear": 6
@@ -1114,8 +1114,8 @@
       "kp_p": 1.8681432541712723e-30,
       "kp_df": 4,
       "kp_wald": 164.40601603743139,
-      "weak_kp_f": 32.88120320748628,
-      "weak_cd_f": 94.59177181137346,
+      "weak_kp_f": 32.23644220571601,
+      "weak_cd_f": 92.73694049125803,
       "cd_lambda_min": 0.02260477890545289
      },
      "n_dropped_collinear": 6
@@ -1161,8 +1161,8 @@
       "kp_p": 1.8405822277704203e-09,
       "kp_df": 2,
       "kp_wald": 42.21298741347256,
-      "weak_kp_f": 14.070995804490854,
-      "weak_cd_f": 51.778173242495455,
+      "weak_kp_f": 13.799534033759523,
+      "weak_cd_f": 50.779253564816685,
       "cd_lambda_min": 0.007473274946816827
      },
      "n_dropped_collinear": 5
@@ -1212,8 +1212,8 @@
       "kp_p": 1.9821960097283035e-08,
       "kp_df": 2,
       "kp_wald": 37.126987161887286,
-      "weak_kp_f": 12.375662387295762,
-      "weak_cd_f": 49.29510837595547,
+      "weak_kp_f": 12.13570771182711,
+      "weak_cd_f": 48.339313739485185,
       "cd_lambda_min": 0.007117438700512048
      },
      "n_dropped_collinear": 5
@@ -1259,8 +1259,8 @@
       "kp_p": 1.8405822277704203e-09,
       "kp_df": 2,
       "kp_wald": 42.21298741347256,
-      "weak_kp_f": 14.070995804490854,
-      "weak_cd_f": 51.778173242495455,
+      "weak_kp_f": 13.799534033759523,
+      "weak_cd_f": 50.779253564816685,
       "cd_lambda_min": 0.007473274946816827
      },
      "n_dropped_collinear": 5
@@ -1310,8 +1310,8 @@
       "kp_p": 1.9821960097283035e-08,
       "kp_df": 2,
       "kp_wald": 37.126987161887286,
-      "weak_kp_f": 12.375662387295762,
-      "weak_cd_f": 49.29510837595547,
+      "weak_kp_f": 12.13570771182711,
+      "weak_cd_f": 48.339313739485185,
       "cd_lambda_min": 0.007117438700512048
      },
      "n_dropped_collinear": 5
@@ -1473,14 +1473,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 34.0972,
-      "replicated": 36.29078042902291,
-      "relative_difference": 0.06433315430659728
+      "replicated": 35.58271092334173,
+      "relative_difference": 0.0435669475306397
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 91.0127,
-      "replicated": 102.97499544928914,
-      "relative_difference": 0.13143545295644612
+      "replicated": 100.96585006130545,
+      "relative_difference": 0.10936001306746697
      },
      "f_stat": {
       "label": "F statistic",
@@ -1667,14 +1667,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 30.5968,
-      "replicated": 32.88120320748628,
-      "relative_difference": 0.0746615073303835
+      "replicated": 32.23644220571601,
+      "relative_difference": 0.05358868266341604
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 83.4722,
-      "replicated": 94.59177181137346,
-      "relative_difference": 0.13321287580024802
+      "replicated": 92.73694049125803,
+      "relative_difference": 0.11099192894470283
      },
      "f_stat": {
       "label": "F statistic",
@@ -1837,14 +1837,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.3854,
-      "replicated": 14.070995804490854,
-      "relative_difference": 0.35488241227982104
+      "replicated": 13.799534033759523,
+      "relative_difference": 0.3287436241030217
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 35.3711,
-      "replicated": 51.778173242495455,
-      "relative_difference": 0.46385532942134844
+      "replicated": 50.779253564816685,
+      "relative_difference": 0.43561420382223587
      },
      "f_stat": {
       "label": "F statistic",
@@ -2031,14 +2031,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.0724,
-      "replicated": 12.375662387295762,
-      "relative_difference": 0.22867066312852566
+      "replicated": 12.13570771182711,
+      "relative_difference": 0.20484767402278595
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 37.2128,
-      "replicated": 49.29510837595547,
-      "relative_difference": 0.3246815175411544
+      "replicated": 48.339313739485185,
+      "relative_difference": 0.29899695103526697
      },
      "f_stat": {
       "label": "F statistic",
@@ -2201,14 +2201,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.3854,
-      "replicated": 14.070995804490854,
-      "relative_difference": 0.35488241227982104
+      "replicated": 13.799534033759523,
+      "relative_difference": 0.3287436241030217
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 35.3711,
-      "replicated": 51.778173242495455,
-      "relative_difference": 0.46385532942134844
+      "replicated": 50.779253564816685,
+      "relative_difference": 0.43561420382223587
      },
      "f_stat": {
       "label": "F statistic",
@@ -2395,14 +2395,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.0724,
-      "replicated": 12.375662387295762,
-      "relative_difference": 0.22867066312852566
+      "replicated": 12.13570771182711,
+      "relative_difference": 0.20484767402278595
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 37.2128,
-      "replicated": 49.29510837595547,
-      "relative_difference": 0.3246815175411544
+      "replicated": 48.339313739485185,
+      "relative_difference": 0.29899695103526697
      },
      "f_stat": {
       "label": "F statistic",
@@ -2822,8 +2822,8 @@
       "kp_p": 1.8681432541712723e-30,
       "kp_df": 4,
       "kp_wald": 164.40601603743139,
-      "weak_kp_f": 32.88120320748628,
-      "weak_cd_f": 94.59177181137346,
+      "weak_kp_f": 32.23644220571601,
+      "weak_cd_f": 92.73694049125803,
       "cd_lambda_min": 0.02260477890545289
      },
      "n_dropped_collinear": 6
@@ -2871,8 +2871,8 @@
       "kp_p": 1.3168410049107417e-69,
       "kp_df": 5,
       "kp_wald": 403.4874471168385,
-      "weak_kp_f": 80.6974894233677,
-      "weak_cd_f": 393.2665362189451,
+      "weak_kp_f": 79.11510833491926,
+      "weak_cd_f": 385.55505059430953,
       "cd_lambda_min": 0.08771874994311948
      },
      "n_dropped_collinear": 6
@@ -2920,8 +2920,8 @@
       "kp_p": 1.5011612669124686e-33,
       "kp_df": 5,
       "kp_wald": 184.80714226828266,
-      "weak_kp_f": 36.96142845365653,
-      "weak_cd_f": 97.39735042936226,
+      "weak_kp_f": 36.23665912309828,
+      "weak_cd_f": 95.48750507375472,
       "cd_lambda_min": 0.02325963893046249
      },
      "n_dropped_collinear": 6
@@ -3003,8 +3003,8 @@
       "kp_p": 3.247825638643614e-30,
       "kp_df": 4,
       "kp_wald": 163.05356869681182,
-      "weak_kp_f": 32.61071373936237,
-      "weak_cd_f": 95.09807086313798,
+      "weak_kp_f": 31.97763533571802,
+      "weak_cd_f": 93.25191271484137,
       "cd_lambda_min": 0.022723020883361252
      },
      "n_dropped_collinear": 6
@@ -3052,8 +3052,8 @@
       "kp_p": 6.185053131948514e-41,
       "kp_df": 4,
       "kp_wald": 218.590182088965,
-      "weak_kp_f": 43.718036417793,
-      "weak_cd_f": 126.68568490927233,
+      "weak_kp_f": 42.86291590106355,
+      "weak_cd_f": 124.207725302245,
       "cd_lambda_min": 0.030043900441205907
      },
      "n_dropped_collinear": 6
@@ -3099,8 +3099,8 @@
       "kp_p": 6.349527224114955e-41,
       "kp_df": 4,
       "kp_wald": 218.33980238392064,
-      "weak_kp_f": 43.66796047678413,
-      "weak_cd_f": 126.43262382852035,
+      "weak_kp_f": 42.81595479315396,
+      "weak_cd_f": 123.96579659587587,
       "cd_lambda_min": 0.029985685793721885
      },
      "n_dropped_collinear": 6
@@ -3286,14 +3286,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 30.5968,
-      "replicated": 32.88120320748628,
-      "relative_difference": 0.0746615073303835
+      "replicated": 32.23644220571601,
+      "relative_difference": 0.05358868266341604
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 83.4722,
-      "replicated": 94.59177181137346,
-      "relative_difference": 0.13321287580024802
+      "replicated": 92.73694049125803,
+      "relative_difference": 0.11099192894470283
      },
      "f_stat": {
       "label": "F statistic",
@@ -3468,14 +3468,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 76.1872,
-      "replicated": 80.6974894233677,
-      "relative_difference": 0.05920009428575528
+      "replicated": 79.11510833491926,
+      "relative_difference": 0.0384304494051396
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 346.6552,
-      "replicated": 393.2665362189451,
-      "relative_difference": 0.1344602250851714
+      "replicated": 385.55505059430953,
+      "relative_difference": 0.11221481920452818
      },
      "f_stat": {
       "label": "F statistic",
@@ -3650,14 +3650,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 33.8077,
-      "replicated": 36.96142845365653,
-      "relative_difference": 0.09328432438931172
+      "replicated": 36.23665912309828,
+      "relative_difference": 0.07184632859077314
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 85.5286,
-      "replicated": 97.39735042936226,
-      "relative_difference": 0.13876937573352383
+      "replicated": 95.48750507375472,
+      "relative_difference": 0.11643947257121853
      },
      "f_stat": {
       "label": "F statistic",
@@ -3946,14 +3946,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 29.995,
-      "replicated": 32.61071373936237,
-      "relative_difference": 0.08720499214410289
+      "replicated": 31.97763533571802,
+      "relative_difference": 0.06609886100076742
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 83.5622,
-      "replicated": 95.09807086313798,
-      "relative_difference": 0.1380513062501702
+      "replicated": 93.25191271484137,
+      "relative_difference": 0.11595808529264862
      },
      "f_stat": {
       "label": "F statistic",
@@ -4128,14 +4128,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 40.6805,
-      "replicated": 43.718036417793,
-      "relative_difference": 0.07466811906916089
+      "replicated": 42.86291590106355,
+      "relative_difference": 0.05364771576218458
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 112.2317,
-      "replicated": 126.68568490927233,
-      "relative_difference": 0.12878700856596062
+      "replicated": 124.207725302245,
+      "relative_difference": 0.1067080450732279
      },
      "f_stat": {
       "label": "F statistic",
@@ -4298,14 +4298,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 40.7102,
-      "replicated": 43.66796047678413,
-      "relative_difference": 0.07265403944918303
+      "replicated": 42.81595479315396,
+      "relative_difference": 0.05172548386286393
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 112.2612,
-      "replicated": 126.43262382852035,
-      "relative_difference": 0.12623616911738292
+      "replicated": 123.96579659587587,
+      "relative_difference": 0.10426217246810002
      },
      "f_stat": {
       "label": "F statistic",
@@ -4688,8 +4688,8 @@
       "kp_p": 1.934409909690273e-33,
       "kp_df": 4,
       "kp_wald": 181.45390214511454,
-      "weak_kp_f": 36.29078042902291,
-      "weak_cd_f": 102.97499544928914,
+      "weak_kp_f": 35.58271092334173,
+      "weak_cd_f": 100.96585006130545,
       "cd_lambda_min": 0.024558933826471598
      },
      "n_dropped_collinear": 6
@@ -4739,8 +4739,8 @@
       "kp_p": 1.8681432541712723e-30,
       "kp_df": 4,
       "kp_wald": 164.40601603743139,
-      "weak_kp_f": 32.88120320748628,
-      "weak_cd_f": 94.59177181137346,
+      "weak_kp_f": 32.23644220571601,
+      "weak_cd_f": 92.73694049125803,
       "cd_lambda_min": 0.02260477890545289
      },
      "n_dropped_collinear": 6
@@ -4786,8 +4786,8 @@
       "kp_p": 1.8405822277704203e-09,
       "kp_df": 2,
       "kp_wald": 42.21298741347256,
-      "weak_kp_f": 14.070995804490854,
-      "weak_cd_f": 51.778173242495455,
+      "weak_kp_f": 13.799534033759523,
+      "weak_cd_f": 50.779253564816685,
       "cd_lambda_min": 0.007473274946816827
      },
      "n_dropped_collinear": 5
@@ -4837,8 +4837,8 @@
       "kp_p": 1.9821960097283035e-08,
       "kp_df": 2,
       "kp_wald": 37.126987161887286,
-      "weak_kp_f": 12.375662387295762,
-      "weak_cd_f": 49.29510837595547,
+      "weak_kp_f": 12.13570771182711,
+      "weak_cd_f": 48.339313739485185,
       "cd_lambda_min": 0.007117438700512048
      },
      "n_dropped_collinear": 5
@@ -4884,8 +4884,8 @@
       "kp_p": 1.8405822277704203e-09,
       "kp_df": 2,
       "kp_wald": 42.21298741347256,
-      "weak_kp_f": 14.070995804490854,
-      "weak_cd_f": 51.778173242495455,
+      "weak_kp_f": 13.799534033759523,
+      "weak_cd_f": 50.779253564816685,
       "cd_lambda_min": 0.007473274946816827
      },
      "n_dropped_collinear": 5
@@ -4935,8 +4935,8 @@
       "kp_p": 1.9821960097283035e-08,
       "kp_df": 2,
       "kp_wald": 37.126987161887286,
-      "weak_kp_f": 12.375662387295762,
-      "weak_cd_f": 49.29510837595547,
+      "weak_kp_f": 12.13570771182711,
+      "weak_cd_f": 48.339313739485185,
       "cd_lambda_min": 0.007117438700512048
      },
      "n_dropped_collinear": 5
@@ -5098,14 +5098,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 34.0972,
-      "replicated": 36.29078042902291,
-      "relative_difference": 0.06433315430659728
+      "replicated": 35.58271092334173,
+      "relative_difference": 0.0435669475306397
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 91.0127,
-      "replicated": 102.97499544928914,
-      "relative_difference": 0.13143545295644612
+      "replicated": 100.96585006130545,
+      "relative_difference": 0.10936001306746697
      },
      "f_stat": {
       "label": "F statistic",
@@ -5292,14 +5292,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 30.5968,
-      "replicated": 32.88120320748628,
-      "relative_difference": 0.0746615073303835
+      "replicated": 32.23644220571601,
+      "relative_difference": 0.05358868266341604
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 83.4722,
-      "replicated": 94.59177181137346,
-      "relative_difference": 0.13321287580024802
+      "replicated": 92.73694049125803,
+      "relative_difference": 0.11099192894470283
      },
      "f_stat": {
       "label": "F statistic",
@@ -5462,14 +5462,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.3854,
-      "replicated": 14.070995804490854,
-      "relative_difference": 0.35488241227982104
+      "replicated": 13.799534033759523,
+      "relative_difference": 0.3287436241030217
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 35.3711,
-      "replicated": 51.778173242495455,
-      "relative_difference": 0.46385532942134844
+      "replicated": 50.779253564816685,
+      "relative_difference": 0.43561420382223587
      },
      "f_stat": {
       "label": "F statistic",
@@ -5656,14 +5656,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.0724,
-      "replicated": 12.375662387295762,
-      "relative_difference": 0.22867066312852566
+      "replicated": 12.13570771182711,
+      "relative_difference": 0.20484767402278595
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 37.2128,
-      "replicated": 49.29510837595547,
-      "relative_difference": 0.3246815175411544
+      "replicated": 48.339313739485185,
+      "relative_difference": 0.29899695103526697
      },
      "f_stat": {
       "label": "F statistic",
@@ -5826,14 +5826,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.3854,
-      "replicated": 14.070995804490854,
-      "relative_difference": 0.35488241227982104
+      "replicated": 13.799534033759523,
+      "relative_difference": 0.3287436241030217
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 35.3711,
-      "replicated": 51.778173242495455,
-      "relative_difference": 0.46385532942134844
+      "replicated": 50.779253564816685,
+      "relative_difference": 0.43561420382223587
      },
      "f_stat": {
       "label": "F statistic",
@@ -6020,14 +6020,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.0724,
-      "replicated": 12.375662387295762,
-      "relative_difference": 0.22867066312852566
+      "replicated": 12.13570771182711,
+      "relative_difference": 0.20484767402278595
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 37.2128,
-      "replicated": 49.29510837595547,
-      "relative_difference": 0.3246815175411544
+      "replicated": 48.339313739485185,
+      "relative_difference": 0.29899695103526697
      },
      "f_stat": {
       "label": "F statistic",
@@ -7934,8 +7934,8 @@
       "kp_p": 1.6949006205782358e-33,
       "kp_df": 4,
       "kp_wald": 182.00364470195078,
-      "weak_kp_f": 36.40072894039015,
-      "weak_cd_f": 103.5401390864359,
+      "weak_kp_f": 35.6904100257711,
+      "weak_cd_f": 101.51967077834729,
       "cd_lambda_min": 0.024693922558359106
      },
      "n_dropped_collinear": 6
@@ -7985,8 +7985,8 @@
       "kp_p": 2.1123563867504997e-30,
       "kp_df": 4,
       "kp_wald": 164.10955579926727,
-      "weak_kp_f": 32.82191115985346,
-      "weak_cd_f": 94.21214790819405,
+      "weak_kp_f": 32.17821837484337,
+      "weak_cd_f": 92.36448950788174,
       "cd_lambda_min": 0.02251933128057775
      },
      "n_dropped_collinear": 6
@@ -8032,8 +8032,8 @@
       "kp_p": 9.222685483930806e-10,
       "kp_df": 2,
       "kp_wald": 43.689896631318334,
-      "weak_kp_f": 14.563298877106112,
-      "weak_cd_f": 53.66307555478904,
+      "weak_kp_f": 14.282298588499517,
+      "weak_cd_f": 52.62764121771598,
       "cd_lambda_min": 0.007744338565361063
      },
      "n_dropped_collinear": 5
@@ -8083,8 +8083,8 @@
       "kp_p": 1.3456641031041649e-08,
       "kp_df": 2,
       "kp_wald": 37.94607164032917,
-      "weak_kp_f": 12.648690546776391,
-      "weak_cd_f": 50.360230754831484,
+      "weak_kp_f": 12.40340639402948,
+      "weak_cd_f": 49.38364219120456,
       "cd_lambda_min": 0.007271157259522074
      },
      "n_dropped_collinear": 5
@@ -8130,8 +8130,8 @@
       "kp_p": 9.222685483930806e-10,
       "kp_df": 2,
       "kp_wald": 43.689896631318334,
-      "weak_kp_f": 14.563298877106112,
-      "weak_cd_f": 53.66307555478904,
+      "weak_kp_f": 14.282298588499517,
+      "weak_cd_f": 52.62764121771598,
       "cd_lambda_min": 0.007744338565361063
      },
      "n_dropped_collinear": 5
@@ -8181,8 +8181,8 @@
       "kp_p": 1.3456641031041649e-08,
       "kp_df": 2,
       "kp_wald": 37.94607164032917,
-      "weak_kp_f": 12.648690546776391,
-      "weak_cd_f": 50.360230754831484,
+      "weak_kp_f": 12.40340639402948,
+      "weak_cd_f": 49.38364219120456,
       "cd_lambda_min": 0.007271157259522074
      },
      "n_dropped_collinear": 5
@@ -8344,14 +8344,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 34.2059,
-      "replicated": 36.40072894039015,
-      "relative_difference": 0.06416521536899052
+      "replicated": 35.6904100257711,
+      "relative_difference": 0.04339923889653835
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 91.3573,
-      "replicated": 103.5401390864359,
-      "relative_difference": 0.13335375592794343
+      "replicated": 101.51967077834729,
+      "relative_difference": 0.11123764360754199
      },
      "f_stat": {
       "label": "F statistic",
@@ -8538,14 +8538,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 30.5977,
-      "replicated": 32.82191115985346,
-      "relative_difference": 0.07269210299641662
+      "replicated": 32.17821837484337,
+      "relative_difference": 0.05165480983352894
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 82.9942,
-      "replicated": 94.21214790819405,
-      "relative_difference": 0.1351654441900042
+      "replicated": 92.36448950788174,
+      "relative_difference": 0.11290294391513787
      },
      "f_stat": {
       "label": "F statistic",
@@ -8708,14 +8708,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.725,
-      "replicated": 14.563298877106112,
-      "relative_difference": 0.3578833451847191
+      "replicated": 14.282298588499517,
+      "relative_difference": 0.33168285207454706
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 36.8354,
-      "replicated": 53.66307555478904,
-      "relative_difference": 0.45683433747940944
+      "replicated": 52.62764121771598,
+      "relative_difference": 0.42872457521069357
      },
      "f_stat": {
       "label": "F statistic",
@@ -8902,14 +8902,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.284,
-      "replicated": 12.648690546776391,
-      "relative_difference": 0.22993879295764202
+      "replicated": 12.40340639402948,
+      "relative_difference": 0.2060877473774289
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 38.077,
-      "replicated": 50.360230754831484,
-      "relative_difference": 0.3225892469162877
+      "replicated": 49.38364219120456,
+      "relative_difference": 0.29694151827099197
      },
      "f_stat": {
       "label": "F statistic",
@@ -9072,14 +9072,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.725,
-      "replicated": 14.563298877106112,
-      "relative_difference": 0.3578833451847191
+      "replicated": 14.282298588499517,
+      "relative_difference": 0.33168285207454706
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 36.8354,
-      "replicated": 53.66307555478904,
-      "relative_difference": 0.45683433747940944
+      "replicated": 52.62764121771598,
+      "relative_difference": 0.42872457521069357
      },
      "f_stat": {
       "label": "F statistic",
@@ -9266,14 +9266,14 @@
      "weak_kp_f": {
       "label": "Weak KP statistic (rk Wald F)",
       "published": 10.284,
-      "replicated": 12.648690546776391,
-      "relative_difference": 0.22993879295764202
+      "replicated": 12.40340639402948,
+      "relative_difference": 0.2060877473774289
      },
      "weak_cd_f": {
       "label": "Weak CD statistic (Cragg-Donald F)",
       "published": 38.077,
-      "replicated": 50.360230754831484,
-      "relative_difference": 0.3225892469162877
+      "replicated": 49.38364219120456,
+      "relative_difference": 0.29694151827099197
      },
      "f_stat": {
       "label": "F statistic",

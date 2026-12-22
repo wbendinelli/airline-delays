@@ -226,6 +226,11 @@ class Block:
     def n_obs(self) -> int:
         return len(self.y)
 
+    @property
+    def n_included(self) -> int:
+        """The included exogenous variables, dummies counted."""
+        return self.n_params - self.n_endog
+
 
 def city_pair(od: str) -> str:
     """The undirected pair of a directional route: ``SBEG-SBBV`` and ``SBBV-SBEG`` are one."""
@@ -326,6 +331,7 @@ def two_step_gmm(block: Block, weight: Smoother, errors: Smoother | None = None)
         "j_p": float(_stats.chi2.sf(j_stat, j_df)) if j_df else float("nan"),
         # d b / d (Z'y / N) with the weight held: what a direct effect of Z is multiplied by.
         "bread": bread,
+        "weight": w,
     }
 
 
@@ -336,6 +342,22 @@ def _stage_blocks(block: Block) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     stacked = np.column_stack([block.y, block.x[:, :k2], block.z[:, k1:]])
     stacked = kpmod.partial_out(stacked, controls)
     return stacked[:, 0], stacked[:, 1 : 1 + k2], stacked[:, 1 + k2 :]
+
+
+def anderson_rubin_parts(
+    y: np.ndarray, endog: np.ndarray, instruments: np.ndarray, cov: MomentCov
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """What every Anderson-Rubin statistic is a function of, whatever the null.
+
+    The scale of each endogenous regressor, the covariance of the stacked
+    reduced-form moments and the means ``Z'(y, Y/scale) / N``.
+    """
+    # Column scales make the half circle well spread whatever the units are.
+    scale = endog.std(axis=0) / y.std()
+    system = np.column_stack([y, endog / scale])
+    residuals = system - instruments @ np.linalg.lstsq(instruments, system, rcond=None)[0]
+    moments = np.hstack([instruments * residuals[:, [j]] for j in range(system.shape[1])])
+    return scale, cov(moments), instruments.T @ system / len(y)
 
 
 def anderson_rubin(
@@ -372,15 +394,8 @@ def anderson_rubin(
     n, n_ins = instruments.shape
     k2 = endog.shape[1]
     target = np.zeros(k2) if null is None else np.asarray(null, dtype=float)
-    # Column scales make the half circle well spread whatever the units are.
-    scale = endog.std(axis=0) / y.std()
-    system = np.column_stack([y, endog / scale])
+    scale, omega, means = anderson_rubin_parts(y, endog, instruments, cov)
     target = target * scale
-    coefficients = np.linalg.lstsq(instruments, system, rcond=None)[0]
-    residuals = system - instruments @ coefficients
-    moments = np.hstack([instruments * residuals[:, [j]] for j in range(k2 + 1)])
-    omega = cov(moments)
-    means = instruments.T @ system / n
 
     def statistic(direction: np.ndarray) -> float:
         d = means @ direction
@@ -425,7 +440,7 @@ def anderson_rubin(
 def first_stage(block: Block, cov: MomentCov) -> dict[str, Any]:
     """The article's two Kleibergen-Paap statistics and the Anderson-Rubin tests under `cov`."""
     y, endog, instruments = _stage_blocks(block)
-    rk = kpmod.rk_statistics(endog, instruments, moment_cov=cov)
+    rk = kpmod.rk_statistics(endog, instruments, moment_cov=cov, n_included=block.n_included)
     ar = anderson_rubin(y, endog, instruments, cov)
     names = block.names[: block.n_endog]
     single = ar.get("one_at_a_time", [ar["joint"]])

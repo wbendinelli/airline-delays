@@ -324,6 +324,84 @@ def _robustness() -> dict[str, Any]:
         },
         "exclusion_smallest_delta": _smallest_delta(),
         "specification_curve": _curve_counts(),
+        "identification": _identification(),
+    }
+
+
+def _identification() -> dict[str, Any]:
+    """The weak-instrument sets, the instruments left out one by one, and the dropped rows."""
+    data = _json(paths.REPLICATION_REPORTS / "identification.json")
+
+    def coefficients(entry: dict[str, Any]) -> dict[str, Any]:
+        return {
+            name: {key: round(entry["coefficients"][name][key], 4) for key in ("b", "se", "ratio")}
+            for name in ("rthhi", "maxcthhi")
+        }
+
+    def test(cell: dict[str, Any]) -> dict[str, Any]:
+        return {key: None if v is None else round(v, 4) for key, v in cell.items()}
+
+    levels = data["in_levels"]
+    return {
+        "anderson_rubin_sets": {
+            f"table3_col{column}": {
+                key: {
+                    **{
+                        name: [
+                            None if cell[k] is None else round(cell[k], 2) for k in ("low", "high")
+                        ]
+                        for name, cell in entry["projection"].items()
+                    },
+                    "contains_both_zero": entry["contains_both_zero"],
+                    "bounded_in_grid": entry["bounded_in_grid"],
+                    "unbounded": entry["unbounded"],
+                }
+                for key, entry in block["by_covariance"].items()
+            }
+            for column, block in data["anderson_rubin_sets"].items()
+        },
+        "instrument_left_out": {
+            f"table3_col{column}": {
+                key: {
+                    "full_j": test(entry["full"]["j"]),
+                    **{
+                        name: {
+                            "j": test(row["j_without"]),
+                            "c": test(row["c_stat"]),
+                            "weak_kp_f": round(row["weak_kp_f"], 2),
+                            **coefficients(row),
+                        }
+                        for name, row in entry["without"].items()
+                    },
+                }
+                for key, entry in block["by_covariance"].items()
+            }
+            for column, block in data["instrument_subsets"].items()
+        },
+        "instrument_with_its_lead": {
+            key: round(value, 2)
+            for key, value in data["placebo"]["instrument_with_its_lead"].items()
+        },
+        "dropped_route_months": {
+            **{key: round(value, 1) for key, value in levels["counts"].items()},
+            "share_is_0_or_1": levels["counts"]["share_is_0"] + levels["counts"]["share_is_1"],
+        },
+        "in_levels": {
+            name: {
+                "n_obs": block["n_obs"],
+                "rows_at_0_or_1": block["rows_at_0_or_1"],
+                **{key: coefficients(entry) for key, entry in block["by_covariance"].items()},
+            }
+            for name, block in levels["variants"].items()
+        },
+        **{
+            name: {
+                "n_columns": data[name]["n_columns"],
+                "closer_with_the_factor": data[name]["closer_with_the_factor"],
+                "median_gap": {k: round(v, 4) for k, v in data[name]["median_gap"].items()},
+            }
+            for name in ("weak_kp_factor", "weak_cd_factor")
+        },
     }
 
 
@@ -593,7 +671,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "data/analysis/article_panel_manifest.json",
             "data/analysis/*.parquet",
             "src/airline_delays/estimation/published.json",
-            "reports/replication/{summary,results,robustness,exclusion,specification_curve}.json",
+            "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
             "reports/prediction/{dataset,rolling,fixed,leakage}.json",
             "reports/theory/{model,figures,unified,extensions}.json",
             "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",

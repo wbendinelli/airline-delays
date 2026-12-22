@@ -160,8 +160,10 @@ Three traps:
    2 in the MINS ones.
 3. **LM and Wald are two versions of the same `rk`.** The LM uses the residuals
    of the reduced form **restricted to rank q** in the covariance matrix; the
-   Wald uses the unrestricted ones and, divided by L, becomes the *Weak KP
-   statistic*. `ivreg2` reports one of each.
+   Wald uses the unrestricted ones and, divided by L and multiplied by
+   `(N−K₁−L)/N`, becomes the *Weak KP statistic*. That factor is the one
+   `ivreg2` applies, with `K₁` the included exogenous variables; the *Weak CD
+   statistic*, the Cragg-Donald Wald over L, carries it too. `ivreg2` reports one of each.
 
 ### The validation does not depend on another implementation of the same thing
 

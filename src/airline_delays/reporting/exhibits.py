@@ -1,7 +1,7 @@
-"""The evidence exhibits: ``reports/exhibits/``, four figures and the numbers behind them.
+"""The evidence exhibits: ``reports/exhibits/``, five figures and the numbers behind them.
 
 ``airline-delays exhibits`` reads committed files only (the fact table, the
-article's estimation panel, ``reports/replication/results.json``,
+article's estimation panel, ``results.json`` and ``robustness.json`` of ``reports/replication/``,
 ``reports/prediction/*.json`` and ``data/external/events.csv``) and writes one
 JSON per exhibit, one SVG drawn from that JSON, and ``results.md``. It is
 deterministic: no timestamp and no commit reaches the files.
@@ -17,6 +17,10 @@ deterministic: no timestamp and no commit reaches the files.
    stored by ``airline-delays predict``; nothing is refitted.
 4. **Calibration by test year.** Predicted probability against the observed share of
    late flights in all eight folds, from the stored ``calibration.json``.
+5. **The market-structure coefficients under each choice.** The four coefficients of Table 3,
+   column (2), as published, as re-estimated with the article's errors and with errors clustered
+   by route, and the least-squares ones of Table 6, column (2), each with ``b +- 1.96 se``.
+   Clustering also sets the weight of the second step, so those coefficients move a little.
 """
 
 from __future__ import annotations
@@ -361,6 +365,69 @@ def prediction_calibration() -> dict[str, Any]:
         "years": years,
         "widest_day_ahead_gap_year": int(max(years, key=lambda y: abs(years[y]["D-1"]["gap"]))),
         "inputs": ["reports/prediction/calibration.json", "reports/prediction/rolling.json"],
+    }
+
+
+# ------------------------------------------------------------- exhibit 5
+#: The four regressors, with the label drawn beside each.
+STRUCTURE: dict[str, str] = {
+    "rthhi": "Concentration on the route",
+    "maxcthhi": "Concentration at the endpoint city",
+    "lcc": "Low-cost carrier on the route",
+    "maxalccfu": "Low-cost carrier at an endpoint city",
+}
+#: The rows of each regressor, top to bottom.
+CHOICES: dict[str, str] = {
+    "published": "published, the article's errors",
+    "re_estimated": "re-estimated, the article's errors",
+    "clustered_by_route": "re-estimated, clustered by route",
+    "least_squares": "least squares, re-estimated, the article's errors",
+}
+
+
+def market_structure() -> dict[str, Any]:
+    """The four coefficients with their 95% intervals, under each choice of :data:`CHOICES`."""
+    results = _json(paths.REPLICATION_REPORTS / "results.json")
+    robust = _json(paths.REPLICATION_REPORTS / "robustness.json")
+    instrumented = results[TABLE]["comparison"][COLUMN]["coefficients"]
+    ols = results["table6"]["comparison"][COLUMN]["coefficients"]
+    route = robust["inference"][TABLE][COLUMN]["by_covariance"]["route"]["coefficients"]
+    z = norm.ppf(0.5 + CONFIDENCE_LEVEL / 2)
+
+    def cell(b: float, se: float) -> dict[str, Any]:
+        return {"b": b, "se": se, "ci95": [b - z * se, b + z * se]}
+
+    regressors = {
+        name: {
+            "label": label,
+            "published": cell(
+                instrumented[name]["published_b"], instrumented[name]["published_se"]
+            ),
+            "re_estimated": cell(
+                instrumented[name]["replicated_b"], instrumented[name]["replicated_se"]
+            ),
+            "clustered_by_route": cell(route[name]["b"], route[name]["se"]),
+            "least_squares": cell(ols[name]["replicated_b"], ols[name]["replicated_se"]),
+            "least_squares_published": cell(ols[name]["published_b"], ols[name]["published_se"]),
+        }
+        for name, label in STRUCTURE.items()
+    }
+    return {
+        "status": (
+            "[Extension] The published coefficients are the article's; the errors clustered by "
+            "route are not in it."
+        ),
+        "specification": (
+            "Table 3, column (2), 2SGMM, and Table 6, column (2), least squares; regressand ODDS"
+        ),
+        "interval": "95%: b +- 1.96 standard errors, normal",
+        "zero_rows_of_maxalccfu": robust["inference"][TABLE][COLUMN]["zero_rows"],
+        "n_obs": robust["inference"][TABLE][COLUMN]["n_obs"],
+        "regressors": regressors,
+        "inputs": [
+            "reports/replication/results.json",
+            "reports/replication/robustness.json",
+        ],
     }
 
 
@@ -748,23 +815,85 @@ def draw_prediction_calibration(data: dict[str, Any]) -> tuple[Any, str]:
     return fig, title
 
 
+def draw_market_structure(data: dict[str, Any]) -> tuple[Any, str]:
+    from airline_delays.theory.sapians_style import COLORS
+
+    height = 5.45
+    blocks = data["regressors"]
+
+    def excludes_zero(name: str, choice: str) -> bool:
+        low, high = blocks[name][choice]["ci95"]
+        return low * high > 0
+
+    count = {key: sum(excludes_zero(name, key) for name in blocks) for key in CHOICES}
+    words = ("none", "one", "two", "three", "four")
+    title = (
+        f"The 95% interval leaves out zero for {words[count['published']]} of the four published "
+        "coefficients of market structure, and for "
+        f"{words[count['clustered_by_route']]} with errors clustered by route"
+    )
+    fig, ax = _frame(
+        height,
+        title,
+        "Coefficients on the log-odds of a late arrival, with 95% intervals. Table 3, column (2), "
+        "of the article, and least squares, Table 6, column (2).",
+        "Extension: the errors clustered by route are not in the article; they also set the weight "
+        "of the second step, so the coefficients move a little. The endpoint low-cost term rests "
+        f"on {data['zero_rows_of_maxalccfu']} of {data['n_obs']:,} route-months, too few for its "
+        "clustered interval to be relied on.",
+        _source("market_structure"),
+    )
+    _place(ax, height, 1.2, 4.0, 0.285, RIGHT)
+    looks = {
+        "published": (COLORS["muted_light"], "o"),
+        "re_estimated": (COLORS["blue"], "o"),
+        "clustered_by_route": (COLORS["terracotta"], "o"),
+        "least_squares": (COLORS["dark"], "D"),
+    }
+    ticks = []
+    for index, block in enumerate(blocks.values()):
+        for row, (choice, (color, marker)) in enumerate(looks.items()):
+            y = index * 1.15 + 0.22 * row
+            cell = block[choice]
+            ax.plot(cell["ci95"], [y, y], color=color, linewidth=1.6)
+            ax.plot([cell["b"]], [y], marker=marker, markersize=4.8, color=color)
+        ticks.append(index * 1.15 + 0.33)
+    ax.axvline(0, color=COLORS["dark"], linewidth=0.8)
+    ax.set_ylim(ticks[-1] + 0.6, -0.3)
+    ax.set_yticks(ticks, labels=[f"{b['label']}\n{name}" for name, b in blocks.items()])
+    ax.tick_params(axis="y", length=0, labelsize=7.8, labelcolor=COLORS["dark"])
+    ax.grid(False, axis="y")
+    ax.grid(True, axis="x")
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("Coefficient, log-odds")
+    for index, (choice, (color, marker)) in enumerate(looks.items()):
+        x, y = 0.285 + 0.345 * (index % 2), (4.36 - 0.17 * (index // 2)) / height
+        key = _dot(fig, x, y, color)
+        key.set_marker(marker)
+        fig.add_artist(key)
+        text = CHOICES[choice].replace(", re-estimated, the article's errors", "")
+        fig.text(x + 0.014, y, text, fontsize=7.8, va="center", color=COLORS["muted"])
+    return fig, title
+
+
 EXHIBITS: dict[str, tuple[Any, Any]] = {
     "delay_by_year": (delay_by_year, draw_delay_by_year),
     "magnitudes": (magnitudes, draw_magnitudes),
     "prediction_horizons": (prediction_horizons, draw_prediction_horizons),
     "prediction_calibration": (prediction_calibration, draw_prediction_calibration),
+    "market_structure": (market_structure, draw_market_structure),
 }
 
 
 # ------------------------------------------------------------- the page
 def render_page(data: dict[str, Any], titles: dict[str, str]) -> str:
-    """``results.md``: the four exhibits and the tables behind them, for reading."""
-    years, points, horizons, calibration = (data[name] for name in EXHIBITS)
+    """``results.md``: the five exhibits and the tables behind them, for reading."""
+    years, points, horizons, calibration, structure = (data[name] for name in EXHIBITS)
     lines = [
         "# The evidence exhibits",
         "",
         (
-            f"Written by `{GENERATED_BY}`; never edited by hand. All four go beyond the article "
+            f"Written by `{GENERATED_BY}`; never edited by hand. All five go beyond the article "
             "(Bendinelli, Bettini & Oliveira, 2016, *Transportation Research Part A* 85, 39-52, doi "
             "10.1016/j.tra.2016.01.001): they are this repository's **[Extension]**."
         ),
@@ -885,6 +1014,29 @@ def render_page(data: dict[str, Any], titles: dict[str, str]) -> str:
         f"| {cell['H-1']['mean_predicted']:.1%} | {100 * cell['H-1']['gap']:+.1f} |"
         for year, cell in calibration["years"].items()
     ]
+    lines += [
+        "",
+        "## 5. The market-structure coefficients under each choice",
+        "",
+        f"![{titles['market_structure']}](figures/market_structure.svg)",
+        "",
+        (
+            f"{structure['status']} Specification: {structure['specification']}. "
+            f"Interval: {structure['interval']}. The coefficient of `maxalccfu` rests on "
+            f"{structure['zero_rows_of_maxalccfu']} of {structure['n_obs']:,} route-months, the only "
+            "ones where it is 0."
+        ),
+        "",
+        "| Regressor | Choice | Coefficient [s.e.] | 95% interval |",
+        "|---|---|---|---|",
+    ]
+    choices = CHOICES | {"least_squares_published": "least squares, published"}
+    lines += [
+        f"| `{name}` | {text} | {block[key]['b']:+.4f} [{block[key]['se']:.4f}] "
+        f"| {block[key]['ci95'][0]:+.2f} to {block[key]['ci95'][1]:+.2f} |"
+        for name, block in structure["regressors"].items()
+        for key, text in choices.items()
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -897,7 +1049,7 @@ def _name_svg(path: Path, title: str) -> None:
 
 
 def write(out_dir: Path | None = None) -> list[Path]:
-    """Compute, draw and write the four exhibits; returns the files written."""
+    """Compute, draw and write the five exhibits; returns the files written."""
     from airline_delays.theory.sapians_style import save
 
     target = Path(out_dir) if out_dir is not None else EXHIBITS_REPORTS

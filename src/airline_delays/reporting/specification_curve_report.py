@@ -1,10 +1,11 @@
 """[Extension] The command behind Appendix E, and the two figures of its specification curve.
 
 The numbers come from :mod:`airline_delays.estimation.robustness`,
-:mod:`airline_delays.estimation.exclusion` and
+:mod:`airline_delays.estimation.exclusion`, :mod:`airline_delays.estimation.identification` and
 :mod:`airline_delays.estimation.specification_curve`. The figures use the house style, which
-lives above the estimation layer (`docs/architecture.md`), so the command that runs the three
-and draws lives here.
+lives above the estimation layer (`docs/architecture.md`), so the command that runs the four
+and draws lives here. The figure of the confidence sets is in
+:mod:`airline_delays.reporting.identification_report`.
 """
 
 from __future__ import annotations
@@ -16,9 +17,10 @@ from typing import Any
 import numpy as np
 
 from airline_delays import paths
-from airline_delays.estimation import exclusion, robustness
+from airline_delays.estimation import exclusion, identification, robustness
 from airline_delays.estimation import specification_curve as curve
 from airline_delays.estimation.compare import VERDICT_STARS, stars_of
+from airline_delays.reporting import identification_report
 from airline_delays.theory import sapians_style as style
 
 NAMES = {"rthhi": "Route concentration", "maxcthhi": "City concentration"}
@@ -158,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
         prog="airline-delays robustness",
         description=(
             "Extension: the article's 2SGMM columns under other inference choices, with nearly "
-            "excluded instruments, and the specification curve"
+            "excluded instruments, with weak-instrument sets, and the specification curve"
         ),
     )
     parser.add_argument("--panel", default=None, help="Defaults to the committed article panel")
@@ -175,6 +177,9 @@ def main(argv: list[str] | None = None) -> int:
                 f"3({column}) {name}: interval includes zero from delta "
                 f"{least['normal']:.4f} (normal), {least['bounded']:.4f} (bounded)"
             )
+    left_open = identification.run(args.panel, outdir=outdir)
+    identification_report.draw(left_open, identification_report.figure_path(outdir))
+    print(identification_report.title(left_open).replace("\n", " "))
     d = curve.run(args.panel, outdir=outdir)
     for name in NAMES:
         draw(d, name, figure_path(name, outdir))
