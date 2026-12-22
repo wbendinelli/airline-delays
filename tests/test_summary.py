@@ -19,6 +19,7 @@ GROUPS = (
     "robustness",
     "prediction",
     "theory",
+    "exhibits",
     "registry",
     "external",
     "fixture",

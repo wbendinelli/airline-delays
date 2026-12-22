@@ -13,6 +13,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
+| Evidence exhibits | `exhibits/results.md` | `exhibits/{delay_by_year,magnitudes,prediction_horizons}.json`, `exhibits/figures/*.svg` | `just exhibits` |
 
 The study that reads these numbers is `docs/study/`. The figures under
 `theory/figures/` are drawn by `src/airline_delays/theory/figures.py` with
@@ -47,6 +48,13 @@ matplotlib in the SAPIANS figure style
   and the published coefficients read from `replication/results.json`),
   `unified.md` and one more figure. Written by `airline-delays theory` without a
   timestamp, so a second run on an unchanged tree changes nothing.
+- `exhibits/` -- three figures of the evidence and the numbers they draw:
+  `delay_by_year.json` (late arrivals by year and the recorded events),
+  `magnitudes.json` (the two concentration coefficients of Table 3, column (2),
+  read in percentage points, with the definitions used), and
+  `prediction_horizons.json` (the two horizons by test year), with
+  `figures/*.svg` and `results.md`. Written by `airline-delays exhibits` from
+  committed files only, without a timestamp.
 - `summary.json` -- every headline number the two READMEs, `data/README.md`
   and `CONTRIBUTING.md` quote, read from the manifests, the tables and the
   report files above by `airline-delays summary`; `scripts/check_prose_numbers.py`

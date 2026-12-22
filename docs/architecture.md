@@ -42,6 +42,11 @@ flowchart TD
   EST --> REP[("reports/replication, prediction, theory")]
   PRE --> REP
   THE --> REP
+  REP --> EXH["exhibits<br/>just exhibits"]
+  FACT --> EXH
+  ART --> EXH
+  EXH --> EXR[("reports/exhibits")]
+  EXR --> SUM
   REP --> SUM["reporting<br/>just summary"]
   FACT --> SUM
   RECON --> SUM
@@ -73,7 +78,7 @@ checkout.
 | `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
 | `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks | everything above |
-| `reporting` | The numbers manifest that the entry pages quote | everything above |
+| `reporting` | The numbers manifest that the entry pages quote, and the evidence exhibits drawn from the tables and reports | everything above |
 
 `src/airline_delays/cli.py` sits on top and may import all of them. Nothing
 imports it except the `python -m airline_delays` entry point.
@@ -115,6 +120,7 @@ its declared types before writing it. A reader who depends on the width of a col
 | prediction | `data/staged/`, the fact table, `data/external/` | `data/derived/ml/`, then `reports/prediction/` |
 | theory | `src/airline_delays/estimation/published.json`, `reports/replication/results.json` | `reports/theory/` |
 | schema | the registry and the tables of `data/analysis/` | `docs/dictionary.md`, `datapackage.json`, `.zenodo.json` |
+| exhibits | the fact table, the article's estimation panel, `data/external/events.csv`, `reports/replication/`, `reports/prediction/` | `reports/exhibits/` |
 | reporting | the manifests, the tables and the reports above | `reports/summary.json` |
 
 Three rules hold across the table. A grain other than the fact table's is a

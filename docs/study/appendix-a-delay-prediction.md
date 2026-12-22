@@ -154,6 +154,22 @@ whole series, under reading B; what remains of variation between years is
 operations. The Brier score follows the base rate of the year, and the AUC,
 invariant to prevalence, is the column to compare directly.
 
+![Exhibit 3: The two horizons by test year, with the base rate](../../reports/exhibits/figures/prediction_horizons.svg)
+
+*AUC and PR-AUC of the two horizons in each test year; the dashed lines are the
+score of a random ranking, 0.5 for the AUC and the share of late flights for the
+PR-AUC (`reports/exhibits/prediction_horizons.json`, `years`). The result with
+the inbound delay known is a bound on what this feature adds in this model,
+because it uses the inbound leg's delay even where that leg had not landed: only
+2.8% to 5.6% of the inbound legs with a recorded arrival had landed one hour
+before the scheduled departure in the eight test years, and 3.0% to 5.5% in
+2010-2013 (`inbound_landed_one_hour_before_recorded_years`; limit 2 below).*
+
+Knowing the inbound delay adds between 0.042 and 0.093 of AUC to the day-ahead forecast
+(`gain_auc_min`, `gain_auc_max`), and the gain is smallest in 2013 and largest
+in 2006. The PR-AUC falls with the share of late flights, so it is read against
+the dashed line of its own year and not across years.
+
 ## 5. Where a linked inbound leg exists
 
 H-1 only says something where the previous leg exists. The two horizons are
@@ -255,6 +271,8 @@ before and at the gate. Four limits of scope, each with its next step:
   `dataset.json`, `calibration.json`, `importance.json` and `results.md`:
   written by `airline-delays predict`; `rolling_reading_A.json` and
   `dataset_reading_A.json`, the sensitivity under the superseded reading.
+- `reports/exhibits/prediction_horizons.json`: the values of Exhibit 3, copied
+  from `rolling.json` and `dataset.json` by `airline-delays exhibits`.
 - `docs/notes/prediction.md`: the research note, with the year-by-year tables;
   `docs/notes/review-panel-adr0012.md`, the review panel that decided reading B.
 - `src/airline_delays/prediction/`: the prediction layer; `just predict-dataset`

@@ -67,6 +67,18 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Three evidence exhibits** (`airline-delays exhibits`, `just exhibits`,
+  `reports/exhibits/`), each a figure with the finding as its title and a
+  JSON file behind every number. Late arrivals by year with the events
+  recorded in the period, where the years before 2010 are marked as a floor
+  (chapter 5). The two concentration coefficients of Table 3, column (2),
+  read in percentage points of late flights for a rise of one within-route
+  standard deviation and of the interquartile range, with the published and
+  the re-estimated coefficients side by side; this reading is an extension,
+  because the article reports coefficients on the log-odds (chapter 7). The
+  two prediction horizons by test year against the score of a random ranking
+  (Appendix A). `reports/summary.json` gains the block `exhibits`, and both
+  pipeline recipes run the command before the summary.
 - **Appendix E, "Beyond the article: the estimates under other inference
   choices"** (`docs/study/appendix-e-other-inference-choices.md`,
   `airline-delays robustness`, `just robustness`, ADR-0027). The article

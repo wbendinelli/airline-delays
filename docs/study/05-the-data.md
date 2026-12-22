@@ -183,6 +183,20 @@ layer never sees it in a sum of minutes, because the symmetric cut removes it
 first. The counts of delayed flights at the thresholds of 0, 15, 30 and 60
 minutes depend on neither of the two parameters.
 
+![Exhibit 1: Late arrivals by year, with the events recorded in the period](../../reports/exhibits/figures/delay_by_year.svg)
+
+***[Extension]** Share of arrivals more than 15 minutes late, all airlines and
+all routes of the universe of section 3, under the article's reading of the
+empty actual time (`reports/exhibits/delay_by_year.json`, `years`). The events
+are rows of `data/external/events.csv`; the source of each one is listed in
+`reports/exhibits/results.md`.*
+
+Late arrivals peaked at 38.2% of flights in 2007, inside the crisis window that
+the events file dates from October 2006 to December 2007, and were 16.3% in
+2013. The years before 2010 are a floor, because an unreported delay counts as
+on time there, so the rise from 2009 to 2010 coincides with the change of layout
+of section 2 and cannot be read as operations alone.
+
 ## 5. Groups, classes and the article's carrier sets (ADR-0003, ADR-0011, ADR-0013)
 
 `data/external/groups.csv` is a table dated to the month (`airline, group,
@@ -445,6 +459,8 @@ section 2).
 - `reports/summary.json`: `reconstruction.raw`, `staged`, `fact`, `panel`,
   `city_month`, `airline_city_month`, `flights_by_year`,
   `article_columns_missing`; `article_panel`; `registry`; `external`.
+- `reports/exhibits/delay_by_year.json`: the series and the events of Exhibit 1,
+  written by `airline-delays exhibits`.
 - `data/analysis/manifest.json` (`missing_actual_by_year`,
   `empty_actual_means_on_time`, `outlier_threshold_min`),
   `data/analysis/panel_manifest.json` and

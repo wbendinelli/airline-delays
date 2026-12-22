@@ -1,0 +1,194 @@
+{
+ "universe": "realised scheduled flights of line types N, R and E with DI 0 (ADR-0002), all carriers, every route of the fact table, not only the 27 nodes of the panels",
+ "late": "arrival more than 15 minutes after the scheduled time",
+ "empty_actual_means_on_time": true,
+ "years": {
+  "2000": {
+   "arrivals": 587005,
+   "late_arrivals": 105867,
+   "share_late": 0.1803511,
+   "mean_delay_min": 8.75757679,
+   "share_without_actual_time": 0.80114139
+  },
+  "2001": {
+   "arrivals": 610672,
+   "late_arrivals": 127472,
+   "share_late": 0.20874054,
+   "mean_delay_min": 9.55275732,
+   "share_without_actual_time": 0.75803869
+  },
+  "2002": {
+   "arrivals": 564375,
+   "late_arrivals": 114245,
+   "share_late": 0.20242746,
+   "mean_delay_min": 9.25035364,
+   "share_without_actual_time": 0.76889834
+  },
+  "2003": {
+   "arrivals": 431633,
+   "late_arrivals": 74013,
+   "share_late": 0.17147206,
+   "mean_delay_min": 8.03546207,
+   "share_without_actual_time": 0.77013342
+  },
+  "2004": {
+   "arrivals": 456323,
+   "late_arrivals": 87435,
+   "share_late": 0.1916077,
+   "mean_delay_min": 8.41462883,
+   "share_without_actual_time": 0.7581187
+  },
+  "2005": {
+   "arrivals": 476191,
+   "late_arrivals": 117016,
+   "share_late": 0.24573333,
+   "mean_delay_min": 10.78473562,
+   "share_without_actual_time": 0.70967532
+  },
+  "2006": {
+   "arrivals": 493853,
+   "late_arrivals": 140399,
+   "share_late": 0.2842931,
+   "mean_delay_min": 16.34422273,
+   "share_without_actual_time": 0.68782411
+  },
+  "2007": {
+   "arrivals": 513080,
+   "late_arrivals": 196184,
+   "share_late": 0.38236532,
+   "mean_delay_min": 25.12513252,
+   "share_without_actual_time": 0.59154518
+  },
+  "2008": {
+   "arrivals": 600121,
+   "late_arrivals": 164477,
+   "share_late": 0.27407306,
+   "mean_delay_min": 13.30501987,
+   "share_without_actual_time": 0.70137522
+  },
+  "2009": {
+   "arrivals": 686216,
+   "late_arrivals": 134789,
+   "share_late": 0.19642358,
+   "mean_delay_min": 8.40378691,
+   "share_without_actual_time": 0.77729024
+  },
+  "2010": {
+   "arrivals": 796922,
+   "late_arrivals": 193834,
+   "share_late": 0.24322832,
+   "mean_delay_min": 10.55589827,
+   "share_without_actual_time": 0.0001832
+  },
+  "2011": {
+   "arrivals": 898904,
+   "late_arrivals": 220795,
+   "share_late": 0.2456269,
+   "mean_delay_min": 10.11406406,
+   "share_without_actual_time": 0.00016131
+  },
+  "2012": {
+   "arrivals": 942587,
+   "late_arrivals": 202435,
+   "share_late": 0.21476532,
+   "mean_delay_min": 7.97807422,
+   "share_without_actual_time": 0.000122
+  },
+  "2013": {
+   "arrivals": 894671,
+   "late_arrivals": 145722,
+   "share_late": 0.16287775,
+   "mean_delay_min": 5.93043646,
+   "share_without_actual_time": 1.23e-05
+  }
+ },
+ "peak_year": 2007,
+ "peak_share_late": 0.38236532,
+ "first_year": 2000,
+ "last_year": 2013,
+ "last_year_share_late": 0.16287775,
+ "first_year_with_recorded_times": 2010,
+ "crisis": {
+  "label": "Air traffic crisis",
+  "start": {
+   "label": "start",
+   "event": "Apagao aereo - periodo regulatorio (inicio)",
+   "date": "2006-10-01",
+   "type": "shock",
+   "source": "author's research notes (private, not redistributed)",
+   "url": "",
+   "confidence": "B"
+  },
+  "end": {
+   "label": "end",
+   "event": "Apagao aereo - periodo regulatorio (fim)",
+   "date": "2007-12-01",
+   "type": "shock",
+   "source": "author's research notes (private, not redistributed)",
+   "url": "",
+   "confidence": "B"
+  }
+ },
+ "events": [
+  {
+   "label": "Low-cost carrier Gol starts flying",
+   "event": "Gol Linhas Aereas - primeiro voo comercial",
+   "date": "2001-01-15",
+   "type": "entry",
+   "source": "mercadoeeventos.com.br (e outras fontes convergentes)",
+   "url": "https://www.mercadoeeventos.com.br/noticias/aviacao/gol-completa-15-anos-veja-fatos-marcantes-da-historia-da-aerea/",
+   "confidence": "B"
+  },
+  {
+   "label": "Gol announces it will buy Varig",
+   "event": "Gol anuncia compra da Varig (Nova Varig/VRG)",
+   "date": "2007-03-28",
+   "type": "merger",
+   "source": "Agencia Brasil / EBC",
+   "url": "https://memoria.ebc.com.br/agenciabrasil//noticia/2007-03-28/gol-anuncia-compra-da-varig-por-ate-us-320-milhoes",
+   "confidence": "A"
+  },
+  {
+   "label": "Low-cost carrier Azul starts flying",
+   "event": "Azul Linhas Aereas - primeiro voo comercial",
+   "date": "2008-12-15",
+   "type": "entry",
+   "source": "busca (fontes convergentes, nao aberta diretamente)",
+   "url": "https://www.gov.br/anac/pt-br",
+   "confidence": "B"
+  },
+  {
+   "label": "TAM buys Pantanal",
+   "event": "TAM compra 100% da Pantanal (versao 19/12)",
+   "date": "2009-12-19",
+   "type": "merger",
+   "source": "busca (otempo.com.br, correiobraziliense.com.br, SEC filings da TAM S.A.)",
+   "url": "",
+   "confidence": "B"
+  },
+  {
+   "label": "Gol signs to buy Webjet",
+   "event": "Acordo de fusao Gol-Webjet - assinado",
+   "date": "2011-08-02",
+   "type": "merger",
+   "source": "busca",
+   "url": "",
+   "confidence": "B"
+  },
+  {
+   "label": "Azul and Trip sign to merge",
+   "event": "Acordo de fusao Azul-Trip - assinado",
+   "date": "2012-05-25",
+   "type": "merger",
+   "source": "busca",
+   "url": "",
+   "confidence": "B"
+  }
+ ],
+ "event_rule": "the first flight of each low-cost carrier the file records, and each merger between domestic carriers once, at its announcement or signature",
+ "inputs": [
+  "data/analysis/fact_group_route_month.parquet",
+  "data/external/events.csv"
+ ],
+ "generated_by": "airline-delays exhibits"
+}

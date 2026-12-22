@@ -7,11 +7,11 @@
 default:
     @just --list
 
-# Stages 3-9 from data/staged/: reference, fact, panel, estimate, robustness, theory, summary, check.
-pipeline: reference fact panel estimate robustness theory summary check-analysis
+# Stages 3-9 from data/staged/: reference, fact, panel, estimate, robustness, theory, exhibits, summary, check.
+pipeline: reference fact panel estimate robustness theory exhibits summary check-analysis
 
 # Everything, from ANAC's servers to the numbers manifest (about 45 minutes).
-pipeline-full: fetch stage reference fact panel estimate robustness predict theory summary
+pipeline-full: fetch stage reference fact panel estimate robustness predict theory exhibits summary
 
 [group('1-ingest')]
 [doc('Download the monthly ANAC VRA CSVs into data/raw/ and write manifest.json (about 17 min, 2.2 GB)')]
@@ -74,6 +74,11 @@ predict *args:
 [doc('The congestion model derived and checked, eleven figures -> reports/theory/ (about 1 s)')]
 theory:
     uv run airline-delays theory
+
+[group('9-reporting')]
+[doc('The three evidence exhibits, figures and numbers -> reports/exhibits/ (a few seconds)')]
+exhibits:
+    uv run airline-delays exhibits
 
 [group('9-reporting')]
 [doc('reports/summary.json: every headline number the READMEs quote')]

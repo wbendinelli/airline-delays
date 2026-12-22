@@ -755,6 +755,101 @@
   "atomistic_toll_share": 1.0,
   "leader_follower": "f1 = f2/(1 - lambda) >= 2 f2; equality under linear cost"
  },
+ "exhibits": {
+  "share_late_by_year": {
+   "2000": 0.1804,
+   "2001": 0.2087,
+   "2002": 0.2024,
+   "2003": 0.1715,
+   "2004": 0.1916,
+   "2005": 0.2457,
+   "2006": 0.2843,
+   "2007": 0.3824,
+   "2008": 0.2741,
+   "2009": 0.1964,
+   "2010": 0.2432,
+   "2011": 0.2456,
+   "2012": 0.2148,
+   "2013": 0.1629
+  },
+  "mean_share_late": 0.2383,
+  "concentration_pp": {
+   "rthhi": {
+    "within_route_sd": {
+     "change": 0.1158,
+     "re_estimated": {
+      "points": 1.95,
+      "ci95": [
+       0.21,
+       3.68
+      ]
+     },
+     "published": {
+      "points": 1.76,
+      "ci95": [
+       -0.01,
+       3.54
+      ]
+     }
+    },
+    "interquartile_range": {
+     "change": 0.158,
+     "re_estimated": {
+      "points": 2.68,
+      "ci95": [
+       0.28,
+       5.09
+      ]
+     },
+     "published": {
+      "points": 2.43,
+      "ci95": [
+       -0.03,
+       4.89
+      ]
+     }
+    }
+   },
+   "maxcthhi": {
+    "within_route_sd": {
+     "change": 0.0607,
+     "re_estimated": {
+      "points": -1.6,
+      "ci95": [
+       -2.67,
+       -0.52
+      ]
+     },
+     "published": {
+      "points": -1.63,
+      "ci95": [
+       -2.71,
+       -0.55
+      ]
+     }
+    },
+    "interquartile_range": {
+     "change": 0.0918,
+     "re_estimated": {
+      "points": -2.38,
+      "ci95": [
+       -3.96,
+       -0.8
+      ]
+     },
+     "published": {
+      "points": -2.43,
+      "ci95": [
+       -4.03,
+       -0.84
+      ]
+     }
+    }
+   }
+  },
+  "inbound_delay_known_gain_auc_min": 0.042,
+  "inbound_delay_known_gain_auc_max": 0.093
+ },
  "registry": {
   "layers": 7,
   "columns_total": 636,
@@ -797,7 +892,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "9554e05",
+  "git_commit": "02fbc9a",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -809,6 +904,7 @@
    "reports/replication/{summary,results,robustness}.json",
    "reports/prediction/{dataset,rolling,fixed,leakage}.json",
    "reports/theory/{model,figures}.json",
+   "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
    "data/external/*.csv",
    "tests/fixtures/vra_sample.parquet",
    "DECISIONS.md"
