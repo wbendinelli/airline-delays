@@ -53,8 +53,12 @@ def test_the_grid_holds_both_outcomes(carriers: int) -> None:
 
 
 # ----------------------------------------------------------------- the learners
-def _plain(cell: learning.Cell, seed: int, periods: int) -> float:
-    """The same learners, one run, in loops, with the maximum taken over every row."""
+def _plain(cell: learning.Cell, seed: int, periods: int) -> tuple[float, list[dict[int, int]], int]:
+    """The same learners, one run, in loops, with the maximum taken over every row.
+
+    Returns the mean traffic, each learner's greedy action in the states where it is
+    no longer the one of the first values, and the last state.
+    """
     n, size, game = cell.carriers, learning.LEVELS, learning.grid(cell.carriers)
     first = [
         float(game.profits[0][game.actions[0] == x].mean()) / (1 - cell.patience)
@@ -85,16 +89,23 @@ def _plain(cell: learning.Cell, seed: int, periods: int) -> float:
                 greedy[i][state] = row.index(max(row))
         total += float(game.traffic[after])
         state = after
-    return total / periods
+    return total / periods, greedy, state
 
 
 @pytest.mark.parametrize("carriers", learning.CARRIERS)
 def test_the_arrays_do_what_plain_loops_do(carriers: int) -> None:
     cell = learning.Cell(carriers, 0.75, 0.25, 0.1)
-    out = learning.learn(cell, (7, 8), cap=20_000)
+    out = learning.learn(cell, (7, 8), cap=20_000, keep_ends=True)
+    assert out.ends is not None
     assert not out.converged.any()
     for place, seed in enumerate((7, 8)):
-        assert out.traffic[place] == pytest.approx(_plain(cell, seed, 20_000), abs=1e-9)
+        traffic, greedy, state = _plain(cell, seed, 20_000)
+        assert out.traffic[place] == pytest.approx(traffic, abs=1e-9)
+        assert out.ends.state[place] == state
+        for i in range(carriers):
+            policy = np.full(learning.LEVELS**carriers, out.ends.first)
+            policy[list(greedy[i])] = list(greedy[i].values())
+            assert out.ends.greedy[place, i].tolist() == policy.tolist()
 
 
 def test_a_seed_gives_one_result_whatever_its_company() -> None:

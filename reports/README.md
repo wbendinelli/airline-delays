@@ -13,6 +13,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Theory, three extensions of the game | `theory/extensions.md` | `theory/extensions.json`, `theory/figures/extension_*.svg` | `just theory` |
 | Theory, five discussions of what the game leaves out (extension) | `theory/discussions.md` | `theory/discussions.json`, `theory/figures/discussion_*.svg` | `just theory` |
 | Theory, carriers that learn at the airport stage (extension, a pilot) | `theory/learning.md` | `theory/learning.json`, `theory/figures/learning_carriers.svg` | `just learning` |
+| Theory, whether carriers that learn answer one that leaves (extension, a pilot) | `theory/punishment.md` | `theory/punishment.json`, `theory/figures/learning_punishment.svg` | `just punishment` |
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Replication, the controls entered flexibly (extension, a pilot that stopped at its first stage) | `replication/flexible_controls.md` | `replication/flexible_controls.json` | `just flexible-controls` |

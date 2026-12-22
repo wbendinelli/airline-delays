@@ -100,6 +100,11 @@ discussions:
 learning *args:
     uv run airline-delays learning {{args}}
 
+[group('8-theory')]
+[doc('[Extension] Whether those carriers answer one that leaves, a pilot, about an hour; `--render` writes the page from the JSON -> reports/theory/')]
+punishment *args:
+    uv run airline-delays punishment {{args}}
+
 [group('9-reporting')]
 [doc('The five evidence exhibits, figures and numbers -> reports/exhibits/ (a few seconds)')]
 exhibits:

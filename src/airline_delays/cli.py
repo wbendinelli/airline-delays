@@ -479,6 +479,16 @@ def learning(ctx: typer.Context) -> None:
     _passthrough(learning_report.main, ctx)
 
 
+@app.command(
+    name="punishment", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
+)
+def punishment(ctx: typer.Context) -> None:
+    """[Extension] Carriers that learn: is a carrier that leaves answered -> reports/theory/ (about an hour)."""
+    from airline_delays.theory import punishment_report
+
+    _passthrough(punishment_report.main, ctx)
+
+
 @app.command()
 def exhibits(
     out_dir: Annotated[

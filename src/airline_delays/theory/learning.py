@@ -238,6 +238,18 @@ class Cell:
 
 
 @dataclass(frozen=True)
+class Ends:
+    """What the learners of a cell end with."""
+
+    #: ``greedy[r, i, s]``: the greedy action of learner ``i`` of run ``r`` in the state ``s``.
+    greedy: np.ndarray
+    #: The state of the last period of each run: the joint action played in it.
+    state: np.ndarray
+    #: The action the first values prefer, the same for every learner and state.
+    first: int
+
+
+@dataclass(frozen=True)
 class Outcome:
     """What a cell ends with, one entry per seed."""
 
@@ -245,9 +257,13 @@ class Outcome:
     index: np.ndarray
     periods: np.ndarray
     converged: np.ndarray
+    #: Kept on request only.
+    ends: Ends | None = None
 
 
-def learn(cell: Cell, seeds: Sequence[int], cap: int | None = None) -> Outcome:
+def learn(
+    cell: Cell, seeds: Sequence[int], cap: int | None = None, keep_ends: bool = False
+) -> Outcome:
     """Independent Q-learning with memory one, one learner per carrier, a batch of seeds.
 
     A learner starts from what each action earns for ever when its rivals pick at
@@ -260,6 +276,9 @@ def learn(cell: Cell, seeds: Sequence[int], cap: int | None = None) -> Outcome:
     greedy action can change only in the state just visited, and only when its
     value falls below that number or when an explored value rises above it, so
     the maximum of a row is taken again in those rows alone.
+
+    With ``keep_ends`` the outcome also carries the policies and the last states.
+    They are copied out as each run stops and change nothing in the learning.
     """
     n, runs, width = cell.carriers, len(seeds), LEVELS + 1
     game, states, limit = grid(n), LEVELS**n, cap or cell.cap
@@ -277,7 +296,13 @@ def learn(cell: Cell, seeds: Sequence[int], cap: int | None = None) -> Outcome:
     changed = np.zeros(runs, dtype=np.int64)
     blocks = WINDOW // BLOCK
     seen_traffic, seen_index = np.zeros((blocks, runs)), np.zeros((blocks, runs))
-    out = Outcome(np.zeros(runs), np.zeros(runs), np.full(runs, limit), np.zeros(runs, dtype=bool))
+    ends = None
+    if keep_ends:
+        kept = np.zeros((runs, n, states), dtype=np.int8)
+        ends = Ends(kept, np.zeros(runs, dtype=np.int64), int(alone.argmax()))
+    out = Outcome(
+        np.zeros(runs), np.zeros(runs), np.full(runs, limit), np.zeros(runs, dtype=bool), ends
+    )
 
     def offsets() -> tuple[int, np.ndarray, np.ndarray]:
         owner = (np.arange(n)[:, None] * runs + active).ravel() * states
@@ -352,6 +377,9 @@ def learn(cell: Cell, seeds: Sequence[int], cap: int | None = None) -> Outcome:
             out.index[ids] = seen_index[:, ids].sum(axis=0) / filled
             out.periods[ids] = t
             out.converged[ids] = settled[stop]
+            if ends is not None:
+                ends.greedy[ids] = greedy.reshape(n, runs, states)[:, ids].swapaxes(0, 1)
+                ends.state[ids] = (row - base)[:m][stop]
             keep = np.tile(~stop, n)
             active, row, play = active[~stop], row[keep], play[keep]
             m, base, side = offsets()
