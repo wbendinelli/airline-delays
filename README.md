@@ -176,8 +176,9 @@ Four products sit under those pages:
 - **The theory**, derived symbolically and checked by `just theory` into
   `reports/theory/`: the congestion model of chapters 1 to 3, the game of
   chapter 9 and its three extensions.
-- **The delay predictor**: 10,200,560 scheduled flights and 46 day-ahead
-  features, evaluated out of time in `reports/prediction/`.
+- **The delay predictor**: gradient-boosted trees (XGBoost) on 10,200,560
+  scheduled flights and 46 day-ahead features, evaluated out of time in
+  `reports/prediction/`.
 
 The two panels share the universe, the node map and the carrier sets recorded
 in `DECISIONS.md`. The reconstruction follows the article's convention where
@@ -270,6 +271,8 @@ single toll for leader and follower alike is two thirds of it.
 | Day ahead (key `D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 |
 | Inbound delay known (key `H-1`), a bound | the day-ahead features plus the inbound leg's actual delay | 0.757-0.824 |
 
+The learner is XGBoost: gradient-boosted trees with native categorical
+features and early stopping on the validation year of each fold.
 The target is `late15_arr`, an arrival more than fifteen minutes late, over
 10,200,560 scheduled flights of 2000-2013, with 46 day-ahead features. The
 stored run passed 3 leakage checks, which test what a feature's values may

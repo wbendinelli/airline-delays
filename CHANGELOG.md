@@ -11,6 +11,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Changed
 
+- **The entry page names the predictor's learner.** `README.md` says, in
+  the list of what the repository holds and under *Prediction*, that the
+  model is XGBoost, gradient-boosted trees. `README.pt-BR.md` says it in its
+  table. The name was in Appendix A and in `reports/summary.json`
+  (`prediction.rolling.learner`), and nowhere on the entry page.
 - **Dependabot proposes only security updates for the Python packages.**
   `.github/dependabot.yml` sets `open-pull-requests-limit: 0` on the `uv`
   entry, which turns version updates off and leaves security updates on.
