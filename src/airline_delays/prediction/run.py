@@ -24,14 +24,16 @@ Outputs, all under ``reports/prediction/``:
 ``leakage.json``
     `prediction.leakage` run against the real dataset, not only the fixture.
 ``results.md``
-    The same content as Markdown. `reports/prediction.typ` reads the JSON, so
-    no number in the report is typed by hand.
+    The same content as Markdown: every number in it is read from the JSON
+    above, so none is typed by hand, and `--render` rebuilds it from the
+    committed files alone.
 
 Usage::
 
     uv run airline-delays predict                     # everything, about 30 minutes
     uv run airline-delays predict --rebuild           # rebuild the dataset first
     uv run airline-delays predict --test-years 2012,2013 --skip-fixed
+    uv run airline-delays predict --render            # results.md from the JSON, no flight table
 """
 
 from __future__ import annotations
@@ -53,6 +55,8 @@ REPO_ROOT = paths.REPO_ROOT
 REPORT_DIR = REPO_ROOT / "reports" / "prediction"
 
 READING_A_NAME = "rolling_reading_A.json"
+CALIBRATION_NAME = "calibration.json"
+LEAKAGE_NAME = "leakage.json"
 """The rolling-origin run made before ADR-0017, kept for the sensitivity block.
 
 Reading A treated an empty actual time as unknown, so a pre-2010 target existed
@@ -196,7 +200,7 @@ def run(
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = _dataset_manifest(dataset_dir)
     _write(out_dir / "dataset.json", manifest)
-    _write(out_dir / "leakage.json", _leakage(dataset_dir, manifest))
+    _write(out_dir / LEAKAGE_NAME, _leakage(dataset_dir, manifest))
 
     folds = sp.rolling_origin(test_years=test_years)
     rolling: list[dict[str, Any]] = []
@@ -227,7 +231,7 @@ def run(
         "folds": rolling,
     }
     _write(out_dir / "rolling.json", rolling_doc)
-    _write(out_dir / "calibration.json", calibration)
+    _write(out_dir / CALIBRATION_NAME, calibration)
 
     importance: dict[str, Any] = {}
     if permutation and last_models and last_test is not None:
@@ -329,6 +333,27 @@ def report_only(dataset_dir: Path, out_dir: Path) -> dict[str, Any]:
     markdown = write_markdown(rolling_doc, fixed_doc, importance, manifest, out_dir)
     print(f"report-only: {markdown} (nothing refitted)")
     return {"dataset": manifest, "markdown": markdown}
+
+
+def render(out_dir: Path = REPORT_DIR) -> Path:
+    """Rebuild `results.md` from the JSON already in `out_dir`, and from nothing else.
+
+    `results.md` is a pure function of `rolling.json`, `fixed.json`,
+    `importance.json`, `dataset.json`, `calibration.json`, `leakage.json` and
+    the preserved reading-A run. `report_only` also recounts the flight table,
+    which lives in `data/derived/` and is not in git; this does not, so the
+    page can be rebuilt, and tested for staleness, on a fresh clone.
+    """
+    out_dir = Path(out_dir)
+
+    def load(name: str) -> dict[str, Any]:
+        return json.loads((out_dir / name).read_text(encoding="utf-8"))
+
+    importance_path = out_dir / "importance.json"
+    importance = load("importance.json").get("horizons", {}) if importance_path.exists() else {}
+    return write_markdown(
+        load("rolling.json"), load("fixed.json"), importance, load("dataset.json"), out_dir
+    )
 
 
 def _meta(
@@ -649,12 +674,17 @@ def write_markdown(
                 f"{_num(d1.get('auc'))} | {_num(d1.get('pr_auc'))} | {_num(d1.get('brier'))} | "
                 f"{_num(h1.get('auc'))} | {_num(h1.get('pr_auc'))} | {_num(h1.get('brier'))} |"
             )
+    repeats, sample = _importance_design(out_dir)
     for horizon, rows in importance.items():
         lines += [
             "",
             f"## Permutation importance, {rolling['folds'][-1]['name']}, {horizon}",
             "",
-            "Drop in test AUC when the column is shuffled, mean of 3 repeats.",
+            f"Drop in test AUC when the column is shuffled, mean of {repeats} repeats"
+            + (f" on a sample of {sample:,d} test rows." if sample else "."),
+            "`total gain` is the loss reduction of the splits that use the column. Gain",
+            "rewards a column the trees use; permutation rewards a column the metric",
+            "depends on, so the two rankings can differ.",
             "",
             "| feature | AUC drop | sd | total gain |",
             "|---|---|---|---|",
@@ -664,7 +694,10 @@ def write_markdown(
                 f"| `{row['feature']}` | {_num(row['auc_drop'], 4)} | "
                 f"{_num(row['auc_drop_sd'], 4)} | {row['total_gain']:,.0f} |"
             )
+    lines += _calibration_block(rolling, out_dir)
     lines += _reading_sensitivity(rolling, out_dir)
+    lines += _leakage_block(out_dir)
+    lines += _model_block(rolling)
     lines += _accounting_block(manifest)
     lines += [
         "",
@@ -772,6 +805,110 @@ def _accounting_block(manifest: dict[str, Any]) -> list[str]:
     return lines
 
 
+def _importance_design(out_dir: Path) -> tuple[int, int | None]:
+    """Repeats and sample size of the permutation importance, as the run recorded them."""
+    path = Path(out_dir) / "importance.json"
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return int(doc.get("repeats", ev.PERMUTATION_REPEATS)), doc.get("sample")
+
+
+def _model_block(rolling: dict[str, Any]) -> list[str]:
+    """The learner and its hyperparameters, identical in every fold and horizon."""
+    meta = rolling.get("meta", {})
+    params = meta.get("params") or {}
+    if not params:
+        return []
+    lines = [
+        "",
+        "## Learner and hyperparameters",
+        "",
+        f"`{meta.get('learner', 'xgboost')}`, the same values in every fold and in both",
+        "horizons: the result of this phase is the evaluation design, not a tuned",
+        f"model. Training stops after {meta.get('early_stopping_rounds')} rounds without",
+        "improvement on the validation year.",
+        "",
+        "| parameter | value |",
+        "|---|---|",
+    ]
+    lines += [f"| `{name}` | {value} |" for name, value in params.items()]
+    return lines
+
+
+def _calibration_block(rolling: dict[str, Any], out_dir: Path) -> list[str]:
+    """Predicted probability against observed frequency on the last rolling fold.
+
+    Read from `calibration.json`, which carries every fold; the page prints the
+    fold the importance tables use, both horizons side by side.
+    """
+    path = Path(out_dir) / CALIBRATION_NAME
+    if not path.exists():
+        return []
+    name = rolling["folds"][-1]["name"]
+    fold = json.loads(path.read_text(encoding="utf-8")).get(name, {})
+    d1, h1 = fold.get("D-1", []), fold.get("H-1", [])
+    if not d1:
+        return []
+    by_bin = {round(row["bin_low"], 1): row for row in h1}
+    lines = [
+        "",
+        f"## Calibration, {name}",
+        "",
+        "Predicted probability against observed frequency, in ten bins of the",
+        "predicted probability. A calibrated model has `mean predicted` equal to",
+        "`observed`; `share` is the bin's share of the test rows. The other folds are",
+        f"in `reports/prediction/{CALIBRATION_NAME}`.",
+        "",
+        (
+            "| predicted | D-1 n | D-1 share | D-1 mean predicted | D-1 observed |"
+            " H-1 n | H-1 share | H-1 mean predicted | H-1 observed |"
+        ),
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for row in d1:
+        low = round(row["bin_low"], 1)
+        other = by_bin.get(low, {})
+        lines.append(
+            f"| {low:.1f}-{round(row['bin_high'], 1):.1f} | {row['n']:,d} | "
+            f"{_num(row['share'], 3)} | {_num(row['mean_predicted'], 3)} | "
+            f"{_num(row['observed'], 3)} | {other.get('n', 0):,d} | "
+            f"{_num(other.get('share'), 3)} | {_num(other.get('mean_predicted'), 3)} | "
+            f"{_num(other.get('observed'), 3)} |"
+        )
+    return lines
+
+
+def _leakage_block(out_dir: Path) -> list[str]:
+    """The leakage rule and the result of every check on the real flight table."""
+    path = Path(out_dir) / LEAKAGE_NAME
+    if not path.exists():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    checks = doc.get("checks", [])
+    if not checks:
+        return []
+    years = " and ".join(str(year) for year in doc.get("years", []))
+    lines = [
+        "",
+        "## Leakage checks (ADR-0009)",
+        "",
+        "The rule was written before the first feature: nothing of the flight itself",
+        "after departure, no aggregate of the same month that contains the flight, and",
+        "historical windows closed before the flight date. The checks of",
+        "`src/airline_delays/prediction/leakage.py` below ran on the real flight table",
+        f"(years {years}, {doc.get('rows', 0):,d} rows); `tests/test_prediction_leakage.py`",
+        "runs the same checks on the committed fixture.",
+        "",
+        "| check | result | what was measured |",
+        "|---|---|---|",
+    ]
+    for check in checks:
+        detail = str(check["detail"]).replace("|", "\\|")
+        lines.append(
+            f"| `{check['name']}` | {'passed' if check['passed'] else 'FAILED'} | {detail} |"
+        )
+    return lines
+
+
 def _reading_sensitivity(rolling: dict[str, Any], out_dir: Path) -> list[str]:
     """The headline metrics under reading A next to reading B (ADR-0017).
 
@@ -864,8 +1001,17 @@ def main(argv: list[str] | None = None) -> int:
         help="rebuild dataset.json and results.md from the artefacts already in "
         "--out, without refitting any model",
     )
+    parser.add_argument(
+        "--render",
+        action="store_true",
+        help="rebuild results.md from the JSON already in --out and nothing else "
+        "(no flight table needed)",
+    )
     args = parser.parse_args(argv)
 
+    if args.render:
+        print(f"render: {render(args.out)} (nothing recounted, nothing refitted)")
+        return 0
     if args.report_only:
         report_only(args.dataset_dir, args.out)
         return 0

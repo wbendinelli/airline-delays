@@ -95,10 +95,13 @@ As constantes vivem em `src/airline_delays/estimation/specification.py`:
 ## 4. Tabela por tabela
 
 * **Tabela 2 (descritivas).** `corr` + `summ` de 13 variáveis sobre a amostra
-  filtrada. Mínimos e máximos coincidem até a quarta casa
-  (`dailyflcong` máx. 78,8387 contra 78,84; `fsc_minsarr` mín./máx.
-  −9,8000/131,9118 contra −9,80/131,91). **É isso que prova a identificação de
-  cada variável do código com a coluna do artigo**, em vez de supô-la. O
+  filtrada. Nas duas casas que o artigo imprime, os 13 mínimos e 11 dos 13
+  máximos reestimados são iguais aos publicados (`dailyflcong` máx. 78,8387
+  contra 78,84; `fsc_minsarr` mín./máx. −9,8000/131,9118 contra −9,80/131,91).
+  Os dois máximos que diferem são o de `dailyflncong`, 115,8108 contra 115,80,
+  e o de `princident`, 0,2667 contra 0,30. **É isso que identifica cada
+  variável do código com a coluna do artigo**, em vez de supô-la, e `princident`
+  é a que fica por examinar. O
   triângulo de correlações fecha com diferença absoluta mediana de 0,002 e máxima
   de 0,012 em 91 células (`reports/replication/tables.md`).
 * **Tabela 3 (2SGMM, 6 colunas).** O modelo de base: três regressandos (ODDS,

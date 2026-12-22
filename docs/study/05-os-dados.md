@@ -243,7 +243,9 @@ operacional e tráfego aéreo; autorizada; outra — e está em
 Há um grão canônico, e todo o resto é projeção dele. A tabela-fato é `grupo ×
 rota × mês` no universo de replicação: 165.763 células × 87 colunas
 (`reconstruction.fact.rows`, `fact.columns`), construídas em 10,97 s por
-`just fact` (`fact.seconds`), numa varredura por ano civil do voo. Ela
+`just fact` (`fact.seconds`), numa varredura por ano civil do voo. Por trás
+delas estão 201.055 rota-meses e, para a medida de pico, 4.269.847
+nó-dia-horas (`fact.route_months`, `fact.node_day_hours`). Ela
 carrega as chaves, as contagens de voos (`flights` = realizados + cancelados =
 o `f` do artigo), as famílias simétricas de partida e chegada — observações,
 atrasos acima de 0, 15, 30 e 60 minutos, antecipações, outliers, somas de

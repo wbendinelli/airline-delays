@@ -181,7 +181,11 @@ Treina até *y−2*, escolhe o número de árvores em *y−1* por parada antecip
 testa em *y*, para cada ano de teste de 2006 a 2013 (ADR-0009). XGBoost `hist`,
 categóricas nativas, hiperparâmetros idênticos em todos os folds e nos dois
 horizontes — o resultado desta fase é o desenho de avaliação, não um modelo
-afinado.
+afinado. Os valores dos hiperparâmetros estão em `reports/prediction/rolling.json`
+(`meta.params`) e impressos em `reports/prediction/results.md`. As duas
+referências ingênuas usam a prevalência do mês anterior e recuam para a
+taxa-base dos anos de treino onde o mês anterior não observou nada: preencher
+com a taxa do próprio ano de teste daria à referência uma olhada na resposta.
 
 | ano de teste | n teste | base | D−1 AUC | D−1 PR-AUC | D−1 Brier | H−1 AUC | H−1 PR-AUC | H−1 Brier | rota t−1 AUC | rota t−1 Brier | grupo t−1 AUC | grupo t−1 Brier |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -201,7 +205,10 @@ Quatro leituras.
 literatura recente (FlightSense, 2026: AUC 0,732 com malha, 0,875 com
 propagação), obtido aqui sem *tail number*, só com o número de voo — e diluído
 pelos 65% a 80% de voos sem elo identificável, para os quais o H−1 não acrescenta
-nada. A tabela da seção 4.1 mostra o efeito sem essa diluição.
+nada. A tabela da seção 4.1 mostra o efeito sem essa diluição. O ganho acompanha
+a fração de voos com elo, que cai de 35,1% em 2006 para 19,8% em 2013: é maior
+nos primeiros anos de teste e menor nos últimos. São oito folds, e isso é um
+padrão observado, não um teste.
 
 **As referências ingênuas não são espantalhos.** A prevalência da rota no mês
 anterior devolve AUC de 0,61 a 0,67 e já ordena os voos bem acima do acaso. O
@@ -298,7 +305,11 @@ longo da série, que é a razão de a origem rolante ser o resultado principal.
 ## 5. O que o modelo usa
 
 Queda na AUC de teste quando a coluna é embaralhada, no último fold da origem
-rolante (teste 2013), média de 3 repetições.
+rolante (teste 2013), média de 3 repetições sobre uma amostra de 250.000 linhas
+do teste. A página gerada imprime ao lado o ganho total de cada variável. As
+duas medidas respondem a perguntas diferentes: o ganho premia a variável que as
+árvores usam, a permutação premia a variável de que a métrica depende. Por isso
+os dois rankings podem divergir.
 
 | # | D−1 variável | queda AUC | H−1 variável | queda AUC |
 |---|---|---|---|---|

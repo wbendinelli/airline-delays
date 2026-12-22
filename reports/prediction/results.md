@@ -49,7 +49,10 @@ Train 2002-2010, validate 2011, test 2012-2013.
 
 ## Permutation importance, rolling_2013, D-1
 
-Drop in test AUC when the column is shuffled, mean of 3 repeats.
+Drop in test AUC when the column is shuffled, mean of 3 repeats on a sample of 250,000 test rows.
+`total gain` is the loss reduction of the splits that use the column. Gain
+rewards a column the trees use; permutation rewards a column the metric
+depends on, so the two rankings can differ.
 
 | feature | AUC drop | sd | total gain |
 |---|---|---|---|
@@ -71,7 +74,10 @@ Drop in test AUC when the column is shuffled, mean of 3 repeats.
 
 ## Permutation importance, rolling_2013, H-1
 
-Drop in test AUC when the column is shuffled, mean of 3 repeats.
+Drop in test AUC when the column is shuffled, mean of 3 repeats on a sample of 250,000 test rows.
+`total gain` is the loss reduction of the splits that use the column. Gain
+rewards a column the trees use; permutation rewards a column the metric
+depends on, so the two rankings can differ.
 
 | feature | AUC drop | sd | total gain |
 |---|---|---|---|
@@ -90,6 +96,26 @@ Drop in test AUC when the column is shuffled, mean of 3 repeats.
 | `group_late15_l1` | 0.0026 | 0.0001 | 224,961 |
 | `airline` | 0.0019 | 0.0001 | 235,256 |
 | `is_high_season` | 0.0017 | 0.0001 | 59,259 |
+
+## Calibration, rolling_2013
+
+Predicted probability against observed frequency, in ten bins of the
+predicted probability. A calibrated model has `mean predicted` equal to
+`observed`; `share` is the bin's share of the test rows. The other folds are
+in `reports/prediction/calibration.json`.
+
+| predicted | D-1 n | D-1 share | D-1 mean predicted | D-1 observed | H-1 n | H-1 share | H-1 mean predicted | H-1 observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 273,927 | 0.307 | 0.068 | 0.063 | 352,203 | 0.394 | 0.059 | 0.059 |
+| 0.1-0.2 | 346,502 | 0.388 | 0.145 | 0.134 | 298,198 | 0.334 | 0.144 | 0.136 |
+| 0.2-0.3 | 158,407 | 0.177 | 0.243 | 0.227 | 128,991 | 0.144 | 0.243 | 0.229 |
+| 0.3-0.4 | 65,932 | 0.074 | 0.342 | 0.331 | 53,685 | 0.060 | 0.342 | 0.333 |
+| 0.4-0.5 | 28,329 | 0.032 | 0.444 | 0.434 | 24,332 | 0.027 | 0.444 | 0.440 |
+| 0.5-0.6 | 12,141 | 0.014 | 0.542 | 0.519 | 11,793 | 0.013 | 0.544 | 0.522 |
+| 0.6-0.7 | 5,076 | 0.006 | 0.644 | 0.604 | 6,347 | 0.007 | 0.647 | 0.626 |
+| 0.7-0.8 | 2,369 | 0.003 | 0.740 | 0.679 | 4,177 | 0.005 | 0.747 | 0.716 |
+| 0.8-0.9 | 757 | 0.001 | 0.840 | 0.696 | 3,873 | 0.004 | 0.850 | 0.821 |
+| 0.9-1.0 | 230 | 0.000 | 0.936 | 0.543 | 10,071 | 0.011 | 0.965 | 0.956 |
 
 ## Sensitivity: reading A against reading B (ADR-0017)
 
@@ -113,6 +139,49 @@ differs, and the base rate says so.
 | 2011 | 898,100 | 898,116 | 0.245 | 0.245 | 0.6358 | 0.7161 | 0.7347 | 0.7771 | 0.2026 | 0.1632 |
 | 2012 | 942,104 | 942,102 | 0.215 | 0.215 | 0.6985 | 0.7191 | 0.7538 | 0.7652 | 0.1534 | 0.1498 |
 | 2013 | 893,657 | 893,670 | 0.163 | 0.163 | 0.7113 | 0.7149 | 0.7488 | 0.7568 | 0.1236 | 0.1236 |
+
+## Leakage checks (ADR-0009)
+
+The rule was written before the first feature: nothing of the flight itself
+after departure, no aggregate of the same month that contains the flight, and
+historical windows closed before the flight date. The checks of
+`src/airline_delays/prediction/leakage.py` below ran on the real flight table
+(years 2000 and 2013, 1,644,255 rows); `tests/test_prediction_leakage.py`
+runs the same checks on the committed fixture.
+
+| check | result | what was measured |
+|---|---|---|
+| `features_exclude_post_departure` | passed | 49 features checked against 13 forbidden names and 3 prefixes |
+| `targets_are_not_features` | passed | 5 targets and 6 diagnostics kept out of both horizons |
+| `horizons_are_nested` | passed | H-1 adds ['prev_arr_delay_min', 'prev_late15', 'prev_cancelled'] to D-1's 46 features |
+| `lag_windows_closed` | passed | over 1,535,464 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3) |
+| `movements_from_schedule` | passed | 1.0000 of 1,644,255 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not) |
+| `previous_leg_precedes_departure` | passed | 453,524 linked legs, 0 with a negative turnaround, 0 with none, 0 turnarounds on unlinked flights |
+| `targets_null_without_actual` | passed | 33,250 realised flights out of scope for reading B keep no arrival target (ADR-0017), 437,035 are read as no alteration reported, and 1,232 suspect timestamps are excluded (ADR-0015); 0 rows disagreeing |
+| `first_year_has_no_p90` | passed | 2000: 0 rows carry a p90 flag (must be 0); later years: 983,970 of 984,956 |
+| `calendar_matches_the_table` | passed | 92 dated holidays, 27,404 flagged flights, 0 wrong |
+
+## Learner and hyperparameters
+
+`xgboost`, the same values in every fold and in both
+horizons: the result of this phase is the evaluation design, not a tuned
+model. Training stops after 40 rounds without
+improvement on the validation year.
+
+| parameter | value |
+|---|---|
+| `tree_method` | hist |
+| `enable_categorical` | True |
+| `max_cat_to_onehot` | 4 |
+| `max_bin` | 128 |
+| `n_estimators` | 1200 |
+| `learning_rate` | 0.08 |
+| `max_depth` | 7 |
+| `min_child_weight` | 20.0 |
+| `subsample` | 0.8 |
+| `colsample_bytree` | 0.8 |
+| `reg_lambda` | 1.0 |
+| `random_state` | 0 |
 
 ## Dataset (ADR-0017 accounting)
 
