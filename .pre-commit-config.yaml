@@ -6,10 +6,13 @@ repos:
     rev: v6.0.0
     hooks:
       - id: end-of-file-fixer
+        # discussions/: an archive of sessions with language models, kept byte
+        # for byte as the models returned it (DECISIONS.md ADR-0030).
+        exclude: '^discussions/'
       - id: trailing-whitespace
         # .md: a trailing double space is a forced Markdown line break
         # (see .editorconfig), not something to "fix".
-        exclude: '\.md$'
+        exclude: '(\.md$|^discussions/)'
       - id: check-added-large-files
         # 50 MB (DECISIONS.md ADR-0014): data/analysis/*.parquet and *.csv.gz
         # are tracked now and the panel/fact tables run 8-12 MB each; this

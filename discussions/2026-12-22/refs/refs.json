@@ -1,0 +1,1009 @@
+{
+ "queried_on": "2026-12-22",
+ "items": [
+  {
+   "ref": "brueckner2005",
+   "guess": {
+    "surname": "Brueckner",
+    "year": 2005,
+    "title": "Internalization of airport congestion: A network analysis"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1108/sd.2006.05622fad.004",
+    "title": "Internalization of airport congestion: a network analysis",
+    "first_author": "Brueckner",
+    "n_authors": 1,
+    "authors": [
+     "Brueckner"
+    ],
+    "year": 2006,
+    "year_agrees": true,
+    "container": "Strategic Direction",
+    "type": "journal-article",
+    "volume": "22",
+    "issue": "6",
+    "page": null,
+    "publisher": "Emerald"
+   }
+  },
+  {
+   "ref": "silva2013",
+   "guess": {
+    "surname": "Silva",
+    "year": 2013,
+    "title": "Optimal pricing of flights and passengers at congested airports and the efficiency of atomistic charges"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.jpubeco.2013.06.007",
+    "title": "Optimal pricing of flights and passengers at congested airports and the efficiency of atomistic charges",
+    "first_author": "Silva",
+    "n_authors": 2,
+    "authors": [
+     "Silva",
+     "Verhoef"
+    ],
+    "year": 2013,
+    "year_agrees": true,
+    "container": "Journal of Public Economics",
+    "type": "journal-article",
+    "volume": "106",
+    "issue": null,
+    "page": "1-13",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "silva2014",
+   "guess": {
+    "surname": "Silva",
+    "year": 2014,
+    "title": "Airlines' strategic interactions and airport pricing in a dynamic bottleneck model of congestion"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.jue.2013.08.002",
+    "title": "Airlines’ strategic interactions and airport pricing in a dynamic bottleneck model of congestion",
+    "first_author": "Silva",
+    "n_authors": 3,
+    "authors": [
+     "Silva",
+     "Verhoef",
+     "van den Berg"
+    ],
+    "year": 2014,
+    "year_agrees": true,
+    "container": "Journal of Urban Economics",
+    "type": "journal-article",
+    "volume": "80",
+    "issue": null,
+    "page": "13-27",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "flores2010",
+   "guess": {
+    "surname": "Flores-Fillol",
+    "year": 2010,
+    "title": "Congested hubs"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.trb.2009.10.004",
+    "title": "Congested hubs",
+    "first_author": "Flores-Fillol",
+    "n_authors": 1,
+    "authors": [
+     "Flores-Fillol"
+    ],
+    "year": 2010,
+    "year_agrees": true,
+    "container": "Transportation Research Part B: Methodological",
+    "type": "journal-article",
+    "volume": "44",
+    "issue": "3",
+    "page": "358-370",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "verhoef2010",
+   "guess": {
+    "surname": "Verhoef",
+    "year": 2010,
+    "title": "Congestion pricing, slot sales and slot trading in aviation"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.trb.2009.07.002",
+    "title": "Congestion pricing, slot sales and slot trading in aviation",
+    "first_author": "Verhoef",
+    "n_authors": 1,
+    "authors": [
+     "Verhoef"
+    ],
+    "year": 2010,
+    "year_agrees": true,
+    "container": "Transportation Research Part B: Methodological",
+    "type": "journal-article",
+    "volume": "44",
+    "issue": "3",
+    "page": "320-329",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "basso2010",
+   "guess": {
+    "surname": "Basso",
+    "year": 2010,
+    "title": "Pricing vs. slot policies when airport profits matter"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.trb.2009.09.005",
+    "title": "Pricing vs. slot policies when airport profits matter",
+    "first_author": "Basso",
+    "n_authors": 2,
+    "authors": [
+     "Basso",
+     "Zhang"
+    ],
+    "year": 2010,
+    "year_agrees": true,
+    "container": "Transportation Research Part B: Methodological",
+    "type": "journal-article",
+    "volume": "44",
+    "issue": "3",
+    "page": "381-391",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "daniel2014",
+   "guess": {
+    "surname": "Daniel",
+    "year": 2014,
+    "title": "The untolled problems with airport slot constraints"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.ecotra.2014.01.003",
+    "title": "The untolled problems with airport slot constraints",
+    "first_author": "Daniel",
+    "n_authors": 1,
+    "authors": [
+     "Daniel"
+    ],
+    "year": 2014,
+    "year_agrees": true,
+    "container": "Economics of Transportation",
+    "type": "journal-article",
+    "volume": "3",
+    "issue": "1",
+    "page": "16-28",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "lin2016",
+   "guess": {
+    "surname": "Lin",
+    "year": 2016,
+    "title": "Hub congestion pricing: Discriminatory passenger charges"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.ecotra.2016.02.001",
+    "title": "Hub congestion pricing: Discriminatory passenger charges",
+    "first_author": "Lin",
+    "n_authors": 2,
+    "authors": [
+     "Lin",
+     "Zhang"
+    ],
+    "year": 2016,
+    "year_agrees": true,
+    "container": "Economics of Transportation",
+    "type": "journal-article",
+    "volume": "5",
+    "issue": null,
+    "page": "37-48",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "czerny2014",
+   "guess": {
+    "surname": "Czerny",
+    "year": 2014,
+    "title": "Airport congestion pricing when airlines price discriminate"
+   },
+   "strand": "airport game",
+   "match": {
+    "doi": "10.1016/j.trb.2014.04.004",
+    "title": "Airport congestion pricing when airlines price discriminate",
+    "first_author": "Czerny",
+    "n_authors": 2,
+    "authors": [
+     "Czerny",
+     "Zhang"
+    ],
+    "year": 2014,
+    "year_agrees": true,
+    "container": "Transportation Research Part B: Methodological",
+    "type": "journal-article",
+    "volume": "65",
+    "issue": null,
+    "page": "77-89",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "vaze2012",
+   "guess": {
+    "surname": "Vaze",
+    "year": 2012,
+    "title": "Modeling airline frequency competition for airport congestion mitigation"
+   },
+   "strand": "frequency game",
+   "match": {
+    "doi": "10.1287/trsc.1120.0412",
+    "title": "Modeling Airline Frequency Competition for Airport Congestion Mitigation",
+    "first_author": "Vaze",
+    "n_authors": 2,
+    "authors": [
+     "Vaze",
+     "Barnhart"
+    ],
+    "year": 2012,
+    "year_agrees": true,
+    "container": "Transportation Science",
+    "type": "journal-article",
+    "volume": "46",
+    "issue": "4",
+    "page": "512-535",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+   }
+  },
+  {
+   "ref": "hansen1990",
+   "guess": {
+    "surname": "Hansen",
+    "year": 1990,
+    "title": "Airline competition in a hub-dominated environment: An application of noncooperative game theory"
+   },
+   "strand": "frequency game",
+   "match": {
+    "doi": "10.1016/0191-2615(90)90030-3",
+    "title": "Airline competition in a hub-dominated environment: An application of noncooperative game theory",
+    "first_author": "Hansen",
+    "n_authors": 1,
+    "authors": [
+     "Hansen"
+    ],
+    "year": 1990,
+    "year_agrees": true,
+    "container": "Transportation Research Part B: Methodological",
+    "type": "journal-article",
+    "volume": "24",
+    "issue": "1",
+    "page": "27-43",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "evans2014",
+   "guess": {
+    "surname": "Evans",
+    "year": 2014,
+    "title": "Simulating airline operational responses to airport capacity constraints"
+   },
+   "strand": "frequency game",
+   "match": {
+    "doi": "10.1016/j.tranpol.2014.02.013",
+    "title": "Simulating airline operational responses to airport capacity constraints",
+    "first_author": "Evans",
+    "n_authors": 2,
+    "authors": [
+     "Evans",
+     "Schäfer"
+    ],
+    "year": 2014,
+    "year_agrees": true,
+    "container": "Transport Policy",
+    "type": "journal-article",
+    "volume": "34",
+    "issue": null,
+    "page": "5-13",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "wei2007",
+   "guess": {
+    "surname": "Wei",
+    "year": 2007,
+    "title": "Airlines' competition in aircraft size and service frequency in duopoly markets"
+   },
+   "strand": "frequency game",
+   "match": {
+    "doi": "10.1016/j.tre.2006.01.002",
+    "title": "Airlines’ competition in aircraft size and service frequency in duopoly markets",
+    "first_author": "Wei",
+    "n_authors": 2,
+    "authors": [
+     "Wei",
+     "Hansen"
+    ],
+    "year": 2007,
+    "year_agrees": true,
+    "container": "Transportation Research Part E: Logistics and Transportation Review",
+    "type": "journal-article",
+    "volume": "43",
+    "issue": "4",
+    "page": "409-424",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "brueckner2021",
+   "guess": {
+    "surname": "Brueckner",
+    "year": 2021,
+    "title": "Airline mitigation of propagated delays via schedule buffers: Theory and empirics"
+   },
+   "strand": "schedule",
+   "match": {
+    "doi": "10.1016/j.tre.2021.102333",
+    "title": "Airline mitigation of propagated delays via schedule buffers: Theory and empirics",
+    "first_author": "Brueckner",
+    "n_authors": 3,
+    "authors": [
+     "Brueckner",
+     "Czerny",
+     "Gaggero"
+    ],
+    "year": 2021,
+    "year_agrees": true,
+    "container": "Transportation Research Part E: Logistics and Transportation Review",
+    "type": "journal-article",
+    "volume": "150",
+    "issue": null,
+    "page": "102333",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "brueckner2022",
+   "guess": {
+    "surname": "Brueckner",
+    "year": 2022,
+    "title": "Airline schedule buffers and flight delays: A discrete model"
+   },
+   "strand": "schedule",
+   "match": {
+    "doi": "10.1016/j.ecotra.2021.100218",
+    "title": "Airline schedule buffers and flight delays: A discrete model",
+    "first_author": "Brueckner",
+    "n_authors": 3,
+    "authors": [
+     "Brueckner",
+     "Czerny",
+     "Gaggero"
+    ],
+    "year": 2021,
+    "year_agrees": true,
+    "container": "Economics of Transportation",
+    "type": "journal-article",
+    "volume": "26-27",
+    "issue": null,
+    "page": "100218",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "forbes2019",
+   "guess": {
+    "surname": "Forbes",
+    "year": 2019,
+    "title": "Do airlines pad their schedules?"
+   },
+   "strand": "schedule",
+   "match": {
+    "doi": "10.1007/s11151-018-9632-1",
+    "title": "Do Airlines Pad Their Schedules?",
+    "first_author": "Forbes",
+    "n_authors": 3,
+    "authors": [
+     "Forbes",
+     "Lederman",
+     "Yuan"
+    ],
+    "year": 2018,
+    "year_agrees": true,
+    "container": "Review of Industrial Organization",
+    "type": "journal-article",
+    "volume": "54",
+    "issue": "1",
+    "page": "61-82",
+    "publisher": "Springer Science and Business Media LLC"
+   }
+  },
+  {
+   "ref": "forbes2015",
+   "guess": {
+    "surname": "Forbes",
+    "year": 2015,
+    "title": "Quality disclosure programs and internal organizational practices: Evidence from airline flight delays"
+   },
+   "strand": "schedule",
+   "match": {
+    "doi": "10.1257/mic.20130164",
+    "title": "Quality Disclosure Programs and Internal Organizational Practices: Evidence from Airline Flight Delays",
+    "first_author": "Forbes",
+    "n_authors": 3,
+    "authors": [
+     "Forbes",
+     "Lederman",
+     "Tombe"
+    ],
+    "year": 2015,
+    "year_agrees": true,
+    "container": "American Economic Journal: Microeconomics",
+    "type": "journal-article",
+    "volume": "7",
+    "issue": "2",
+    "page": "1-26",
+    "publisher": "American Economic Association"
+   }
+  },
+  {
+   "ref": "fageda2016",
+   "guess": {
+    "surname": "Fageda",
+    "year": 2016,
+    "title": "How do airlines react to airport congestion? The role of networks"
+   },
+   "strand": "network",
+   "match": {
+    "doi": "10.1016/j.regsciurbeco.2015.11.002",
+    "title": "How do airlines react to airport congestion? The role of networks",
+    "first_author": "Fageda",
+    "n_authors": 2,
+    "authors": [
+     "Fageda",
+     "Flores-Fillol"
+    ],
+    "year": 2016,
+    "year_agrees": true,
+    "container": "Regional Science and Urban Economics",
+    "type": "journal-article",
+    "volume": "56",
+    "issue": null,
+    "page": "73-81",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "zou2014",
+   "guess": {
+    "surname": "Zou",
+    "year": 2014,
+    "title": "Flight delay impact on airfare and flight frequency: A comprehensive assessment"
+   },
+   "strand": "network",
+   "match": {
+    "doi": "10.1016/j.tre.2014.05.016",
+    "title": "Flight delay impact on airfare and flight frequency: A comprehensive assessment",
+    "first_author": "Zou",
+    "n_authors": 2,
+    "authors": [
+     "Zou",
+     "Hansen"
+    ],
+    "year": 2014,
+    "year_agrees": true,
+    "container": "Transportation Research Part E: Logistics and Transportation Review",
+    "type": "journal-article",
+    "volume": "69",
+    "issue": null,
+    "page": "54-74",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "prince2009",
+   "guess": {
+    "surname": "Prince",
+    "year": 2009,
+    "title": "Multimarket contact and service quality: Evidence from on-time performance in the U.S. airline industry"
+   },
+   "strand": "tacit",
+   "match": {
+    "doi": "10.5465/amj.2009.37308251",
+    "title": "Multimarket Contact and Service Quality: Evidence From On-Time Performance In the U.S. Airline Industry",
+    "first_author": "Prince",
+    "n_authors": 2,
+    "authors": [
+     "Prince",
+     "Simon"
+    ],
+    "year": 2009,
+    "year_agrees": true,
+    "container": "Academy of Management Journal",
+    "type": "journal-article",
+    "volume": "52",
+    "issue": "2",
+    "page": "336-354",
+    "publisher": "Academy of Management"
+   }
+  },
+  {
+   "ref": "ciliberto2014",
+   "guess": {
+    "surname": "Ciliberto",
+    "year": 2014,
+    "title": "Does multimarket contact facilitate tacit collusion? Inference on conduct parameters in the airline industry"
+   },
+   "strand": "tacit",
+   "match": {
+    "doi": "10.1111/1756-2171.12070",
+    "title": "Does multimarket contact facilitate tacit collusion? Inference on conduct parameters in the airline industry",
+    "first_author": "Ciliberto",
+    "n_authors": 2,
+    "authors": [
+     "Ciliberto",
+     "Williams"
+    ],
+    "year": 2014,
+    "year_agrees": true,
+    "container": "The RAND Journal of Economics",
+    "type": "journal-article",
+    "volume": "45",
+    "issue": "4",
+    "page": "764-791",
+    "publisher": "Wiley"
+   }
+  },
+  {
+   "ref": "evans1994",
+   "guess": {
+    "surname": "Evans",
+    "year": 1994,
+    "title": "Living by the Golden Rule: Multimarket contact in the U.S. airline industry"
+   },
+   "strand": "tacit",
+   "match": {
+    "doi": "10.2307/2118466",
+    "title": "Living by the \"Golden Rule\": Multimarket Contact in the U. S. Airline Industry",
+    "first_author": "Evans",
+    "n_authors": 2,
+    "authors": [
+     "Evans",
+     "Kessides"
+    ],
+    "year": 1994,
+    "year_agrees": true,
+    "container": "The Quarterly Journal of Economics",
+    "type": "journal-article",
+    "volume": "109",
+    "issue": "2",
+    "page": "341-366",
+    "publisher": "Oxford University Press (OUP)"
+   }
+  },
+  {
+   "ref": "schummer2013",
+   "guess": {
+    "surname": "Schummer",
+    "year": 2013,
+    "title": "Assignment of arrival slots"
+   },
+   "strand": "mechanism",
+   "match": {
+    "doi": "10.1257/mic.5.2.164",
+    "title": "Assignment of Arrival Slots",
+    "first_author": "Schummer",
+    "n_authors": 2,
+    "authors": [
+     "Schummer",
+     "Vohra"
+    ],
+    "year": 2013,
+    "year_agrees": true,
+    "container": "American Economic Journal: Microeconomics",
+    "type": "journal-article",
+    "volume": "5",
+    "issue": "2",
+    "page": "164-185",
+    "publisher": "American Economic Association"
+   }
+  },
+  {
+   "ref": "kim2015",
+   "guess": {
+    "surname": "Kim",
+    "year": 2015,
+    "title": "Sequential capacity allocation en route air traffic management game"
+   },
+   "strand": "mechanism",
+   "match": null
+  },
+  {
+   "ref": "brueckner2020",
+   "guess": {
+    "surname": "Brueckner",
+    "year": 2020,
+    "title": "Airline schedule buffers and flight delays"
+   },
+   "strand": "schedule",
+   "match": {
+    "doi": "10.1016/j.ecotra.2021.100218",
+    "title": "Airline schedule buffers and flight delays: A discrete model",
+    "first_author": "Brueckner",
+    "n_authors": 3,
+    "authors": [
+     "Brueckner",
+     "Czerny",
+     "Gaggero"
+    ],
+    "year": 2021,
+    "year_agrees": true,
+    "container": "Economics of Transportation",
+    "type": "journal-article",
+    "volume": "26-27",
+    "issue": null,
+    "page": "100218",
+    "publisher": "Elsevier BV"
+   }
+  },
+  {
+   "ref": "ludwig2024j",
+   "guess": {
+    "surname": "Ludwig",
+    "year": 2024,
+    "title": "Machine Learning as a Tool for Hypothesis Generation"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1093/qje/qjad055",
+    "title": "Machine Learning as a Tool for Hypothesis Generation",
+    "first_author": "Ludwig",
+    "n_authors": 2,
+    "authors": [
+     "Ludwig",
+     "Mullainathan"
+    ],
+    "year": 2024,
+    "year_agrees": true,
+    "container": "The Quarterly Journal of Economics",
+    "type": "journal-article",
+    "volume": "139",
+    "issue": "2",
+    "page": "751-827",
+    "publisher": "Oxford University Press (OUP)"
+   }
+  },
+  {
+   "ref": "gottweis2025b",
+   "guess": {
+    "surname": "Gottweis",
+    "year": 2025,
+    "title": "AI co-scientist"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1038/s41586-026-10644-y",
+    "title": "Accelerating scientific discovery with Co-Scientist",
+    "first_author": "Gottweis",
+    "n_authors": 51,
+    "authors": [
+     "Gottweis",
+     "Weng",
+     "Daryin",
+     "Tu",
+     "Sirkovic",
+     "Myaskovsky",
+     "Glowaty",
+     "Weissenberger"
+    ],
+    "year": 2026,
+    "year_agrees": true,
+    "container": "Nature",
+    "type": "journal-article",
+    "volume": "655",
+    "issue": "8122",
+    "page": "487-496",
+    "publisher": "Springer Science and Business Media LLC"
+   }
+  },
+  {
+   "ref": "gottweis2025",
+   "guess": {
+    "surname": "Gottweis",
+    "year": 2025,
+    "title": "Towards an AI co-scientist"
+   },
+   "strand": "method",
+   "match": null
+  },
+  {
+   "ref": "swanson2025",
+   "guess": {
+    "surname": "Swanson",
+    "year": 2025,
+    "title": "The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1038/s41586-025-09442-9",
+    "title": "The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies",
+    "first_author": "Swanson",
+    "n_authors": 5,
+    "authors": [
+     "Swanson",
+     "Wu",
+     "Bulaong",
+     "Pak",
+     "Zou"
+    ],
+    "year": 2025,
+    "year_agrees": true,
+    "container": "Nature",
+    "type": "journal-article",
+    "volume": "646",
+    "issue": "8085",
+    "page": "716-723",
+    "publisher": "Springer Science and Business Media LLC"
+   }
+  },
+  {
+   "ref": "boiko2023",
+   "guess": {
+    "surname": "Boiko",
+    "year": 2023,
+    "title": "Autonomous chemical research with large language models"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1038/s41586-023-06792-0",
+    "title": "Autonomous chemical research with large language models",
+    "first_author": "Boiko",
+    "n_authors": 4,
+    "authors": [
+     "Boiko",
+     "MacKnight",
+     "Kline",
+     "Gomes"
+    ],
+    "year": 2023,
+    "year_agrees": true,
+    "container": "Nature",
+    "type": "journal-article",
+    "volume": "624",
+    "issue": "7992",
+    "page": "570-578",
+    "publisher": "Springer Science and Business Media LLC"
+   }
+  },
+  {
+   "ref": "trinh2024",
+   "guess": {
+    "surname": "Trinh",
+    "year": 2024,
+    "title": "Solving olympiad geometry without human demonstrations"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1038/s41586-023-06747-5",
+    "title": "Solving olympiad geometry without human demonstrations",
+    "first_author": "Trinh",
+    "n_authors": 5,
+    "authors": [
+     "Trinh",
+     "Wu",
+     "Le",
+     "He",
+     "Luong"
+    ],
+    "year": 2024,
+    "year_agrees": true,
+    "container": "Nature",
+    "type": "journal-article",
+    "volume": "625",
+    "issue": "7995",
+    "page": "476-482",
+    "publisher": "Springer Science and Business Media LLC"
+   }
+  },
+  {
+   "ref": "romera2024",
+   "guess": {
+    "surname": "Romera-Paredes",
+    "year": 2024,
+    "title": "Mathematical discoveries from program search with large language models"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1038/s41586-023-06924-6",
+    "title": "Mathematical discoveries from program search with large language models",
+    "first_author": "Romera-Paredes",
+    "n_authors": 12,
+    "authors": [
+     "Romera-Paredes",
+     "Barekatain",
+     "Novikov",
+     "Balog",
+     "Kumar",
+     "Dupont",
+     "Ruiz",
+     "Ellenberg"
+    ],
+    "year": 2023,
+    "year_agrees": true,
+    "container": "Nature",
+    "type": "journal-article",
+    "volume": "625",
+    "issue": "7995",
+    "page": "468-475",
+    "publisher": "Springer Science and Business Media LLC"
+   }
+  },
+  {
+   "ref": "ludwig2024",
+   "guess": {
+    "surname": "Ludwig",
+    "year": 2024,
+    "title": "Machine learning as a tool for hypothesis generation"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1093/qje/qjad055",
+    "title": "Machine Learning as a Tool for Hypothesis Generation",
+    "first_author": "Ludwig",
+    "n_authors": 2,
+    "authors": [
+     "Ludwig",
+     "Mullainathan"
+    ],
+    "year": 2024,
+    "year_agrees": true,
+    "container": "The Quarterly Journal of Economics",
+    "type": "journal-article",
+    "volume": "139",
+    "issue": "2",
+    "page": "751-827",
+    "publisher": "Oxford University Press (OUP)"
+   }
+  },
+  {
+   "ref": "korinek2023",
+   "guess": {
+    "surname": "Korinek",
+    "year": 2023,
+    "title": "Generative AI for economic research: Use cases and implications for economists"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1257/jel.20231736",
+    "title": "Generative AI for Economic Research: Use Cases and Implications for Economists",
+    "first_author": "Korinek",
+    "n_authors": 1,
+    "authors": [
+     "Korinek"
+    ],
+    "year": 2023,
+    "year_agrees": true,
+    "container": "Journal of Economic Literature",
+    "type": "journal-article",
+    "volume": "61",
+    "issue": "4",
+    "page": "1281-1317",
+    "publisher": "American Economic Association"
+   }
+  },
+  {
+   "ref": "akata2025",
+   "guess": {
+    "surname": "Akata",
+    "year": 2025,
+    "title": "Playing repeated games with large language models"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1038/s41562-025-02172-y",
+    "title": "Playing repeated games with large language models",
+    "first_author": "Akata",
+    "n_authors": 6,
+    "authors": [
+     "Akata",
+     "Schulz",
+     "Coda-Forno",
+     "Oh",
+     "Bethge",
+     "Schulz"
+    ],
+    "year": 2025,
+    "year_agrees": true,
+    "container": "Nature Human Behaviour",
+    "type": "journal-article",
+    "volume": "9",
+    "issue": "7",
+    "page": "1380-1390",
+    "publisher": "Springer Science and Business Media LLC"
+   }
+  },
+  {
+   "ref": "calvano2020",
+   "guess": {
+    "surname": "Calvano",
+    "year": 2020,
+    "title": "Artificial intelligence, algorithmic pricing, and collusion"
+   },
+   "strand": "method",
+   "match": {
+    "doi": "10.1257/aer.20190623",
+    "title": "Artificial Intelligence, Algorithmic Pricing, and Collusion",
+    "first_author": "Calvano",
+    "n_authors": 4,
+    "authors": [
+     "Calvano",
+     "Calzolari",
+     "Denicolò",
+     "Pastorello"
+    ],
+    "year": 2020,
+    "year_agrees": true,
+    "container": "American Economic Review",
+    "type": "journal-article",
+    "volume": "110",
+    "issue": "10",
+    "page": "3267-3297",
+    "publisher": "American Economic Association"
+   }
+  },
+  {
+   "ref": "zhang2025",
+   "guess": {
+    "surname": "Zhang",
+    "year": 2025,
+    "title": "Stop Overvaluing Multi-Agent Debate -- We Must Rethink Evaluation and Embrace Model Heterogeneity"
+   },
+   "strand": "method",
+   "match": null
+  },
+  {
+   "ref": "mensfelt2024",
+   "guess": {
+    "surname": "Mensfelt",
+    "year": 2024,
+    "title": "Autoformalization of Game Descriptions using Large Language Models"
+   },
+   "strand": "method",
+   "match": null
+  },
+  {
+   "ref": "koren2026",
+   "guess": {
+    "surname": "Koren",
+    "year": 2026,
+    "title": "Theorist Toolbox: Tools for Agent Based LLM-assisted economic theory Research"
+   },
+   "strand": "method",
+   "match": null
+  },
+  {
+   "ref": "zhu2026",
+   "guess": {
+    "surname": "Zhu",
+    "year": 2026,
+    "title": "pAI-Econ-claude: A Gated Human-in-the-Loop Multi-Agent Architecture for AI-Assisted Economic Theory Development"
+   },
+   "strand": "method",
+   "match": null
+  }
+ ]
+}

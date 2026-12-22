@@ -1,0 +1,199 @@
+{
+ "statements": [
+  {
+   "id": "T1",
+   "statement": "Entry that lowers both concentrations from H_0 to H_1 changes delay by (H_0 - H_1)(delta M/((beta + theta)(1 + H_0)(1 + H_1)) - phi sigma omega/k): either sign",
+   "proposed_by": [
+    "opus_1#1",
+    "opus_2#3",
+    "opus_3#1"
+   ],
+   "referee": "kept",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "S23-symmetry and S23-either-sign (the slope); H3a-moderation (a route not entered)",
+   "new_loose": true,
+   "new_strict": true,
+   "note": "The finite change of which S23 gives the slope. Not found in the corpus at the level of title and abstract."
+  },
+  {
+   "id": "T2",
+   "statement": "A marginal per-flight toll lowers delay by delta/((beta + theta)(1 + H_a)), through flights only, and by less at a more concentrated airport",
+   "proposed_by": [
+    "opus_1#2",
+    "opus_2#1",
+    "sonnet#1"
+   ],
+   "referee": "kept",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "E1-toll (the level of the efficient toll); no check has the effect of a marginal toll",
+   "new_loose": true,
+   "new_strict": true,
+   "note": "Not found in the corpus at the level of title and abstract; not searched beyond it."
+  },
+  {
+   "id": "T3",
+   "statement": "With two unequal carriers a wider gap raises HHI and leaves total flights, and congestion delay, unchanged",
+   "proposed_by": [
+    "opus_1#3",
+    "opus_2#2",
+    "opus_3#3"
+   ],
+   "referee": "kept",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "X-unequal; items Q7_F_total and Q7_HHI",
+   "new_loose": false,
+   "new_strict": false,
+   "note": "Already in the repository."
+  },
+  {
+   "id": "T4",
+   "statement": "The efficient toll moves delay by delta M (1/(beta + 2 theta) - n/((n + 1)(beta + theta))): down above n* = 1 + beta/theta, up below it",
+   "proposed_by": [
+    "opus_3#2"
+   ],
+   "referee": "not shown",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "E1-n-star and E1-toll-sign, multiplied by delta",
+   "new_loose": true,
+   "new_strict": false,
+   "note": "A subsidy below n* is E1-toll-sign; the delay it adds is that statement times delta."
+  },
+  {
+   "id": "T5",
+   "statement": "The efficient toll is M (theta - H_a (beta + theta))/(beta + 2 theta): it falls with H_a and is a subsidy above H_a = theta/(beta + theta)",
+   "proposed_by": [
+    "sonnet#2",
+    "haiku#2",
+    "opus_1#2 (second sentence)"
+   ],
+   "referee": "kept",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "E1-toll, E1-toll-sign, E1-toll-slope, E1-H-star; item Q5_toll with n = 1/H_a",
+   "new_loose": false,
+   "new_strict": false,
+   "note": "Already in the repository."
+  },
+  {
+   "id": "T6",
+   "statement": "In a common concentration delay is strictly convex, and its turning point is inside (0, 1) only if 1 < delta M k/((beta + theta) phi sigma omega) < 4",
+   "proposed_by": [
+    "sonnet#3"
+   ],
+   "referee": "kept",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "S23-either-sign, which says the change of sign can fall inside (0, 1)",
+   "new_loose": true,
+   "new_strict": false,
+   "note": "The range is the threshold of S23-either-sign solved for the interval."
+  },
+  {
+   "id": "T7",
+   "statement": "Equilibrium flights are below the efficient level when n < 1 + beta/theta and above it when n is higher",
+   "proposed_by": [
+    "haiku#1"
+   ],
+   "referee": "kept",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "E1-n-star and E1-toll-sign",
+   "new_loose": true,
+   "new_strict": false,
+   "note": "The sign of the toll in E1-toll-sign is the sign of this gap."
+  },
+  {
+   "id": "T9",
+   "statement": "Delay rises with route concentration at the rate phi sigma omega/k",
+   "proposed_by": [
+    "haiku#3"
+   ],
+   "referee": "kept",
+   "check_holds": true,
+   "control_rejected": true,
+   "label": "verified",
+   "nearest": "H2-sign; item Q2_dd_dHr",
+   "new_loose": false,
+   "new_strict": false,
+   "note": "An item of the brief. The referee said so."
+  }
+ ],
+ "arms": {
+  "S1 (one Opus sheet)": {
+   "runs": 1,
+   "proposals": 3,
+   "distinct": 3,
+   "verified": 3,
+   "refuted": 0,
+   "new_loose": 2,
+   "new_strict": 2,
+   "ids": [
+    "T1",
+    "T2",
+    "T3"
+   ]
+  },
+  "S3 (three Opus sheets)": {
+   "runs": 3,
+   "proposals": 9,
+   "distinct": 4,
+   "verified": 4,
+   "refuted": 0,
+   "new_loose": 3,
+   "new_strict": 2,
+   "ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ]
+  },
+  "M3 (Opus, Sonnet, Haiku)": {
+   "runs": 3,
+   "proposals": 9,
+   "distinct": 7,
+   "verified": 7,
+   "refuted": 0,
+   "new_loose": 4,
+   "new_strict": 2,
+   "ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T5",
+    "T6",
+    "T7",
+    "T9"
+   ]
+  },
+  "R (M3 after the referee)": {
+   "runs": 4,
+   "proposals": 9,
+   "distinct": 7,
+   "verified": 7,
+   "refuted": 0,
+   "new_loose": 4,
+   "new_strict": 2,
+   "ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T5",
+    "T6",
+    "T7",
+    "T9"
+   ]
+  }
+ }
+}

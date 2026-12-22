@@ -91,7 +91,7 @@ The other appendices cover the [delay predictor](appendix-a-delay-prediction.md)
 [rights and licences](appendix-c-rights-and-licences.md),
 [what the code already supports](appendix-d-extensions.md), the
 [supporting figures](appendix-f-supporting-figures.md) and, beyond the
-article, [three discussions of what the game leaves out](appendix-g-three-discussions.md).
+article, [five discussions of what the game leaves out](appendix-g-discussions-of-the-game.md).
 The [bibliography](bibliography.md) is one list.
 
 An economist in a hurry reads chapters 4, 7 and 9. A student reads

@@ -439,11 +439,12 @@ and the prediction that H1 should be stronger where congestion is higher
 ([internalisation and the level of congestion](../extensions/internalisation-and-the-level-of-congestion.md)).
 Neither is tested.
 
-Three items of section 9 are taken up in
-[Appendix G](appendix-g-three-discussions.md), also beyond the article:
-airlines that are not alike, a schedule that can be padded, and the game
-played again. Language models wrote its statements first, and each is kept
-because a check proves it.
+The five items of section 9 are taken up in
+[Appendix G](appendix-g-discussions-of-the-game.md), also beyond the article:
+airlines that are not alike, the value of a retained passenger, a route with
+two endpoints, a schedule that can be padded, and the game played again.
+Language models wrote its statements first, and each is kept because a check
+proves it.
 
 The article dropped an assumption on each side and let the two literatures
 meet in one equation. In the game they are not in conflict: they describe two

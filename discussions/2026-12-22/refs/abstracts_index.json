@@ -1,0 +1,214 @@
+{
+ "queried_on": "2026-12-22",
+ "targeted": {
+  "brueckner_network": [
+   {
+    "doi": "10.1016/j.ijindorg.2005.03.007",
+    "title": "Internalization of airport congestion: A network analysis",
+    "authors": [
+     "Brueckner"
+    ],
+    "year": 2005,
+    "container": "International Journal of Industrial Organization",
+    "volume": "23",
+    "issue": "7-8",
+    "page": "599-614"
+   },
+   {
+    "doi": "10.1016/j.ijindorg.2016.06.004",
+    "title": "Convenient flight connections vs. airport congestion: Modeling the ‘rolling hub’",
+    "authors": [
+     "Brueckner",
+     "Lin"
+    ],
+    "year": 2016,
+    "container": "International Journal of Industrial Organization",
+    "volume": "48",
+    "issue": null,
+    "page": "118-142"
+   },
+   {
+    "doi": "10.1016/j.ijindorg.2018.07.006",
+    "title": "Airport congestion and capacity when carriers are asymmetric",
+    "authors": [
+     "Lin"
+    ],
+    "year": 2019,
+    "container": "International Journal of Industrial Organization",
+    "volume": "62",
+    "issue": null,
+    "page": "273-290"
+   },
+   {
+    "doi": "10.1016/j.ijindorg.2018.07.007",
+    "title": "Effects of asymmetric information on airport congestion management mechanisms",
+    "authors": [
+     "Aravena",
+     "Basso",
+     "Figueroa"
+    ],
+    "year": 2019,
+    "container": "International Journal of Industrial Organization",
+    "volume": "62",
+    "issue": null,
+    "page": "4-27"
+   },
+   {
+    "doi": "10.1007/s11151-012-9371-7",
+    "title": "City-Pairs Versus Airport-Pairs: A Market-Definition Methodology for the Airline Industry",
+    "authors": [
+     "Brueckner",
+     "Lee",
+     "Singer"
+    ],
+    "year": 2013,
+    "container": "Review of Industrial Organization",
+    "volume": "44",
+    "issue": "1",
+    "page": "1-25"
+   }
+  ]
+ },
+ "works": [
+  {
+   "doi": "10.1038/s41586-026-10644-y",
+   "title": "Accelerating scientific discovery with Co-Scientist",
+   "year": 2026,
+   "venue": "Nature",
+   "type": "article",
+   "cited_by": 1617,
+   "has_abstract": true,
+   "abstract_words": 190
+  },
+  {
+   "doi": "10.1016/j.jpubeco.2013.06.007",
+   "title": "Optimal pricing of flights and passengers at congested airports and the efficiency of atomistic charges",
+   "year": 2013,
+   "venue": "Journal of Public Economics",
+   "type": "article",
+   "cited_by": 69,
+   "has_abstract": false,
+   "abstract_words": 0
+  },
+  {
+   "doi": "10.1016/j.jue.2013.08.002",
+   "title": "Airlines’ strategic interactions and airport pricing in a dynamic bottleneck model of congestion",
+   "year": 2013,
+   "venue": "Journal of Urban Economics",
+   "type": "article",
+   "cited_by": 27,
+   "has_abstract": false,
+   "abstract_words": 0
+  },
+  {
+   "doi": "10.1287/trsc.1120.0412",
+   "title": "Modeling Airline Frequency Competition for Airport Congestion Mitigation",
+   "year": 2012,
+   "venue": "Transportation Science",
+   "type": "article",
+   "cited_by": 99,
+   "has_abstract": true,
+   "abstract_words": 131
+  },
+  {
+   "doi": "10.1016/j.tre.2021.102333",
+   "title": "Airline mitigation of propagated delays via schedule buffers: Theory and empirics",
+   "year": 2021,
+   "venue": "Transportation Research Part E: Logistics and Transportation Review",
+   "type": "article",
+   "cited_by": 69,
+   "has_abstract": true,
+   "abstract_words": 150
+  },
+  {
+   "doi": "10.1007/s11151-018-9632-1",
+   "title": "Do Airlines Pad Their Schedules?",
+   "year": 2018,
+   "venue": "Review of Industrial Organization",
+   "type": "article",
+   "cited_by": 44,
+   "has_abstract": false,
+   "abstract_words": 0
+  },
+  {
+   "doi": "10.5465/amj.2009.37308251",
+   "title": "Multimarket Contact and Service Quality: Evidence From On-Time Performance In the U.S. Airline Industry",
+   "year": 2009,
+   "venue": "Academy of Management Journal",
+   "type": "article",
+   "cited_by": 174,
+   "has_abstract": true,
+   "abstract_words": 99
+  },
+  {
+   "doi": "10.1111/1756-2171.12070",
+   "title": "Does multimarket contact facilitate tacit collusion? Inference on conduct parameters in the airline industry",
+   "year": 2014,
+   "venue": "The RAND Journal of Economics",
+   "type": "article",
+   "cited_by": 235,
+   "has_abstract": true,
+   "abstract_words": 99
+  },
+  {
+   "doi": "10.1016/0191-2615(90)90030-3",
+   "title": "Airline competition in a hub-dominated environment: An application of noncooperative game theory",
+   "year": 1990,
+   "venue": "Transportation Research Part B: Methodological",
+   "type": "article",
+   "cited_by": 197,
+   "has_abstract": false,
+   "abstract_words": 0
+  },
+  {
+   "doi": "10.1016/j.regsciurbeco.2015.11.002",
+   "title": "How do airlines react to airport congestion? The role of networks",
+   "year": 2015,
+   "venue": "Regional Science and Urban Economics",
+   "type": "article",
+   "cited_by": 28,
+   "has_abstract": false,
+   "abstract_words": 0
+  },
+  {
+   "doi": "10.1016/j.trb.2009.10.004",
+   "title": "Congested hubs",
+   "year": 2009,
+   "venue": "Transportation Research Part B: Methodological",
+   "type": "article",
+   "cited_by": 94,
+   "has_abstract": false,
+   "abstract_words": 0
+  },
+  {
+   "doi": "10.1093/qje/qjad055",
+   "title": "Machine Learning as a Tool for Hypothesis Generation",
+   "year": 2024,
+   "venue": "The Quarterly Journal of Economics",
+   "type": "article",
+   "cited_by": 207,
+   "has_abstract": true,
+   "abstract_words": 218
+  },
+  {
+   "doi": "10.1038/s41586-023-06747-5",
+   "title": "Solving olympiad geometry without human demonstrations",
+   "year": 2024,
+   "venue": "Nature",
+   "type": "article",
+   "cited_by": 1369,
+   "has_abstract": true,
+   "abstract_words": 198
+  },
+  {
+   "doi": "10.1038/s41586-023-06924-6",
+   "title": "Mathematical discoveries from program search with large language models",
+   "year": 2023,
+   "venue": "Nature",
+   "type": "article",
+   "cited_by": 2872,
+   "has_abstract": true,
+   "abstract_words": 223
+  }
+ ]
+}

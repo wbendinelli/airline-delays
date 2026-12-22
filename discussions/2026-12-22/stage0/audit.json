@@ -1,0 +1,110 @@
+{
+ "opus_1": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T11:23:07.757Z",
+  "last": "2026-12-22T11:23:42.652Z",
+  "output_tokens_reported": 4777
+ },
+ "opus_2": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T11:23:07.344Z",
+  "last": "2026-12-22T11:23:42.203Z",
+  "output_tokens_reported": 4765
+ },
+ "opus_3": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T11:23:07.568Z",
+  "last": "2026-12-22T11:23:43.827Z",
+  "output_tokens_reported": 4882
+ },
+ "sonnet": {
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T11:23:05.888Z",
+  "last": "2026-12-22T11:23:35.102Z",
+  "output_tokens_reported": 5275
+ },
+ "haiku": {
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T11:23:05.796Z",
+  "last": "2026-12-22T11:24:03.419Z",
+  "output_tokens_reported": 14714
+ },
+ "referee": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0/referee_input.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T11:24:55.212Z",
+  "last": "2026-12-22T11:25:33.069Z",
+  "output_tokens_reported": 5291
+ }
+}

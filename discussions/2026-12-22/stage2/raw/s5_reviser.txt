@@ -1,0 +1,86 @@
+{
+ "final": [
+  {
+   "id": "F1",
+   "origin": "kept",
+   "from": ["P1"],
+   "statement": "On the route, patience removes the effect of concentration, and the patience needed does not depend on the number of carriers. For rho below 1/2 the best sustainable effort is (v + (1 - 2*rho)*phi*sigma*omega*(1 - H_r))/k, so delay rises with H_r at the one-period rate times (1 - 2*rho). From rho = 1/2 on, every route gets the monopoly effort v/k and H2 vanishes.",
+   "setting": "Route stage, separate agreement, m >= 2, 0 < rho < 1/2 for the claim; for rho >= 1/2 the slope is zero",
+   "object": "Derivative of route delay d with respect to H_r at given airport traffic, for rho < 1/2",
+   "claim": "phi*sigma*omega*(1 - 2*rho)/k",
+   "assumptions": "Route profit per passenger as given, passengers given, common effort, one-period Nash forever after a departure, best sustainable common effort, H_r = 1/m treated as continuous.",
+   "added_assumption": null,
+   "switch_off": "At rho = 0 the slope is phi*sigma*omega/k and effort is (v + phi*sigma*omega*(1 - H_r))/k, the one-period result (H2).",
+   "neighbouring_false_statement": "Coordination only scales the effect of route concentration by (1 - rho), so H2 weakens with patience but survives for every rho below one.",
+   "false_claim": "phi*sigma*omega*(1 - rho)/k",
+   "touches": "H2",
+   "derivation": "1. Let g = phi*sigma*omega*(1 - H_r). The best departure is eN = (v + g)/k whatever the rivals do.\n2. At a common effort e = eN - y the relative term is zero. The gain from departing once is k*y**2/2; the gain of the agreement over Nash is y*(g - k*y/2).\n3. No departure: (1 - rho)*k*y**2/2 <= rho*y*(g - k*y/2), i.e. y <= 2*rho*g/k.\n4. The joint optimum v/k needs y = g/k, so it is sustained if and only if rho >= 1/2, for every m >= 2.\n5. For rho < 1/2 the constraint binds and e = (v + (1 - 2*rho)*g)/k.\n6. d = delta*F - e, so the derivative in H_r is phi*sigma*omega*(1 - 2*rho)/k; for rho >= 1/2 it is zero.",
+   "reply": "Review and verifier both confirm the claim and the threshold 1/2. Kept, with the effort formula and both sides of the threshold in the statement."
+  },
+  {
+   "id": "F2",
+   "origin": "generalised",
+   "from": ["P2", "C2"],
+   "statement": "At the airport, whether patience strengthens or weakens the effect of concentration depends on concentration itself. While coordination is partial, the fall of delay with H_a is steeper than in one period if and only if rho < (1 + H_a)**2*(1 - 4*H_a + H_a**2)/((1 - H_a)**2*(1 + H_a**2)). Hence there are three regions. For H_a <= 3 - 2*sqrt(2) (six carriers or more) patience steepens the effect all the way to the full-coordination threshold (1 + H_a)**2/(1 + 6*H_a + H_a**2), where the effect drops to zero. For H_a between 3 - 2*sqrt(2) and 2 - sqrt(3) (four or five carriers) patience first steepens it, then weakens it. For H_a >= 2 - sqrt(3) (two or three carriers) any patience weakens it.",
+   "setting": "Airport stage, separate agreement, effort given; the claim is an interior switch point for 3 - 2*sqrt(2) < H_a < 2 - sqrt(3), where it lies between 0 and the full-coordination threshold",
+   "object": "Value of rho > 0 at which the derivative of delay with respect to H_a equals its one-period value, on the branch where the no-departure constraint binds",
+   "claim": "(1 + H_a)**2*(1 - 4*H_a + H_a**2)/((1 - H_a)**2*(1 + H_a**2))",
+   "assumptions": "Airport profit as given, symmetric carriers, common flights, one-period Nash forever after a departure, best sustainable common flights, 0 < rho < 1, H_a = 1/n treated as continuous.",
+   "added_assumption": null,
+   "switch_off": "At rho = 0 traffic is M/((beta + theta)*(1 + H_a)) and the slope of delay is -delta*M/((beta + theta)*(1 + H_a)**2), the one-period result (H1).",
+   "neighbouring_false_statement": "Patience steepens the effect of airport concentration at every H_a, right up to the threshold of full coordination.",
+   "false_claim": "(1 + H_a)**2/(1 + 6*H_a + H_a**2)",
+   "touches": "H1",
+   "derivation": "1. Write H = H_a, b = beta + theta, F = M*(1 - x)/(b*(1 + H)); x = 0 is Nash. In units of M**2/b, the gain from departing is x**2/4 and the gain over Nash is x*(n - 1 - n*x)/(n + 1)**2.\n2. The binding constraint gives x = 4*rho*H*(1 - H)/D, D = (1 + H)**2 - rho*(1 - H)**2. Full coordination, F = M/(2*b), holds iff rho >= (1 + H)**2/(1 + 6*H + H**2).\n3. Patience cuts traffic by (M/b)*R, R = 4*rho*H*(1 - H)/((1 + H)*D). Delay falls faster in H than in one period iff dR/dH > 0.\n4. dR/dH has the sign of (1 - 2*H - H**2)*D - 2*H*(1 - H)*(1 + H)*((1 + H) + rho*(1 - H)).\n5. Collecting in rho: (1 + H)**2*(1 - 4*H + H**2) - rho*(1 - H)**2*(1 + H**2). Its zero is the claim; it is positive below it.\n6. The claim is positive iff H < 2 - sqrt(3).\n7. The claim is below the full-coordination threshold iff (1 - 4*H + H**2)*(1 + 6*H + H**2) < (1 - H)**2*(1 + H**2), i.e. 4*H*(1 - 6*H + H**2) < 0, i.e. H > 3 - 2*sqrt(2). The two curves meet there at rho = 2/3.\n8. Corner H -> 0: the slope is -delta*M*(1 + 3*rho)/(b*(1 - rho)), the opening result P2.\n9. The ends do not move with rho: traffic is M/b as H -> 0 and M/(2*b) at H = 1 (C2). So a steeper slope in one range must be paid by a flatter one elsewhere.",
+   "reply": "P2 was verified, but only as a slope at the unconcentrated limit, and its notes left open where patience starts to weaken the slope. This statement derives that point for every H_a; P2 is its corner (step 8). C2, also verified, explains why a switch must exist (step 9)."
+  },
+  {
+   "id": "F3",
+   "origin": "new",
+   "from": [],
+   "statement": "Pooling the two agreements lowers delay for every rho below the airport threshold, including rho below 1/2. Pooled traffic is strictly lower than under separate agreements and pooled effort is never lower; effort is strictly higher as long as the pooled constraint binds, so for rho above 1/2 it can return above v/k. The route lends its enforcement to the airport, never the reverse. Pooling also links the two concentrations: while the pooled constraint binds, airport traffic rises with route concentration H_r. At or above the airport threshold pooling changes nothing.",
+   "setting": "Both stages, n >= 2 and m >= 2, 0 < rho < (n + 1)**2/((n + 1)**2 + 4*n); each carrier is in both agreements and a departure in either ends both",
+   "object": "Sign of delay under the pooled agreement minus delay under separate agreements",
+   "claim": "negative",
+   "assumptions": "Session payoffs in each stage, symmetric carriers, one-period Nash in both stages forever after any departure, best sustainable pair of common actions for the sum of the two profits. A carrier's best departure is to depart in both stages at once.",
+   "added_assumption": "The carriers pool the agreements, and a carrier's total profit is its airport profit plus a positive fixed weight (its passengers) times the route profit per passenger. The sign does not depend on the weight.",
+   "switch_off": "At rho = 0 both the pooled and the separate agreements give one-period Nash in each stage, so the difference is zero.",
+   "neighbouring_false_statement": "Pooling moves enforcement from the airport to the route, so effort falls further toward v/k, traffic rises and delay rises.",
+   "false_claim": "positive",
+   "touches": "H1, H2",
+   "derivation": "1. Let w > 0 be the weight, g = phi*sigma*omega*(1 - H_r), y = Nash effort minus effort, x the proportional cut in flights from Nash, c = (n - 1)/(n + 1)**2, s = n/(n + 1)**2 < 1/4, a = (1 - rho)/4 + rho*s. Airport money is in units of M**2/(beta + theta), absorbed in w.\n2. Joint gain: c*x - s*x**2 + w*(g*y - k*y**2/2). Pooled constraint: A(x) + w*R(y) <= 0, A = a*x**2 - rho*c*x, R = k*y**2/2 - rho*g*y. Separate agreements require A <= 0 and R <= 0 one by one.\n3. Marginal gain per unit of constraint: airport La = (c - 2*s*x)/(2*a*x - rho*c), route Lr = (g - k*y)/(k*y - rho*g). Both decrease in their action where the constraint is increasing. A binding pooled optimum has La = Lr.\n4. Case rho < 1/2. At the separate bounds x = rho*c/a and y = 2*rho*g/k: La = (1 - 2*rho*s/a)/rho and Lr = (1 - 2*rho)/rho. Since s < 1/4, a > s, so La > Lr.\n5. If pooled x did not exceed its separate value, y would be at least its own, so La > Lr, a contradiction. Hence x rises and y falls: less traffic, more effort.\n6. Case 1/2 <= rho < airport threshold. Separately y = g/k. If the pooled constraint binds, La = Lr > 0 forces y < g/k, so effort exceeds v/k; there R < 0, so A > 0 and x exceeds its separate value.\n7. If it does not bind, y = g/k and x is at the joint optimum, above its separate value: effort is unchanged and traffic is lower.\n8. In every case d = delta*F - e falls strictly.\n9. Put y = z*g/k. The route enters with weight W = w*g**2/k and R(z) < 0 at the pooled optimum. La = Lr makes z increase with x, so a larger W relaxes the constraint and raises x. W falls with H_r, so traffic rises with H_r.",
+   "reply": "Takes up the reviewer's next question. The slack above rho = 1/2 does support fewer flights, as the reviewer expected. The result also holds below 1/2, where neither constraint is slack, because relief is worth more at the airport. New, not yet seen by the verifier."
+  },
+  {
+   "id": "F4",
+   "origin": "combined",
+   "from": ["P1", "P3"],
+   "statement": "Entry of one symmetric carrier at the airport and on the route adds traffic and adds effort, and patience of 1/2 shuts off the second. For rho < 1/2 the change in delay is the traffic gain minus an effort gain proportional to (1 - 2*rho), and its sign is the sign of the claim. The effort gain goes to zero at rho = 1/2 while the traffic gain stays positive, so in every market there is a level of patience below 1/2 from which entry raises delay. For rho >= 1/2 entry never reduces delay: it raises it when rho is below the airport threshold at the post-entry number of carriers, and leaves it unchanged at or above that threshold.",
+   "setting": "Both stages, separate agreements, n >= 1 airport carriers and m >= 1 route carriers before entry, n + 1 and m + 1 after; the claim is for 0 <= rho < 1/2",
+   "object": "Delay after entry minus delay before entry, for rho < 1/2",
+   "claim": "delta*M/(beta + theta)*((n + 1)*((1 - rho)*(n + 2)**2 + 4*rho)/((n + 2)*((n + 2)**2 - rho*n**2)) - n*((1 - rho)*(n + 1)**2 + 4*rho)/((n + 1)*((n + 1)**2 - rho*(n - 1)**2))) - phi*sigma*omega*(1 - 2*rho)/(k*m*(m + 1))",
+   "assumptions": "The entrant is symmetric and joins both agreements at once; M, beta, theta, delta, v, k, phi, sigma, omega unchanged; best sustainable common action in each stage; one-period Nash forever after a departure.",
+   "added_assumption": null,
+   "switch_off": "At rho = 0 the change is delta*M/((beta + theta)*(n + 1)*(n + 2)) - phi*sigma*omega/(k*m*(m + 1)), of either sign, as the game as it stands says for H3.",
+   "neighbouring_false_statement": "Patience leaves the effort gain from entry untouched and acts only on traffic, so the effort side of entry is the one-period one at every rho.",
+   "false_claim": "delta*M/(beta + theta)*((n + 1)*((1 - rho)*(n + 2)**2 + 4*rho)/((n + 2)*((n + 2)**2 - rho*n**2)) - n*((1 - rho)*(n + 1)**2 + 4*rho)/((n + 1)*((n + 1)**2 - rho*(n - 1)**2))) - phi*sigma*omega/(k*m*(m + 1))",
+   "touches": "H3",
+   "derivation": "1. Route, rho < 1/2: e = (v + (1 - 2*rho)*phi*sigma*omega*(1 - 1/m))/k, also right at m = 1. Going from m to m + 1 raises e by phi*sigma*omega*(1 - 2*rho)/(k*m*(m + 1)).\n2. Airport: the full-coordination threshold (n + 1)**2/((n + 1)**2 + 4*n) exceeds 1/2 for n >= 2, so for rho < 1/2 the constraint binds and F*(beta + theta)/M = T(n) = n*((1 - rho)*(n + 1)**2 + 4*rho)/((n + 1)*((n + 1)**2 - rho*(n - 1)**2)). At n = 1 this gives 1/2, the single-carrier traffic.\n3. d = delta*F - e, so the change is delta*M*(T(n + 1) - T(n))/(beta + theta) minus the effort gain: the claim.\n4. T rises with n below the threshold. With N = n + 1 its slope has the sign of N**4 + 2*rho*N**2*(N**2 - 8*N + 8) - rho**2*(N - 2)**2*(3*N**2 - 4*N + 4), which is concave in rho and positive at rho = 0 and at the threshold for N > 2; at N = 2 it is 16*(1 - 2*rho), positive for rho < 1/2.\n5. At rho = 1/2 the effort gain is zero and the traffic gain is still positive, since the post-entry threshold exceeds 1/2. By continuity the change is positive from some rho below 1/2.\n6. For rho >= 1/2 effort is v/k before and after. Traffic rises if rho is below the post-entry threshold, even from full coordination, where F = M/(2*(beta + theta)). At or above it traffic is M/(2*(beta + theta)) before and after, because the threshold rises with n.",
+   "reply": "P3 was verified for rho >= 1/2, with the upper bound on rho needed as well; both bounds are now in the statement. The result is extended below 1/2 using the effort formula of P1, so H3 has one expression there and a definite sign above."
+  }
+ ],
+ "withdrawn": [
+  {"id": "P2", "why": "Not refuted. It is the limit H_a -> 0 of F2 and is recorded there as step 8 of the derivation."},
+  {"id": "P3", "why": "Not refuted. It is the case rho >= 1/2 of F4."},
+  {"id": "C1", "why": "Verified and not disputed. Left out only because the sheet has four places; it concerns efficient traffic, not how delay responds to concentration."},
+  {"id": "C2", "why": "Verified. Absorbed in F2 (step 9), where it explains why a steeper slope in one range is offset in another."}
+ ],
+ "open": [
+  "The effect of H_r on total delay under pooling: traffic rises with H_r, but the response of effort combines two opposite forces and is not signed here.",
+  "The patience at which the pooled agreement reaches full coordination: it depends on the weight of passengers in profit, for which the session has no name.",
+  "Whether, for rho below 1/2, the change of delay with entry crosses zero only once as rho rises: only the existence of a last crossing below 1/2 is shown.",
+  "Entry by a carrier that is not symmetric or does not join the agreements at once, as a low-cost entrant may not.",
+  "Punishments other than return to one-period Nash, and passengers that respond to effort."
+ ],
+ "discussion": "Repetition lets carriers coordinate, and coordination works in opposite directions on the two sides. At the airport it cuts flights and lowers delay. On the route it cuts effort and raises delay. The route is easier to coordinate: patience of one half is enough for any number of carriers, and the effect of route concentration then disappears. The airport needs more patience, and more of it when carriers are many. Patience is therefore not a plain substitute for concentration. With six airport carriers or more, it makes concentration matter more until full coordination is reached, and then not at all. With two or three, it makes concentration matter less from the start. With four or five, it does first one and then the other. For entry, patience removes the gain in effort and leaves the gain in traffic, so with enough patience entry cannot reduce delay. If the carriers pool the two agreements, enforcement moves from the route to the airport: flights fall, effort does not fall, and delay is lower than under separate agreements. Pooling also makes traffic at the airport depend on concentration on the route. All of this rests on symmetric carriers, given passengers and a permanent return to one-period play after a departure."
+}

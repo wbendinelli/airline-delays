@@ -1,0 +1,14 @@
+The verifier on the final sheet. Same labels as in the first report.
+
+- **F1: verified.** Algebra gets: the ratio of the two derivatives of delay is the claim, which exceeds one exactly when delta_A*M_A/(delta_B*M_B) is above ((1 + H_A)/(1 + H_B))**2. The same test as for P1; the condition of the statement is the ratio written against one. A local comparison, as the statement now says.
+  False claim rejected: True. Switch-off confirmed: True. Tested for: symbolic.
+  Against the repository: new (nearest: H1-traffic, E2-congestion). Beyond the opening sheet: no: the claim is the one of P1.
+- **F2: verified.** Algebra gets: s_A - s_B has the sign of (x_A - x_B) less the claim, so the two concentrations are equal where x_A - x_B equals it. Symbolic in the number of route carriers. At 120 random points with L_A > L_B and the route flown, s_A = s_B has one root between x_B and 1/m at 120, the claim read at that root equals x_A - x_B at 120, and s_A rises with x_A across the range at 120. Delay falls with x_A throughout, and below the switch its slope on s_B is (delta_A + delta_B)*m*F_B**2/(L_B*(1 - m*x_B)), positive (True).
+  False claim rejected: True. Switch-off confirmed: True. Tested for: symbolic number of carriers; the root at random points.
+  Against the repository: new (nearest: H1-share, H1-sign). Beyond the opening sheet: yes: it locates the switch that C1 and C2, which the reviewer added, pointed to; P2 gave only the ratio of the two levers.
+- **F3: verified.** Algebra gets: the slope on the larger concentration alone is zero at the claim; the claim lies above minus the product of the two standard deviations exactly when a_1/a_2 is below sd(H_min)/sd(H_max). The same short-slope formula as for P3, with the condition under which the reversal can happen at all. The line that carried the ranking of P1 over to the coefficients is withdrawn by the sheet.
+  False claim rejected: True. Switch-off confirmed: True. Tested for: symbolic.
+  Against the repository: corollary (nearest: S5-short, S5-one-reversal). Beyond the opening sheet: no: the claim is the one of P3; the region where the reversal can happen is added in words.
+- **F4: verified.** Algebra gets: the derivative of route delay in L_A is the claim: delta_A directly, less (delta_A + delta_B) times the route flights that the extra traffic at A displaces. Symbolic in the number of route carriers. The two derivatives of the concentrations in L_A are the ones in the sheet, both negative when the route is flown and m*x_A < 1, m*x_B < 1. With delta_A/delta_B = theta_A/theta_B and m*x_A < 1 the derivative of delay is positive at 300 of 300 random points.
+  False claim rejected: True. Switch-off confirmed: True. Tested for: symbolic number of carriers.
+  Against the repository: new (nearest: H1-share, H1-sign). Beyond the opening sheet: yes: a new statement, on the question the reviewer left for the closing.

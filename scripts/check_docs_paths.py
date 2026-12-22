@@ -55,6 +55,8 @@ CHECKED_FILES = [
         ROOT / "CONTRIBUTING.md",
         ROOT / "data" / "README.md",
         *sorted((ROOT / "data").glob("*/README.md")),
+        ROOT / "discussions" / "README.md",
+        *sorted((ROOT / "discussions").glob("*/README.md")),
         *sorted((ROOT / "docs").glob("*.md")),
         *sorted((ROOT / "docs").glob("*/*.md")),
         ROOT / "reports" / "README.md",
@@ -68,7 +70,7 @@ CHECKED_FILES = [
 SOURCE_FILES = sorted((ROOT / "src").rglob("*.py"))
 FILE_NAMES = {path.name for path in ROOT.glob("*.*")} | {
     path.name
-    for folder in ("src", "scripts", "tests", "data", "docs", "reports", "sql")
+    for folder in ("src", "scripts", "tests", "data", "docs", "reports", "sql", "discussions")
     for path in (ROOT / folder).rglob("*.*")
 }
 
@@ -83,6 +85,7 @@ KNOWN_TOP = {
     "docs",
     "reports",
     "sql",
+    "discussions",
     ".github",
 }
 # Root files with no slash: checked only on an exact match, so "README.md" is

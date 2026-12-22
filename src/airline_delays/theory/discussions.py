@@ -1,17 +1,26 @@
-"""Three things the game of chapter 9 leaves out, added to it one at a time.
+"""Five things the game of chapter 9 leaves out, added to it one at a time.
 
 None of this is in Bendinelli, Bettini & Oliveira (2016, *Transportation
 Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001), and nothing here is
-estimated or is a test of it. The page is ``docs/study/appendix-g-three-discussions.md``.
+estimated or is a test of it. The page is ``docs/study/appendix-g-discussions-of-the-game.md``.
 
-Chapter 9 ends with a list of what its game leaves out. Three items of that
-list are taken up here, and each keeps the number of its place in the list.
+Chapter 9 ends with a list of five things its game leaves out. Each is taken
+up here and keeps the number of its place in the list.
 
 ``D1``, airlines that are not alike. At the airport carrier ``i`` is worth
 ``M + g_i`` a flight, the ``g_i`` adding to zero. On the route carrier ``j``
 has the passenger share ``w_j``, and a passenger who meets a delay
 redistributes in proportion to the shares. The question is what the two
 indices of concentration still say once they are no longer ``1/n`` and ``1/m``.
+
+``D2``, what a retained passenger is worth. The value ``omega`` becomes the
+margin ``mu_m`` that competition among the ``m`` carriers of a route leaves,
+under quantity or price competition with substitution ``gamma``. The question
+is for which numbers of carriers one more of them still lowers delay.
+
+``D3``, a route has two endpoints. A flight is delayed at both airports. The
+question is which endpoint's concentration moves delay, and what the larger of
+the two shows.
 
 ``D4``, a schedule can be padded. A carrier may also publish a flight time
 that is ``p`` longer. Delay is then measured against the published time, and
@@ -23,7 +32,10 @@ gains by leaving, on pain of the one-period outcome for ever after.
 
 Every statement was first written by a language model in a session of
 2026-12-22 and is kept here only because the test below proves it
-(``DECISIONS.md`` ADR-0029; the record is ``docs/notes/discussions-2026-12-22.md``).
+(``DECISIONS.md`` ADR-0029 and ADR-0030; the record is
+``docs/notes/discussions-2026-12-22.md`` and the sessions themselves are under
+``discussions/2026-12-22/``). :data:`SOURCES` names the statement each check
+comes from.
 The conventions are those of :mod:`airline_delays.theory.unified`: a check
 starts from a profit function and derives its first-order conditions, and each
 check carries a control, a neighbouring false statement that the same test must
@@ -53,6 +65,7 @@ from airline_delays.theory.unified import (
     _j,
     _positive,
     _solve,
+    _z,
     beta,
     delta,
     e,
@@ -81,6 +94,22 @@ KEPT = phi * sigma * omega
 g_i = sp.Symbol("g_i", real=True)
 G_2, w_j, g = sp.symbols("G_2 w_j g", positive=True)
 HHI_a, HHI_r = sp.symbols("HHI_a HHI_r", positive=True)
+#: D2. ``mu_m`` and ``mu_m1`` are the margin on a passenger with ``m`` and with
+#: ``m + 1`` carriers. With linear demands ``S_0`` is the fare at no sales less the
+#: unit cost and ``gamma`` says how close substitutes the carriers are.
+mu_m, mu_next = sp.symbols("mu_m mu_m1", positive=True)
+gamma, S_0 = sp.symbols("gamma S_0", positive=True)
+#: D3. An endpoint has its own value of a flight, concentration, delay per flight
+#: and congestion cost. ``L`` are an endpoint's other flights and ``x`` the share
+#: of them a carrier of the route flies; ``F_R`` is the traffic of the route.
+M_A, M_B, H_A, H_B = sp.symbols("M_A M_B H_A H_B", positive=True)
+delta_A, delta_B, theta_A, theta_B = sp.symbols("delta_A delta_B theta_A theta_B", positive=True)
+L_A, L_B, x_A, x_B, F_R = sp.symbols("L_A L_B x_A x_B F_R", positive=True)
+#: The slopes of a linear form in the larger and the smaller concentration.
+a_1, a_2 = sp.symbols("a_1 a_2", negative=True)
+V_max, sd_max, sd_min = sp.symbols("V_max sd_max sd_min", positive=True)
+C_mm = sp.Symbol("C_mm", real=True)
+_tau = sp.Symbol("tau", positive=True)
 #: D4. ``p`` is the time added to the published flight time, ``lambda`` what a
 #: passenger gives up for a unit of it, ``kappa_p`` the slope of its cost.
 p = sp.Symbol("p", real=True)
@@ -197,6 +226,128 @@ def exit_of_the_weaker() -> dict[str, sp.Expr]:
         "first_flight_at_all": sp.simplify(marginal[f_1].subs({f_1: 0, f_2: 0})),
         "second_order": sp.simplify(sp.diff(marginal[f_2], f_2)),
     }
+
+
+# ------------------------------------- D2: what a retained passenger is worth
+def effort_at(margin: Any, count: Any = m) -> sp.Expr:
+    """Effort on a route of ``count`` carriers when a passenger kept is worth ``margin``.
+
+    The route stage of chapter 9 with ``margin`` in the place of ``omega``. A
+    carrier takes the margin as given when it chooses effort.
+    """
+    kept = phi * sigma * margin * (count - 1) / count * q * (e - e_bar)
+    return _solve(sp.diff(u._profit_per_passenger_cost() + kept, e) / q, e)
+
+
+def _demand(own: Any, rival: Any, count: Any) -> sp.Expr:
+    """What a carrier sells at the margin ``own`` when each of the others earns ``rival``."""
+    return ((1 + (count - 2) * gamma) * (S_0 - own) - gamma * (count - 1) * (S_0 - rival)) / (
+        (1 - gamma) * (1 + (count - 1) * gamma)
+    )
+
+
+def demand_by_name(count: int) -> bool:
+    """:func:`_demand` found again by inverting the fares of ``count`` named carriers."""
+    own, rival = sp.symbols("r r_o", real=True)
+    sold = sp.symbols(f"q_1:{count + 1}", real=True)
+    earned = [own, *[rival] * (count - 1)]
+    fares = [
+        sp.Eq(margin, S_0 - sale - gamma * (sum(sold) - sale))
+        for margin, sale in zip(earned, sold, strict=True)
+    ]
+    return _equal(sp.solve(fares, sold, dict=True)[0][sold[0]], _demand(own, rival, count))
+
+
+@lru_cache(maxsize=1)
+def margins() -> dict[str, sp.Expr]:
+    """The margin on a passenger with ``m`` carriers, chosen in quantities and in fares.
+
+    Carrier ``j`` sells ``q_j`` at the fare ``c + S_0 - q_j - gamma Q_j``, where
+    ``Q_j`` is what the others sell. The margin is the equilibrium fare less ``c``.
+    """
+    own, others = sp.symbols("q_j Q_j", real=True)
+    sale = _solve(sp.diff(own * (S_0 - own - gamma * others), own).subs(others, (m - 1) * own), own)
+    fare, rival = sp.symbols("r r_o", real=True)
+    in_fares = _solve(sp.diff(fare * _demand(fare, rival, m), fare).subs(rival, fare), fare)
+    return {
+        "quantities": sp.simplify(S_0 - sale - gamma * (m - 1) * sale),
+        "prices": sp.simplify(in_fares),
+    }
+
+
+#: D2-peak: the sign of the gain in effort from one more carrier, and where it turns.
+TURN = {"quantities": 2 - gamma * m * (m - 1), "prices": 2 * (1 - gamma) - gamma * m * (m - 1)}
+CRITICAL = {
+    "quantities": (1 + sp.sqrt(1 + 8 / gamma)) / 2,
+    "prices": (1 + sp.sqrt(8 / gamma - 7)) / 2,
+}
+#: Where effort peaks when the number of carriers is treated as continuous.
+SMOOTH_PEAK = 1 + sp.sqrt(2 / gamma)
+
+
+def entry_gain(form: str) -> sp.Expr:
+    """Effort with ``m + 1`` carriers less effort with ``m``, the margin moving with entry."""
+    margin = margins()[form]
+    return effort_at(margin.subs(m, m + 1), m + 1) - effort_at(margin, m)
+
+
+def ahead_of_two(form: str) -> sp.Expr:
+    """Effort with ``m`` carriers less effort with two."""
+    margin = margins()[form]
+    return effort_at(margin, m) - effort_at(margin.subs(m, 2), 2)
+
+
+# ------------------------------------------- D3: a route has two endpoints
+@lru_cache(maxsize=1)
+def two_small_airports() -> dict[str, sp.Expr]:
+    """A route that is a negligible part of both its airports, each the airport of chapter 9."""
+    at_a, at_b = u.traffic(H_A).subs(M, M_A), u.traffic(H_B).subs(M, M_B)
+    return {
+        "F_A": at_a,
+        "F_B": at_b,
+        "delay": delta_A * at_a + delta_B * at_b - u.route_stage()["effort"],
+    }
+
+
+@lru_cache(maxsize=1)
+def route_on_two_airports() -> dict[str, sp.Expr]:
+    """``m`` carriers choose the flights of a route that weighs on both its airports.
+
+    Each airport also has other flights, ``L_A`` and ``L_B``, and each carrier of
+    the route flies the share ``x_A`` and ``x_B`` of them. A flight of the route
+    is worth ``M - beta F_R - theta_A F_A - theta_B F_B``, and the carrier's other
+    flights bear the congestion cost of their airport. ``s_A`` and ``s_B`` are a
+    carrier's share of the traffic of each endpoint, written for a route traffic
+    ``F_R`` so that their signs can be read with ``F_R > 0``.
+    """
+    route = f_i + R
+    at_a, at_b = L_A + route, L_B + route
+    profit = (
+        f_i * (M - beta * route - theta_A * at_a - theta_B * at_b)
+        - theta_A * at_a * x_A * L_A
+        - theta_B * at_b * x_B * L_B
+    )
+    total = sp.simplify(m * _solve(sp.diff(profit, f_i).subs(R, (m - 1) * f_i), f_i))
+    return {
+        "F_R": total,
+        "delay": delta_A * (L_A + total) + delta_B * (L_B + total) - u.route_stage()["effort_m"],
+        "s_A": (F_R / m + x_A * L_A) / (L_A + F_R),
+        "s_B": (F_R / m + x_B * L_B) / (L_B + F_R),
+        # The gap between the two shares x_A and x_B at which s_A = s_B.
+        "switch": F_R * (L_A - L_B) * (1 / m - x_B) / (L_A * (L_B + F_R)),
+    }
+
+
+@lru_cache(maxsize=1)
+def short_on_the_larger() -> sp.Expr:
+    """The slope on ``H_max`` alone when ``d = a_1 H_max + a_2 H_min + u``.
+
+    The projection of :func:`airline_delays.theory.unified.short_regressions`,
+    with both slopes negative.
+    """
+    slope = sp.Symbol("g", real=True)
+    covariance = a_1 * V_max + a_2 * C_mm
+    return sp.expand(_solve(sp.diff(slope**2 * V_max - 2 * slope * covariance, slope), slope))
 
 
 # ---------------------------------------------- D4: a schedule can be padded
@@ -520,6 +671,295 @@ def _d1() -> tuple[Check, ...]:
     )
 
 
+def _d2() -> tuple[Check, ...]:
+    by_quantity, by_price = margins()["quantities"], margins()["prices"]
+    gain = effort_at(mu_next, m + 1) - effort_at(mu_m, m)
+    front = phi * sigma * m / (k * (m + 1))
+    gain_q, gain_p = entry_gain("quantities"), entry_gain("prices")
+    ahead_q, ahead_p = ahead_of_two("quantities"), ahead_of_two("prices")
+    lower = by_quantity - by_price
+    as_prices = {gamma: gamma / (1 - gamma)}
+    several = {m: 1 + _j}
+    below_one = {gamma: 1 / (1 + _w)}
+    # The example of D2-peak and D2-duopoly: gamma = 2/5.
+    example = {gamma: sp.Rational(2, 5)}
+    turn = TURN["quantities"]
+
+    return (
+        Check(
+            "D2-ratio",
+            EXTENSION,
+            "proposition",
+            "If a retained passenger is worth the margin mu_m that competition among the m "
+            "carriers of a route leaves, one more carrier raises effort, and lowers delay, exactly "
+            "when the margin after its entry is more than 1 - H_r^2 of the margin before it, "
+            "H_r = 1/m: the gain in effort is phi sigma m (mu_{m+1} - (1 - 1/m^2) mu_m)/(k (m + 1)). "
+            "Whatever the margins, a route with two carriers or more makes more effort than a "
+            "single carrier, by phi sigma mu_m (1 - H_r)/k; with mu_m = omega the game of chapter 9 "
+            "returns",
+            NOT_THERE,
+            lambda: (
+                _equal(gain, front * (mu_next - mu_m * (1 - 1 / m**2)))
+                and _equal(effort_at(omega), u.route_stage()["effort_m"])
+                and _equal(effort_at(mu_m, 1), v / k)
+                and _equal(effort_at(mu_m) - v / k, phi * sigma * mu_m * (1 - 1 / m) / k)
+                and _positive((effort_at(mu_m) - v / k).subs(several))
+                and _positive(gain.subs({mu_next: omega, mu_m: omega}))
+            ),
+            "entry can absorb a loss of margin of 1/m: the critical ratio is 1 - H_r",
+            lambda: _equal(gain, front * (mu_next - mu_m * (1 - 1 / m))),
+        ),
+        Check(
+            "D2-forms",
+            EXTENSION,
+            "proposition",
+            "With linear demands p_j = c + S_0 - q_j - gamma Q_j and m carriers, the margin is "
+            "S_0/(2 + gamma (m - 1)) when carriers choose quantities and "
+            "S_0 (1 - gamma)/(2 + gamma (m - 3)) when they choose fares: the second is the first "
+            "with gamma/(1 - gamma) in the place of gamma, so every threshold in quantities becomes "
+            "one in prices by that replacement. At the same gamma below one and with two carriers "
+            "or more the price margin is the lower one, by "
+            "S_0 gamma^2 (m - 1)/((2 + gamma (m - 1))(2 + gamma (m - 3))); with one carrier the two "
+            "are equal",
+            NOT_THERE,
+            lambda: (
+                _equal(by_quantity, S_0 / (2 + gamma * (m - 1)))
+                and _equal(by_price, S_0 * (1 - gamma) / (2 + gamma * (m - 3)))
+                and all(demand_by_name(count) for count in (2, 3, 4))
+                and _equal(by_price, by_quantity.subs(as_prices))
+                and _equal(
+                    lower,
+                    S_0 * gamma**2 * (m - 1) / ((2 + gamma * (m - 1)) * (2 + gamma * (m - 3))),
+                )
+                and _positive(lower.subs(several).subs(below_one))
+                and _equal(lower.subs(m, 1), 0)
+            ),
+            "the form of competition does not move the margin: at the same gamma the two are equal",
+            lambda: _equal(by_price, by_quantity),
+        ),
+        Check(
+            "D2-peak",
+            EXTENSION,
+            "proposition",
+            "Under quantities the gain in effort from one more carrier has the sign of "
+            "2 - gamma m (m - 1), which falls from 2 at m = 1 and crosses zero once, at "
+            "m = (1 + sqrt(1 + 8/gamma))/2: entry lowers delay below that number of carriers and "
+            "raises it above, so delay is lowest at the first whole number at or above it. Under "
+            "prices the number is (1 + sqrt(8/gamma - 7))/2, a lower one. With gamma = 2/5 the "
+            "third carrier lowers delay and the fourth raises it, although effort read as a smooth "
+            "function of m peaks past three, at 1 + sqrt(2/gamma). At gamma = 1 the route factor is "
+            "H_r (1 - H_r)/(1 + H_r), the case of V-erosion",
+            NOT_THERE,
+            lambda: (
+                _equal(
+                    gain_q,
+                    phi
+                    * sigma
+                    * S_0
+                    * turn
+                    / (k * m * (m + 1) * (2 + gamma * (m - 1)) * (2 + gamma * m)),
+                )
+                and _equal(turn.subs(m, CRITICAL["quantities"]), 0)
+                and _equal(turn.subs(m, 1), 2)
+                and _positive(-sp.diff(turn, m).subs(several))
+                and _equal(gain_p, gain_q.subs(as_prices))
+                and _equal(TURN["prices"].subs(m, CRITICAL["prices"]), 0)
+                and _positive(
+                    (2 * CRITICAL["quantities"] - 1) ** 2 - (2 * CRITICAL["prices"] - 1) ** 2
+                )
+                and _equal(sp.diff(effort_at(by_quantity), m).subs(m, SMOOTH_PEAK), 0)
+                and bool(turn.subs(example).subs(m, 2) > 0)
+                and bool(turn.subs(example).subs(m, 3) < 0)
+                and bool(SMOOTH_PEAK.subs(example) > 3)
+                and _equal(
+                    (effort_at(by_quantity) - v / k).subs({gamma: 1, m: 1 / H_r}),
+                    phi * sigma * S_0 * H_r * (1 - H_r) / (k * (1 + H_r)),
+                )
+            ),
+            "the critical number of carriers is the peak of effort with m read as continuous, "
+            "1 + sqrt(2/gamma)",
+            lambda: _equal(turn.subs(m, SMOOTH_PEAK), 0),
+        ),
+        Check(
+            "D2-duopoly",
+            EXTENSION,
+            "proposition",
+            "Under quantities a route with m carriers makes more effort than a route with two "
+            "exactly when gamma < 2/(m - 1): the difference is "
+            "phi sigma S_0 (m - 2)(2 - gamma (m - 1))/(2 k m (2 + gamma)(2 + gamma (m - 1))). Under "
+            "prices the condition is gamma < 2/(m + 1). Three carriers under quantities are never "
+            "behind two, and level with them only at gamma = 1. A carrier whose own entry raises "
+            "delay can therefore leave the route with less delay than two carriers have: "
+            "gamma = 2/5 and four carriers",
+            NOT_THERE,
+            lambda: (
+                _equal(
+                    ahead_q,
+                    phi
+                    * sigma
+                    * S_0
+                    * (m - 2)
+                    * (2 - gamma * (m - 1))
+                    / (2 * k * m * (2 + gamma) * (2 + gamma * (m - 1))),
+                )
+                and _equal(ahead_q.subs(gamma, 2 / (m - 1)), 0)
+                and _equal(ahead_p, ahead_q.subs(as_prices))
+                and _equal(ahead_p.subs(gamma, 2 / (m + 1)), 0)
+                and _positive(ahead_q.subs(m, 3).subs(below_one))
+                and _equal(ahead_q.subs({m: 3, gamma: 1}), 0)
+                and bool(turn.subs(example).subs(m, 3) < 0)
+                and _positive(ahead_q.subs(example).subs(m, 4))
+            ),
+            "a route is ahead of two carriers only while one more carrier would still lower "
+            "delay: the critical gamma is 2/(m (m - 1))",
+            lambda: _equal(ahead_q.subs(gamma, 2 / (m * (m - 1))), 0),
+        ),
+    )
+
+
+def _d3() -> tuple[Check, ...]:
+    small, net = two_small_airports(), route_on_two_airports()
+    ratio = sp.simplify(sp.diff(small["delay"], H_A) / sp.diff(small["delay"], H_B))
+    cost = beta + theta_A + theta_B
+    s_a, s_b = net["s_A"], net["s_B"]
+    gap = s_a - s_b
+    # A carrier of the route flies less than all of an endpoint's other flights.
+    few_at_a, few_at_b = {x_A: 1 / (m * (1 + _z))}, {x_B: 1 / (m * (1 + _w))}
+    by_share = sp.diff(net["F_R"], x_A)
+    by_others = sp.diff(net["F_R"], L_A)
+    s_a_by_share = sp.diff(s_a, x_A) + sp.diff(s_a, F_R) * by_share
+    s_a_by_others = sp.diff(s_a, L_A) + sp.diff(s_a, F_R) * by_others
+    delay_by_others = sp.diff(net["delay"], L_A)
+    short = short_on_the_larger()
+    turns_at = -a_1 * V_max / a_2
+    positive = sp.Symbol("C_pos", positive=True)
+
+    return (
+        Check(
+            "D3-margin",
+            EXTENSION,
+            "proposition",
+            "On a route between airports A and B, each the airport of chapter 9 with its own "
+            "value and concentration and the route a negligible part of both, delay is "
+            "delta_A F_A + delta_B F_B - e and falls with either concentration. A small change in "
+            "H_A moves it delta_A M_A (1 + H_B)^2/(delta_B M_B (1 + H_A)^2) times what the same "
+            "change in H_B does. With delta M equal at the two endpoints that is "
+            "((1 + H_B)/(1 + H_A))^2: the less concentrated endpoint moves delay more at the "
+            "margin. With delta_B = 0 the delay equation of chapter 9 returns",
+            NOT_THERE,
+            lambda: (
+                _equal(ratio, delta_A * M_A * (1 + H_B) ** 2 / (delta_B * M_B * (1 + H_A) ** 2))
+                and _positive(-sp.diff(small["delay"], H_A))
+                and _positive(-sp.diff(small["delay"], H_B))
+                and _positive((1 - ratio).subs({delta_A: delta_B * M_B / M_A, H_A: H_B + _j}))
+                and _equal(
+                    small["delay"].subs({delta_B: 0, delta_A: delta, M_A: M, H_A: H_a}), u.delay()
+                )
+            ),
+            "the two effects stand in the ratio of the congestion delay each endpoint adds, "
+            "delta_A F_A/(delta_B F_B)",
+            lambda: _equal(ratio, delta_A * small["F_A"] / (delta_B * small["F_B"])),
+        ),
+        Check(
+            "D3-switch",
+            EXTENSION,
+            "proposition",
+            "When the m carriers of a route also fly the shares x_A and x_B of the other flights "
+            "L_A > L_B of its two airports, route traffic is "
+            "F_R = m (M - theta_A L_A (1 + x_A) - theta_B L_B (1 + x_B))/((m + 1)(beta + theta_A + theta_B)). "
+            "A carrier's share of traffic is larger at B while x_A - x_B is below "
+            "F_R (L_A - L_B)(1/m - x_B)/(L_A F_B), and larger at A above it; there is one such "
+            "switch as x_A rises from x_B to 1/m. Delay falls as x_A rises, throughout. Before the "
+            "switch the larger of the two shares is B's, and it falls together with delay; after "
+            "it the larger is A's, and it rises as delay falls. The share flown at A moves delay "
+            "theta_A L_A/(theta_B L_B) times as much as the share flown at B",
+            NOT_THERE,
+            lambda: (
+                _equal(
+                    net["F_R"],
+                    m
+                    * (M - theta_A * L_A * (1 + x_A) - theta_B * L_B * (1 + x_B))
+                    / ((m + 1) * cost),
+                )
+                and _equal(
+                    net["F_R"].subs({theta_B: 0, L_A: 0, theta_A: theta}),
+                    u.airport_stage()["F_cournot"].subs(n, m),
+                )
+                and _equal(gap, L_A * (x_A - x_B - net["switch"]) / (L_A + F_R))
+                and _equal(by_share, -theta_A * L_A * m / ((m + 1) * cost))
+                and _equal(sp.diff(net["delay"], x_A), (delta_A + delta_B) * by_share)
+                and _equal(
+                    sp.diff(net["delay"], x_A) / sp.diff(net["delay"], x_B),
+                    theta_A * L_A / (theta_B * L_B),
+                )
+                and _positive(-sp.diff(net["delay"], x_A))
+                and _positive(sp.diff(s_b, F_R).subs(few_at_b))
+                and _positive(s_a_by_share.subs(few_at_a))
+                and _positive(-gap.subs(x_A, x_B).subs(L_A, L_B + _j).subs(few_at_b))
+                and _positive(gap.subs(x_A, 1 / m).subs(few_at_b))
+            ),
+            "the endpoint where the route's carriers fly the larger share of the other flights is "
+            "the one where their share of traffic is larger, so the switch is at x_A = x_B",
+            lambda: _equal(gap.subs(x_A, x_B), 0),
+        ),
+        Check(
+            "D3-short",
+            EXTENSION,
+            "corollary",
+            "Where delay is linear in the two endpoints' concentrations, "
+            "d = a_1 H_max + a_2 H_min + u with both slopes negative, the slope on the larger one "
+            "alone is a_1 + a_2 C/V_max. It is larger in size than a_1 when the two are positively "
+            "correlated, and it changes sign only below C = -a_1 V_max/a_2, a negative covariance "
+            "that no pair of concentrations has unless a_1/a_2 is below sd(H_min)/sd(H_max). A "
+            "corollary of S5-short",
+            NOT_THERE,
+            lambda: (
+                _equal(short, a_1 + a_2 * C_mm / V_max)
+                and _equal(short.subs(C_mm, turns_at), 0)
+                and bool(turns_at.is_negative)
+                and bool(sp.diff(short, C_mm).is_negative)
+                and bool((short.subs(C_mm, positive) - a_1).is_negative)
+                and _equal(
+                    turns_at.subs(V_max, sd_max**2) + sd_max * sd_min,
+                    sd_max * (sd_min - a_1 / a_2 * sd_max),
+                )
+            ),
+            "any negative covariance reverses the sign of the short slope: the threshold is zero",
+            lambda: _equal(short.subs(C_mm, 0), 0),
+        ),
+        Check(
+            "D3-mix",
+            EXTENSION,
+            "proposition",
+            "With the shares x_A and x_B held, more other flights at A lower a route carrier's "
+            "share of traffic at both endpoints and move delay by "
+            "delta_A - (delta_A + delta_B) theta_A m (1 + x_A)/((m + 1)(beta + theta_A + theta_B)): "
+            "what the flights add at A, less the route flights they displace at both. Delay rises "
+            "whenever delta_A/delta_B = theta_A/theta_B and m x_A < 1. Routes that differ only in "
+            "L_A then show delay falling as the larger share rises, although no carrier's share of "
+            "the other flights differs",
+            NOT_THERE,
+            lambda: (
+                _equal(by_others, -theta_A * m * (1 + x_A) / ((m + 1) * cost))
+                and _equal(
+                    delay_by_others,
+                    delta_A - (delta_A + delta_B) * theta_A * m * (1 + x_A) / ((m + 1) * cost),
+                )
+                and _positive(-(sp.diff(s_b, F_R) * by_others).subs(few_at_b))
+                and _positive(-s_a_by_others.subs(few_at_a))
+                and _positive(
+                    delay_by_others.subs({delta_A: _tau * theta_A, delta_B: _tau * theta_B}).subs(
+                        few_at_a
+                    )
+                )
+            ),
+            "other flights at A add to the route's delay only what they add at A: the derivative "
+            "is delta_A",
+            lambda: _equal(delay_by_others, delta_A),
+        ),
+    )
+
+
 def _d4() -> tuple[Check, ...]:
     free, capped, shock = early_counts(), on_time_only(), random_delay()
     pull = v + KEPT * (1 - H_r)
@@ -771,7 +1211,33 @@ def _d5() -> tuple[Check, ...]:
     )
 
 
-CHECKS: tuple[Check, ...] = (*_d1(), *_d4(), *_d5())
+CHECKS: tuple[Check, ...] = (*_d1(), *_d2(), *_d3(), *_d4(), *_d5())
+
+#: Where each check comes from in the archive ``discussions/2026-12-22``: the
+#: session, and the statement of its final sheet (``stage2/sheets/s<n>_reviser.json``).
+#: The label algebra gave that statement is in ``stage2/ledger_s<n>.json``.
+SOURCES: dict[str, tuple[int, str]] = {
+    "D1-route-index": (1, "F1"),
+    "D1-airport-gap": (1, "F1"),
+    "D1-carrier": (1, "F2"),
+    "D1-inequality": (1, "F3"),
+    "D1-exit": (1, "F4"),
+    "D2-ratio": (2, "F1"),
+    "D2-forms": (2, "F2"),
+    "D2-peak": (2, "F3"),
+    "D2-duopoly": (2, "F4"),
+    "D3-margin": (3, "F1"),
+    "D3-switch": (3, "F2"),
+    "D3-short": (3, "F3"),
+    "D3-mix": (3, "F4"),
+    "D4-measure": (4, "F1"),
+    "D4-airport": (4, "F2"),
+    "D4-cutoff": (4, "F3"),
+    "D4-random": (4, "F4"),
+    "D5-route": (5, "F1"),
+    "D5-airport": (5, "F2"),
+    "D5-entry": (5, "F4"),
+}
 
 
 def verify() -> list[dict[str, Any]]:
@@ -785,6 +1251,7 @@ def derived() -> dict[str, sp.Expr]:
     free, capped, shock = early_counts(), on_time_only(), random_delay()
     effort = route_again()
     in_h = {m: 1 / H_r}
+    small, net = two_small_airports(), route_on_two_airports()
     return {
         "D1.traffic": air["F"],
         "D1.share": air["share"],
@@ -792,6 +1259,19 @@ def derived() -> dict[str, sp.Expr]:
         "D1.effort_of_a_carrier": route["effort"],
         "D1.mean_effort": route["mean_effort"],
         "D1.traffic_past_the_exit": out["F_alone"],
+        "D2.margin_quantities": margins()["quantities"],
+        "D2.margin_prices": margins()["prices"],
+        "D2.effort_at_a_margin": effort_at(mu_m),
+        "D2.critical_number_quantities": CRITICAL["quantities"],
+        "D2.critical_number_prices": CRITICAL["prices"],
+        "D2.ahead_of_two_carriers": sp.factor(ahead_of_two("quantities")),
+        "D3.relative_effect": sp.simplify(
+            sp.diff(small["delay"], H_A) / sp.diff(small["delay"], H_B)
+        ),
+        "D3.route_traffic": net["F_R"],
+        "D3.switch": net["switch"],
+        "D3.delay_by_other_flights": sp.simplify(sp.diff(net["delay"], L_A)),
+        "D3.slope_on_the_larger_alone": short_on_the_larger(),
         "D4.effort": sp.simplify(free["effort"].subs(in_h)),
         "D4.buffer": sp.simplify(free["buffer"].subs(in_h)),
         "D4.effort_on_time_only": capped["effort"],
@@ -830,6 +1310,56 @@ ASSUMPTIONS: tuple[Assumption, ...] = (
         "D1.3",
         "D1-inequality takes the same carriers at both levels, with the same shares. No stage "
         "of the game chooses passenger shares.",
+        "this extension",
+    ),
+    Assumption(
+        "D2.1",
+        "A retained passenger is worth the margin the carrier earns on a passenger, mu_m with "
+        "m carriers, in the place of omega. A carrier takes the margin as given when it chooses "
+        "effort, and the rest of the route stage is that of chapter 9. Airport traffic is held "
+        "fixed.",
+        "this extension; chapter 9 holds omega fixed and says so (its section 9)",
+    ),
+    Assumption(
+        "D2.2",
+        "For D2-forms, D2-peak and D2-duopoly the margin comes from linear symmetric demands "
+        "p_j = c + S_0 - q_j - gamma Q_j with a common unit cost c. Carriers choose quantities, "
+        "gamma in (0, 1], or fares, gamma in (0, 1), at the same time.",
+        "this extension; the demand system of Singh and Vives (1984), with m carriers",
+    ),
+    Assumption(
+        "D2.3",
+        "The number of carriers is whole where a statement is about entry, and is treated as "
+        "continuous only to locate where a sign turns.",
+        "this extension",
+    ),
+    Assumption(
+        "D3.1",
+        "A flight on a route between airports A and B is delayed at both: "
+        "d = delta_A F_A + delta_B F_B - e. Effort is that of chapter 9 and does not depend on "
+        "the airports.",
+        "this extension; the article takes the more concentrated endpoint (Section 3.3, p. 45)",
+    ),
+    Assumption(
+        "D3.2",
+        "D3-margin: each endpoint is the airport stage of chapter 9 with its own value and "
+        "concentration and common beta and theta, and the route is a negligible part of both. "
+        "Concentrations are treated as continuous and the changes are small.",
+        "this extension",
+    ),
+    Assumption(
+        "D3.3",
+        "D3-switch and D3-mix: m symmetric carriers choose the flights of the route. Each also "
+        "flies the share x_A of the other flights L_A at A and x_B of L_B at B, with m x_A <= 1 "
+        "and m x_B <= 1. The other flights and their fares are given, each bears the congestion "
+        "cost of its airport, and the route is flown (F_R > 0). A carrier's share of an "
+        "endpoint's traffic stands for concentration there.",
+        "this extension; Brueckner (2005) was read in abstract only, and nothing is compared with it",
+    ),
+    Assumption(
+        "D3.4",
+        "D3-short takes the linear form as given, with u uncorrelated with both concentrations. "
+        "D3-mix is the reason the form is not assumed where the route weighs on its airports.",
         "this extension",
     ),
     Assumption(

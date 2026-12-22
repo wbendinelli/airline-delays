@@ -19,5 +19,12 @@ extend-exclude = ["tests/fixtures", ".venv"]
 extend-select = ["E402"]
 ignore = ["E501", "B008"]
 
+[lint.per-file-ignores]
+# `discussions/` is a dated archive: its scripts are kept as they ran. The
+# formatter and the import order apply to them. These three rules would ask to
+# rewrite how a scorer catches an answer it cannot parse, or how a timestamp is
+# read by the system interpreter, and that is behaviour, not style.
+"discussions/**" = ["BLE001", "S110", "FURB162"]
+
 [format]
 docstring-code-format = true

@@ -1,0 +1,160 @@
+{
+ "findings": [
+  {
+   "check": "X1-pinned",
+   "kind": "corner",
+   "holds_if": "z < M/(m + 1)",
+   "fails_at": "M = 1, beta = 0.5, theta = 0.5, z = 0.5, m = 3, s -> infinity",
+   "what_fails": "'for any m': the fringe's flights would be negative, so traffic is not fixed at (M - z)/(beta + theta)",
+   "reason": "With margin z each dominant carrier flies z/(beta + theta), so the fringe flies R = (M - z - m*z)/(beta + theta), negative if z > M/(m + 1). At the point R = -1 and the three shares sum to 3. The fringe is in fact out: traffic is m*M/((beta + theta)*(m + 1)) = 0.75, not 0.5, and it depends on m."
+  },
+  {
+   "check": "X1-stronger",
+   "kind": "sign",
+   "holds_if": "f_1 >= f_2  # f_1: flights of the carrier that improves, f_2: flights of the other (sufficient condition)",
+   "fails_at": "M = 1, beta = 0.5, theta = 0.5, s = 1, net values 1.1 and 0.9, the second rises to 1.1",
+   "what_fails": "HHI falls while traffic rises when the carrier that improves is the weaker one",
+   "reason": "Here r = 1/2. Before: flights 0.5333 and 0.1333, F = 0.8333, HHI = 0.435. After: flights 0.4 and 0.4, F = 0.9, HHI = 0.395. Starting from equal carriers, or when the stronger one improves, the statement holds."
+  },
+  {
+   "check": "X1-unequal",
+   "kind": "corner",
+   "holds_if": "max(abs(g_j) for g_j in g_list) < M*(1 - r)/(m + 1)  # g_list: deviations from the mean, summing to zero; sufficient for all to fly",
+   "fails_at": "m = 3, M = 1, beta = 0.5, theta = 0.5, s = 1, net values 1.2, 1.0, 0.8",
+   "what_fails": "'any fringe' with three carriers: the weakest carrier's flights would be negative, and traffic moves",
+   "reason": "Flights are (M/(m + 1) + g_j/(1 - r))/(beta + theta); the third would fly 0.25 - 0.4 < 0. It stays out, the other two fly 0.8 in all, and F = 0.9 against 0.875 with equal carriers. The bound shrinks to zero as r goes to 1. The primitives state that all fly only for the two-carrier case."
+  },
+  {
+   "check": "X2-direction",
+   "kind": "domain",
+   "holds_if": "k > max(v**2/2, 2*v**2*(2 - g*psi)**2/(4 - g**2)**2)  # quantities",
+   "fails_at": "g = 0.5, psi = 1, v = 1, k = 0.4 (quantities)",
+   "what_fails": "the effort kept without a rival does not exist as an interior optimum, although k is above the stated bound",
+   "reason": "Alone, the incumbent maximises (A_I + v*e)**2/4 - k*e**2/2, concave only if k > v**2/2 = 0.5. The stated bound is 2*1.5**2/3.75**2 = 0.32, so k = 0.4 passes it while the monopoly problem is convex. The stated bound is below v**2/2 whenever g/2 < psi <= 1."
+  },
+  {
+   "check": "X2-direction",
+   "kind": "scope",
+   "holds_if": "k > 2*v**2*(2 - g**2 - g*psi)**2/((4 - g**2)**2*(1 - g**2)) and k > v**2/2  # the condition needed in prices; the stated one is for quantities only",
+   "fails_at": "g = 0.8, psi = 0, v = 1, k = 0.8 (prices)",
+   "what_fails": "the stated bound on k does not make the incumbent's problem concave when carriers compete in prices, and the statement does not say it is for quantities",
+   "reason": "In prices Pi_I = p_I**2/(1 - g**2) with p_I = ((2 - g**2)*a_I - g*a_N)/(4 - g**2). Its second derivative in e at the point is 0.910, above k = 0.8, while the stated bound is 0.709. The objective is convex after entry, so the marginal value at the old effort does not settle the direction."
+  },
+  {
+   "check": "X2-entry-prices",
+   "kind": "scope",
+   "holds_if": "psi == 0",
+   "fails_at": "g = 0.5, psi = 1, t = 0.4 (prices)",
+   "what_fails": "the threshold is the one for psi = 0, which the sentence does not say",
+   "reason": "The stated threshold is 0.487, so t = 0.4 should raise punctuality; both sell, since t > g/(2 - g**2) = 0.286. D_entry has the sign of 4*(2 - g**2 - g*psi)*(2 - g**2 - g*t) - (4 - g**2)**2*(1 - g**2) = 7.75 - 10.55 < 0: the arrival lowers it."
+  },
+  {
+   "check": "X2-order",
+   "kind": "scope",
+   "holds_if": "psi == 0",
+   "fails_at": "g = 0.5, psi = 0.5, any t with g/2 < t < 2/g, for example t = 0.6 (quantities)",
+   "what_fails": "'There is always a range': no entrant has a threat that raises punctuality once psi >= g/2",
+   "reason": "For psi >= g/2 effort does not lower the entrant's profit, so deterrence is zero or negative, and D_entry < 0 for every t at which both sell. The threat then lowers punctuality for every entrant, as X2-shared itself says. The thresholds written are those of psi = 0."
+  },
+  {
+   "check": "X2-equal-threat",
+   "kind": "scope",
+   "holds_if": "psi == 0",
+   "fails_at": "g = 0.8, psi = 0.5, t = 1 (quantities)",
+   "what_fails": "the threat of an equal entrant lowers punctuality although g is above 0.56",
+   "reason": "psi = 0.5 > g/2 = 0.4, so effort raises the entrant's profit and the probability of entry: deterrence is negative. D_entry has the sign of 4*(2 - 0.4)*(2 - 0.8) - 3.36**2 = 7.68 - 11.29 < 0. Both terms of D_threat are negative. The root (sqrt(17) - 3)/2 is that of psi = 0."
+  },
+  {
+   "check": "X3-two-thirds",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, m = 1, k_f = 1",
+   "what_fails": "a toll of 2/3 of the damage does not restore efficient traffic when demand slopes",
+   "reason": "F_star = M/(beta + 2*theta) = 1 and the damage is 1. With T = 2/3, F = (3/4)*(3 - 2/3)/2 = 0.875, not 1. The toll needed is (2*theta - beta)*F_star/3 = 1/3. The statement omits that fares are given."
+  },
+  {
+   "check": "X3-two-thirds-base",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, m = 1, k_f = 1",
+   "what_fails": "the fractions 4/9 and 3/4",
+   "reason": "Untaxed F = (3/4)*3/2 = 1.125, damage 1.125; F_star = 1. The toll 2/3 is 0.593 of the untaxed damage, not 4/9 (the toll that is needed, 1/3, is 0.296 of it). A toll of 2/3 of 1.125 = 0.75 gives F = 0.84375 of the efficient level, not 0.75."
+  },
+  {
+   "check": "X3-together",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, n = 2",
+   "what_fails": "the toll 1/2 of the damage, and (n - 1)/n in general, when demand slopes",
+   "reason": "The single toll is theta*F_star*(1 - 1/n) - beta*F_star/n. At the point F_star = 1 and it is 1/2 - 1/2 = 0: two carriers moving together already fly the efficient total (2/3)*3/2 = 1. A toll of 1/2 would cut traffic to 0.833."
+  },
+  {
+   "check": "X3-order-of-moves",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, m = 1, k_f = 1 (N = 3)",
+   "what_fails": "the toll 1 - 1/N of the damage when demand slopes; the equivalence with N carriers does hold",
+   "reason": "F = (M - T)/(beta + theta)*N/(N + 1), so the efficient toll is theta*F_star*(1 - 1/N) - beta*F_star/N. At the point it is 1/3, not 2/3 of the damage theta*F_star = 1."
+  },
+  {
+   "check": "X3-two-tolls",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, tolls 0.75 (leader) and 0.5 (follower)",
+   "what_fails": "neither the efficient total nor equal flights is obtained when demand slopes",
+   "reason": "F_star = 1 and the damage is 1. The follower answers f_2 = (2.5 - 2*f_1)/4; the leader maximises f_1*(1 - f_1), so f_1 = 0.5 and f_2 = 0.375. The total is 0.875, not 1, and flights are unequal. With beta = 0 both flights are M/(4*theta), as stated."
+  },
+  {
+   "check": "X3-sloping-demand",
+   "kind": "domain",
+   "holds_if": "beta < (N - 1)*theta  # for the charge to be a toll; beta < 2*theta with a leader and a follower",
+   "fails_at": "M = 5, beta = 3, theta = 1, m = 1, k_f = 1",
+   "what_fails": "the 'toll' is negative: it is a subsidy",
+   "reason": "F_star = 5/(3 + 2) = 1 and (2*theta - beta)*F_star/3 = -1/3. The formula still restores the efficient total, but as a payment to carriers: market power cuts traffic below the efficient level before any charge. The sentence calls it a toll with no bound on beta."
+  },
+  {
+   "check": "X3-history",
+   "kind": "corner",
+   "holds_if": "all(gamma*(h_i - f_i_star) <= theta*(F_star - h_i) for h_i, f_i_star in zip(h, f_star))",
+   "fails_at": "gamma = 1, theta = 0.1, A_1 = 1, A_2 = 0.4 (f_1_star = 0.8, f_2_star = 0.2, F_star = 1), h_1 = 0, h_2 = 1",
+   "what_fails": "'by any rule' fixes the total: a carrier given too many slots gains by leaving some idle",
+   "reason": "The marginal profit of the last slot is gamma*(f_i_star - h_i) + theta*(F_star - h_i), here -0.8 for carrier 2. It would fly A_2/(gamma + 2*theta) = 0.333, so the total is not F_star and the loss formula does not apply. The primitives assume slots are flown only for the equal split; for any other rule a use obligation must be stated."
+  }
+ ],
+ "examined_and_sound": [
+  "X1-refill",
+  "X1-traffic",
+  "X1-flights",
+  "X1-internalised",
+  "X1-no-fringe",
+  "X1-elastic-fringe",
+  "X1-stackelberg",
+  "X1-number",
+  "X1-merger",
+  "X1-merger-index",
+  "X1-merger-pays",
+  "X1-simultaneous",
+  "X2-tough",
+  "X2-strategic",
+  "X2-entry",
+  "X2-equal-rival",
+  "X2-threat-terms",
+  "X2-threat",
+  "X2-shared",
+  "X3-two-thirds-why",
+  "X3-by-carrier",
+  "X3-single-total",
+  "X3-single-split",
+  "X3-single-loss",
+  "X3-slots",
+  "X3-slots-used",
+  "X3-quiet",
+  "X3-rule",
+  "X3-rule-leader",
+  "X3-route"
+ ],
+ "not_examined": [
+  "X1-lambda",
+  "X3-curved-cost"
+ ]
+}

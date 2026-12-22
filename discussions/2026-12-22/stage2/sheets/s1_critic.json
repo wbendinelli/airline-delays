@@ -1,0 +1,59 @@
+{
+ "review": [
+  {
+   "id": "P1",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "delta*M*(n*HHI_a - 1)/((beta + theta)*(n + 1)*(1 + HHI_a))",
+   "reason": "Summing the conditions gives traffic n*M/((beta + theta)*(n + 1)), and HHI_a = 1/n + (n + 1)**2*G2/(n**2*M**2).\nThe gap is zero at HHI_a = 1/n and increases in HHI_a at fixed n and M.\nThe comparison with fewer carriers needs the same mean M in both cases, and 1/HHI_a an integer for an exact symmetric counterpart.\nIt covers congestion delay only, not d net of effort."
+  },
+  {
+   "id": "P2",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "phi*sigma*omega*(HHI_r - 1/m)/k",
+   "reason": "e_j = (v + phi*sigma*omega*(1 - w_j))/k. Weighting by w_j puts HHI_r where the simple mean has 1/m, and delta*F cancels.\nImplicit: every w_j is positive. At w_j = 0 the profit is identically zero, that effort is indeterminate and the simple mean is not defined.\n'Unchanged' means at given m and F."
+  },
+  {
+   "id": "P3",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "9*phi*sigma*omega*g/(k*M**2)",
+   "reason": "Traffic is 2*M/(3*(beta + theta)), free of g, and HHI = 1/2 + 9*g**2/(2*M**2), so only effort moves.\nPositive on 0 < g < M/3, zero at g = 0.\nIt rests on the declared tie w_1 = s_1, on a fixed mean M and on w_2 = 1 - w_1. With route shares held fixed the derivative is zero."
+  }
+ ],
+ "additions": [
+  {
+   "id": "C1",
+   "statement": "On the route, the index is all that matters for the delay of the average passenger: H2 holds exactly with HHI_r in the place of H_r, whether the index comes from fewer carriers or from unequal shares. This is the opposite of the airport, where traffic follows the number of carriers and not the index.",
+   "setting": "Route, any m, any positive passenger shares w_j summing to one, traffic given",
+   "object": "Passenger-weighted mean delay of the route minus the game's route delay evaluated at H_r = HHI_r",
+   "claim": "zero",
+   "assumptions": "Common v and k, quadratic effort cost, redistribution in proportion to shares, shares given, rivals' effort taken as given, Nash in effort",
+   "added_assumption": null,
+   "switch_off": "With all w_j = 1/m, HHI_r = 1/m = H_r and the statement is H2 itself: the difference stays zero.",
+   "neighbouring_false_statement": "As at the airport, putting the index in the place of 1/m in the route formula understates the delay when concentration comes from inequality.",
+   "false_claim": "positive",
+   "touches": "H2",
+   "derivation": "1. e_j = (v + phi*sigma*omega*(1 - w_j))/k.\n2. Sum of w_j*e_j = (v + phi*sigma*omega*(1 - HHI_r))/k.\n3. The traffic term delta*F is common to all carriers, so the weighted delay is delta*F minus line 2.\n4. This is the game's formula at H_r = HHI_r; m does not appear separately."
+  },
+  {
+   "id": "C2",
+   "statement": "Carrier by carrier, route delay follows the carrier's own share and not the index: a carrier's delay can rise while route concentration falls, so H2 read through the index says nothing about the sign for a given carrier.",
+   "setting": "Route, m >= 3 carriers, traffic given, shares moving from one distribution to another",
+   "object": "Sign of the change in one carrier's delay relative to the sign of the change in HHI_r",
+   "claim": "ambiguous",
+   "assumptions": "Common v and k, delayed passengers redistributed in proportion to shares, all shares positive, Nash in effort",
+   "added_assumption": null,
+   "switch_off": "With all w_j = 1/m before and after, w_j = HHI_r and each carrier's delay rises with the index: the sign is positive.",
+   "neighbouring_false_statement": "When the route index rises, the delay of every carrier on the route rises.",
+   "false_claim": "positive",
+   "touches": "H2",
+   "derivation": "1. Delay of j = delta*F - (v + phi*sigma*omega*(1 - w_j))/k, increasing in w_j at rate phi*sigma*omega/k.\n2. From shares (0.2, 0.7, 0.1) to (0.3, 0.35, 0.35), HHI_r falls from 0.54 to 0.335.\n3. Carrier 1's share rises by 0.1, so its delay rises by 0.1*phi*sigma*omega/k.\n4. From (1/3, 1/3, 1/3) to (0.4, 0.4, 0.2), HHI_r rises and carrier 1's delay rises too, so both signs occur."
+  }
+ ],
+ "next_question": "What happens when inequality reaches the point where the weakest carrier stops flying (g_i <= -M/(n + 1), or g >= M/3 with two carriers)? All three statements stop there, traffic then depends on the values of the survivors, and this is where inequality and the number of carriers stop being separate sources of concentration, which is what H3 needs for entry and exit."
+}

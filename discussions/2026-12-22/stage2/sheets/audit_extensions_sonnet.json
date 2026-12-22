@@ -1,0 +1,152 @@
+{
+ "findings": [
+  {
+   "check": "X1-stronger",
+   "kind": "sign",
+   "holds_if": "g_improver >= g_other  # the carrier that improves is already at least as good",
+   "fails_at": "M = 1, beta = 0.5, theta = 0.5, s = 1, net values (1.1, 0.9); raise 0.9 to 0.92",
+   "what_fails": "HHI falls while traffic rises when the weaker carrier becomes better",
+   "reason": "F goes from 0.8333 to 0.84.\nFlights go from (0.533, 0.133) to (0.52, 0.16).\nHHI goes from 0.435 to 0.420."
+  },
+  {
+   "check": "X1-merger",
+   "kind": "corner",
+   "holds_if": "Sigma < (1 - r)*M",
+   "fails_at": "M = 1, beta = 0.5, theta = 0.5, s = 1, m = 3, Sigma = 0.8",
+   "what_fails": "Flights of the other dominant carrier and of the fringe are negative in the 'after' equilibrium",
+   "reason": "(beta+theta)*F = ((m-1+r)*M + Sigma)/m = 1.1 > M.\nSo f_other = -0.2 and R = -0.1.\nAt larger savings they exit and the corner applies."
+  },
+  {
+   "check": "X1-pinned",
+   "kind": "domain",
+   "holds_if": "z <= M/(m + 1)",
+   "fails_at": "M = 1, z = 0.5, m = 2, beta = 0.5, theta = 0.5",
+   "what_fails": "'For any m': the fringe supply is negative and the dominant shares z/(M - z) add to more than one",
+   "reason": "R = s*(M - z*(m+1))/(1 + m + E), negative if z > M/(m+1).\nIn the limit F = 0.5 while each of two carriers flies 0.5.\nEach share is 1."
+  },
+  {
+   "check": "X2-direction",
+   "kind": "scope",
+   "holds_if": "k > 2*v**2*(2 - g**2 - g*psi)**2/((4 - g**2)**2*(1 - g**2))  # in prices",
+   "fails_at": "prices: g = 0.9, psi = 0, v = 1, k = 0.8, A_I = 0.375, A_N = 0.8 (so a = 1, t = 0.8, e alone = 0.625)",
+   "what_fails": "The stated bound on k is the quantity one; in prices the incumbent can move against the marginal value",
+   "reason": "The bound gives 0.786 < k, but price concavity needs k > 1.465.\nMarginal value at 0.625 is positive (+0.08).\nYet e = 0.245 (both sell) earns -0.024, against at most -0.036 for any e above 0.625."
+  },
+  {
+   "check": "X2-entry",
+   "kind": "scope",
+   "holds_if": "k > 8*v**2/(4 - g**2)**2",
+   "fails_at": "g = 0.9, psi = 0, v = 1, k = 0.6, A_I = 1/6, A_N = 0.85 (a = 1, t = 0.85, e alone = 0.833)",
+   "what_fails": "Above the threshold t = 0.809 the arrival is said to lower punctuality, but it raises it",
+   "reason": "The incumbent's duopoly objective is convex in e.\ne = 1.703 (both sell) earns -0.0006.\nEvery e below 0.833 earns at most -0.014."
+  },
+  {
+   "check": "X2-entry-prices",
+   "kind": "scope",
+   "holds_if": "k > 2*v**2*(2 - g**2)**2/((4 - g**2)**2*(1 - g**2))",
+   "fails_at": "g = 0.9, psi = 0, v = 1, k = 0.8, A_I = 0.375, A_N = 0.8 (t = 0.8, e alone = 0.625)",
+   "what_fails": "Below the price threshold t = 0.871 the arrival should raise punctuality, but the best effort falls",
+   "reason": "The duopoly objective is convex in e.\ne = 0.245 earns -0.024.\nEvery e above 0.625 with both selling earns at most -0.036."
+  },
+  {
+   "check": "X2-equal-rival",
+   "kind": "scope",
+   "holds_if": "k > 2*v**2*(2 - g*psi)**2/(4 - g**2)**2  # quantities; the price analogue in prices",
+   "fails_at": "quantities: g = 0.9, psi = 0, v = 1, k = 0.55, t = 1, A_I = 0.0909, A_N = 1 (a = 1, e alone = 0.909)",
+   "what_fails": "An equal entrant raises punctuality although the marginal value at the old effort is negative",
+   "reason": "Monopoly is concave (k > 0.5) but duopoly is not (k < 0.786).\ne = 2.119 (both sell) earns -0.017.\nEvery e below 0.909 earns at most -0.035."
+  },
+  {
+   "check": "X2-order",
+   "kind": "scope",
+   "holds_if": "psi < g/2  # quantities",
+   "fails_at": "g = 0.5, psi = 0.3, t = 0.55",
+   "what_fails": "'There is always a range': with psi >= g/2 no entrant has a threat that raises punctuality",
+   "reason": "dP/de >= 0 and Pi_I < Pi_M, so the deterrence term is <= 0.\nThe arrival term is < 0 for every t at which both sell.\nThe sentence does not state psi = 0."
+  },
+  {
+   "check": "X2-equal-threat",
+   "kind": "scope",
+   "holds_if": "psi == 0",
+   "fails_at": "g = 0.9, psi = 0.5, t = 1 (quantities)",
+   "what_fails": "The threat of an equal entrant lowers punctuality although g is above 0.56",
+   "reason": "psi >= g/2, so entry becomes more likely with effort.\nBoth P*(change in marginal value) and the deterrence term are negative.\nThe threshold in g is derived at psi = 0, which is not stated."
+  },
+  {
+   "check": "X3-two-thirds",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, T = 2/3",
+   "what_fails": "A toll of 2/3 of the damage does not restore efficient traffic",
+   "reason": "The right toll is (2*theta - beta)*F_star/3 = 1/3, with F_star = 1.\nAt T = 2/3, F = 0.875."
+  },
+  {
+   "check": "X3-two-thirds-base",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1",
+   "what_fails": "The ratios 4/9 and 3/4 and the 'same toll' do not hold with sloping demand",
+   "reason": "F_star = 1, untaxed F = 1.125, and the efficient toll is 1/3.\nThat is 0.296 of the untaxed damage, not 4/9.\nA toll of 2/3 of 1.125 gives F = 0.844, not 0.75."
+  },
+  {
+   "check": "X3-together",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, two carriers moving together",
+   "what_fails": "The single toll is not 1/2 (or (n-1)/n) of the damage",
+   "reason": "T = theta*F_star*(1 - 1/n) - beta*F_star/n = 0 here.\nThe statement gives 0.5."
+  },
+  {
+   "check": "X3-order-of-moves",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, m = 1, k_f = 1",
+   "what_fails": "The single toll is not 1 - 1/N of the damage",
+   "reason": "T = theta*F_star*(1 - 1/N) - beta*F_star/N = 1/3 with N = 3.\nThe statement gives 2/3."
+  },
+  {
+   "check": "X3-two-tolls",
+   "kind": "scope",
+   "holds_if": "beta == 0",
+   "fails_at": "M = 3, beta = 1, theta = 1, leader toll 0.75, follower toll 0.5",
+   "what_fails": "Tolls of 3/4 and 1/2 of the damage give neither the efficient total nor equal flights",
+   "reason": "F_star = 1. The follower's f2 = (M - T2 - 2*f1)/4, and the leader's f1 = (M - 2*T1 + T2)/4 = 0.5.\nSo f2 = 0.375 and F = 0.875."
+  }
+ ],
+ "examined_and_sound": [
+  "X1-refill",
+  "X1-traffic",
+  "X1-flights",
+  "X1-internalised",
+  "X1-no-fringe",
+  "X1-elastic-fringe",
+  "X1-stackelberg",
+  "X1-number",
+  "X1-unequal",
+  "X1-merger-index",
+  "X1-merger-pays",
+  "X1-simultaneous",
+  "X2-tough",
+  "X2-strategic",
+  "X2-threat-terms",
+  "X2-threat",
+  "X2-shared",
+  "X3-two-thirds-why",
+  "X3-sloping-demand",
+  "X3-by-carrier",
+  "X3-single-total",
+  "X3-single-split",
+  "X3-single-loss",
+  "X3-slots",
+  "X3-slots-used",
+  "X3-history",
+  "X3-quiet",
+  "X3-rule",
+  "X3-rule-leader",
+  "X3-route"
+ ],
+ "not_examined": [
+  "X1-lambda",
+  "X3-curved-cost"
+ ]
+}

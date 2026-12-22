@@ -1,0 +1,70 @@
+{
+ "answers": {
+  "Q1_F": "M/((beta + theta)*(1 + H_a))",
+  "Q1_internalised_share": "1/n",
+  "Q1_dd_dHa_sign": "negative",
+  "Q2_e": "(v + phi*sigma*omega*(1 - H_r))/k",
+  "Q2_dd_dHr": "phi*sigma*omega/k",
+  "Q3_slope_common": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+  "Q3_threshold": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+  "Q4_short_airport": "a + b*C/V_a",
+  "Q4_short_route": "b + a*C/V_r",
+  "Q4_both_reversed_possible": "no",
+  "Q5_F_efficient": "M/(beta + 2*theta)",
+  "Q5_n_star": "1 + beta/theta",
+  "Q5_toll": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+  "Q6_delay_change_sign_x0": "positive",
+  "Q6_x_offset": "(H_0 - H_1)/(1 + H_0)",
+  "Q7_F_total": "2*M/(3*(beta + theta))",
+  "Q7_HHI": "1/2 + 9*g**2/(2*M**2)",
+  "Q8_share_last": "n*theta/(n*(beta + theta) + beta)",
+  "Q8_share_first": "(n + 1)*theta/(n*(beta + theta) + theta)",
+  "Q9_e_station": "v*S_0/(B*k*(m + 1) - v**2)",
+  "Q10_anticipation": "P*(b_D - b_M)/k_s",
+  "Q11_erosion_peak": "sqrt(2) - 1"
+ },
+ "derivations": {
+  "Q1_F": "FOC: M - (beta+theta)*F - (beta+theta)*f_i = 0; symmetry f_i = F/n = H_a*F gives F = M/((beta+theta)*(1+H_a)).",
+  "Q1_internalised_share": "The term absent when own delay is ignored is theta*f_i = theta*F/n, a share 1/n of theta*F.",
+  "Q1_dd_dHa_sign": "With e fixed by the route stage, dd/dH_a = delta*dF/dH_a = -delta*M/((beta+theta)*(1+H_a)**2) < 0.",
+  "Q2_e": "FOC in e: q*(v - k*e) + phi*sigma*omega*((m-1)/m)*q = 0; q cancels and (m-1)/m = 1 - H_r.",
+  "Q2_dd_dHr": "d = delta*F - e and de/dH_r = -phi*sigma*omega/k, so dd/dH_r = +phi*sigma*omega/k.",
+  "Q3_slope_common": "Set H_a = H_r = H in d = delta*M/((beta+theta)*(1+H)) - (v + phi*sigma*omega*(1-H))/k and differentiate.",
+  "Q3_threshold": "Slope zero: (1+H)**2 = delta*M*k/((beta+theta)*phi*sigma*omega); take the positive root. It is interior only if that ratio lies between 1 and 4.",
+  "Q4_short_airport": "Cov(d,H_a)/V_a = (a*V_a + b*C)/V_a.",
+  "Q4_short_route": "Cov(d,H_r)/V_r = (b*V_r + a*C)/V_r.",
+  "Q4_both_reversed_possible": "Both reversed needs b*C > -a*V_a and -a*C > b*V_r; multiplying gives C**2 > V_a*V_r, which violates Cauchy-Schwarz.",
+  "Q5_F_efficient": "W'(F) = M - beta*F - 2*theta*F = 0; W is concave.",
+  "Q5_n_star": "n/((n+1)*(beta+theta)) = 1/(beta+2*theta) gives n*theta = beta + theta.",
+  "Q5_toll": "Tolled equilibrium F = n*(M-tau)/((n+1)*(beta+theta)); set equal to M/(beta+2*theta) and solve for tau. Negative (a subsidy) when n < 1 + beta/theta.",
+  "Q6_delay_change_sign_x0": "H_r and so e are unchanged; H_a falls, so F rises and delay rises by delta*(F(H_1)-F(H_0)) > 0.",
+  "Q6_x_offset": "(1-x)/(1+H_1) = 1/(1+H_0), so x = 1 - (1+H_1)/(1+H_0).",
+  "Q7_F_total": "FOCs: M_j = (beta+theta)*(F + f_j); summing, 2*M = 3*(beta+theta)*F.",
+  "Q7_HHI": "f_j = (M/3 +/- g)/(beta+theta), shares 1/2 +/- 3*g/(2*M); sum of squares = 1/2 + 9*g**2/(2*M**2).",
+  "Q8_share_last": "F_0 = n*M/(n*(beta+theta)+beta), F_C = n*M/((n+1)*(beta+theta)), F_P = M/(beta+theta); F_P-F_C = M/((n+1)*(beta+theta)); take the ratio.",
+  "Q8_share_first": "F_I = n*M/(n*(beta+theta)+theta), so F_P-F_I = M*theta/((beta+theta)*(n*(beta+theta)+theta)); divide by F_P-F_C.",
+  "Q9_e_station": "FOCs: v*q = k*e and S_0 + v*e = B*(m+1)*q; substitute q = k*e/v. Second-order condition: 2*B*k > v**2.",
+  "Q10_anticipation": "Expected marginal benefit is (1-P)*b_M + P*b_D = k_s*s; subtract b_M/k_s.",
+  "Q11_erosion_peak": "1/(m+1) = H_r/(1+H_r), so maximise H_r*(1-H_r)/(1+H_r); FOC 1 - 2*H_r - H_r**2 = 0, root sqrt(2)-1."
+ },
+ "further": [
+  {
+   "statement": "If entry lowers concentration from H_0 to H_1 both at the airport and on the route, with no load moved, delay changes by the congestion increase less the effort increase, so its sign is ambiguous. Delay falls when phi*sigma*omega/k exceeds delta*M/((beta+theta)*(1+H_0)*(1+H_1)).",
+   "claim": "(H_0 - H_1)*(delta*M/((beta + theta)*(1 + H_0)*(1 + H_1)) - phi*sigma*omega/k)",
+   "assumptions": "Symmetric equilibria before and after entry; H_a = H_r at both dates; x = 0; baseline retention term without erosion.",
+   "neighbouring_false_statement": "Entry on a route the entrant flies always lowers delay there, because competition raises on-time effort."
+  },
+  {
+   "statement": "A per-flight toll lowers delay only through the number of flights; equilibrium effort does not respond to it. The welfare-maximising toll is positive only if n > 1 + beta/theta and is a subsidy, which raises delay, below that number.",
+   "claim": "-delta*n/((n + 1)*(beta + theta))",
+   "assumptions": "The claim is the derivative of d with respect to tau; symmetric carriers, tau < M, effort set at the route stage with effort cost per passenger and not affected by tau.",
+   "neighbouring_false_statement": "The welfare-maximising toll is positive for every n > 1, because each carrier ignores the delay it imposes on its rivals."
+  },
+  {
+   "statement": "With two unequal carriers, a larger gap g raises the Herfindahl index but leaves total flights, and so delay at given effort, unchanged. Concentration that comes from asymmetry does not lower delay as a fall in the number of carriers does.",
+   "claim": "0",
+   "assumptions": "The claim is the derivative of d with respect to g; two carriers, 0 < g < M/3 so both fly, mean net value M held fixed, route effort held fixed.",
+   "neighbouring_false_statement": "Any rise in the airport Herfindahl index, including one caused by a larger gap between two carriers, lowers total flights and delay."
+  }
+ ]
+}

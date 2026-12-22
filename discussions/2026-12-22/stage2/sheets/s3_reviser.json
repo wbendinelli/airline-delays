@@ -1,0 +1,88 @@
+{
+ "final": [
+  {
+   "id": "F1",
+   "origin": "kept",
+   "from": [
+    "P1"
+   ],
+   "statement": "On a small route whose endpoint A is the more concentrated one, the marginal effect on delay of concentration at A relative to that at B is the ratio of delta*M/(1 + H)**2 at the two endpoints. The larger concentration governs delay at the margin if delta_A*M_A/(delta_B*M_B) exceeds ((1 + H_A)/(1 + H_B))**2; below that value the smaller one governs, and it does so whenever delta*M is equal at the two endpoints.",
+   "setting": "Setting 1, small route, with H_A > H_B so that H_max = H_A and H_min = H_B",
+   "object": "Ratio of the derivative of route delay d with respect to H_A to its derivative with respect to H_B, effort held fixed",
+   "claim": "delta_A*M_A*(1 + H_B)**2/(delta_B*M_B*(1 + H_A)**2)",
+   "assumptions": "Airport stage at each endpoint with its own value and concentration; common beta and theta; the route is negligible at both airports; effort does not depend on H_A or H_B; delta_A, delta_B, M_A, M_B positive; H treated as continuous, small changes.",
+   "added_assumption": null,
+   "switch_off": "As delta_B goes to 0 the derivative with respect to H_B goes to 0 and the ratio grows without bound: only airport A matters, with the negative one-airport effect (H1).",
+   "neighbouring_false_statement": "The relative marginal effect of the two concentrations equals the relative congestion delay the two airports cause, so the endpoint that contributes more delay always governs.",
+   "false_claim": "delta_A*F_A/(delta_B*F_B)",
+   "touches": "H1",
+   "derivation": "1. d = delta_A*M_A/((beta + theta)*(1 + H_A)) + delta_B*M_B/((beta + theta)*(1 + H_B)) - e.\n2. The derivative in H_A is -delta_A*M_A/((beta + theta)*(1 + H_A)**2); in H_B it is -delta_B*M_B/((beta + theta)*(1 + H_B)**2).\n3. Both are negative and beta + theta cancels in the ratio, which gives the claim.\n4. The ratio exceeds 1 exactly when delta_A*M_A/(delta_B*M_B) > ((1 + H_A)/(1 + H_B))**2.\n5. With delta_A*M_A = delta_B*M_B it is ((1 + H_B)/(1 + H_A))**2 < 1.",
+   "reply": "Review and verifier agree that it holds. The reviewer's limit is now an assumption: the comparison is local, and a finite change such as a merger needs the difference in traffic at each endpoint."
+  },
+  {
+   "id": "F2",
+   "origin": "combined",
+   "from": [
+    "P2",
+    "C1",
+    "C2"
+   ],
+   "statement": "Let A be the endpoint with more other flights, L_A > L_B. As the route carriers' share x_A rises from x_B to 1/m, with the rest fixed, the more concentrated endpoint switches once, from B to A, when x_A - x_B reaches F_R*(L_A - L_B)*(1/m - x_B)/(L_A*F_B). Delay falls throughout. Below the switch the larger concentration is s_B, which falls with delay, so across routes that differ only in x_A delay and the larger concentration move together, the wrong sign for H1. Above it the larger concentration is s_A, which rises as delay falls, the right sign. With theta_A = theta_B, A is the endpoint whose share moves delay more, so the larger concentration picks the weaker lever below the switch and the stronger one above it.",
+   "setting": "Setting 2, interior symmetric equilibrium with F_R > 0, L_A > L_B > 0, change in x_A with x_B, L_A, L_B and m fixed",
+   "object": "Value of x_A - x_B at which s_A = s_B in equilibrium, with F_R and F_B taken at their equilibrium values at that point",
+   "claim": "F_R*(L_A - L_B)*(1/m - x_B)/(L_A*F_B)",
+   "assumptions": "Setting 2 payoff; symmetric Nash in flights; F_R > 0 over the whole range of x_A; L_A > L_B > 0; theta_A, theta_B positive; delta_A + delta_B positive; effort does not depend on x_A or x_B; m*x_B < 1 and m*x_A <= 1. The lever ranking also uses theta_A = theta_B.",
+   "added_assumption": "m*x_B < 1",
+   "switch_off": "With delta_B = 0, theta_B = 0 and L_A = 0, s_A = 1/m = H_r whatever x_A is, so there is no switch to locate, and traffic is F_R = M/((beta + theta_A)*(1 + H_r)), the one-airport traffic (H1).",
+   "neighbouring_false_statement": "The endpoint where the route carriers hold the larger share of the other flights is always the more concentrated one, so the switch comes at x_A = x_B.",
+   "false_claim": "0",
+   "touches": "H1",
+   "derivation": "1. The first-order condition with f_i = F_R/m gives F_R = (M - theta_A*L_A*(1 + x_A) - theta_B*L_B*(1 + x_B))*m/((beta + theta_A + theta_B)*(m + 1)).\n2. s_A - s_B = (F_R*(L_B*(1/m - x_B) - L_A*(1/m - x_A)) + L_A*L_B*(x_A - x_B))/(F_A*F_B). With x_A = x_B this is C1.\n3. Set it to zero, write x_A = x_B + g: g*L_A*(F_R + L_B) = F_R*(L_A - L_B)*(1/m - x_B), which gives the claim.\n4. dF_R/dx_A = -theta_A*L_A*m/((beta + theta_A + theta_B)*(m + 1)) < 0, so d falls at delta_A + delta_B times that rate. The rate for x_B has theta_B*L_B instead, so the ratio of the levers is theta_A*L_A/(theta_B*L_B) (P2).\n5. ds_B/dx_A = (L_B*(1/m - x_B)/F_B**2)*dF_R/dx_A < 0 (C2).\n6. ds_A/dx_A = (L_A/F_A)*(1 - theta_A*L_A*(1 - m*x_A)/((beta + theta_A + theta_B)*(m + 1)*F_A)) > 0.\n7. So s_A - s_B rises in x_A. It is negative at x_A = x_B, and positive at x_A = 1/m, where s_A = 1/m > s_B. The switch exists and is unique.\n8. Below it the local slope of d on H_max = s_B is (delta_A + delta_B)*m*F_B**2/(L_B*(1 - m*x_B)) > 0; above it the slope on s_A is negative.",
+   "reply": "P2, C1 and C2 were verified and become one result: C1 is the case x_A = x_B, C2 the region below the switch.\nP2's phrase 'bear more congestion cost' is dropped: as the reviewer says, theta_A*L_A is a marginal weight per unit of share, not the total borne.\nThe condition of C2, B the larger before and after, is now located by the claim."
+  },
+  {
+   "id": "F3",
+   "origin": "restricted",
+   "from": [
+    "P3"
+   ],
+   "statement": "Where the linear form holds and both concentrations lower delay, the slope on the larger one alone is zero when their covariance equals -a_1*V_max/a_2, a negative number. Above it the slope is negative: too large in size if the covariance is positive, too small if it is negative. Below it the slope is positive. The reversal region is non-empty only if a_1/a_2 is below the ratio of the standard deviation of H_min to that of H_max; otherwise the sign is never reversed.",
+   "setting": "Regression across routes, d = a_1*H_max + a_2*H_min + u, with a_1 < 0 and a_2 < 0, the signs setting 1 implies",
+   "object": "Value of Cov(H_max, H_min) at which the population slope of d on H_max alone is zero",
+   "claim": "-a_1*V_max/a_2",
+   "assumptions": "The linear form given in the session; u uncorrelated with both regressors; V_max > 0; a_1 < 0 and a_2 < 0. For the reversal region, a_1/a_2 below the ratio of the standard deviations of H_min and H_max.",
+   "added_assumption": null,
+   "switch_off": "If only the more concentrated endpoint delays flights, a_2 = 0 and the slope on H_max is a_1 for any covariance: there is no threshold, and the slope is the negative one-airport effect (H1).",
+   "neighbouring_false_statement": "Any negative covariance between the two concentrations reverses the sign of the slope on the larger one, so the threshold is zero.",
+   "false_claim": "0",
+   "touches": "H1",
+   "derivation": "1. Short slope: b = a_1 + a_2*C_mm/V_max.\n2. b = 0 gives C_mm = -a_1*V_max/a_2, negative because a_1/a_2 > 0.\n3. b falls with C_mm because a_2 < 0, so b < 0 above the threshold and b > 0 below it.\n4. C_mm > 0 gives b < a_1; C_mm between the threshold and 0 gives a_1 < b < 0; b = a_1 only at C_mm = 0.\n5. By Cauchy-Schwarz C_mm is at least minus the product of the two standard deviations. The threshold lies strictly above that bound exactly when a_1/a_2 is below the ratio of the standard deviation of H_min to that of H_max.",
+   "reply": "The claim was verified. The reviewer's attainability condition moves into the statement.\nLine 7 of the first derivation, which carried the local ranking of P1 to the coefficients, is withdrawn as not established.\nThe verifier notes that the formula is the known short slope; what is added is the common sign and the attainable region. F4 shows why the form is not assumed in setting 2."
+  },
+  {
+   "id": "F4",
+   "origin": "new",
+   "from": [],
+   "statement": "On a route that weighs on its airports, more other flights at A, with the carriers' shares x_A and x_B unchanged, lower the concentration at both endpoints, hence the larger one. Delay rises if delta_A/(delta_A + delta_B) exceeds theta_A*m*(1 + x_A)/((beta + theta_A + theta_B)*(m + 1)) and falls if it is below. In the first case routes that differ only in L_A show a negative slope of delay on the larger concentration although no carrier's share of the other flights differs: the slope reflects the mix of route and other traffic. In the second case the slope is positive. The first case always holds when delta_A/delta_B = theta_A/theta_B and m*x_A < 1.",
+   "setting": "Setting 2, interior symmetric equilibrium with F_R > 0, change in L_A with x_A, x_B, L_B and m fixed",
+   "object": "Derivative of equilibrium route delay d with respect to L_A",
+   "claim": "delta_A - (delta_A + delta_B)*theta_A*m*(1 + x_A)/((beta + theta_A + theta_B)*(m + 1))",
+   "assumptions": "Setting 2 payoff; symmetric Nash in flights; F_R > 0; theta_A, theta_B, delta_A, delta_B positive; beta >= 0; L_A >= 0 and L_B > 0; effort does not depend on L_A. For the fall in both concentrations, m*x_A < 1 and m*x_B < 1.",
+   "added_assumption": "m*x_A < 1 and m*x_B < 1",
+   "switch_off": "With delta_B = 0 and theta_B = 0 the derivative is delta_A*(1 - theta_A*m*(1 + x_A)/((beta + theta_A)*(m + 1))), positive when m*x_A < 1. At L_A = 0 traffic is M/((beta + theta_A)*(1 + H_r)), the one-airport traffic (H1).",
+   "neighbouring_false_statement": "Other flights at A add to the route's delay only the delay they cause at A, because the route's own traffic does not respond.",
+   "false_claim": "delta_A",
+   "touches": "H1",
+   "derivation": "1. F_R = (M - theta_A*L_A*(1 + x_A) - theta_B*L_B*(1 + x_B))*m/((beta + theta_A + theta_B)*(m + 1)).\n2. dF_R/dL_A = -theta_A*(1 + x_A)*m/((beta + theta_A + theta_B)*(m + 1)) < 0.\n3. d = delta_A*L_A + delta_B*L_B + (delta_A + delta_B)*F_R - e, so the derivative is delta_A + (delta_A + delta_B)*dF_R/dL_A, the claim. Its sign gives the condition.\n4. s_B depends on L_A through F_R only: ds_B/dL_A = (L_B*(1/m - x_B)/F_B**2)*dF_R/dL_A < 0.\n5. ds_A/dL_A = (1/m - x_A)*(L_A*dF_R/dL_A - F_R)/F_A**2 < 0.\n6. Both fall, so the larger falls whichever endpoint it is.\n7. If delta_A/delta_B = theta_A/theta_B, then delta_A/(delta_A + delta_B) = theta_A/(theta_A + theta_B) >= theta_A/(beta + theta_A + theta_B). Since m*(1 + x_A)/(m + 1) < 1 when m*x_A < 1, the first case holds.",
+   "reply": "Takes up the reviewer's next question for variation in L_A; F2 answers it for variation in x_A.\nBy symmetry, exchanging A and B gives the result for L_B.\nIt confirms the reviewer's point that L_A enters delay directly and moves the concentrations, so u cannot be assumed uncorrelated with them."
+  }
+ ],
+ "withdrawn": [],
+ "open": [
+  "The population slope of delay on the larger concentration when x_A, x_B, L_A and L_B all vary across routes: it mixes the slopes of F2 and F4 with weights that depend on their joint distribution, which the session does not give.",
+  "How a_1 and a_2 relate to the marginal effects of setting 1, which is nonlinear in the concentrations.",
+  "The split of the remaining other flights among carriers outside the route, needed for a full airport concentration index in setting 2.",
+  "What happens when L_A and L_B respond to the route's traffic, or when the route is not flown."
+ ],
+ "discussion": "A route has two endpoints, and the larger concentration is not by itself the one that governs delay. On a small route both concentrations lower delay. The larger one matters more at the margin only if its airport's delay weight and market value are large enough to offset the diminishing effect of concentration. A regression on the larger one alone also picks up part of the effect of the smaller one. Its sign survives unless the two are negatively related strongly enough, and in some samples that cannot happen.\n\nOn a route that weighs on its airports, concentration is itself an outcome. If the route's carriers hold more of the other flights at the busier airport, delay falls, but the larger concentration first falls and then rises, so its relation with delay changes sign at a point the session locates. If an airport simply has more other flights, both concentrations fall, and delay usually rises when delay and congestion cost are proportional across airports. That yields a negative relation with no change in the shares carriers hold. The larger concentration is therefore a sound summary under stated conditions, and what a regression on it recovers depends on what differs across routes."
+}

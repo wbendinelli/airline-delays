@@ -38,7 +38,8 @@ página. Quem publica é o primeiro autor.
 | O estudo: a economia do congestionamento, a teoria dos jogos, o artigo e a sua replicação | `docs/study/` |
 | O argumento do artigo escrito como um jogo só, com duas escolhas | `docs/study/09-one-game-for-two-literatures.md` |
 | As extensões do jogo e as implicações para a política pública | `docs/extensions/` |
-| Três discussões do que o jogo deixa de fora, escritas primeiro por modelos de linguagem e mantidas como verificações (extensão) | `docs/study/appendix-g-three-discussions.md` |
+| Cinco discussões do que o jogo deixa de fora, escritas primeiro por modelos de linguagem e mantidas como verificações (extensão) | `docs/study/appendix-g-discussions-of-the-game.md` |
+| O arquivo das sessões com modelos de linguagem por trás dessas discussões, reexecutável com `just discussions` | `discussions/README.md` |
 | O painel de estimação do artigo | `data/analysis/article_panel_route_month.parquet` |
 | A replicação das Tabelas 2-7, publicado contra reestimado | `reports/replication/tables.md` |
 | As estimativas sob outras escolhas de inferência e de especificação | `docs/study/appendix-e-other-inference-choices.md` |

@@ -1,0 +1,102 @@
+{
+  "answers": {
+    "Q1_F": "M/((beta + theta)*(1 + H_a))",
+    "Q1_internalised_share": "1/n",
+    "Q1_dd_dHa_sign": "negative",
+    "Q2_e": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "Q2_dd_dHr": "phi*sigma*omega/k",
+    "Q3_slope_common": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "Q3_threshold": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "Q4_short_airport": "a + b*C/V_a",
+    "Q4_short_route": "b + a*C/V_r",
+    "Q4_both_reversed_possible": "no",
+    "Q5_F_efficient": "M/(beta + 2*theta)",
+    "Q5_n_star": "1 + beta/theta",
+    "Q5_toll": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "Q6_delay_change_sign_x0": "positive",
+    "Q6_x_offset": "(H_0 - H_1)/(1 + H_0)",
+    "Q7_F_total": "2*M/(3*(beta + theta))",
+    "Q7_HHI": "1/2 + 9*g**2/(2*M**2)",
+    "Q8_share_last": "n*theta/(n*(beta + theta) + beta)",
+    "Q8_share_first": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "Q9_e_station": "v*S_0/(k*B*(m + 1) - v**2)",
+    "Q10_anticipation": "P*(b_D - b_M)/k_s",
+    "Q11_erosion_peak": "sqrt(2) - 1"
+  },
+  "adjudication": {
+    "Q1_F": "agreed; rederived: M - (beta+theta)*F*(1+H_a) = 0",
+    "Q1_internalised_share": "agreed; the extra term is theta*f_i = theta*F/n",
+    "Q1_dd_dHa_sign": "agreed; F falls in H_a and e does not depend on H_a",
+    "Q2_e": "agreed; q cancels in the effort condition and (m-1)/m = 1 - H_r",
+    "Q2_dd_dHr": "agreed; minus the derivative of e",
+    "Q3_slope_common": "agreed; A writes the two terms in the other order, same expression",
+    "Q3_threshold": "agreed; positive root of (1+H)**2 = delta*M*k/((beta+theta)*phi*sigma*omega); it lies in (0,1) only if that ratio is between 1 and 4",
+    "Q4_short_airport": "agreed; (a*V_a + b*C)/V_a",
+    "Q4_short_route": "agreed; (b*V_r + a*C)/V_r",
+    "Q4_both_reversed_possible": "agreed; both reversals would need C**2 > V_a*V_r, against Cauchy-Schwarz",
+    "Q5_F_efficient": "agreed; M - (beta + 2*theta)*F = 0",
+    "Q5_n_star": "agreed; (beta+theta)/theta in A equals 1 + beta/theta in B and C",
+    "Q5_toll": "agreed; M - tau = M*(beta+theta)*(n+1)/(n*(beta+2*theta)), then solve for tau",
+    "Q6_delay_change_sign_x0": "agreed; e is unchanged and F rises when H_a falls",
+    "Q6_x_offset": "agreed; 1 - x = (1+H_1)/(1+H_0)",
+    "Q7_F_total": "agreed; summing the two conditions gives 2*M = 3*(beta+theta)*F",
+    "Q7_HHI": "agreed; shares are 1/2 plus or minus 3*g/(2*M)",
+    "Q8_share_last": "agreed; the denominators beta*(n+1) + theta*n and n*(beta+theta) + beta are equal",
+    "Q8_share_first": "agreed; the denominators beta*n + theta*(n+1) and n*(beta+theta) + theta are equal",
+    "Q9_e_station": "agreed; k*e = v*q and S_0 + v*e = B*(m+1)*q; needs k*B*(m+1) > v**2, and 2*B*k > v**2 for the second-order condition",
+    "Q10_anticipation": "agreed; s = ((1-P)*b_M + P*b_D)/k_s less b_M/k_s",
+    "Q11_erosion_peak": "agreed; maximise H_r*(1-H_r)/(1+H_r), condition 1 - 2*H_r - H_r**2 = 0"
+  },
+  "further": [
+    {
+      "statement": "Equilibrium flights are below the welfare-maximising flights when the number of carriers is below 1 + beta/theta, and above them when it is higher.",
+      "claim": "The sign of F_C less the efficient F is the sign of n*theta - beta - theta",
+      "assumptions": "Symmetric Nash equilibrium in flights, no toll, M, beta, theta > 0; welfare W(F) as given.",
+      "neighbouring_false_statement": "Equilibrium flights always exceed the welfare-maximising flights whatever n, so entry always takes the airport further above the efficient level.",
+      "from": ["A"]
+    },
+    {
+      "statement": "The welfare-maximising toll falls with airport concentration. It is a tax when H_a < theta/(beta+theta), that is n > 1 + beta/theta, and a subsidy, which raises flights and delay, when H_a is higher. It equals the uninternalised congestion cost less the market-power markup, both at the efficient F.",
+      "claim": "M*(theta - H_a*(beta + theta))/(beta + 2*theta)",
+      "assumptions": "Symmetric carriers, per-flight toll, welfare W(F) as given, which excludes on-time effort.",
+      "neighbouring_false_statement": "The optimal toll is theta*F*(1 - H_a) at the efficient F, so it is never negative.",
+      "from": ["A", "B", "C"]
+    },
+    {
+      "statement": "A marginal per-flight toll lowers delay only through the number of flights, since effort does not respond to it, and it lowers delay by less where the airport is more concentrated.",
+      "claim": "-delta/((beta + theta)*(1 + H_a))",
+      "assumptions": "The claim is the derivative of d with respect to tau; symmetric Nash equilibrium with tau < M; effort set at the route stage with cost per passenger.",
+      "neighbouring_false_statement": "A marginal toll lowers delay more at more concentrated airports.",
+      "from": ["B", "C"]
+    },
+    {
+      "statement": "With airport flights held fixed, more concentration on a route raises delay, because equilibrium effort falls with H_r. This is correct but restates item Q2_dd_dHr.",
+      "claim": "phi*sigma*omega/k",
+      "assumptions": "Baseline retention term with phi*sigma*omega > 0, k > 0, symmetric effort, airport flights held fixed.",
+      "neighbouring_false_statement": "More concentration on a route lowers delay, at rate -phi*sigma*omega/k, because each carrier internalises its rivals' effort.",
+      "from": ["A"]
+    },
+    {
+      "statement": "If entry lowers concentration from H_0 to H_1 both at the airport and on the route, with no load moved, delay changes by the added congestion less the added effort, so the sign is ambiguous. Delay falls when phi*sigma*omega/k exceeds delta*M/((beta+theta)*(1+H_0)*(1+H_1)).",
+      "claim": "(H_0 - H_1)*(delta*M/((beta + theta)*(1 + H_0)*(1 + H_1)) - phi*sigma*omega/k)",
+      "assumptions": "Symmetric equilibria before and after entry; H_a = H_r at both dates; x = 0; baseline retention term.",
+      "neighbouring_false_statement": "Entry on a route the entrant flies always lowers delay there, because competition raises on-time effort.",
+      "from": ["B"]
+    },
+    {
+      "statement": "With two unequal carriers, a larger gap g raises the Herfindahl index but leaves total flights, and so delay at given effort, unchanged. Concentration that comes from asymmetry does not lower delay as a fall in the number of carriers does.",
+      "claim": "0",
+      "assumptions": "The claim is the derivative of d with respect to g; two carriers, 0 < g < M/3, mean net value M and route effort held fixed.",
+      "neighbouring_false_statement": "Any rise in the airport Herfindahl index, including one caused by a larger gap between two carriers, lowers total flights and delay.",
+      "from": ["B"]
+    },
+    {
+      "statement": "When route and airport concentration move together, delay is strictly convex in H: it falls below the threshold and rises above it. The turning point lies in (0, 1) only for a bounded range of parameters.",
+      "claim": "1 < delta*M*k/((beta + theta)*phi*sigma*omega) < 4",
+      "assumptions": "H_r = H_a = H, treated as continuous on (0, 1); symmetric equilibria at both stages; baseline retention term.",
+      "neighbouring_false_statement": "Delay is an inverted U in common concentration, highest at the threshold.",
+      "from": ["C"]
+    }
+  ],
+  "rejected": []
+}

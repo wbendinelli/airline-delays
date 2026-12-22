@@ -11,17 +11,27 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Added
 
-- **Appendix G of the study, three discussions of what the game leaves out**
-  (`docs/study/appendix-g-three-discussions.md`, ADR-0029), marked
-  **[Extension]**. It takes three items of chapter 9's list (airlines that are
-  not alike, a schedule that can be padded, the game played again), adds each
+- **Appendix G of the study, five discussions of what the game leaves out**
+  (`docs/study/appendix-g-discussions-of-the-game.md`, ADR-0029 and ADR-0030),
+  marked **[Extension]**. It takes the five items of chapter 9's list (airlines
+  that are not alike, the value of a retained passenger, a route with two
+  endpoints, a schedule that can be padded, the game played again), adds each
   to the game and follows the two effects of concentration. Language models
   wrote its statements first, in sessions of 2026-12-22, and each enters only
-  as a check: `src/airline_delays/theory/discussions.py` has 12, each with a
-  false neighbour that the same test rejects. `just theory` writes them to
-  `reports/theory/discussions.json`, `discussions.md` and three figures, and
+  as a check: `src/airline_delays/theory/discussions.py` has 20, each with a
+  false neighbour that the same test rejects, and names in `SOURCES` the
+  statement each comes from. `just theory` writes them to
+  `reports/theory/discussions.json`, `discussions.md` and five figures, and
   `reports/summary.json` counts them under `theory.discussions`. Nothing in it
   is estimated, and none of it is a test of the article.
+- **The archive of those sessions**, `discussions/2026-12-22/` (ADR-0030): the
+  protocols as committed before each stage, every input a model read, every
+  answer as it was returned, the sheets, the tests with their ledgers, the
+  scripts and the corpus of works. `just discussions` runs again every step
+  that needs no model and no network and fails if a file changes, and
+  `tests/test_discussions_archive.py` runs the steps that read the archive
+  alone on every push. The abstracts of the works read, the transcripts and
+  the identifiers of the runs are not published.
 - **The record of those sessions**, `docs/notes/discussions-2026-12-22.md`: the
   protocol as fixed before the first run, the 45 statements of the five
   sessions with the label algebra gave each, what departed from the protocol,
@@ -29,6 +39,8 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 - **ADR-0029**: a statement first written by a language model enters only as
   an extension and only with a check and a control; the page names the models
   and says what the first author wrote and what he did not.
+- **ADR-0030**: all five discussions stand in Appendix G, and their sessions
+  are archived in the repository.
 - **Nine works in the bibliography**, the ones Appendix G cites, each from its
   Crossref record.
 

@@ -1,0 +1,70 @@
+{
+ "answers": {
+  "Q1_F": "M/((beta + theta)*(1 + H_a))",
+  "Q1_internalised_share": "1/n",
+  "Q1_dd_dHa_sign": "negative",
+  "Q2_e": "(v + phi*sigma*omega*(1 - H_r))/k",
+  "Q2_dd_dHr": "phi*sigma*omega/k",
+  "Q3_slope_common": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+  "Q3_threshold": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+  "Q4_short_airport": "a + b*C/V_a",
+  "Q4_short_route": "b + a*C/V_r",
+  "Q4_both_reversed_possible": "no",
+  "Q5_F_efficient": "M/(beta + 2*theta)",
+  "Q5_n_star": "(beta + theta)/theta",
+  "Q5_toll": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+  "Q6_delay_change_sign_x0": "positive",
+  "Q6_x_offset": "(H_0 - H_1)/(1 + H_0)",
+  "Q7_F_total": "2*M/(3*(beta + theta))",
+  "Q7_HHI": "1/2 + 9*g**2/(2*M**2)",
+  "Q8_share_last": "n*theta/(n*(beta + theta) + beta)",
+  "Q8_share_first": "(n + 1)*theta/(n*(beta + theta) + theta)",
+  "Q9_e_station": "v*S_0/(k*B*(m + 1) - v**2)",
+  "Q10_anticipation": "P*(b_D - b_M)/k_s",
+  "Q11_erosion_peak": "sqrt(2) - 1"
+ },
+ "derivations": {
+  "Q1_F": "FOC: M - (beta+theta)*F - (beta+theta)*f_i = 0; with f_i = F/n = H_a*F this gives F = M/((beta+theta)*(1+H_a)).",
+  "Q1_internalised_share": "The term is theta*f_i; f_i = F/n, so theta*f_i/(theta*F) = 1/n.",
+  "Q1_dd_dHa_sign": "At given e, dd/dH_a = delta*dF/dH_a = -delta*M/((beta+theta)*(1+H_a)**2) < 0.",
+  "Q2_e": "FOC in e, divided by q: v - k*e + phi*sigma*omega*(m-1)/m = 0, and (m-1)/m = 1 - H_r.",
+  "Q2_dd_dHr": "d = delta*F - e and de/dH_r = -phi*sigma*omega/k, so dd/dH_r = phi*sigma*omega/k.",
+  "Q3_slope_common": "Differentiate d(H) = delta*M/((beta+theta)*(1+H)) - (v + phi*sigma*omega*(1-H))/k.",
+  "Q3_threshold": "Set the slope to zero: (1+H)**2 = delta*M*k/((beta+theta)*phi*sigma*omega); take the positive root. It lies in (0,1) only if that ratio is between 1 and 4.",
+  "Q4_short_airport": "Cov(d,H_a)/V_a = (a*V_a + b*C)/V_a.",
+  "Q4_short_route": "Cov(d,H_r)/V_r = (b*V_r + a*C)/V_r.",
+  "Q4_both_reversed_possible": "Both reversed needs b*C > -a*V_a and -a*C > b*V_r; multiplying gives C**2 > V_a*V_r, which violates Cauchy-Schwarz.",
+  "Q5_F_efficient": "W'(F) = M - beta*F - 2*theta*F = 0; W is concave.",
+  "Q5_n_star": "n/((n+1)*(beta+theta)) = 1/(beta+2*theta) gives n*theta = beta + theta.",
+  "Q5_toll": "With a toll F = (M-tau)*n/((n+1)*(beta+theta)); set equal to M/(beta+2*theta) and solve for tau. Negative (a subsidy) when n < 1 + beta/theta.",
+  "Q6_delay_change_sign_x0": "H_r and so e are unchanged; H_a falls, F rises, so the change is delta*M*(H_0-H_1)/((beta+theta)*(1+H_0)*(1+H_1)) > 0.",
+  "Q6_x_offset": "(1-x)/(1+H_1) = 1/(1+H_0), so x = (H_0-H_1)/(1+H_0).",
+  "Q7_F_total": "FOCs: M_j - (beta+theta)*(F + f_j) = 0; summing over the two: 2*M = 3*(beta+theta)*F.",
+  "Q7_HHI": "f_j = (M/3 +/- g)/(beta+theta), shares 1/2 +/- 3*g/(2*M); the sum of squares is 1/2 + 9*g**2/(2*M**2).",
+  "Q8_share_last": "F_0 = M/(beta+theta+beta/n), F_C = M/((beta+theta)*(1+1/n)), F_P = M/(beta+theta); the ratio reduces to theta/(beta+theta+beta/n).",
+  "Q8_share_first": "F_I = M/(beta+theta+theta/n); (F_P-F_I)/(F_P-F_C) = theta*(1+1/n)/(beta+theta+theta/n).",
+  "Q9_e_station": "FOCs: v*q = k*e and q = (S_0+v*e)/(B*(m+1)); substitute and solve for e. Needs k*B*(m+1) > v**2 for a positive solution.",
+  "Q10_anticipation": "s = ((1-P)*b_M + P*b_D)/k_s against s = b_M/k_s with no entry expected; the difference is P*(b_D-b_M)/k_s.",
+  "Q11_erosion_peak": "e = (v + phi*sigma*omega*(m-1)/(m*(m+1)))/k; maximising over continuous m gives m**2 - 2*m - 1 = 0, m = 1+sqrt(2), H_r = 1/m = sqrt(2)-1."
+ },
+ "further": [
+  {
+   "statement": "If entry lowers concentration from H_0 to H_1 both at the airport and on the route, the change in delay is the added congestion less the added effort, and its sign is ambiguous. Delay falls if and only if phi*sigma*omega/k exceeds delta*M/((beta + theta)*(1 + H_0)*(1 + H_1)).",
+   "claim": "(H_0 - H_1)*(delta*M/((beta + theta)*(1 + H_0)*(1 + H_1)) - phi*sigma*omega/k)",
+   "assumptions": "Symmetric equilibria before and after entry; H_r = H_a at both dates; x = 0; retention value omega does not vary with m.",
+   "neighbouring_false_statement": "Entry on the route itself always lowers delay there, because it raises on-time effort."
+  },
+  {
+   "statement": "The toll that brings flights to the efficient level changes delay by an amount whose sign depends on the number of carriers: it lowers delay when n > 1 + beta/theta and raises it when n < 1 + beta/theta, where the toll is a subsidy. On-time effort does not move.",
+   "claim": "delta*M*(1/(beta + 2*theta) - n/((n + 1)*(beta + theta)))",
+   "assumptions": "Symmetric carriers, n fixed, toll per flight set at its efficient value, effort given by the route stage with v, k, phi, sigma, omega and H_r unchanged.",
+   "neighbouring_false_statement": "The welfare-maximising toll lowers delay at any airport, whatever its concentration."
+  },
+  {
+   "statement": "With two unequal carriers, a wider gap g raises the Herfindahl index but leaves total flights, and so the congestion part of delay, unchanged. The index alone does not determine congestion delay.",
+   "claim": "2*delta*M/(3*(beta + theta))",
+   "assumptions": "Two carriers with net values M + g and M - g, 0 < g < M/3, linear profit as given, effort held fixed. The claim is the congestion delay delta*F, which does not contain g.",
+   "neighbouring_false_statement": "Any rise in the airport Herfindahl index, including one caused by a wider gap between two carriers, lowers total flights and congestion delay."
+  }
+ ]
+}

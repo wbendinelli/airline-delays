@@ -1,0 +1,70 @@
+{
+ "answers": {
+  "Q1_F": "M/((beta+theta)*(1+H_a))",
+  "Q1_internalised_share": "1/n",
+  "Q1_dd_dHa_sign": "negative",
+  "Q2_e": "(v+phi*sigma*omega*(1-H_r))/k",
+  "Q2_dd_dHr": "phi*sigma*omega/k",
+  "Q3_slope_common": "phi*sigma*omega/k-delta*M/((beta+theta)*(1+H)**2)",
+  "Q3_threshold": "sqrt(delta*M*k/((beta+theta)*phi*sigma*omega))-1",
+  "Q4_short_airport": "a+b*C/V_a",
+  "Q4_short_route": "b+a*C/V_r",
+  "Q4_both_reversed_possible": "no",
+  "Q5_F_efficient": "M/(beta+2*theta)",
+  "Q5_n_star": "1+beta/theta",
+  "Q5_toll": "M*(n*theta-beta-theta)/(n*(beta+2*theta))",
+  "Q6_delay_change_sign_x0": "positive",
+  "Q6_x_offset": "(H_0-H_1)/(1+H_0)",
+  "Q7_F_total": "2*M/(3*(beta+theta))",
+  "Q7_HHI": "1/2+9*g**2/(2*M**2)",
+  "Q8_share_last": "n*theta/(n*(beta+theta)+beta)",
+  "Q8_share_first": "(n+1)*theta/(n*(beta+theta)+theta)",
+  "Q9_e_station": "v*S_0/(k*B*(m+1)-v**2)",
+  "Q10_anticipation": "P*(b_D-b_M)/k_s",
+  "Q11_erosion_peak": "sqrt(2)-1"
+ },
+ "derivations": {
+  "Q1_F": "FOC M-(beta+theta)*F-(beta+theta)*f_i=0 with f_i=F*H_a.",
+  "Q1_internalised_share": "The extra term is theta*f_i = theta*F/n.",
+  "Q1_dd_dHa_sign": "F falls in H_a and delta>0, with e unaffected by H_a.",
+  "Q2_e": "FOC in e: q*(v-k*e+phi*sigma*omega*(m-1)/m)=0, with (m-1)/m=1-H_r.",
+  "Q2_dd_dHr": "d=delta*F-e and de/dH_r=-phi*sigma*omega/k.",
+  "Q3_slope_common": "Differentiate delta*M/((beta+theta)*(1+H))-(v+phi*sigma*omega*(1-H))/k.",
+  "Q3_threshold": "Set the slope to zero and take the positive root of (1+H)**2. It lies in (0,1) only if the ratio under the root is between 1 and 4.",
+  "Q4_short_airport": "Cov(d,H_a)/V_a.",
+  "Q4_short_route": "Cov(d,H_r)/V_r.",
+  "Q4_both_reversed_possible": "Both reversals require V_a/C < b/(-a) < C/V_r, so C**2>V_a*V_r, which violates Cauchy-Schwarz.",
+  "Q5_F_efficient": "W'(F)=M-(beta+2*theta)*F=0.",
+  "Q5_n_star": "Set M*n/((beta+theta)*(n+1)) equal to M/(beta+2*theta).",
+  "Q5_toll": "Set (M-tau)*n/((beta+theta)*(n+1)) equal to M/(beta+2*theta).",
+  "Q6_delay_change_sign_x0": "H_a falls so F rises, and e is unchanged because H_r is unchanged.",
+  "Q6_x_offset": "(1-x)/(1+H_1)=1/(1+H_0).",
+  "Q7_F_total": "Sum the two FOCs: 2*M-3*(beta+theta)*F=0.",
+  "Q7_HHI": "The shares are 1/2 plus or minus 3*g/(2*M).",
+  "Q8_share_last": "F_C=M/(s*(1+1/n)), F_0=M/(s+beta/n), F_P=M/s, with s=beta+theta.",
+  "Q8_share_first": "Same as above, with F_I=M/(s+theta/n).",
+  "Q9_e_station": "q=(S_0+v*e)/(B*(m+1)) and k*e=v*q. An interior solution needs k*B*(m+1)>v**2.",
+  "Q10_anticipation": "s=((1-P)*b_M+P*b_D)/k_s, compared with b_M/k_s.",
+  "Q11_erosion_peak": "e=(v+phi*sigma*omega*H_r*(1-H_r)/(1+H_r))/k. The FOC is 1-2*H_r-H_r**2=0."
+ },
+ "further": [
+  {
+   "statement": "A marginal per-flight toll lowers delay at every airport, and by less where the airport is more concentrated.",
+   "claim": "-delta/((beta+theta)*(1+H_a))",
+   "assumptions": "Symmetric Nash in flights with positive flights (tau<M). Route effort does not depend on tau.",
+   "neighbouring_false_statement": "A marginal toll lowers delay more at more concentrated airports."
+  },
+  {
+   "statement": "The welfare-maximising toll on flights falls with airport concentration and is a subsidy when H_a exceeds theta/(beta+theta). It equals the uninternalised congestion cost less the market-power markup.",
+   "claim": "M*(theta-H_a*(beta+theta))/(beta+2*theta)",
+   "assumptions": "Symmetric carriers, welfare W(F) as given, which excludes on-time effort.",
+   "neighbouring_false_statement": "The optimal toll is theta*F*(1-H_a) at the efficient F, so it is never negative when H_a<=1."
+  },
+  {
+   "statement": "When route and airport concentration move together, delay is convex in H: it falls with concentration below the threshold and rises above it, with an interior turning point only for a bounded range of parameters.",
+   "claim": "1 < delta*M*k/((beta+theta)*phi*sigma*omega) < 4",
+   "assumptions": "H_r=H_a=H, treated as continuous on (0,1). Symmetric equilibria at both stages.",
+   "neighbouring_false_statement": "Delay is an inverted U in common concentration, highest at the threshold."
+  }
+ ]
+}

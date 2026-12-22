@@ -57,7 +57,7 @@ Tirole (1984), Salant, Switzer and Reynolds (1983) and Singh and Vives (1984).
 They were looked up on 2026-12-22. The Crossref records of the last two give the
 first page only, and the List follows them.
 
-Nine entries are the works that appendix G cites. Their DOIs were resolved
+Nine entries were added for appendix G. Their DOIs were resolved
 directly at Crossref on 2026-12-22, and the titles, authors, volumes and pages
 are the ones that record returns. Crossref lists 51 authors for Gottweis et al.
 (2026) and 12 for Romera-Paredes et al. (2023), and the List names the first
@@ -66,8 +66,14 @@ December 2023, and the issue to January 2024; the List follows the first. The
 two works of Brueckner, Czerny and Gaggero carry an article number where the
 others carry pages. The abstracts of eight of the nine were read on the same
 date (OpenAlex), and appendix G says of each only what its abstract states.
-The public record holds no abstract of Brueckner (2005), and the appendix says
-of it only that it was not read in full.
+The record at OpenAlex holds no abstract of Brueckner (2005). Its abstract was
+read on 2026-12-22 at the RePEc record of the journal article
+(https://ideas.repec.org/a/eee/indorg/v23y2005i7-8p599-614.html), which
+carries the abstract of the working-paper version, CESifo Working Paper 756.
+Appendix G says of the work only what that abstract states, and that the
+article was not read in full. Appendix G also cites five works that were
+already in the List: Singh and Vives (1984), Mazzeo (2003), Greenfield (2014),
+Mayer and Sinai (2003) and Calzada and Fageda (2023).
 
 ## List
 
@@ -311,7 +317,7 @@ reading, without discussing them.
 | Bubalo and Gaggero (2015) | 04, 09; extension `docs/extensions/entry-in-two-stages.md` |
 | Button (2012) | 01 |
 | Callaway and Sant'Anna (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
-| Calzada and Fageda (2023) | 08; extension `docs/extensions/implications-for-policy.md` |
+| Calzada and Fageda (2023) | 08; appendix G; extension `docs/extensions/implications-for-policy.md` |
 | Cameron, Gelbach and Miller (2011) | appendix E |
 | Castillo-Manzano and Lopez-Valpuesta (2014) | 04 |
 | de Chaisemartin and D'Haultfoeuille (2020) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
@@ -338,15 +344,15 @@ reading, without discussing them.
 | Goodman-Bacon (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Goolsbee and Syverson (2008) | 08; extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Gottweis et al. (2026) | appendix G; note `docs/notes/discussions-2026-12-22.md` |
-| Greenfield (2014) | 04; extension `docs/extensions/implications-for-policy.md` |
+| Greenfield (2014) | 04; appendix G; extension `docs/extensions/implications-for-policy.md` |
 | Gudmundsson, Paleari and Redondi (2014) | 01, 03, 08 |
 | Guo, Jiang and Wan (2018) | 01, 03, 04, 08; appendix D |
 | Hausman (1996) | 04 |
 | Huse and Oliveira (2012) | 04 |
 | Kleibergen and Paap (2006) | 06; appendix E; note `docs/notes/replication.md` |
 | MacKinnon and Webb (2018) | appendix E |
-| Mayer and Sinai (2003) | 01, 04 |
-| Mazzeo (2003) | 04; extension `docs/extensions/implications-for-policy.md` |
+| Mayer and Sinai (2003) | 01, 04; appendix G |
+| Mazzeo (2003) | 04; appendix G; extension `docs/extensions/implications-for-policy.md` |
 | Miranda and Oliveira (2018) | 08; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/one-toll-a-toll-per-carrier-or-slots.md` |
 | Molnar (2013) | 04 |
 | Morrison (1987) | 01, supporting reading |
@@ -372,7 +378,7 @@ reading, without discussing them.
 | Santos and Robin (2010) | 01, supporting reading; 04 |
 | Schank (2005) | 01, supporting reading |
 | Simonsohn, Simmons and Nelson (2020) | appendix E |
-| Singh and Vives (1984) | extension `docs/extensions/entry-in-two-stages.md` |
+| Singh and Vives (1984) | appendix G; extension `docs/extensions/entry-in-two-stages.md` |
 | Sun and Abraham (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Suzuki (2000) | 04, 09 |
 | Trinh et al. (2024) | appendix G |

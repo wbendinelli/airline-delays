@@ -1,0 +1,46 @@
+- `X1-refill`: Of each flight a dominant carrier withholds, the fringe puts back r = E/(1 + E), with E = s (beta + theta): between zero (no supply) and one (perfectly elastic supply)
+- `X1-traffic`: Traffic is M (m + r)/((beta + theta)(m + 1)): the atomistic level less the fraction (1 - r)/(m + 1) of it
+- `X1-flights`: A dominant carrier flies M/((beta + theta)(m + 1)) whatever the refill, and the m of them hold the share m/(m + r) of traffic
+- `X1-internalised`: A dominant carrier takes into account (1 - r) times its share of traffic; in equilibrium that is (1 - r)/(m + r)
+- `X1-no-fringe`: With r = 0 the traffic and the internalised share are those of chapter 9
+- `X1-elastic-fringe`: As r goes to 1 traffic goes to the atomistic level and nothing is internalised, while each dominant carrier still holds 1/(m + 1) of traffic
+- `X1-stackelberg`: One dominant carrier and r = 1/2 give the linear leader and follower of chapter 3, with fares given (beta = 0) and with sloping demand
+- `X1-lambda`: The refill is the lambda of chapter 3, also when the congestion cost is curved: lambda = E/(1 + E) with E = 1 + x
+- `X1-number`: Fewer dominant carriers mean less traffic, at a rate proportional to 1 - r
+- `X1-unequal`: Making the dominant carriers unequal around the same mean raises HHI and leaves traffic where it was (two and three carriers, any fringe)
+- `X1-stronger`: If one of two dominant carriers becomes better, HHI and traffic rise together
+- `X1-merger`: A merger of two dominant carriers lowers traffic if it saves less than M (1 - r)/(m + 1) a flight, the margin before it, and raises traffic if it saves more
+- `X1-merger-index`: At that saving the merger raises HHI by twice the square of a partner's share and moves no traffic
+- `X1-merger-pays`: The merger pays above a saving of M (1 - r)(sqrt(2) m - m - 1)/((m + 1)(m - 1)), always below the one that raises traffic; with no saving it pays only if m = 2
+- `X1-simultaneous`: If the dominant carriers take the fringe's flights as given, traffic is M (m + E)/((beta + theta)(m + E + 1)), lower than when they anticipate the refill, with the same two limits
+- `X1-pinned`: With that timing and a fringe whose flights cost z more, perfectly elastic supply fixes traffic at (M - z)/(beta + theta) for any m, although each dominant carrier keeps, and takes into account, the share z/(M - z)
+- `X2-tough`: The incumbent's punctuality lowers the entrant's profit if psi < g/2 when they compete in quantities and if psi < g/(2 - g^2) in prices, and raises it above that
+- `X2-strategic`: With psi = 0 the entrant's answer adds to the value of effort in quantities (it sells less) and takes from it in prices (it cuts its fare)
+- `X2-direction`: After an entry the incumbent moves its effort in the direction of the marginal value at the effort kept without a rival, when effort is costly enough: k > 2 v^2 (2 - g psi)^2/(4 - g^2)^2
+- `X2-entry`: With psi = 0 and quantities, an entrant that arrives raises the incumbent's punctuality if its strength t is below g (8 - g^2)/8 and lowers it above
+- `X2-entry-prices`: In prices the threshold is g (8 - 5 g^2 + g^4)/(4 (2 - g^2))
+- `X2-equal-rival`: An entrant as strong as the incumbent (t = 1) lowers punctuality when it arrives, in quantities and in prices, for every g in (0, 1)
+- `X2-threat-terms`: The value of effort under a threat is the form of chapter 9: anticipation, P times the change in what effort is worth, plus deterrence, the fall in P times what entry costs
+- `X2-threat`: With psi = 0 and quantities, the marginal value of effort under a threat, at the effort kept without a rival, is positive if t is below g (8 - g^2)/(4 + g^2) and negative above, whatever the spread of entry costs
+- `X2-order`: There is always a range of entrants whose threat raises punctuality and whose arrival lowers it: in quantities g/2 < g (8 - g^2)/8 < g (8 - g^2)/(4 + g^2), and in prices the threat still raises it where the arrival is neutral
+- `X2-equal-threat`: The threat of an equal entrant raises punctuality if g is above a value inside (0, 1) and lowers it below: (sqrt(17) - 3)/2, about 0.56, in quantities, and between 0.51 and 0.52, a root of g^4 - g^3 - 4 g^2 + 10 g - 4, in prices
+- `X2-shared`: If the entrant's passengers receive at least g/2 of the benefit of the effort, the arrival and the threat both lower it, whatever the entrant's strength, while both sell (quantities)
+- `X3-two-thirds`: With a leader, a follower and linear congestion cost, one toll of 2/3 of the marginal damage at efficient traffic, equal for both, restores efficient traffic
+- `X3-two-thirds-base`: The damage is the one at efficient traffic: the same toll is 4/9 of the damage at untaxed traffic, and 2/3 of the latter would cut traffic to 3/4 of the efficient level
+- `X3-two-thirds-why`: Under any single toll the leader flies 2/3 and the follower 1/3, and both leave 2/3 of the damage out: the leader counts half of its share, the follower all of its own
+- `X3-together`: If the two carriers move together the single toll is 1/2 of the damage, not 2/3; with n carriers moving together it is (n - 1)/n
+- `X3-order-of-moves`: With m leaders and k followers the single toll is 1 - 1/N of the damage, with N = (m + 1)(k + 1) - 1: the airport behaves like N carriers that move together
+- `X3-sloping-demand`: With sloping demand the single toll is theta F*(1 - 1/N) - beta F*/N, the toll of chapter 9's extension when no one follows; with a leader and a follower it is (2 theta - beta) F*/3
+- `X3-curved-cost`: With a convex congestion cost the leader and follower need (2 + x)/(3 + x) of the damage, x = f_2 c''/c': 2/3 when the cost is linear, more when it is convex, below 1
+- `X3-two-tolls`: The tolls of chapter 3, 3/4 for the leader and 1/2 for the follower, reach the same efficient total with equal flights; the single toll reaches it with flights of 2 to 1
+- `X3-by-carrier`: With unequal carriers the toll that gives each its efficient flights is theta (F* - f_i*): the larger the carrier, the lower its toll (two to four carriers)
+- `X3-single-total`: The single toll that restores the efficient total is theta F*(n - 1)/n, the average of the tolls by carrier, however unequal the carriers (two to four carriers)
+- `X3-single-split`: Under it a carrier's flights are off by theta (F*/n - f_i*)/(gamma + theta): the large fly too little and the small too much (two to four carriers)
+- `X3-single-loss`: The loss is (gamma/2)(theta/(gamma + theta))^2 F*^2 (HHI* - 1/n): zero when the carriers are alike, rising with concentration (two to four carriers)
+- `X3-slots`: F* slots that can be bought and sold trade at the full damage theta F* and give every carrier its efficient flights, whoever held them first (two to four carriers)
+- `X3-slots-used`: At that allocation a slot is worth flying: leaving it idle would lose theta (F* - f_i*), which is positive with more than one carrier (two to four carriers)
+- `X3-history`: F* slots given by any rule and not traded fix the total and lose (gamma/2) times the sum of the squared gaps to the efficient flights (two to four carriers)
+- `X3-quiet`: Under a toll a carrier still counts the delay of its own flights, theta f_i, which is H1; with a binding number of slots that term is zero
+- `X3-rule`: Announced as a rule, theta times the flights of the others, the toll by carrier gives the efficient flights and needs only theta and the flights (two to four carriers)
+- `X3-rule-leader`: With a leader and equal costs that rule still gives efficient traffic, but the leader's profit rises in its own flights up to F*: it takes them all
+- `X3-route`: With the number of slots fixed, delay still rises with route concentration, at phi sigma omega/k, and no longer depends on airport concentration

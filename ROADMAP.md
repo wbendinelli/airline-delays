@@ -20,7 +20,7 @@ runs everything from ANAC's servers to the numbers manifest.
 | 5 | panel | `just panel` | fact table -> the reconstruction panel (31,313 route-months x 228 columns, 310 routes, 168 months, 27 nodes), about 8 s; then the dictionary and the data package | done |
 | 6 | estimation | `just article-panel`, `just estimate`, `just robustness` | the article's estimation panel (24,589 x 52) -> Tables 2-7 re-estimated and compared with the published values; then, beyond the article, the same columns under other choices of errors, instruments and specification (Appendix E of the study), `reports/replication/` | done |
 | 7 | prediction | `just predict-dataset`, `just predict` | staged legs -> the flight-level table (10,200,560 rows, 46 day-ahead features plus 3 once the inbound delay is known, five targets) -> the rolling-origin evaluation, `reports/prediction/`, 2,344.2 s | done |
-| 8 | theory | `just theory` | the congestion model (29 identities, 11 figures), the game of chapter 9 (28 checks), its three extensions (46 checks) and the three discussions of Appendix G (12 checks), derived and checked -> `reports/theory/` | done |
+| 8 | theory | `just theory` | the congestion model (29 identities, 11 figures), the game of chapter 9 (28 checks), its three extensions (46 checks) and the five discussions of Appendix G (20 checks), derived and checked -> `reports/theory/` | done |
 | 9 | reporting | `just exhibits`, `just summary`, `just publish` | the evidence exhibits, `reports/exhibits/`; `reports/summary.json`; the publication metadata checked and the release checklist printed | done |
 
 ## Next milestone: publication
@@ -136,9 +136,11 @@ and not as a test. The appendices cover the delay predictor, how
 to reproduce every number, rights and licences, the extensions the code
 already supports and, beyond the article, the estimates under other inference
 choices (Appendix E, written by `just robustness`), the supporting figures
-(Appendix F) and, beyond the article, three discussions of what the game
-leaves out (Appendix G, ADR-0029). Pages that go beyond the article are under
-`docs/extensions/`. The index is `docs/study/README.md`.
+(Appendix F) and, beyond the article, five discussions of what the game
+leaves out (Appendix G, ADR-0029 and ADR-0030). Pages that go beyond the
+article are under `docs/extensions/`. The index is `docs/study/README.md`. The
+sessions with language models behind Appendix G are archived under
+`discussions/`, and `just discussions` runs them again.
 
 ## One format and one language
 
