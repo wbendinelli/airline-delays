@@ -109,7 +109,7 @@ year at a time. Each recipe wraps one command of `uv run airline-delays --help`;
 | Estimation | `just estimate` | article panel -> `reports/replication/` | under a minute |
 | Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 25 s, then 2,344 s |
 | Theory | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | about a second |
-| Reporting | `just summary`, `just report` | the artefacts -> `reports/summary.json`; the Typst sources -> `reports/pdf/` | seconds |
+| Reporting | `just summary` | the artefacts -> `reports/summary.json` | seconds |
 
 ## Results at a glance
 
@@ -207,10 +207,9 @@ files, and `docs/dictionary.md` the data appendix.
 The study -- the final work that joins the economics of airport congestion,
 the game-theory model derived step by step, and the article's hypotheses, data,
 specification, results and replication -- is `docs/study/`, written in
-Portuguese with an English summary on its index page, and compiles to
-`reports/pdf/study.pdf`. The research notes behind the decisions are in
-`docs/notes/`, and the three Typst reports (study, replication, prediction)
-with their PDFs in `reports/`. Sibling repositories:
+Portuguese with an English summary on its index page. The research notes
+behind the decisions are in `docs/notes/`, and the generated results of each
+stage in `reports/`. Sibling repositories:
 [citation-audit](https://github.com/wbendinelli/citation-audit) and
 [sapians-research](https://github.com/wbendinelli/sapians-research).
 

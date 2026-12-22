@@ -108,8 +108,7 @@ mesmos.
 O depósito arquiva o repositório como etiquetado na versão v1.0.0, com as
 tabelas versionadas: os dois painéis, a tabela-fato, as duas projeções de
 cidade, as tabelas de `data/external/` e os manifestos — o que
-`datapackage.json` descreve como recurso — e os três PDF de `reports/pdf/`
-(ADR-0022). As camadas pesadas — `data/raw/`, `data/staged/` e
+`datapackage.json` descreve como recurso. As camadas pesadas — `data/raw/`, `data/staged/` e
 `data/derived/` — não vão: são regeneradas pelos comandos do
 [`apendice-b-como-reproduzir.md`](apendice-b-como-reproduzir.md), e
 `datapackage.json` as descreve sob `x-regenerated` com o comando que refaz

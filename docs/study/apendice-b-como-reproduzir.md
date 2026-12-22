@@ -6,15 +6,14 @@ Este apêndice é o guia prático. Ao terminá-lo, o leitor sabe montar o
 ambiente, rodar a menor reprodução em cerca de um segundo, reestimar as
 Tabelas 2–7 de Bendinelli, Bettini & Oliveira (2016, *Transportation Research
 Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001) em menos de um minuto,
-derivar o modelo, compilar o PDF, refazer a cadeia inteira a partir dos
+derivar o modelo, refazer a cadeia inteira a partir dos
 arquivos da ANAC, e sabe de qual artefato e de qual comando sai cada número
 de cada capítulo. Os tempos citados são os medidos e gravados em
 `reports/summary.json`, com a chave ao lado.
 
 ## 1. O ambiente
 
-Python 3.12 gerido pelo `uv`; `just` como executor de receitas; `typst` no
-PATH só para compilar os PDF. A CLI é `airline-delays <etapa>`, e cada
+Python 3.12 gerido pelo `uv`; `just` como executor de receitas. A CLI é `airline-delays <etapa>`, e cada
 receita do `justfile` embrulha um comando dela.
 
 ```bash
@@ -77,22 +76,7 @@ just theory
 uv run pytest tests/test_theory.py -q   # fixa cada identidade e falha se o relatório ficou para trás
 ```
 
-## 5. Os PDF: `just report`
-
-Compila as três fontes Typst de `reports/` — `reports/study.typ`, este
-estudo; `reports/replication.typ`; `reports/prediction.typ` — em
-`reports/pdf/study.pdf`, `reports/pdf/replication.pdf` e
-`reports/pdf/prediction.pdf`, que são versionados (ADR-0022), com o carimbo
-de criação tomado do commit da fonte, para que uma rodada sobre uma árvore
-inalterada reescreva bytes idênticos. Cada fonte lê os seus JSON com `json()`
-e nada é digitado à mão. Precisa do `typst` no PATH.
-
-```bash
-just report
-uv run airline-delays report --only study    # um relatório só
-```
-
-## 6. O manifesto de números: `just summary`
+## 5. O manifesto de números: `just summary`
 
 Lê os manifestos de `data/`, as tabelas de `data/analysis/`, os relatórios de
 `reports/` e `DECISIONS.md`, e escreve `reports/summary.json`, o único lugar
@@ -108,7 +92,7 @@ uv run airline-delays summary --check
 uv run python scripts/check_prose_numbers.py docs/study/apendice-b-como-reproduzir.md
 ```
 
-## 7. A cadeia completa
+## 6. A cadeia completa
 
 Uma máquina de 16 GB e 10 núcleos refaz tudo a partir dos arquivos da ANAC,
 um ano por vez — nunca duas varreduras completas de `data/raw/` ao mesmo
@@ -131,14 +115,14 @@ do primeiro autor.
 | 7 | estimação | `just estimate` | painel de estimação do artigo → `reports/replication/` | 39,3 s | `estimation.seconds` |
 | 8 | previsão | `just predict-dataset`, `just predict` | etapas staged → `data/derived/ml/` (10.200.560 linhas) → `reports/prediction/` | 24,73 s; 2.344,2 s | `prediction.rows`, `prediction.dataset_build_seconds`, `prediction.runtime_seconds` |
 | 9 | teoria | `just theory` | `src/airline_delays/theory/` → `reports/theory/` (29 identidades, 11 figuras) | cerca de um segundo | `theory.n_identities`, `theory.n_figures` |
-| 10 | relatórios | `just summary`, `just report` | os artefatos → `reports/summary.json`; as fontes Typst → `reports/pdf/` | segundos | — |
+| 10 | relatórios | `just summary` | os artefatos → `reports/summary.json` | segundos | — |
 
 `just check-analysis` (ADR-0014) reconstrói em memória as tabelas versionadas
 de `data/analysis/` e falha quando uma delas deixou de corresponder ao
 código. `data/raw/`, `data/staged/` e `data/derived/` são regenerados e não
 entram no git além dos seus `README.md` e de `data/raw/manifest.json`.
 
-## 8. De onde vem cada número do estudo
+## 7. De onde vem cada número do estudo
 
 | Capítulo | Artefato | Comando |
 |---|---|---|
@@ -159,7 +143,7 @@ publicadas; os marcados "(monografia — documento externo)" só existem na
 monografia de graduação do autor (USP, 2013). Nenhum dos dois é medição deste
 repositório.
 
-## 9. As verificações
+## 8. As verificações
 
 Antes de abrir um pull request, `just check` roda o pré-commit sobre a árvore
 inteira, o conferidor de caminhos e comandos e o conferidor de Markdown;

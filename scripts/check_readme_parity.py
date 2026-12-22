@@ -47,8 +47,7 @@ def facts(path: Path) -> dict[str, set[str] | int]:
     paths = {
         c
         for c in codes
-        if "/" in c
-        or c.endswith((".md", ".json", ".py", ".csv", ".parquet", ".toml", ".cff", ".typ"))
+        if "/" in c or c.endswith((".md", ".json", ".py", ".csv", ".parquet", ".toml", ".cff"))
     }
     recipes = set(re.findall(r"\bjust\s+([a-z][a-z0-9-]*)", text))
     h2 = len(re.findall(r"^## ", text, flags=re.MULTILINE))

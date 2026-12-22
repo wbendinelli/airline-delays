@@ -240,8 +240,7 @@ e seis colunas da Tabela 4 —, o veredito a 5% é o mesmo no publicado e no
 reestimado em todas: as colunas (3) e (5) da Tabela 4 rejeitam a
 ortogonalidade nos dois casos, com p-valores publicados de 0,0178 e 0,0047
 (artigo, Tabela 4), e as outras 22 não rejeitam nos dois
-(`reports/replication/tables.md`, linhas "J p-value"; a contagem é a da seção
-7 de `reports/replication.typ`). As duas rejeições são as colunas que retiram
+(`reports/replication/tables.md`, linhas "J p-value"). As duas rejeições são as colunas que retiram
 `maxcthhi` ou os controles de atraso da especificação — as que o próprio
 artigo apresenta como especificações incompletas.
 
@@ -344,8 +343,6 @@ levou destes resultados e o que continua em aberto.
   da seção 10. Todos escritos por `just estimate`.
 - `src/airline_delays/estimation/published.json` — as Tabelas 2–7 transcritas
   do artigo por `src/airline_delays/estimation/published.py`.
-- `reports/replication.typ` e `reports/pdf/replication.pdf` — o relatório de
-  replicação, que lê os mesmos JSON.
 - `docs/notes/replication.md` — a nota de pesquisa da replicação;
   `docs/notes/monografia-2013.md` — a nota sobre a monografia.
 

@@ -9,7 +9,7 @@ value of `reports/summary.json`; every decision named is in `DECISIONS.md`.
 The nine stages of `src/airline_delays/`, in the order `just --list` shows
 them; each is one `airline-delays` command wrapped by one recipe.
 `just pipeline` runs stages 3-9 from `data/staged/`; `just pipeline-full`
-runs everything from ANAC's servers to the compiled reports.
+runs everything from ANAC's servers to the numbers manifest.
 
 | # | Stage | Recipe | Reads -> writes | Status |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ runs everything from ANAC's servers to the compiled reports.
 | 6 | estimation | `just article-panel`, `just estimate` | the article's estimation panel (24,589 x 52) -> Tables 2-7 re-estimated and compared with the published values, `reports/replication/`, about 41 s | done |
 | 7 | prediction | `just predict-dataset`, `just predict` | staged legs -> the flight-level table (10,200,560 rows, 46 D-1 features plus 3 for H-1, five targets) -> the rolling-origin evaluation, `reports/prediction/`, 2,344.2 s | done |
 | 8 | theory | `just theory` | the congestion model derived and checked (29 identities, 11 figures) -> `reports/theory/` | done |
-| 9 | reporting | `just summary`, `just report`, `just publish` | `reports/summary.json`; the three Typst reports compiled; the publication metadata checked and the release checklist printed | done |
+| 9 | reporting | `just summary`, `just publish` | `reports/summary.json`; the publication metadata checked and the release checklist printed | done |
 
 ## Next milestone: publication
 
@@ -120,15 +120,11 @@ already supports. The index is `docs/study/README.md`.
 
 ## The migration to one format and one language
 
-ADR-0023, ADR-0024 and ADR-0025 are decided; each step below is one pull
-request, in this order, so that the study is migrated once.
+ADR-0023 is carried out: Markdown is the only format. Two steps of ADR-0024
+remain, each one pull request, in this order.
 
-1. **Retire the Typst reports and the PDFs** (ADR-0023): what only a report
-   states moves to Markdown or to a generated `results.md`; then
-   `reports/*.typ`, `reports/sapians/`, `reports/pdf/`, `airline-delays report`
-   and `just report` go.
-2. **The study in English** (ADR-0024), chapter files renamed, with the
-   chapter that leads from the model to the hypotheses rewritten from
-   Section 2 of the article; the figures follow, in English.
-3. **The notes in English**, and the three `.pt-BR` mirrors replaced by one
+1. **The study in English**, chapter files renamed, with the chapter that
+   leads from the model to the hypotheses rewritten from Section 2 of the
+   article; the figures follow, in English.
+2. **The notes in English**, and the three `.pt-BR` mirrors replaced by one
    short `README.pt-BR.md`.

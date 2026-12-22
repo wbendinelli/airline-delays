@@ -95,9 +95,8 @@ in four lines.
 
 ## Learn more  (`## Learn more` / `## Para saber mais`)
 
-`docs/study/` (the study: three parts, four appendices, its PDF
-`reports/pdf/study.pdf`), `docs/notes/`, `reports/` (three Typst reports and
-their PDFs) -- "written in Portuguese; the index page carries an English
+`docs/study/` (the study: three parts, four appendices), `docs/notes/`,
+`reports/` (the generated results of each stage) -- "written in Portuguese; the index page carries an English
 summary". The sibling repositories `citation-audit` and
 `sapians-research`.
 

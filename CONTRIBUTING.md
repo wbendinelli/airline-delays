@@ -76,8 +76,8 @@ uv run python scripts/check_prose_numbers.py
 uv run python scripts/check_readme_parity.py
 ```
 
-The Typst reports, the study (`docs/study/`) and the notes are written in
-Portuguese by decision (`DECISIONS.md`, ADR-0006); everything else is English.
+The study (`docs/study/`) and the notes are in Portuguese until they are
+migrated to English (`DECISIONS.md`, ADR-0024); everything else is English.
 Mathematics in Markdown is written for GitHub's renderer -- inline as $`...`$,
 display inside a ```math fence -- and `scripts/check_markdown_math.py` rejects
 anything else.

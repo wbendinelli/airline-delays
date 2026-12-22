@@ -1,10 +1,10 @@
 # Style guide for the prose of this repository
 
 Every human-read page of this repository -- the two READMEs, the entry pages,
-the governance files, the notes, the study and the Typst reports -- follows
+the governance files, the notes and the study -- follows
 these rules. ADR-0023 and ADR-0024 make Markdown the only format and English
-the only language; the rules below that speak of Portuguese pages and of the
-Typst edition apply to a page until it is migrated, and to nothing new. They are checked by `scripts/check_docs_paths.py` (paths and
+the only language; the rules below that speak of Portuguese pages apply to a page until it is
+migrated, and to nothing new. They are checked by `scripts/check_docs_paths.py` (paths and
 commands and relative links), `scripts/check_markdown_math.py` (math
 delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary),
 `scripts/check_prose_numbers.py` (numbers) and `scripts/check_readme_parity.py`
@@ -96,5 +96,4 @@ delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary),
     number with a relative link (never a module code), embeds its figures from
     `reports/theory/figures/` with a caption, labels theory statements [BVD],
     [monografia] or [aqui], and closes with "Onde conferir" naming the
-    artefacts its numbers come from. The Typst edition, `reports/study.typ`,
-    follows the same parts and reads the same JSON.
+    artefacts its numbers come from.

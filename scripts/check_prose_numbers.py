@@ -135,7 +135,7 @@ def check_file(path: Path, accepted: set[str], allowed: set[str]) -> list[str]:
                 continue
             before = line[: match.start()]
             if re.search(
-                r"(ADR-|Table |Tabela |Tables |Tabelas |M|§|col\.? |column |coluna |\(|Section |Seção |Python |Typst |v)$",
+                r"(ADR-|Table |Tabela |Tables |Tabelas |M|§|col\.? |column |coluna |\(|Section |Seção |Python |v)$",
                 before,
             ):
                 continue
