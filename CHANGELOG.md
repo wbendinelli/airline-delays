@@ -98,6 +98,21 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Three extensions of the game, derived and not estimated**
+  (`docs/extensions/`, written by `just theory`). *Carriers and a fringe*:
+  with small airlines that put back part of every flight a dominant airline
+  withholds, concentration lowers traffic only in proportion to what is not
+  put back, and a merger that saves enough per flight raises it. *Entry in
+  two stages*: a weak entrant raises the incumbent's punctuality, a strong
+  one lowers it, and in a range between the two the threat raises it and the
+  arrival lowers it. *One toll, a toll per carrier, or slots*: a single toll
+  of two thirds of the marginal damage restores efficient traffic with one
+  leader and one follower, linear congestion cost and given fares, and is
+  one half if the two move together; with unequal carriers a single toll
+  gets the total right and the split wrong, and traded slots get both. 46
+  symbolic checks, each with a false neighbouring statement that the same
+  test rejects, in `reports/theory/extensions.md`. None of the predictions is
+  tested on data, and each page says what it cannot claim.
 - **Appendix E, sections 8 and 9 [Extension]: how far the two concentration
   coefficients depend on the exclusion of the instruments and on the
   analyst's choices** (`just robustness`). Section 8 lets each instrument have

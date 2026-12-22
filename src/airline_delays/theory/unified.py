@@ -769,7 +769,7 @@ def _checks() -> tuple[Check, ...]:
 CHECKS: tuple[Check, ...] = _checks()
 
 
-def verify() -> list[dict[str, Any]]:
+def verify(checks: tuple[Check, ...] = CHECKS) -> list[dict[str, Any]]:
     """Run every check and its control; both verdicts are computed, never assumed."""
     return [
         {
@@ -782,7 +782,7 @@ def verify() -> list[dict[str, Any]]:
             "control": item.control_statement,
             "control_rejected": not bool(item.control()),
         }
-        for item in CHECKS
+        for item in checks
     ]
 
 

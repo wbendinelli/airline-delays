@@ -1,0 +1,898 @@
+{
+  "meta": {
+    "generated_by": "airline-delays theory",
+    "sympy": "1.14.0",
+    "n_checks": 46,
+    "status": "Extension: beyond the article. Derived, not estimated, and not a test of it. The numbers of the illustrations are round and not calibrated."
+  },
+  "assumptions": [
+    {
+      "id": "X1.1",
+      "statement": "m equal dominant carriers move first and together; the fringe takes fare and delay as given and supplies s (M - (beta + theta) F) flights.",
+      "source": "Brueckner and Van Dender (2008) for the leader and the fringe; the linear supply is this extension's"
+    },
+    {
+      "id": "X1.2",
+      "statement": "A flight is worth the same whoever flies it, unless a check says otherwise.",
+      "source": "this extension; it keeps welfare out of X1"
+    },
+    {
+      "id": "X2.1",
+      "statement": "Effort is a cost of the route, k e^2/2, not a cost per passenger as in chapter 9, and it is fixed before the carriers compete.",
+      "source": "this extension; the reference case X-reference-station of chapter 9 has the same cost"
+    },
+    {
+      "id": "X2.2",
+      "statement": "The two carriers' demands come from one quadratic utility with substitution g in (0, 1).",
+      "source": "Singh and Vives (1984)"
+    },
+    {
+      "id": "X2.3",
+      "statement": "Under a threat effort is chosen before the entry decision and seen by the entrant, whose entry cost is uniform on [0, K_bar].",
+      "source": "as in the check X-deterrence of chapter 9"
+    },
+    {
+      "id": "X3.1",
+      "statement": "Congestion cost is linear unless a check says otherwise. Unequal carriers fly routes of their own at given fares and choose at the same time.",
+      "source": "this extension; the only distortion left is congestion"
+    },
+    {
+      "id": "X3.2",
+      "statement": "No carrier has power over the price of a slot, and the number of slots binds.",
+      "source": "this extension"
+    }
+  ],
+  "expressions": {
+    "X1.refill": "r",
+    "X1.f": "M/((beta + theta)*(m + 1))",
+    "X1.F": "M*(m + r)/((beta + theta)*(m + 1))",
+    "X1.dominant_share": "m/(m + r)",
+    "X1.internalised_share": "-(r - 1)/(m + r)",
+    "X1.HHI": "m/(m + r)**2",
+    "X1.profit": "-M**2*(r - 1)/((beta + theta)*(m + 1)**2)",
+    "X1.margin": "-M*(r - 1)/(m + 1)",
+    "X1.second_order": "2*(-beta - theta)/(E + 1)",
+    "X1.F_simultaneous": "M*(E + m)/(E*beta + E*theta + beta*m + beta + m*theta + theta)",
+    "X1.merger_change": "(M*r - M + Sigma*m + Sigma)/(m*(beta + theta)*(m + 1))",
+    "X1.merger_neutral_saving": "-M*(r - 1)/(m + 1)",
+    "X1.merger_paying_saving": "M*(1 - r)*(-m + sqrt(2)*m - 1)/((m - 1)*(m + 1))",
+    "X2.quantities.entry": "a*g*v*(-g**3 + 4*g*psi*t + 8*g - 8*psi - 8*t)/(2*(g - 2)**2*(g + 2)**2)",
+    "X2.quantities.threat": "-a**3*g*v*(-g + 2*t)**2*(g**3 - g**2*psi + g**2*t - 4*g*psi*t - 8*g + 12*psi + 4*t)/(K_bar*(g - 2)**4*(g + 2)**4)",
+    "X2.quantities.anticipation": "a**3*g*v*(-g + 2*t)**2*(-g**3 + 4*g*psi*t + 8*g - 8*psi - 8*t)/(2*K_bar*(g - 2)**4*(g + 2)**4)",
+    "X2.quantities.deterrence": "-a**3*g*v*(-g + 2*t)**2*(g - 2*psi)*(g**2 + 2*g*t - 8)/(2*K_bar*(g - 2)**4*(g + 2)**4)",
+    "X2.quantities.tough": "-2*a*v*(-g + 2*t)*(g - 2*psi)/((g - 2)**2*(g + 2)**2)",
+    "X2.prices.entry": "-a*g*v*(g**5 - 5*g**3 + 4*g**2*psi + 4*g**2*t + 4*g*psi*t + 8*g - 8*psi - 8*t)/(2*(g - 2)**2*(g - 1)*(g + 1)*(g + 2)**2)",
+    "X2.prices.tough": "-2*a*v*(g**2*psi + g - 2*psi)*(g**2*t + g - 2*t)/((g - 2)**2*(g - 1)*(g + 1)*(g + 2)**2)",
+    "X2.threshold_entry": "g*(8 - g**2)/8",
+    "X2.threshold_entry_prices": "g*(g**4 - 5*g**2 + 8)/(8 - 4*g**2)",
+    "X2.threshold_threat": "g*(8 - g**2)/(g**2 + 4)",
+    "X3.single_toll": "M*(-beta + k_f*m*theta + k_f*theta + m*theta - theta)/((beta + 2*theta)*(k_f*m + k_f + m))",
+    "X3.traffic_at_a_single_toll": "(M - T)*(k_f*m + k_f + m)/((beta + theta)*(k_f + 1)*(m + 1))",
+    "X3.single_toll_over_damage_curved": "(x + 2)/(x + 3)"
+  },
+  "checks": [
+    {
+      "id": "X1-refill",
+      "mark": "Extension",
+      "kind": "definition",
+      "statement": "Of each flight a dominant carrier withholds, the fringe puts back r = E/(1 + E), with E = s (beta + theta): between zero (no supply) and one (perfectly elastic supply)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the fringe puts back E flights",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-traffic",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Traffic is M (m + r)/((beta + theta)(m + 1)): the atomistic level less the fraction (1 - r)/(m + 1) of it",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the fraction withheld does not depend on the fringe",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-flights",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "A dominant carrier flies M/((beta + theta)(m + 1)) whatever the refill, and the m of them hold the share m/(m + r) of traffic",
+      "article": "not in the article",
+      "holds": true,
+      "control": "their share does not depend on the refill either",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-internalised",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "A dominant carrier takes into account (1 - r) times its share of traffic; in equilibrium that is (1 - r)/(m + r)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it takes into account its full share of traffic",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-no-fringe",
+      "mark": "Extension",
+      "kind": "special case",
+      "statement": "With r = 0 the traffic and the internalised share are those of chapter 9",
+      "article": "not in the article",
+      "holds": true,
+      "control": "they are also those of chapter 9 with r = 1/2",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-elastic-fringe",
+      "mark": "Extension",
+      "kind": "special case",
+      "statement": "As r goes to 1 traffic goes to the atomistic level and nothing is internalised, while each dominant carrier still holds 1/(m + 1) of traffic",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the dominant carriers' share goes to zero as well",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-stackelberg",
+      "mark": "Extension",
+      "kind": "special case",
+      "statement": "One dominant carrier and r = 1/2 give the linear leader and follower of chapter 3, with fares given (beta = 0) and with sloping demand",
+      "article": "not in the article",
+      "holds": true,
+      "control": "one dominant carrier and no fringe give the same traffic",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-lambda",
+      "mark": "Extension",
+      "kind": "special case",
+      "statement": "The refill is the lambda of chapter 3, also when the congestion cost is curved: lambda = E/(1 + E) with E = 1 + x",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the refill is one half whatever the curvature",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-number",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Fewer dominant carriers mean less traffic, at a rate proportional to 1 - r",
+      "article": "not in the article",
+      "holds": true,
+      "control": "they still do when the fringe is perfectly elastic (r = 1)",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-unequal",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Making the dominant carriers unequal around the same mean raises HHI and leaves traffic where it was (two and three carriers, any fringe)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "traffic falls with the inequality",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-stronger",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If one of two dominant carriers becomes better, HHI and traffic rise together",
+      "article": "not in the article",
+      "holds": true,
+      "control": "traffic falls while HHI rises",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-merger",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "A merger of two dominant carriers lowers traffic if it saves less than M (1 - r)/(m + 1) a flight, the margin before it, and raises traffic if it saves more",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the threshold does not depend on the fringe",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-merger-index",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "At that saving the merger raises HHI by twice the square of a partner's share and moves no traffic",
+      "article": "not in the article",
+      "holds": true,
+      "control": "HHI does not move either",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-merger-pays",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "The merger pays above a saving of M (1 - r)(sqrt(2) m - m - 1)/((m + 1)(m - 1)), always below the one that raises traffic; with no saving it pays only if m = 2",
+      "article": "not in the article",
+      "holds": true,
+      "control": "with no saving it pays with three carriers too",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-simultaneous",
+      "mark": "Extension",
+      "kind": "variant",
+      "statement": "If the dominant carriers take the fringe's flights as given, traffic is M (m + E)/((beta + theta)(m + E + 1)), lower than when they anticipate the refill, with the same two limits",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the two timings give the same traffic",
+      "control_rejected": true
+    },
+    {
+      "id": "X1-pinned",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With that timing and a fringe whose flights cost z more, perfectly elastic supply fixes traffic at (M - z)/(beta + theta) for any m, although each dominant carrier keeps, and takes into account, the share z/(M - z)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "traffic still depends on the number of dominant carriers",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-tough",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "The incumbent's punctuality lowers the entrant's profit if psi < g/2 when they compete in quantities and if psi < g/(2 - g^2) in prices, and raises it above that",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it lowers the entrant's profit whatever the share the entrant receives",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-strategic",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With psi = 0 the entrant's answer adds to the value of effort in quantities (it sells less) and takes from it in prices (it cuts its fare)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it adds to the value of effort in prices as well",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-direction",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "After an entry the incumbent moves its effort in the direction of the marginal value at the effort kept without a rival, when effort is costly enough: k > 2 v^2 (2 - g psi)^2/(4 - g^2)^2",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the condition is k > v^2/2, that of an incumbent alone",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-entry",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With psi = 0 and quantities, an entrant that arrives raises the incumbent's punctuality if its strength t is below g (8 - g^2)/8 and lowers it above",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the sign changes at t = g/2, where the entrant can just sell",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-entry-prices",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "In prices the threshold is g (8 - 5 g^2 + g^4)/(4 (2 - g^2))",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is the threshold in quantities",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-equal-rival",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "An entrant as strong as the incumbent (t = 1) lowers punctuality when it arrives, in quantities and in prices, for every g in (0, 1)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "so does an entrant that can only just sell",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-threat-terms",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "The value of effort under a threat is the form of chapter 9: anticipation, P times the change in what effort is worth, plus deterrence, the fall in P times what entry costs",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is anticipation alone",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-threat",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With psi = 0 and quantities, the marginal value of effort under a threat, at the effort kept without a rival, is positive if t is below g (8 - g^2)/(4 + g^2) and negative above, whatever the spread of entry costs",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the threshold is that of an entrant on the route",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-order",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "There is always a range of entrants whose threat raises punctuality and whose arrival lowers it: in quantities g/2 < g (8 - g^2)/8 < g (8 - g^2)/(4 + g^2), and in prices the threat still raises it where the arrival is neutral",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the threat is neutral where the arrival is",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-equal-threat",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "The threat of an equal entrant raises punctuality if g is above a value inside (0, 1) and lowers it below: (sqrt(17) - 3)/2, about 0.56, in quantities, and between 0.51 and 0.52, a root of g^4 - g^3 - 4 g^2 + 10 g - 4, in prices",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it raises punctuality for every g",
+      "control_rejected": true
+    },
+    {
+      "id": "X2-shared",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If the entrant's passengers receive at least g/2 of the benefit of the effort, the arrival and the threat both lower it, whatever the entrant's strength, while both sell (quantities)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "they also both lower it when the entrant's passengers receive nothing",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-two-thirds",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With a leader, a follower and linear congestion cost, one toll of 2/3 of the marginal damage at efficient traffic, equal for both, restores efficient traffic",
+      "article": "not in the article",
+      "holds": true,
+      "control": "a toll of one half does",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-two-thirds-base",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "The damage is the one at efficient traffic: the same toll is 4/9 of the damage at untaxed traffic, and 2/3 of the latter would cut traffic to 3/4 of the efficient level",
+      "article": "not in the article",
+      "holds": true,
+      "control": "2/3 of the damage at untaxed traffic restores efficient traffic",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-two-thirds-why",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "Under any single toll the leader flies 2/3 and the follower 1/3, and both leave 2/3 of the damage out: the leader counts half of its share, the follower all of its own",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the two fly the same",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-together",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If the two carriers move together the single toll is 1/2 of the damage, not 2/3; with n carriers moving together it is (n - 1)/n",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is 2/3 for two carriers that move together",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-order-of-moves",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With m leaders and k followers the single toll is 1 - 1/N of the damage, with N = (m + 1)(k + 1) - 1: the airport behaves like N carriers that move together",
+      "article": "not in the article",
+      "holds": true,
+      "control": "N is the number of carriers, m + k",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-sloping-demand",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With sloping demand the single toll is theta F*(1 - 1/N) - beta F*/N, the toll of chapter 9's extension when no one follows; with a leader and a follower it is (2 theta - beta) F*/3",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is still 2/3 of the damage",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-curved-cost",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With a convex congestion cost the leader and follower need (2 + x)/(3 + x) of the damage, x = f_2 c''/c': 2/3 when the cost is linear, more when it is convex, below 1",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is 2/3 for any convex cost",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-two-tolls",
+      "mark": "Extension",
+      "kind": "special case",
+      "statement": "The tolls of chapter 3, 3/4 for the leader and 1/2 for the follower, reach the same efficient total with equal flights; the single toll reaches it with flights of 2 to 1",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the leader flies the same under both",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-by-carrier",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With unequal carriers the toll that gives each its efficient flights is theta (F* - f_i*): the larger the carrier, the lower its toll (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is the same for all",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-single-total",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "The single toll that restores the efficient total is theta F*(n - 1)/n, the average of the tolls by carrier, however unequal the carriers (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it is the full damage theta F*",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-single-split",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Under it a carrier's flights are off by theta (F*/n - f_i*)/(gamma + theta): the large fly too little and the small too much (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "it gives each carrier its efficient flights",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-single-loss",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "The loss is (gamma/2)(theta/(gamma + theta))^2 F*^2 (HHI* - 1/n): zero when the carriers are alike, rising with concentration (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "there is no loss",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-slots",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "F* slots that can be bought and sold trade at the full damage theta F* and give every carrier its efficient flights, whoever held them first (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "they trade at the single toll",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-slots-used",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "At that allocation a slot is worth flying: leaving it idle would lose theta (F* - f_i*), which is positive with more than one carrier (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "an idle slot loses nothing",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-history",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "F* slots given by any rule and not traded fix the total and lose (gamma/2) times the sum of the squared gaps to the efficient flights (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "equal parts lose nothing",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-quiet",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Under a toll a carrier still counts the delay of its own flights, theta f_i, which is H1; with a binding number of slots that term is zero",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the term is the same under slots",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-rule",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Announced as a rule, theta times the flights of the others, the toll by carrier gives the efficient flights and needs only theta and the flights (two to four carriers)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "so does the single toll announced as a rule, (n - 1)/n times theta F",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-rule-leader",
+      "mark": "Extension",
+      "kind": "scope",
+      "statement": "With a leader and equal costs that rule still gives efficient traffic, but the leader's profit rises in its own flights up to F*: it takes them all",
+      "article": "not in the article",
+      "holds": true,
+      "control": "total traffic depends on what the leader does",
+      "control_rejected": true
+    },
+    {
+      "id": "X3-route",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With the number of slots fixed, delay still rises with route concentration, at phi sigma omega/k, and no longer depends on airport concentration",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the number of slots settles the delay of every route",
+      "control_rejected": true
+    }
+  ],
+  "X1": {
+    "parameters": {
+      "M": 12.0,
+      "beta": 1.0,
+      "theta": 1.0,
+      "delta": 0.5
+    },
+    "F_atomistic": 6.0,
+    "airports": [
+      {
+        "carriers": 1,
+        "refill": 0.0,
+        "F": 3.0,
+        "F_over_atomistic": 0.5,
+        "HHI": 1.0,
+        "share_of_each": 1.0,
+        "internalised_share": 1.0,
+        "delay_saved": 1.5
+      },
+      {
+        "carriers": 2,
+        "refill": 0.0,
+        "F": 4.0,
+        "F_over_atomistic": 0.666667,
+        "HHI": 0.5,
+        "share_of_each": 0.5,
+        "internalised_share": 0.5,
+        "delay_saved": 1.0
+      },
+      {
+        "carriers": 3,
+        "refill": 0.0,
+        "F": 4.5,
+        "F_over_atomistic": 0.75,
+        "HHI": 0.333333,
+        "share_of_each": 0.333333,
+        "internalised_share": 0.333333,
+        "delay_saved": 0.75
+      },
+      {
+        "carriers": 4,
+        "refill": 0.0,
+        "F": 4.8,
+        "F_over_atomistic": 0.8,
+        "HHI": 0.25,
+        "share_of_each": 0.25,
+        "internalised_share": 0.25,
+        "delay_saved": 0.6
+      },
+      {
+        "carriers": 1,
+        "refill": 0.5,
+        "F": 4.5,
+        "F_over_atomistic": 0.75,
+        "HHI": 0.444444,
+        "share_of_each": 0.666667,
+        "internalised_share": 0.333333,
+        "delay_saved": 0.75
+      },
+      {
+        "carriers": 2,
+        "refill": 0.5,
+        "F": 5.0,
+        "F_over_atomistic": 0.833333,
+        "HHI": 0.32,
+        "share_of_each": 0.4,
+        "internalised_share": 0.2,
+        "delay_saved": 0.5
+      },
+      {
+        "carriers": 3,
+        "refill": 0.5,
+        "F": 5.25,
+        "F_over_atomistic": 0.875,
+        "HHI": 0.244898,
+        "share_of_each": 0.285714,
+        "internalised_share": 0.142857,
+        "delay_saved": 0.375
+      },
+      {
+        "carriers": 4,
+        "refill": 0.5,
+        "F": 5.4,
+        "F_over_atomistic": 0.9,
+        "HHI": 0.197531,
+        "share_of_each": 0.222222,
+        "internalised_share": 0.111111,
+        "delay_saved": 0.3
+      },
+      {
+        "carriers": 1,
+        "refill": 0.9,
+        "F": 5.7,
+        "F_over_atomistic": 0.95,
+        "HHI": 0.277008,
+        "share_of_each": 0.526316,
+        "internalised_share": 0.0526316,
+        "delay_saved": 0.15
+      },
+      {
+        "carriers": 2,
+        "refill": 0.9,
+        "F": 5.8,
+        "F_over_atomistic": 0.966667,
+        "HHI": 0.237812,
+        "share_of_each": 0.344828,
+        "internalised_share": 0.0344828,
+        "delay_saved": 0.1
+      },
+      {
+        "carriers": 3,
+        "refill": 0.9,
+        "F": 5.85,
+        "F_over_atomistic": 0.975,
+        "HHI": 0.197239,
+        "share_of_each": 0.25641,
+        "internalised_share": 0.025641,
+        "delay_saved": 0.075
+      },
+      {
+        "carriers": 4,
+        "refill": 0.9,
+        "F": 5.88,
+        "F_over_atomistic": 0.98,
+        "HHI": 0.166597,
+        "share_of_each": 0.204082,
+        "internalised_share": 0.0204082,
+        "delay_saved": 0.06
+      },
+      {
+        "carriers": 1,
+        "refill": 1.0,
+        "F": 6.0,
+        "F_over_atomistic": 1.0,
+        "HHI": 0.25,
+        "share_of_each": 0.5,
+        "internalised_share": 0.0,
+        "delay_saved": 0.0
+      },
+      {
+        "carriers": 2,
+        "refill": 1.0,
+        "F": 6.0,
+        "F_over_atomistic": 1.0,
+        "HHI": 0.222222,
+        "share_of_each": 0.333333,
+        "internalised_share": 0.0,
+        "delay_saved": 0.0
+      },
+      {
+        "carriers": 3,
+        "refill": 1.0,
+        "F": 6.0,
+        "F_over_atomistic": 1.0,
+        "HHI": 0.1875,
+        "share_of_each": 0.25,
+        "internalised_share": 0.0,
+        "delay_saved": 0.0
+      },
+      {
+        "carriers": 4,
+        "refill": 1.0,
+        "F": 6.0,
+        "F_over_atomistic": 1.0,
+        "HHI": 0.16,
+        "share_of_each": 0.2,
+        "internalised_share": 0.0,
+        "delay_saved": 0.0
+      }
+    ],
+    "same_index": [
+      {
+        "carriers": 4,
+        "refill": 0.0,
+        "F": 4.8,
+        "F_over_atomistic": 0.8,
+        "HHI": 0.25,
+        "share_of_each": 0.25,
+        "internalised_share": 0.25,
+        "delay_saved": 0.6
+      },
+      {
+        "carriers": 1,
+        "refill": 1.0,
+        "F": 6.0,
+        "F_over_atomistic": 1.0,
+        "HHI": 0.25,
+        "share_of_each": 0.5,
+        "internalised_share": 0.0,
+        "delay_saved": 0.0
+      }
+    ],
+    "merger_of_two_out_of_three": [
+      {
+        "refill": 0.0,
+        "saving": 0.0,
+        "F_before": 4.5,
+        "F_after": 4.0,
+        "HHI_before": 0.333333,
+        "HHI_after": 0.5,
+        "gain_to_the_partners": -1.0,
+        "saving_that_moves_no_traffic": 3.0,
+        "saving_above_which_it_pays": 0.363961
+      },
+      {
+        "refill": 0.5,
+        "saving": 0.0,
+        "F_before": 5.25,
+        "F_after": 5.0,
+        "HHI_before": 0.244898,
+        "HHI_after": 0.32,
+        "gain_to_the_partners": -0.5,
+        "saving_that_moves_no_traffic": 1.5,
+        "saving_above_which_it_pays": 0.181981
+      },
+      {
+        "refill": 0.0,
+        "saving": 2.0,
+        "F_before": 4.5,
+        "F_after": 4.33333,
+        "HHI_before": 0.333333,
+        "HHI_after": 0.526627,
+        "gain_to_the_partners": 5.22222,
+        "saving_that_moves_no_traffic": 3.0,
+        "saving_above_which_it_pays": 0.363961
+      },
+      {
+        "refill": 0.5,
+        "saving": 2.0,
+        "F_before": 5.25,
+        "F_after": 5.33333,
+        "HHI_before": 0.244898,
+        "HHI_after": 0.453125,
+        "gain_to_the_partners": 6.61111,
+        "saving_that_moves_no_traffic": 1.5,
+        "saving_above_which_it_pays": 0.181981
+      }
+    ]
+  },
+  "X2": {
+    "parameters": {
+      "g": 0.8,
+      "v": 1.0,
+      "k": 2.0,
+      "A_I": 9.0,
+      "K_bar": 60.0
+    },
+    "thresholds": {
+      "can_sell": 0.4,
+      "entry": 0.736,
+      "threat": 1.26897,
+      "entry_in_prices": 0.766118,
+      "equal_threat_g": 0.561553
+    },
+    "entrants": [
+      {
+        "strength": 0.6,
+        "A_E": 7.2,
+        "effort_alone": 3.0,
+        "effort_under_threat": 3.0592,
+        "effort_after_entry": 3.3582,
+        "entry_probability_at_effort_alone": 0.0340136,
+        "entrant_profit_after_entry": 1.80441
+      },
+      {
+        "strength": 1.0,
+        "A_E": 12.0,
+        "effort_alone": 3.0,
+        "effort_under_threat": 3.2302,
+        "effort_after_entry": 2.3047,
+        "entry_probability_at_effort_alone": 0.306122,
+        "entrant_profit_after_entry": 19.8138
+      },
+      {
+        "strength": 1.4,
+        "A_E": 16.8,
+        "effort_alone": 3.0,
+        "effort_under_threat": 2.6026,
+        "effort_after_entry": 1.2511,
+        "entry_probability_at_effort_alone": 0.85034,
+        "entrant_profit_after_entry": 57.1424
+      }
+    ]
+  },
+  "X3": {
+    "parameters": {
+      "theta": 1.0,
+      "gamma": 1.0,
+      "A_1": 23.0,
+      "A_2": 21.0,
+      "A_3": 19.0
+    },
+    "single_toll_over_damage": {
+      "two carriers that move together": 0.5,
+      "a leader and a follower": 0.666667,
+      "a leader and two followers": 0.8,
+      "two leaders and a follower": 0.8
+    },
+    "leader_and_follower": {
+      "single_toll_over_untaxed_damage": 0.444444,
+      "traffic_over_efficient_at_two_thirds_of_untaxed_damage": 0.75,
+      "traffic_over_efficient_at_one_half": 1.125,
+      "curved_cost_toll_over_damage": {
+        "0": 0.666667,
+        "1": 0.75,
+        "2": 0.8
+      }
+    },
+    "best_welfare": 98.5,
+    "HHI_efficient": 0.432099,
+    "charges": {
+      "toll_by_carrier": [
+        4.0,
+        6.0,
+        8.0
+      ],
+      "single_toll": 6.0,
+      "slot_price": 9.0
+    },
+    "outcomes": {
+      "untaxed": {
+        "flights": [
+          5.2,
+          4.2,
+          3.2
+        ],
+        "total": 12.6,
+        "loss": 16.12,
+        "loss_over_best": 0.163655
+      },
+      "toll_by_carrier_or_traded_slots": {
+        "flights": [
+          5.0,
+          3.0,
+          1.0
+        ],
+        "total": 9.0,
+        "loss": 0.0,
+        "loss_over_best": 0.0
+      },
+      "single_toll": {
+        "flights": [
+          4.0,
+          3.0,
+          2.0
+        ],
+        "total": 9.0,
+        "loss": 1.0,
+        "loss_over_best": 0.0101523
+      },
+      "slots_by_history_not_traded": {
+        "flights": [
+          3.71429,
+          3.0,
+          2.28571
+        ],
+        "total": 9.0,
+        "loss": 1.65306,
+        "loss_over_best": 0.0167823
+      }
+    },
+    "rent_of_the_slots": 81.0
+  }
+}

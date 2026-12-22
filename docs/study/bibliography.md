@@ -52,6 +52,11 @@ Roth were read on the same date (OpenAlex and Semantic Scholar). None was
 available there or at Crossref for Sun and Abraham or for Callaway and
 Sant'Anna, and the extension says of those two only what their titles state.
 
+Three entries are works that the extensions of the game cite: Fudenberg and
+Tirole (1984), Salant, Switzer and Reynolds (1983) and Singh and Vives (1984).
+They were looked up on 2026-12-22. The Crossref records of the last two give the
+first page only, and the List follows them.
+
 ## List
 
 Anderson, T. W.; Rubin, H. (1949). Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations. *The Annals of Mathematical Statistics*, 20(1), 46-63. DOI `10.1214/aoms/1177730090`.
@@ -130,6 +135,8 @@ Forbes, S. J. (2008). The effect of air traffic delays on airline prices. *Inter
 
 Francis, G.; Fidato, A.; Humphreys, I. (2003). Airport-airline interaction: the impact of low-cost carriers on two European airports. *Journal of Air Transport Management*, 9(4), 267-273. DOI `10.1016/s0969-6997(03)00004-8`.
 
+Fudenberg, D.; Tirole, J. (1984). The Fat-Cat Effect, the Puppy-Dog Ploy, and the Lean and Hungry Look. *American Economic Review*, 74(2), 361-366.
+
 Gil, R.; Kim, M. (2021). Does competition increase quality? Evidence from the US airline industry. *International Journal of Industrial Organization*, 77, 102742. DOI `10.1016/j.ijindorg.2021.102742`.
 
 Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*, 225(2), 254-277. DOI `10.1016/j.jeconom.2021.03.014`.
@@ -192,11 +199,15 @@ Rupp, N. G.; Owens, D.; Plumly, L. (2006). Does competition influence airline on
 
 Rupp, N. G.; Sayanak, T. (2008). Do low cost carriers provide low service quality? *Rev. Anál. Econ.*, 23(1).
 
+Salant, S. W.; Switzer, S.; Reynolds, R. J. (1983). Losses from Horizontal Merger: The Effects of an Exogenous Change in Industry Structure on Cournot-Nash Equilibrium. *The Quarterly Journal of Economics*, 98(2), 185. DOI `10.2307/1885620`.
+
 Santos, G.; Robin, M. (2010). Determinants of delays at European airports. *Transportation Research Part B: Methodological*, 44(3), 392-403. DOI `10.1016/j.trb.2009.10.007`.
 
 Schank, J. L. (2005). Solving airside airport congestion: Why peak runway pricing is not working. *Journal of Air Transport Management*, 11(6), 417-425. DOI `10.1016/j.jairtraman.2005.05.007`.
 
 Simonsohn, U.; Simmons, J. P.; Nelson, L. D. (2020). Specification curve analysis. *Nature Human Behaviour*, 4(11), 1208-1214. DOI `10.1038/s41562-020-0912-z`.
+
+Singh, N.; Vives, X. (1984). Price and Quantity Competition in a Differentiated Duopoly. *The RAND Journal of Economics*, 15(4), 546. DOI `10.2307/2555525`.
 
 Sun, L.; Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics*, 225(2), 175-199. DOI `10.1016/j.jeconom.2020.09.006`.
 
@@ -225,6 +236,10 @@ and is not used. For three published works the query of 2026-12-22 returned no
 item with a compatible title, first author and year: Piga and Bachis (2006),
 Rupp and Sayanak (2008) and Rupp, Owens and Plumly (2006). The search failed;
 it does not show that they have no DOI.
+
+For Fudenberg and Tirole (1984) the Crossref query of 2026-12-22 returned no
+compatible item. Its volume, issue and pages are those of the OpenAlex record,
+which has no DOI.
 
 Two records differ from the article in a detail. Crossref dates Brueckner, Lee
 and Singer to 2013, the year of online publication; the article and the issue,
@@ -257,10 +272,10 @@ reading, without discussing them.
 | Boguslaski, Ito and Lee (2004) | 04 |
 | Borusyak, Jaravel and Spiess (2024) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Brueckner (2002) | 01, 02, 03, 04, 09; extension `docs/extensions/implications-for-policy.md` |
-| Brueckner (2009) | 01; extension `docs/extensions/implications-for-policy.md` |
+| Brueckner (2009) | 01; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/one-toll-a-toll-per-carrier-or-slots.md` |
 | Brueckner, Lee and Singer (2014) | 04 |
-| Brueckner and Van Dender (2008) | 01, 02, 03, 09; extension `docs/extensions/implications-for-policy.md` |
-| Bubalo and Gaggero (2015) | 04, 09 |
+| Brueckner and Van Dender (2008) | 01, 02, 03, 09; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/carriers-and-a-fringe.md` |
+| Bubalo and Gaggero (2015) | 04, 09; extension `docs/extensions/entry-in-two-stages.md` |
 | Button (2012) | 01 |
 | Callaway and Sant'Anna (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Calzada and Fageda (2023) | 08; extension `docs/extensions/implications-for-policy.md` |
@@ -275,14 +290,15 @@ reading, without discussing them.
 | Czerny (2006) | 01 |
 | Czerny (2010) | 01, supporting reading |
 | Czerny and Zhang (2011) | 01 |
-| Daniel (1995) | 01, 03, 04 |
-| Daniel and Harback (2008) | 01, 02, 03, 04; extension `docs/extensions/implications-for-policy.md` |
+| Daniel (1995) | 01, 03, 04; extension `docs/extensions/carriers-and-a-fringe.md` |
+| Daniel and Harback (2008) | 01, 02, 03, 04; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/carriers-and-a-fringe.md` |
 | Dresner, Lin and Windle (1996) | 01 |
 | Driscoll and Kraay (1998) | appendix E |
 | Dufour and Taamouti (2005) | appendix E |
 | Eufrásio, Eller and Oliveira (2021) | 08 |
 | Forbes (2008) | appendix D |
 | Francis, Fidato and Humphreys (2003) | 01 |
+| Fudenberg and Tirole (1984) | extension `docs/extensions/entry-in-two-stages.md` |
 | Gil and Kim (2021) | 08 |
 | Goodman-Bacon (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Goolsbee and Syverson (2008) | 08; extension `docs/extensions/low-cost-entry-as-an-event.md` |
@@ -295,7 +311,7 @@ reading, without discussing them.
 | MacKinnon and Webb (2018) | appendix E |
 | Mayer and Sinai (2003) | 01, 04 |
 | Mazzeo (2003) | 04; extension `docs/extensions/implications-for-policy.md` |
-| Miranda and Oliveira (2018) | 08; extension `docs/extensions/implications-for-policy.md` |
+| Miranda and Oliveira (2018) | 08; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/one-toll-a-toll-per-carrier-or-slots.md` |
 | Molnar (2013) | 04 |
 | Morrison (1987) | 01, supporting reading |
 | Morrison (2001) | 01 |
@@ -308,15 +324,17 @@ reading, without discussing them.
 | Pels and Verhoef (2004) | 01; `docs/extensions/efficient-concentration-and-the-toll.md` |
 | Piga and Bachis (2006) | 04 |
 | Pitfield (2008) | 01 |
-| Prince and Simon (2015) | 04, 07, 09; extension `docs/extensions/low-cost-entry-as-an-event.md` |
+| Prince and Simon (2015) | 04, 07, 09; extension `docs/extensions/low-cost-entry-as-an-event.md`; extension `docs/extensions/entry-in-two-stages.md` |
 | Roth (2022) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Roucolle, Seregina and Urdanoz (2020) | 08 |
 | Rupp (2009) | 01, 04 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |
+| Salant, Switzer and Reynolds (1983) | extension `docs/extensions/carriers-and-a-fringe.md` |
 | Santos and Robin (2010) | 01, supporting reading; 04 |
 | Schank (2005) | 01, supporting reading |
 | Simonsohn, Simmons and Nelson (2020) | appendix E |
+| Singh and Vives (1984) | extension `docs/extensions/entry-in-two-stages.md` |
 | Sun and Abraham (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Suzuki (2000) | 04, 09 |
 | Villemeur et al. (2014) | 04 |

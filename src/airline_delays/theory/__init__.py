@@ -43,6 +43,10 @@ Layout
     Writes ``unified.json``, ``unified.md`` and the figure of the two
     concentrations, with the published coefficients read from
     ``reports/replication/results.json``.
+``extensions``, ``extensions_report``
+    Three extensions beyond the article: a fringe at the airport, entry in two
+    stages, and tolls against slots. Written to ``extensions.json``,
+    ``extensions.md`` and three figures.
 ``run``
     Writes ``reports/theory/`` (``model.json``, ``figures.json``, the SVG
     files and ``results.md``). Deterministic and offline: a second run on an
