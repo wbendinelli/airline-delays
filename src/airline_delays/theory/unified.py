@@ -157,6 +157,7 @@ def route_stage() -> dict[str, sp.Expr]:
         "effort": sp.simplify(effort.subs(m, 1 / H_r)),
         "effort_reference_per_passenger_cost": per_passenger,
         "effort_reference_station_cost": sp.simplify(solution[e].subs(A, S_0 + c + v * D)),
+        "station_second_order": sp.simplify(sp.hessian(station, (q, e)).det()),
         "second_order": sp.simplify(sp.diff(with_channel, e, 2)),
     }
 
@@ -305,7 +306,10 @@ def _takes_both_signs(expr: sp.Expr) -> bool:
 
 
 def route_response() -> sp.Expr:
-    """Change in route delay if entry moves ``v`` and ``omega``: H3b, with the signs left free."""
+    """Change in the route term of delay if entry moves ``v`` and ``omega``: H3b, signs left free.
+
+    The airport term, which entry also moves, is the subject of ``H3a-moderation``.
+    """
     effort = route_stage()["effort"]
     after = effort.subs({v: v + Delta_v, omega: omega + Delta_omega}, simultaneous=True)
     return sp.simplify(effort - after)
@@ -382,12 +386,12 @@ def _checks() -> tuple[Check, ...]:
     slope, threshold = symmetric_slope(), symmetric_threshold()
     erosion = eroding_value_factor()
     F_form = M / ((beta + theta) * (1 + H_a))
-    # B k (m + 1) - v^2 > 0 is the condition for the station-cost game to have
-    # a positive solution; mu is that margin.
+    # A station's problem in passengers and effort is concave when 2 B k > v^2;
+    # mu is that margin. The number of carriers is one, or more than one.
     station = route["effort_reference_station_cost"]
-    station_slope = sp.diff(station, m).subs(
-        B, (sp.Symbol("mu", positive=True) + v**2) / (k * (m + 1))
-    )
+    concave = {B: (sp.Symbol("mu", positive=True) + v**2) / (2 * k)}
+    counts = ({m: 1}, {m: 1 + _j})
+    station_slope = sp.diff(station, m).subs(concave)
     half = sp.Rational(1, 2)
     inside = {delta: 2, M: 1, k: 1, beta: half, theta: half, phi: 1, sigma: 1, omega: 1}
     return (
@@ -581,7 +585,7 @@ def _checks() -> tuple[Check, ...]:
             "H3b-free-sign",
             FORMALISATION,
             "by construction",
-            "If entry moves v and omega, route delay moves by "
+            "If entry moves v and omega, the route term of delay moves by "
             "-(Delta_v + phi sigma (1 - H_r) Delta_omega)/k: no sign without a sign on those two",
             "H3b, Section 2.4, p. 42",
             lambda: _equal(
@@ -647,13 +651,20 @@ def _checks() -> tuple[Check, ...]:
             EXTENSION,
             "reference case",
             "Without the channel and with effort paid per station, effort is "
-            "v S_0/(B k (m + 1) - v^2) and falls with the number of carriers",
+            "v S_0/(B k (m + 1) - v^2); when the station's problem is concave, 2 B k > v^2, it "
+            "is positive and falls with the number of carriers",
             NOT_THERE,
             lambda: (
-                _equal(station, v * S_0 / (B * k * (m + 1) - v**2)) and _positive(-station_slope)
+                _equal(station, v * S_0 / (B * k * (m + 1) - v**2))
+                and _equal(route["station_second_order"], 2 * B * k - v**2)
+                and all(
+                    _positive(station.subs(concave).subs(count))
+                    and _positive(-station_slope.subs(count))
+                    for count in counts
+                )
             ),
             "it rises with the number of carriers, as H2 needs",
-            lambda: _positive(station_slope),
+            lambda: any(_positive(station_slope.subs(count)) for count in counts),
         ),
         Check(
             "E1-n-star",

@@ -446,6 +446,9 @@ def _x1() -> tuple[Check, ...]:
     # The weaker of the two still flies: its margin, M/(1 + E) - g_1, is w > 0.
     flying = {M: (g_1 + _w) * (1 + E)}
     neutral = joined["neutral_saving"]
+    # What the others and the fringe earn on a flight after the merger: zero at a saving of M (1 - r).
+    room = M * (1 - r) - saving
+    fringe_flights = nash["F_gap"] * (1 - m * nash["share_gap"])
     before = m * (1 / (m + r)) ** 2
     beyond_two = {m: 2 + u._j}
 
@@ -591,7 +594,7 @@ def _x1() -> tuple[Check, ...]:
             EXTENSION,
             "proposition",
             "Making the dominant carriers unequal around the same mean raises HHI and leaves traffic "
-            "where it was (two and three carriers, any fringe)",
+            "where it was, while all of them fly (two and three carriers, any fringe)",
             NOT_THERE,
             lambda: (
                 _equal(two["F"], _in_e(x1["F"].subs(m, 2)))
@@ -606,7 +609,8 @@ def _x1() -> tuple[Check, ...]:
             "X1-stronger",
             EXTENSION,
             "proposition",
-            "If one of two dominant carriers becomes better, HHI and traffic rise together",
+            "If the stronger of two dominant carriers, or one of two equal ones, becomes better, "
+            "HHI and traffic rise together",
             NOT_THERE,
             lambda: (
                 _positive(sp.diff(better["F"], g_1))
@@ -620,12 +624,15 @@ def _x1() -> tuple[Check, ...]:
             EXTENSION,
             "proposition",
             "A merger of two dominant carriers lowers traffic if it saves less than "
-            "M (1 - r)/(m + 1) a flight, the margin before it, and raises traffic if it saves more",
+            "M (1 - r)/(m + 1) a flight, the margin before it, and raises traffic if it saves more, "
+            "up to a saving of M (1 - r), below which the other carriers and the fringe still fly",
             NOT_THERE,
             lambda: (
                 _equal(neutral, M * (1 - r) / (m + 1))
                 and _equal(neutral, x1["margin"])
                 and _equal(joined["change"], (saving - neutral) / (m * b))
+                and _equal(joined["outsider_flights"], room / (m * b * (1 - r)))
+                and _equal(M - b * joined["F_after"], room / m)
             ),
             "the threshold does not depend on the fringe",
             lambda: sp.simplify(sp.diff(neutral, r)) == 0,
@@ -683,12 +690,14 @@ def _x1() -> tuple[Check, ...]:
             EXTENSION,
             "proposition",
             "With that timing and a fringe whose flights cost z more, perfectly elastic supply fixes "
-            "traffic at (M - z)/(beta + theta) for any m, although each dominant carrier keeps, and "
-            "takes into account, the share z/(M - z)",
+            "traffic at (M - z)/(beta + theta) for any m with which the fringe still flies, "
+            "z < M/(m + 1), although each dominant carrier keeps, and takes into account, the share "
+            "z/(M - z)",
             NOT_THERE,
             lambda: (
                 _equal(sp.limit(nash["F_gap"], E, sp.oo), (M - z) / b)
                 and _equal(sp.limit(nash["share_gap"], E, sp.oo), z / (M - z))
+                and _equal(fringe_flights, E * (M - (m + 1) * z) / (b * (E + m + 1)))
             ),
             "traffic still depends on the number of dominant carriers",
             lambda: sp.simplify(sp.diff(sp.limit(nash["F_gap"], E, sp.oo), m)) != 0,
@@ -715,6 +724,12 @@ def _x2() -> tuple[Check, ...]:
     curvature = sp.simplify(sp.diff(market["incumbent"] - cost, e, 2))
     kept = _solve(sp.diff(market["alone"] - cost, e), e)
     gain_at_kept = sp.diff(market["incumbent"] - market["alone"], e).subs(e, kept)
+    chosen_p = _solve(sp.diff(market_p["incumbent"] - cost, e), e)
+    curvature_p = sp.simplify(sp.diff(market_p["incumbent"] - cost, e, 2))
+    kept_p = _solve(sp.diff(market_p["alone"] - cost, e), e)
+    gain_at_kept_p = sp.diff(market_p["incumbent"] - market_p["alone"], e).subs(e, kept_p)
+    bound = 2 * v**2 * (2 - g * psi) ** 2 / (4 - g**2) ** 2
+    bound_p = 2 * v**2 * (2 - g**2 - g * psi) ** 2 / ((4 - g**2) ** 2 * (1 - g**2))
     strategic = at_no_rival(market["strategic"]).subs(alone)
     strategic_p = at_no_rival(market_p["strategic"]).subs(alone)
     sells = {t: floor + (2 / g - floor) / (1 + u._z)}
@@ -753,22 +768,30 @@ def _x2() -> tuple[Check, ...]:
             EXTENSION,
             "proposition",
             "After an entry the incumbent moves its effort in the direction of the marginal value at "
-            "the effort kept without a rival, when effort is costly enough: "
-            "k > 2 v^2 (2 - g psi)^2/(4 - g^2)^2",
+            "the effort kept without a rival, when effort is costly enough for its problem to be "
+            "concave alone, k > v^2/2, and against the entrant: k > 2 v^2 (2 - g psi)^2/(4 - g^2)^2 "
+            "in quantities and k > 2 v^2 (2 - g^2 - g psi)^2/((4 - g^2)^2 (1 - g^2)) in prices",
             NOT_THERE,
             lambda: (
-                _equal(curvature, 2 * v**2 * (2 - g * psi) ** 2 / (4 - g**2) ** 2 - k)
+                _equal(curvature, bound - k)
+                and _equal(curvature_p, bound_p - k)
+                and all(
+                    _equal(sp.diff(case["alone"] - cost, e, 2), v**2 / 2 - k)
+                    for case in (market, market_p)
+                )
                 and _equal(-(chosen - kept) * curvature, gain_at_kept)
+                and _equal(-(chosen_p - kept_p) * curvature_p, gain_at_kept_p)
             ),
-            "the condition is k > v^2/2, that of an incumbent alone",
-            lambda: _equal(curvature, v**2 / 2 - k),
+            "against the entrant the bound is k > v^2/2, that of an incumbent alone",
+            lambda: _equal(curvature, v**2 / 2 - k) or _equal(curvature_p, v**2 / 2 - k),
         ),
         Check(
             "X2-entry",
             EXTENSION,
             "proposition",
-            "With psi = 0 and quantities, an entrant that arrives raises the incumbent's punctuality "
-            "if its strength t is below g (8 - g^2)/8 and lowers it above",
+            "With psi = 0, quantities and effort costly enough (X2-direction), an entrant that "
+            "arrives raises the incumbent's punctuality if its strength t is below g (8 - g^2)/8 and "
+            "lowers it above",
             NOT_THERE,
             lambda: _changes_sign_at(entry, low, floor),
             "the sign changes at t = g/2, where the entrant can just sell",
@@ -778,7 +801,8 @@ def _x2() -> tuple[Check, ...]:
             "X2-entry-prices",
             EXTENSION,
             "proposition",
-            "In prices the threshold is g (8 - 5 g^2 + g^4)/(4 (2 - g^2))",
+            "With psi = 0 and prices, under the bound for prices of X2-direction, the threshold is "
+            "g (8 - 5 g^2 + g^4)/(4 (2 - g^2))",
             NOT_THERE,
             lambda: _changes_sign_at(entry_p, low_p, floor_p),
             "it is the threshold in quantities",
@@ -788,8 +812,9 @@ def _x2() -> tuple[Check, ...]:
             "X2-equal-rival",
             EXTENSION,
             "corollary",
-            "An entrant as strong as the incumbent (t = 1) lowers punctuality when it arrives, in "
-            "quantities and in prices, for every g in (0, 1)",
+            "With psi = 0 and effort costly enough (X2-direction), an entrant as strong as the "
+            "incumbent (t = 1) lowers punctuality when it arrives, in quantities and in prices, for "
+            "every g in (0, 1)",
             NOT_THERE,
             lambda: all(
                 _positive(-_in_unit(sp.factor(expr.subs(t, 1)), g)) for expr in (entry, entry_p)
@@ -826,9 +851,9 @@ def _x2() -> tuple[Check, ...]:
             "X2-order",
             EXTENSION,
             "corollary",
-            "There is always a range of entrants whose threat raises punctuality and whose arrival "
-            "lowers it: in quantities g/2 < g (8 - g^2)/8 < g (8 - g^2)/(4 + g^2), and in prices the "
-            "threat still raises it where the arrival is neutral",
+            "With psi = 0 there is always a range of entrants whose threat raises punctuality and "
+            "whose arrival lowers it: in quantities g/2 < g (8 - g^2)/8 < g (8 - g^2)/(4 + g^2), and "
+            "in prices the threat still raises it where the arrival is neutral",
             NOT_THERE,
             lambda: (
                 _positive(_in_unit(low - floor, g))
@@ -843,9 +868,9 @@ def _x2() -> tuple[Check, ...]:
             "X2-equal-threat",
             EXTENSION,
             "corollary",
-            "The threat of an equal entrant raises punctuality if g is above a value inside (0, 1) and "
-            "lowers it below: (sqrt(17) - 3)/2, about 0.56, in quantities, and between 0.51 and 0.52, "
-            "a root of g^4 - g^3 - 4 g^2 + 10 g - 4, in prices",
+            "With psi = 0 the threat of an equal entrant raises punctuality if g is above a value "
+            "inside (0, 1) and lowers it below: (sqrt(17) - 3)/2, about 0.56, in quantities, and "
+            "between 0.51 and 0.52, a root of g^4 - g^3 - 4 g^2 + 10 g - 4, in prices",
             NOT_THERE,
             lambda: (
                 _positive(_in_unit(sp.cancel(equal_threat / kernel), g))
@@ -927,8 +952,8 @@ def _x3() -> tuple[Check, ...]:
             "X3-two-thirds",
             EXTENSION,
             "proposition",
-            "With a leader, a follower and linear congestion cost, one toll of 2/3 of the marginal "
-            "damage at efficient traffic, equal for both, restores efficient traffic",
+            "With a leader, a follower, given fares and linear congestion cost, one toll of 2/3 of "
+            "the marginal damage at efficient traffic, equal for both, restores efficient traffic",
             NOT_THERE,
             lambda: (
                 _equal(untaxed, chapter3_total)
@@ -942,8 +967,9 @@ def _x3() -> tuple[Check, ...]:
             "X3-two-thirds-base",
             EXTENSION,
             "corollary",
-            "The damage is the one at efficient traffic: the same toll is 4/9 of the damage at "
-            "untaxed traffic, and 2/3 of the latter would cut traffic to 3/4 of the efficient level",
+            "The damage is the one at efficient traffic: at given fares the same toll is 4/9 of the "
+            "damage at untaxed traffic, and 2/3 of the latter would cut traffic to 3/4 of the "
+            "efficient level",
             NOT_THERE,
             lambda: (
                 _equal(pair["toll"] / (theta * untaxed), sp.Rational(4, 9))
@@ -974,8 +1000,8 @@ def _x3() -> tuple[Check, ...]:
             "X3-together",
             EXTENSION,
             "proposition",
-            "If the two carriers move together the single toll is 1/2 of the damage, not 2/3; with n "
-            "carriers moving together it is (n - 1)/n",
+            "At given fares, if the two carriers move together the single toll is 1/2 of the damage, "
+            "not 2/3; with n carriers moving together it is (n - 1)/n",
             NOT_THERE,
             lambda: (
                 _equal(_duopoly(toll, 0) / _duopoly(damage), HALF)
@@ -988,8 +1014,9 @@ def _x3() -> tuple[Check, ...]:
             "X3-order-of-moves",
             EXTENSION,
             "proposition",
-            "With m leaders and k followers the single toll is 1 - 1/N of the damage, with "
-            "N = (m + 1)(k + 1) - 1: the airport behaves like N carriers that move together",
+            "At given fares, with m leaders and k followers the single toll is 1 - 1/N of the damage, "
+            "with N = (m + 1)(k + 1) - 1; at any fares the airport behaves like N carriers that move "
+            "together",
             NOT_THERE,
             lambda: (
                 _equal((toll / damage).subs(beta, 0), 1 - 1 / alike)
@@ -1034,8 +1061,9 @@ def _x3() -> tuple[Check, ...]:
             "X3-two-tolls",
             EXTENSION,
             "special case",
-            "The tolls of chapter 3, 3/4 for the leader and 1/2 for the follower, reach the same "
-            "efficient total with equal flights; the single toll reaches it with flights of 2 to 1",
+            "At given fares the tolls of chapter 3, 3/4 for the leader and 1/2 for the follower, "
+            "reach the same efficient total with equal flights; the single toll reaches it with "
+            "flights of 2 to 1",
             NOT_THERE,
             lambda: (
                 _equal(lead, pair["F_efficient"] / 2)
@@ -1143,8 +1171,8 @@ def _x3() -> tuple[Check, ...]:
             "X3-history",
             EXTENSION,
             "proposition",
-            "F* slots given by any rule and not traded fix the total and lose (gamma/2) times the sum "
-            "of the squared gaps to the efficient flights (two to four carriers)",
+            "F* slots given by any rule, not traded and all flown, fix the total and lose (gamma/2) "
+            "times the sum of the squared gaps to the efficient flights (two to four carriers)",
             NOT_THERE,
             lambda: _for_carriers(history),
             "equal parts lose nothing",
@@ -1230,6 +1258,12 @@ ASSUMPTIONS: tuple[Assumption, ...] = (
         "this extension; it keeps welfare out of X1",
     ),
     Assumption(
+        "X1.3",
+        "Every dominant carrier and the fringe fly. A check that moves a value, a cost or a saving "
+        "holds while they do, and says where that stops when it has the bound.",
+        "this extension; the conditions solved are those of an interior equilibrium",
+    ),
+    Assumption(
         "X2.1",
         "Effort is a cost of the route, k e^2/2, not a cost per passenger as in chapter 9, and it "
         "is fixed before the carriers compete.",
@@ -1247,9 +1281,17 @@ ASSUMPTIONS: tuple[Assumption, ...] = (
         "as in the check X-deterrence of chapter 9",
     ),
     Assumption(
+        "X2.4",
+        "Effort is costly enough for each problem of the incumbent to have one solution, so that "
+        "effort moves in the direction of its marginal value at the effort kept without a rival. "
+        "X2-direction gives the bounds alone and against an entrant; under a threat no bound is "
+        "derived. A threshold in t or g is for psi = 0 unless the check gives the share.",
+        "this extension",
+    ),
+    Assumption(
         "X3.1",
-        "Congestion cost is linear unless a check says otherwise. Unequal carriers fly routes of "
-        "their own at given fares and choose at the same time.",
+        "Congestion cost is linear and fares are given (beta = 0) unless a check says otherwise. "
+        "Unequal carriers fly routes of their own at given fares and choose at the same time.",
         "this extension; the only distortion left is congestion",
     ),
     Assumption(

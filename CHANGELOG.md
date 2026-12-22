@@ -9,6 +9,37 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ## [Unreleased]
 
+### Fixed
+
+- **Sixteen statements of the theory modules now say where they hold.** Each
+  check proved its result under conditions its code imposes, and the sentence
+  that reports it left some of them out. No result changes and every check
+  still passes: 28 in `theory/unified.py`, 46 in `theory/extensions.py`.
+  - *Conditions that were written nowhere.* `X1-pinned` holds while the fringe
+    flies, `z < M/(m + 1)`; `X1-unequal` while every dominant carrier flies;
+    `X1-merger` up to a saving of `M (1 - r)`; `X-reference-station` when the
+    station's problem is concave, `2 B k > v^2`. `X2-direction` gave the bound
+    for quantities only: it now gives the bound of an incumbent alone,
+    `k > v^2/2`, and the one for prices. The four checks with a new bound
+    prove it.
+  - *Conditions that were written in a neighbouring statement, a docstring or
+    a page.* Five statements on the single toll hold at given fares
+    (`X3-two-thirds`, `X3-two-thirds-base`, `X3-together`,
+    `X3-order-of-moves`, `X3-two-tolls`). Five on entry hold with `psi = 0`,
+    under the bound of `X2-direction`, or both (`X2-entry`, `X2-entry-prices`,
+    `X2-equal-rival`, `X2-order`, `X2-equal-threat`). `H3b-free-sign` is the
+    route term of delay, with the airport term in `H3a-moderation`.
+  - *Assumptions.* `X1.3` (every dominant carrier and the fringe fly) and
+    `X2.4` (effort costly enough for one solution; thresholds are for
+    `psi = 0`) are new. `X3.1` now says that fares are given unless a check
+    says otherwise.
+  - *Two sentences made plainer.* `X1-stronger` names the carrier that becomes
+    better, and `X3-history` says the slots are all flown.
+  - *Pages.* `docs/extensions/carriers-and-a-fringe.md`,
+    `docs/extensions/entry-in-two-stages.md` and chapter 9 of the study carry
+    the same conditions. `reports/theory/unified.*` and
+    `reports/theory/extensions.*` are regenerated.
+
 ### Changed
 
 - **The entry page names the predictor's learner.** `README.md` says, in
