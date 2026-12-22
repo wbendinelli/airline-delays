@@ -107,7 +107,7 @@ runs everything from ANAC's servers to the compiled reports.
 
 ## The study
 
-`docs/study/` (Portuguese, ADR-0006; layout in ADR-0022) is the final work:
+`docs/study/` (layout in ADR-0022; Portuguese until migrated under ADR-0024) is the final work:
 an opening, eight chapters in three parts and four appendices, plus the
 bibliography. Part I is the economics of airport congestion (chapter 1). Part
 II is game theory, from the fundamentals an economist needs (chapter 2) to the
@@ -116,5 +116,19 @@ by `just theory` (chapter 3). Part III is the article: from the model to the
 hypotheses (4), the data (5), specification and identification (6), results and
 replication (7), reception (8). The appendices cover the delay predictor, how
 to reproduce every number, rights and licences, and the extensions the code
-already supports. The same study compiles to `reports/pdf/study.pdf` from
-`reports/study.typ` (`just report`); the index is `docs/study/README.md`.
+already supports. The index is `docs/study/README.md`.
+
+## The migration to one format and one language
+
+ADR-0023, ADR-0024 and ADR-0025 are decided; each step below is one pull
+request, in this order, so that the study is migrated once.
+
+1. **Retire the Typst reports and the PDFs** (ADR-0023): what only a report
+   states moves to Markdown or to a generated `results.md`; then
+   `reports/*.typ`, `reports/sapians/`, `reports/pdf/`, `airline-delays report`
+   and `just report` go.
+2. **The study in English** (ADR-0024), chapter files renamed, with the
+   chapter that leads from the model to the hypotheses rewritten from
+   Section 2 of the article; the figures follow, in English.
+3. **The notes in English**, and the three `.pt-BR` mirrors replaced by one
+   short `README.pt-BR.md`.

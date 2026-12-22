@@ -443,11 +443,11 @@
   ]
  },
  "decisions": {
-  "n_adrs": 22
+  "n_adrs": 25
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "d34d679",
+  "git_commit": "a483c10",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

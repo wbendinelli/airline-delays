@@ -9,6 +9,18 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ## [Unreleased]
 
+### Changed
+
+- **Three decisions, recorded before anything is moved** (`DECISIONS.md`).
+  ADR-0023: Markdown is the only format; the Typst reports, their design
+  package and the tracked PDFs are retired. ADR-0024: English is the language
+  of the repository, the study and the notes included; `README.pt-BR.md`
+  stays as one short Portuguese summary. ADR-0025: a retired file is deleted
+  and the history keeps it; there is no legacy folder. They supersede
+  ADR-0022 (4), the language clause of ADR-0006 and ADR-0021 (3). The pull
+  requests that carry them out follow, in the order of `ROADMAP.md`. No
+  definition in the code and no reported number changes.
+
 ### Added
 
 - `reports/prediction/results.md` prints what only the Typst report printed:
