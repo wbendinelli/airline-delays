@@ -76,7 +76,7 @@ predict *args:
     uv run airline-delays predict --rebuild {{args}}
 
 [group('8-theory')]
-[doc('The congestion model derived and checked, eleven figures -> reports/theory/ (about 1 s)')]
+[doc('The congestion model, the game of chapter 9 and its three extensions, derived and checked, with their figures -> reports/theory/')]
 theory:
     uv run airline-delays theory
 

@@ -441,7 +441,22 @@ def _prediction() -> dict[str, Any]:
 def _theory() -> dict[str, Any]:
     model = _json(paths.THEORY_REPORTS / "model.json")
     figures = _json(paths.THEORY_REPORTS / "figures.json")
+    unified = _json(paths.THEORY_REPORTS / "unified.json")
+    extensions = _json(paths.THEORY_REPORTS / "extensions.json")
+
+    def _checks(report: dict[str, Any]) -> dict[str, int]:
+        """How many checks a report holds, and how many hold and reject their control."""
+        checks = report["checks"]
+        return {
+            "n_checks": len(checks),
+            "n_holding": sum(
+                1 for check in checks if check.get("holds") and check.get("control_rejected")
+            ),
+        }
+
     return {
+        "unified": _checks(unified),
+        "extensions": _checks(extensions),
         "n_identities": model["meta"]["n_identities"],
         "n_holding": sum(1 for identity in model["identities"] if identity.get("holds")),
         "n_figures": len(figures["figures"]),
@@ -574,7 +589,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "src/airline_delays/estimation/published.json",
             "reports/replication/{summary,results,robustness,exclusion,specification_curve}.json",
             "reports/prediction/{dataset,rolling,fixed,leakage}.json",
-            "reports/theory/{model,figures}.json",
+            "reports/theory/{model,figures,unified,extensions}.json",
             "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
             "reports/extensions/entry_event_study.json",
             "data/external/*.csv",

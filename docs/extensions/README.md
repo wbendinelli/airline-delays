@@ -18,6 +18,9 @@ the code already supported before this directory existed are described in
 | [`internalisation-and-the-level-of-congestion.md`](internalisation-and-the-level-of-congestion.md) | Internalisation should matter more where congestion is higher | a prediction, not tested |
 | [`low-cost-entry-as-an-event.md`](low-cost-entry-as-an-event.md) | The low-cost carrier's arrival as a staggered event on the reconstruction panel: do the incumbents' delays change on the threat or on the entry? | estimated; inconclusive |
 | [`implications-for-policy.md`](implications-for-policy.md) | What a regulator, an airport operator and an airline strategist could argue from the two signs: a decision matrix, the three mergers of the period read at both levels, and what the page cannot claim | argued, not estimated |
+| [`carriers-and-a-fringe.md`](carriers-and-a-fringe.md) | Several large carriers beside a fringe of small ones: when concentration lowers delay, and when it does not | derived, not estimated |
+| [`entry-in-two-stages.md`](entry-in-two-stages.md) | An entrant that first threatens and then arrives: when each makes the incumbent more punctual | derived, not estimated; the prediction is not tested |
+| [`one-toll-a-toll-per-carrier-or-slots.md`](one-toll-a-toll-per-carrier-or-slots.md) | Which toll restores efficient traffic, and what slots do instead | derived, not estimated |
 
-The first two start from the airport stage of the game in chapter 9 of the study,
+All but the event study start from the game in chapter 9 of the study,
 [One game for two literatures](../study/09-one-game-for-two-literatures.md).

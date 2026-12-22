@@ -10,6 +10,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 |---|---|---|---|
 | Theory | `theory/results.md` | `theory/model.json`, `theory/figures.json`, `theory/figures/*.svg` | `just theory` |
 | Theory, one game for two literatures | `theory/unified.md` | `theory/unified.json`, `theory/figures/unified_two_concentrations.svg` | `just theory` |
+| Theory, three extensions of the game | `theory/extensions.md` | `theory/extensions.json`, `theory/figures/extension_*.svg` | `just theory` |
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
@@ -49,7 +50,8 @@ matplotlib in the SAPIANS figure style
   figures) and `results.md`; and, for chapter 9 of the study, `unified.json`
   (assumptions, derived expressions, checks with their controls, illustration,
   and the published coefficients read from `replication/results.json`),
-  `unified.md` and one more figure. Written by `airline-delays theory` without a
+  `unified.md` and one more figure; and, for three pages of `docs/extensions/`,
+  `extensions.json`, `extensions.md` and three figures. Written by `airline-delays theory` without a
   timestamp, so a second run on an unchanged tree changes nothing.
 - `exhibits/` -- three figures of the evidence and the numbers they draw:
   `delay_by_year.json` (late arrivals by year and the recorded events),

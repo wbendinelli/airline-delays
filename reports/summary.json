@@ -1178,6 +1178,14 @@
   "dataset_build_seconds": 24.73
  },
  "theory": {
+  "unified": {
+   "n_checks": 28,
+   "n_holding": 28
+  },
+  "extensions": {
+   "n_checks": 46,
+   "n_holding": 46
+  },
   "n_identities": 29,
   "n_holding": 29,
   "n_figures": 11,
@@ -1368,7 +1376,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "f311fe2",
+  "git_commit": "103e1f7",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -1379,7 +1387,7 @@
    "src/airline_delays/estimation/published.json",
    "reports/replication/{summary,results,robustness,exclusion,specification_curve}.json",
    "reports/prediction/{dataset,rolling,fixed,leakage}.json",
-   "reports/theory/{model,figures}.json",
+   "reports/theory/{model,figures,unified,extensions}.json",
    "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
    "reports/extensions/entry_event_study.json",
    "data/external/*.csv",
