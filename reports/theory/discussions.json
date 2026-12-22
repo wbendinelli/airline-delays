@@ -1,0 +1,538 @@
+{
+  "meta": {
+    "generated_by": "airline-delays theory",
+    "sympy": "1.14.0",
+    "n_checks": 12,
+    "status": "Extension: beyond the article. Derived, not estimated, and not a test of it. The statements were first written by a language model and are kept because the checks prove them. The numbers of the illustrations are round and not calibrated."
+  },
+  "assumptions": [
+    {
+      "id": "D1.1",
+      "statement": "At the airport carrier i is worth M + g_i a flight; the g_i add to zero, so the mean value M is held fixed, and beta and theta are common. Carriers choose flights at the same time and all fly, unless a check says otherwise.",
+      "source": "this extension; chapter 9 has the case of two carriers (X-unequal)"
+    },
+    {
+      "id": "D1.2",
+      "statement": "On the route passenger shares w_j are given and positive, v and k are common, and a passenger who meets a delay redistributes in proportion to the shares.",
+      "source": "this extension; with equal shares it is assumption G4 of chapter 9"
+    },
+    {
+      "id": "D1.3",
+      "statement": "D1-inequality takes the same carriers at both levels, with the same shares. No stage of the game chooses passenger shares.",
+      "source": "this extension"
+    },
+    {
+      "id": "D4.1",
+      "statement": "A carrier chooses effort e and a buffer p, the time added to the published flight time. Delay is measured against the published time. The buffer costs kappa_p p^2/2 a passenger and the passenger gives up lambda p for the longer trip, with lambda < v. Passengers compare carriers by measured delay.",
+      "source": "this extension; the article names the limit of its measure (Section 3.3, p. 46)"
+    },
+    {
+      "id": "D4.2",
+      "statement": "Congestion delay D is given at the route stage and does not depend on H_r. Flights and fares do not respond to the published time.",
+      "source": "this extension"
+    },
+    {
+      "id": "D4.3",
+      "statement": "D4-random: realised delay is D plus a shock whose distribution does not depend on D, e, p or H_r; effort and buffer are chosen before the shock, and passengers respond to expected measured delay. The check is for a choice with a positive buffer.",
+      "source": "this extension; Brueckner, Czerny and Gaggero (2021) model buffers with a shock"
+    },
+    {
+      "id": "D5.1",
+      "statement": "A stage is repeated for ever, a carrier weighs the next period by rho in (0, 1), and the carriers of a stage hold one common action. A carrier that leaves it earns its best reply once and the one-period outcome ever after.",
+      "source": "this extension"
+    },
+    {
+      "id": "D5.2",
+      "statement": "Among the common actions that no one gains by leaving, the carriers hold the one they prefer: the fewest flights, the lowest effort. The airport and the route have separate agreements.",
+      "source": "this extension; a selection, not a result"
+    },
+    {
+      "id": "D5.3",
+      "statement": "H_a = 1/n and H_r = 1/m are treated as continuous, and an entrant is symmetric and joins both agreements at once.",
+      "source": "this extension"
+    }
+  ],
+  "expressions": {
+    "D1.traffic": "M*n/(beta*n + beta + n*theta + theta)",
+    "D1.share": "(M + g_i*n + g_i)/(M*n)",
+    "D1.HHI_a": "(G_2*(n**2 + 2*n + 1) + M**2*n)/(M**2*n**2)",
+    "D1.effort_of_a_carrier": "(-omega*phi*sigma*w_j + omega*phi*sigma + v)/k",
+    "D1.mean_effort": "(-HHI_r*omega*phi*sigma + omega*phi*sigma + v)/k",
+    "D1.traffic_past_the_exit": "(M + g)/(2*(beta + theta))",
+    "D4.effort": "(-H_r*omega*phi*sigma + omega*phi*sigma + v)/k",
+    "D4.buffer": "(-H_r*omega*phi*sigma - lambda + omega*phi*sigma + v)/kappa_p",
+    "D4.effort_on_time_only": "(D*kappa_p + lambda)/(k + kappa_p)",
+    "D4.buffer_on_time_only": "(D*k - lambda)/(k + kappa_p)",
+    "D4.cutoff": "(-D*k*kappa_p - k*lambda + k*omega*phi*sigma + k*v + kappa_p*omega*phi*sigma + kappa_p*v)/(omega*phi*sigma*(k + kappa_p))",
+    "D4.late_probability": "e*k/(-H_r*omega*phi*sigma + omega*phi*sigma + v)",
+    "D4.lost_in_D_random": "k*(-H_r*h_0*omega*phi*sigma + h_0*omega*phi*sigma + h_0*v + kappa_p)/(-H_r*h_0*k*omega*phi*sigma - H_r*h_0*kappa_p*omega*phi*sigma + h_0*k*omega*phi*sigma + h_0*k*v + h_0*kappa_p*omega*phi*sigma + h_0*kappa_p*v + k*kappa_p)",
+    "D5.effort_that_holds": "(H_r*omega*phi*sigma*(2*rho - 1) - 2*omega*phi*rho*sigma + omega*phi*sigma + v)/k",
+    "D5.traffic_that_holds": "-M*(3*H_a**2*rho + H_a**2 - 2*H_a*rho + 2*H_a - rho + 1)/((H_a + 1)*(beta + theta)*(H_a**2*rho - H_a**2 - 2*H_a*rho - 2*H_a + rho - 1))",
+    "D5.full_coordination": "(H_a + 1)**2/(H_a**2 + 6*H_a + 1)",
+    "D5.switch": "(H_a + 1)**2*(H_a**2 - 4*H_a + 1)/((1 - H_a)**2*(H_a**2 + 1))"
+  },
+  "checks": [
+    {
+      "id": "D1-route-index",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With unequal passenger shares on a route and delayed passengers who redistribute in proportion to them, the effort the average passenger meets is (v + phi sigma omega (1 - HHI_r))/k: the route term of the game holds with the index in the place of 1/m, for any shares",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the simple mean of the carriers' efforts is given by the index too",
+      "control_rejected": true
+    },
+    {
+      "id": "D1-airport-gap",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With n carriers worth M + g_i a flight, the g_i adding to zero and all flying (g_i > -M/(n + 1)), traffic is that of equal carriers and the index is 1/n + (n + 1)^2 G_2/(n M)^2: the game's formula at that index understates congestion delay by delta M (n HHI_a - 1)/((beta + theta)(n + 1)(1 + HHI_a)), which is positive when the carriers differ and rises with the index at a given n",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the game's formula stays exact when the index replaces 1/n",
+      "control_rejected": true
+    },
+    {
+      "id": "D1-carrier",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "A carrier's delay less the delay of the route's average passenger is phi sigma omega (w_j - HHI_r)/k: the dividing line is the index, not the equal share, so a carrier with a share between 1/m and HHI_r is later than the average carrier and earlier than the average passenger (shares 3/5, 7/20 and 1/20: the second)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the dividing line is the equal share 1/m",
+      "control_rejected": true
+    },
+    {
+      "id": "D1-inequality",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If the n carriers of D1-airport-gap have on the route the shares they have at the airport, inequality at a given n and M raises the delay of the average passenger by phi sigma omega (n + 1)^2/(k (n M)^2) for each unit of G_2: traffic does not move and effort falls, while all fly",
+      "article": "not in the article",
+      "holds": true,
+      "control": "inequality also cuts congestion, so its effect has the open sign of S23-either-sign",
+      "control_rejected": true
+    },
+    {
+      "id": "D1-exit",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With two carriers worth M + g and M - g a flight, each free not to fly, the weaker one stops at g = M/3; up to there traffic is 2 M/(3 (beta + theta)) and past it (M + g)/(2 (beta + theta)), with no jump: a single carrier reached through inequality never has less congestion than the two equal ones, while the game's own single carrier has less",
+      "article": "not in the article",
+      "holds": true,
+      "control": "once the weaker carrier has left, congestion is lower than with two equal carriers",
+      "control_rejected": true
+    },
+    {
+      "id": "D4-measure",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If a carrier can also lengthen the published flight time by p, at a cost kappa_p p^2/2 and a loss lambda p to the passenger (lambda < v), and an early flight is credited, route concentration raises measured delay 1 + k/kappa_p times as much as the time really lost: the published time is shorter on concentrated routes, and congestion moves both delays one for one",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the buffer moves no aircraft, so the two delays respond alike",
+      "control_rejected": true
+    },
+    {
+      "id": "D4-airport",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With no credit beyond on time (e + p <= D) and congestion delay D between lambda/k and what the free choice of D4-measure absorbs, W/k + (W - lambda)/kappa_p with W = v + phi sigma omega (1 - H_r), measured delay is zero and airport concentration lowers the time really lost by k/(k + kappa_p) of its effect on D, all of it in the published time; below that range there is no buffer and no delay left, above it the whole effect is in both delays",
+      "article": "not in the article",
+      "holds": true,
+      "control": "measured delay is zero at any airport concentration, so the time lost does not move",
+      "control_rejected": true
+    },
+    {
+      "id": "D4-cutoff",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With no credit beyond on time and k D > lambda, route concentration moves no delay and no published time at or below H_r = 1 + (v - k (lambda + kappa_p D)/(k + kappa_p))/(phi sigma omega), a level that exceeds 1 as D falls to lambda/k and is negative for D above (k + kappa_p)(v + phi sigma omega)/(k kappa_p), and moves them at the rates of D4-measure above it; the buffer raises that level by k (k D - lambda)/((k + kappa_p) phi sigma omega), and with k D <= lambda no route shows the effect",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the buffer leaves the level where the game's effort alone removes the delay",
+      "control_rejected": true
+    },
+    {
+      "id": "D4-random",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If delay also has a random part with a positive density at the published time, an early flight earns no credit and the buffer is positive (k e > lambda), both delays rise with route concentration and with congestion, and the factor of D4-measure is multiplied by the probability that a flight is recorded late, k e/W: route concentration shows more in measured delay than in time lost only if that probability exceeds kappa_p/(k + kappa_p)",
+      "article": "not in the article",
+      "holds": true,
+      "control": "a random delay only smooths the limit: the factor of D4-measure is unchanged",
+      "control_rejected": true
+    },
+    {
+      "id": "D5-route",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If the route stage is repeated and carriers hold the lowest common effort that no one gains by leaving, with the one-period effort for ever after, that effort is (v + (1 - 2 rho) phi sigma omega (1 - H_r))/k for rho below 1/2 and v/k from 1/2 on: delay rises with H_r at 1 - 2 rho of the one-period rate, and the patience that removes the route effect is the same for any number of carriers",
+      "article": "not in the article",
+      "holds": true,
+      "control": "patience scales the route effect by 1 - rho, so it lasts for any rho below one",
+      "control_rejected": true
+    },
+    {
+      "id": "D5-airport",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If the airport stage is repeated in the same way, the carriers hold the joint optimum from rho = (1 + H_a)^2/(1 + 6 H_a + H_a^2) on and the airport effect is gone; below it delay falls with H_a faster than in one period if and only if rho < (1 + H_a)^2 (1 - 4 H_a + H_a^2)/((1 - H_a)^2 (1 + H_a^2)): up to H_a = 3 - 2 sqrt(2) (six carriers or more) patience always steepens the effect, from there to 2 - sqrt(3) (four or five) it steepens and then weakens it, and beyond (two or three) any patience weakens it",
+      "article": "not in the article",
+      "holds": true,
+      "control": "patience steepens the airport effect at any concentration (two carriers, rho = 1/4)",
+      "control_rejected": true
+    },
+    {
+      "id": "D5-entry",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With one more symmetric carrier at the airport and on the route, both stages repeated and rho up to 1/2, delay changes by delta M/(beta + theta) times the gain in the traffic that just holds, less phi sigma omega (1 - 2 rho)/(k m (m + 1)); at rho = 1/2 the second term is zero and the first positive for any number of carriers: there entry raises delay, where in one period its sign is open",
+      "article": "not in the article",
+      "holds": true,
+      "control": "patience acts on traffic alone: the effort side of entry is the one-period one",
+      "control_rejected": true
+    }
+  ],
+  "D1": {
+    "parameters": {
+      "M": 12.0,
+      "beta": 1.0,
+      "theta": 1.0,
+      "delta": 0.5,
+      "v": 0.5,
+      "k": 2.0,
+      "phi": 1.0,
+      "sigma": 1.0,
+      "omega": 2.5,
+      "n": 3.0
+    },
+    "three_carriers_at_the_airport": [
+      {
+        "gap": 0.0,
+        "HHI": 0.333333,
+        "congestion_delay": 2.25,
+        "formula_at_the_index": 2.25,
+        "understated_by": 0.0
+      },
+      {
+        "gap": 1.0,
+        "HHI": 0.358025,
+        "congestion_delay": 2.25,
+        "formula_at_the_index": 2.20909,
+        "understated_by": 0.0409091
+      },
+      {
+        "gap": 2.0,
+        "HHI": 0.432099,
+        "congestion_delay": 2.25,
+        "formula_at_the_index": 2.09483,
+        "understated_by": 0.155172
+      },
+      {
+        "gap": 2.5,
+        "HHI": 0.487654,
+        "congestion_delay": 2.25,
+        "formula_at_the_index": 2.0166,
+        "understated_by": 0.233402
+      }
+    ],
+    "three_carriers_on_a_route": [
+      {
+        "share": 0.6,
+        "effort": 0.75,
+        "delay_less_the_average_passenger": 0.14375,
+        "delay_less_the_average_carrier": 0.333333
+      },
+      {
+        "share": 0.35,
+        "effort": 1.0625,
+        "delay_less_the_average_passenger": -0.16875,
+        "delay_less_the_average_carrier": 0.0208333
+      },
+      {
+        "share": 0.05,
+        "effort": 1.4375,
+        "delay_less_the_average_passenger": -0.54375,
+        "delay_less_the_average_carrier": -0.354167
+      }
+    ],
+    "index_of_the_route": 0.485,
+    "two_carriers_and_the_exit": [
+      {
+        "gap": 0.0,
+        "flights_of_the_weaker": 2.0,
+        "traffic": 4.0,
+        "HHI": 0.5,
+        "congestion_delay": 2.0
+      },
+      {
+        "gap": 2.0,
+        "flights_of_the_weaker": 1.0,
+        "traffic": 4.0,
+        "HHI": 0.625,
+        "congestion_delay": 2.0
+      },
+      {
+        "gap": 4.0,
+        "flights_of_the_weaker": 0.0,
+        "traffic": 4.0,
+        "HHI": 1.0,
+        "congestion_delay": 2.0
+      },
+      {
+        "gap": 6.0,
+        "flights_of_the_weaker": 0.0,
+        "traffic": 4.5,
+        "HHI": 1.0,
+        "congestion_delay": 2.25
+      },
+      {
+        "gap": 8.0,
+        "flights_of_the_weaker": 0.0,
+        "traffic": 5.0,
+        "HHI": 1.0,
+        "congestion_delay": 2.5
+      },
+      {
+        "gap": 12.0,
+        "flights_of_the_weaker": 0.0,
+        "traffic": 6.0,
+        "HHI": 1.0,
+        "congestion_delay": 3.0
+      }
+    ],
+    "gap_at_which_the_weaker_stops": 4.0,
+    "traffic_of_the_game_with_one_carrier": 3.0
+  },
+  "D4": {
+    "parameters": {
+      "M": 12.0,
+      "beta": 1.0,
+      "theta": 1.0,
+      "delta": 0.5,
+      "v": 0.5,
+      "k": 2.0,
+      "phi": 1.0,
+      "sigma": 1.0,
+      "omega": 2.5,
+      "lambda": 0.25,
+      "kappa_p": 4.0
+    },
+    "an_early_flight_is_credited": [
+      {
+        "route_concentration": 0.25,
+        "effort": 1.1875,
+        "buffer": 0.53125,
+        "time_lost": 0.8125,
+        "measured_delay": 0.28125
+      },
+      {
+        "route_concentration": 0.5,
+        "effort": 0.875,
+        "buffer": 0.375,
+        "time_lost": 1.125,
+        "measured_delay": 0.75
+      },
+      {
+        "route_concentration": 0.75,
+        "effort": 0.5625,
+        "buffer": 0.21875,
+        "time_lost": 1.4375,
+        "measured_delay": 1.21875
+      },
+      {
+        "route_concentration": 1.0,
+        "effort": 0.25,
+        "buffer": 0.0625,
+        "time_lost": 1.75,
+        "measured_delay": 1.6875
+      }
+    ],
+    "congestion_delay_with_credit": 2.0,
+    "slope_of_measured_delay_over_slope_of_time_lost": 1.5,
+    "no_credit_beyond_on_time": [
+      {
+        "congestion_delay": 0.0625,
+        "region": "effort alone",
+        "effort": 0.0625,
+        "buffer": 0.0,
+        "time_lost": 0.0,
+        "measured_delay": 0.0
+      },
+      {
+        "congestion_delay": 0.125,
+        "region": "effort alone",
+        "effort": 0.125,
+        "buffer": 0.0,
+        "time_lost": 0.0,
+        "measured_delay": 0.0
+      },
+      {
+        "congestion_delay": 0.5,
+        "region": "published time",
+        "effort": 0.375,
+        "buffer": 0.125,
+        "time_lost": 0.125,
+        "measured_delay": 0.0
+      },
+      {
+        "congestion_delay": 1.0,
+        "region": "published time",
+        "effort": 0.708333,
+        "buffer": 0.291667,
+        "time_lost": 0.291667,
+        "measured_delay": 0.0
+      },
+      {
+        "congestion_delay": 1.25,
+        "region": "published time",
+        "effort": 0.875,
+        "buffer": 0.375,
+        "time_lost": 0.375,
+        "measured_delay": 0.0
+      },
+      {
+        "congestion_delay": 1.5,
+        "region": "both delays",
+        "effort": 0.875,
+        "buffer": 0.375,
+        "time_lost": 0.625,
+        "measured_delay": 0.25
+      },
+      {
+        "congestion_delay": 2.0,
+        "region": "both delays",
+        "effort": 0.875,
+        "buffer": 0.375,
+        "time_lost": 1.125,
+        "measured_delay": 0.75
+      }
+    ],
+    "route_concentration_with_no_credit": 0.5,
+    "published_time_absorbs_from": 0.125,
+    "published_time_absorbs_up_to": 1.25,
+    "where_route_concentration_starts_to_show": [
+      {
+        "congestion_delay": 0.5,
+        "route_concentration_from_which_it_shows": 0.9,
+        "the_same_without_a_buffer": 0.8
+      },
+      {
+        "congestion_delay": 1.0,
+        "route_concentration_from_which_it_shows": 0.633333,
+        "the_same_without_a_buffer": 0.4
+      },
+      {
+        "congestion_delay": 1.25,
+        "route_concentration_from_which_it_shows": 0.5,
+        "the_same_without_a_buffer": 0.2
+      }
+    ]
+  },
+  "D5": {
+    "parameters": {
+      "M": 12.0,
+      "beta": 1.0,
+      "theta": 1.0,
+      "delta": 0.5,
+      "v": 0.5,
+      "k": 2.0,
+      "phi": 1.0,
+      "sigma": 1.0,
+      "omega": 2.5
+    },
+    "route": [
+      {
+        "rho": 0.0,
+        "effort_two_carriers": 0.875,
+        "effort_four_carriers": 1.1875,
+        "share_of_the_one_period_slope": 1.0
+      },
+      {
+        "rho": 0.25,
+        "effort_two_carriers": 0.5625,
+        "effort_four_carriers": 0.71875,
+        "share_of_the_one_period_slope": 0.5
+      },
+      {
+        "rho": 0.5,
+        "effort_two_carriers": 0.25,
+        "effort_four_carriers": 0.25,
+        "share_of_the_one_period_slope": 0.0
+      }
+    ],
+    "airport": [
+      {
+        "carriers": 2,
+        "airport_concentration": 0.5,
+        "steeper_than_one_period_below": 0.0,
+        "joint_optimum_from": 0.529412,
+        "below_the_joint_optimum": "flatter at any patience"
+      },
+      {
+        "carriers": 3,
+        "airport_concentration": 0.333333,
+        "steeper_than_one_period_below": 0.0,
+        "joint_optimum_from": 0.571429,
+        "below_the_joint_optimum": "flatter at any patience"
+      },
+      {
+        "carriers": 4,
+        "airport_concentration": 0.25,
+        "steeper_than_one_period_below": 0.163399,
+        "joint_optimum_from": 0.609756,
+        "below_the_joint_optimum": "steeper, then flatter"
+      },
+      {
+        "carriers": 5,
+        "airport_concentration": 0.2,
+        "steeper_than_one_period_below": 0.519231,
+        "joint_optimum_from": 0.642857,
+        "below_the_joint_optimum": "steeper, then flatter"
+      },
+      {
+        "carriers": 6,
+        "airport_concentration": 0.166667,
+        "steeper_than_one_period_below": 0.671233,
+        "joint_optimum_from": 0.671233,
+        "below_the_joint_optimum": "steeper at any patience"
+      },
+      {
+        "carriers": 7,
+        "airport_concentration": 0.142857,
+        "steeper_than_one_period_below": 0.695652,
+        "joint_optimum_from": 0.695652,
+        "below_the_joint_optimum": "steeper at any patience"
+      },
+      {
+        "carriers": 8,
+        "airport_concentration": 0.125,
+        "steeper_than_one_period_below": 0.716814,
+        "joint_optimum_from": 0.716814,
+        "below_the_joint_optimum": "steeper at any patience"
+      }
+    ],
+    "entry_at_one_half": [
+      {
+        "carriers_before": 1,
+        "gain_in_held_traffic": 0.0588235,
+        "change_in_delay": 0.0294118
+      },
+      {
+        "carriers_before": 2,
+        "gain_in_held_traffic": 0.155462,
+        "change_in_delay": 0.0777311
+      },
+      {
+        "carriers_before": 3,
+        "gain_in_held_traffic": 0.180836,
+        "change_in_delay": 0.0904181
+      },
+      {
+        "carriers_before": 4,
+        "gain_in_held_traffic": 0.176307,
+        "change_in_delay": 0.0881533
+      }
+    ]
+  }
+}

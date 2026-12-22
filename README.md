@@ -264,6 +264,11 @@ split equally, the toll that corrects the leader is three quarters (0.75) of
 the marginal congestion damage at the optimum under linear cost, while a
 single toll for leader and follower alike is two thirds of it.
 
+**[Extension]** Appendix G of the study takes three things the game leaves out
+(airlines that are not alike, a schedule that can be padded, the game played
+again) and adds each to it, with 12 more checks. Language models wrote its
+statements first, and each is kept because `sympy` proves it.
+
 ### Prediction
 
 | Horizon | Information | AUC over the eight rolling folds, 2006-2013 |
@@ -313,7 +318,7 @@ appendix.
 ## Learn more
 
 The study in `docs/study/` is the long form: an overview, nine chapters in four
-parts and six appendices, indexed by `docs/study/README.md`. Pages that go
+parts and seven appendices, indexed by `docs/study/README.md`. Pages that go
 beyond the article are in `docs/extensions/`. The research notes behind the
 decisions are in `docs/notes/`, the decisions themselves in `DECISIONS.md`, and
 the generated results of each stage in `reports/`. Sibling repositories:

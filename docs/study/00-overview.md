@@ -89,9 +89,10 @@ Beyond the article:
 The other appendices cover the [delay predictor](appendix-a-delay-prediction.md),
 [how to reproduce](appendix-b-how-to-reproduce.md),
 [rights and licences](appendix-c-rights-and-licences.md),
-[what the code already supports](appendix-d-extensions.md) and the
-[supporting figures](appendix-f-supporting-figures.md). The
-[bibliography](bibliography.md) is one list.
+[what the code already supports](appendix-d-extensions.md), the
+[supporting figures](appendix-f-supporting-figures.md) and, beyond the
+article, [three discussions of what the game leaves out](appendix-g-three-discussions.md).
+The [bibliography](bibliography.md) is one list.
 
 An economist in a hurry reads chapters 4, 7 and 9. A student reads
 chapters 1 to 4 in order. A replicator reads chapters 5 to 7 and Appendix B.

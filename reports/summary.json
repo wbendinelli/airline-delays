@@ -1913,6 +1913,10 @@
    "n_checks": 46,
    "n_holding": 46
   },
+  "discussions": {
+   "n_checks": 12,
+   "n_holding": 12
+  },
   "n_identities": 29,
   "n_holding": 29,
   "n_figures": 11,
@@ -2099,11 +2103,11 @@
   ]
  },
  "decisions": {
-  "n_adrs": 28
+  "n_adrs": 29
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "116d236",
+  "git_commit": "e8a13b3",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -2115,7 +2119,7 @@
    "reports/requirements.json",
    "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
    "reports/prediction/{dataset,rolling,fixed,leakage}.json",
-   "reports/theory/{model,figures,unified,extensions}.json",
+   "reports/theory/{model,figures,unified,extensions,discussions}.json",
    "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
    "reports/extensions/entry_event_study.json",
    "data/external/*.csv",

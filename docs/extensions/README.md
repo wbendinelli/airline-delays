@@ -11,6 +11,9 @@ labelled **[Extension]** wherever another page cites it (ADR-0027, in
 The study is under [`docs/study/`](../study/README.md). The extensions that
 the code already supported before this directory existed are described in
 [`docs/study/appendix-d-extensions.md`](../study/appendix-d-extensions.md).
+Three more additions to the game of chapter 9 are in Appendix G of the study,
+[three discussions of what the game leaves out](../study/appendix-g-three-discussions.md).
+They stand there because their agenda is that chapter's own list (ADR-0029).
 
 | Page | What it adds | Status |
 |---|---|---|

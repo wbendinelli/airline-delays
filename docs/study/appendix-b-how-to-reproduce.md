@@ -145,6 +145,7 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
 | Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8), `specification_curve.json` (section 9) and `identification.json` (sections 10 to 12) in the same directory; all four rendered in the tables of the appendix | `just robustness` |
 | Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
+| Appendix G | `reports/theory/discussions.json`, rendered in `discussions.md`; `reports/theory/figures/discussion_*.svg` | `just theory` |
 
 The numbers marked "(article, Table N)" are transcriptions of the published
 tables; those marked "(monograph, outside document)" exist only in the author's
@@ -221,6 +222,7 @@ report, give another directory:
 | `reports/theory/figures.json` and `reports/theory/figures/*.svg`, Figures 1 to 11 of this study | `src/airline_delays/theory/figures.py`, functions `fig1` to `fig11` | `just theory` | yes |
 | `reports/theory/unified.json`, `unified.md` and `figures/unified_two_concentrations.svg`, the game of chapter 9 | `src/airline_delays/theory/unified.py`, written by `unified_report.py` | `just theory` | yes |
 | `reports/theory/extensions.json`, `extensions.md` and `figures/extension_fringe.svg`, `extension_entry.svg` and `extension_instruments.svg`, the three extensions of the game (`docs/extensions/`) | `src/airline_delays/theory/extensions.py`, written by `extensions_report.py` | `just theory` | yes |
+| `reports/theory/discussions.json`, `discussions.md` and `figures/discussion_unequal.svg`, `discussion_buffer.svg` and `discussion_repeated.svg`, the three discussions of Appendix G | `src/airline_delays/theory/discussions.py`, written by `discussions_report.py` | `just theory` | yes |
 | `reports/exhibits/*.json`, `results.md` and `figures/*.svg`, the five evidence exhibits | `src/airline_delays/reporting/exhibits.py` | `just exhibits` | yes |
 | `reports/extensions/entry_event_study.json`, `entry_event_study.md` and its figure, an extension | `src/airline_delays/estimation/event_study.py`, written by `src/airline_delays/reporting/event_study_report.py` | `just event-study` | yes |
 | `reports/prediction/dataset.json`, the accounting of the modelling table | `src/airline_delays/prediction/dataset.py`, written by `run.py` | `just predict` | no: `data/staged/` |

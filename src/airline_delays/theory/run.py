@@ -479,13 +479,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(f"wrote {written['outdir'] / 'model.json'}, figures.json, figures/*.svg, results.md")
     # Imported here: `run()` alone rebuilds the congestion model without the replication's results.
-    from airline_delays.theory import extensions_report, unified_report
+    from airline_delays.theory import discussions_report, extensions_report, unified_report
 
     game = unified_report.write(written["outdir"], payload)
     print(f"one game: {game['meta']['n_checks']} checks hold; wrote unified.json, unified.md")
     beyond = extensions_report.write(written["outdir"])
     print(
         f"extensions: {beyond['meta']['n_checks']} checks hold; wrote extensions.json, extensions.md"
+    )
+    left_out = discussions_report.write(written["outdir"])
+    print(
+        f"discussions: {left_out['meta']['n_checks']} checks hold; "
+        "wrote discussions.json, discussions.md"
     )
     return 0
 

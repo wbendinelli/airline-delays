@@ -5,7 +5,7 @@ the game-theoretic model of a Stackelberg leader derived and checked in
 `src/airline_delays/theory/`, and Bendinelli, Bettini & Oliveira (2016,
 *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001),
 with its data, its specification, its results and the replication of Tables
-2-7 made in this repository, in one work of nine chapters and six
+2-7 made in this repository, in one work of nine chapters and seven
 appendices. Every number about the model is printed by `just theory`
 (`airline-delays theory`) into `reports/theory/model.json` and
 `reports/theory/figures.json`; every number about the article comes from
@@ -38,6 +38,7 @@ chapter 5 keeps each decision beside the data choice it explains.
 | [`appendix-d-extensions.md`](appendix-d-extensions.md) | appendix | Appendix D. Extensions the repository already supports |
 | [`appendix-e-other-inference-choices.md`](appendix-e-other-inference-choices.md) | appendix | Appendix E. Beyond the article: the estimates under other inference choices |
 | [`appendix-f-supporting-figures.md`](appendix-f-supporting-figures.md) | appendix | Appendix F. Supporting figures |
+| [`appendix-g-three-discussions.md`](appendix-g-three-discussions.md) | appendix | Appendix G. Beyond the article: three discussions of what the game leaves out |
 | [`bibliography.md`](bibliography.md) | appendix | Bibliography |
 
 Three labels run through Parts II and III. **[BVD]** marks a result of
@@ -49,6 +50,11 @@ what this repository's derivation adds. Part IV, the synthesis, has its own thre
 `reports/theory/unified.json`. Equations (1)-(12) keep the numbering
 of Brueckner and Van Dender (2008) and of the monograph. The research note on
 the data side of the monograph is `docs/notes/monograph-2013.md`.
+
+Appendix G is an **[Extension]** from its first line. Language models wrote its
+statements first, and each is kept because a check proves it. Its numbers come
+from `reports/theory/discussions.json`, and the record of its sessions is
+`docs/notes/discussions-2026-12-22.md`.
 
 Two marks say where a transcribed number comes from: "(article, Table N)" for
 the published tables, "(monograph, outside document)" for what exists only in
