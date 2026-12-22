@@ -64,8 +64,17 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Fixed
 
+- **The times of the offline recipes are measured once more, after Appendix E,
+  section 13**, whose tests the measurement below did not have. At the median
+  of three runs `just test` goes from 152.5 s to 159.7 s, `just demo` from
+  1.7 s to 1.2 s, `just estimate` from 39.0 s to 39.8 s, `just event-study`
+  from 8.2 s to 7.9 s and `just theory` from 19.3 s to 18.7 s, and
+  `just robustness` stays at 44.5 s. The Python environment takes 628 MB,
+  where it took 616 MB. Appendix B, section 10, follows, with the six recipes
+  together at about four and a half minutes where it said about four, and
+  `estimation.seconds` of `reports/summary.json` with it.
 - **The times of the offline recipes are measured again**, because the ones on
-  the pages predated Appendix G. `reports/requirements.json` now has
+  the pages predated Appendix G. `reports/requirements.json` then had
   `just demo` 1.7 s, `just estimate` 39.0 s, `just robustness` 44.5 s,
   `just event-study` 8.2 s, `just theory` 19.3 s and `just test` 152.5 s at the
   median of three runs. Appendix B, section 10, and the three chapters that
