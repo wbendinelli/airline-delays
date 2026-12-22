@@ -23,10 +23,8 @@ PDF. Mathematics in Markdown follows GitHub's renderer: inline as
 $`...`$, display inside a ```math fence (`scripts/check_markdown_math.py`).
 The style guide is `docs/editorial/style-guide.md`.
 
-**During the migration** a page that is still Portuguese stays Portuguese
-until the pull request that migrates it whole. Do not add a Portuguese page,
-do not leave a page half translated, and do not keep a retired file in a
-`legacy/` folder: the history keeps it (ADR-0025).
+Do not add a Portuguese page, and do not keep a retired file in a `legacy/`
+folder: the history keeps it (ADR-0025).
 
 ## What CI already guarantees (do not fight it, do not duplicate it)
 
@@ -37,7 +35,7 @@ A red CI is correct behaviour -- fix the cause, never weaken the check.
   tables committed under `data/analysis/`; no network, no `data/raw/`. The
   suite includes the replication freshness test (Tables 2-7 re-estimated on
   the committed article panel and compared with `reports/replication/results.json`),
-  the vocabulary and prose-number tests and the README parity test.
+  and the vocabulary and prose-number tests.
 - **citation** -- `CITATION.cff` stays schema-valid.
 - **docs-paths** -- every backticked path and `just`/`airline-delays` command
   in the READMEs, `docs/` and the data guides resolves (`scripts/check_docs_paths.py`).
@@ -63,12 +61,10 @@ A red CI is correct behaviour -- fix the cause, never weaken the check.
    `just publish` checks all four. They are never hand-edited.
 5. **Process raw data year by year**, never two full scans of `data/raw/` at
    once: one machine, 16 GB RAM, 10 cores (README, "Reproducing").
-6. **Edit both READMEs together, until the mirrors are retired (ADR-0024).**
-   `README.md` and `README.pt-BR.md` share one
-   outline (`docs/editorial/readme-outline.md`); `scripts/check_readme_parity.py`
-   fails when they quote different numbers, paths or recipes. The same holds
-   for `docs/README.md`, `data/README.md` and `CONTRIBUTING.md` with their
-   `.pt-BR` counterparts.
+6. **`README.md` follows its outline** (`docs/editorial/readme-outline.md`).
+   `README.pt-BR.md` is a short Portuguese summary that points to the English
+   pages, not a mirror (ADR-0024): when a fact it states changes, change it
+   there too. `scripts/check_prose_numbers.py` reads both.
 
 ## Things that look like an improvement and are a policy violation
 

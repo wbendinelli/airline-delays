@@ -48,9 +48,7 @@ CHECKED_FILES = [
         ROOT / "README.md",
         ROOT / "README.pt-BR.md",
         ROOT / "CONTRIBUTING.md",
-        ROOT / "CONTRIBUTING.pt-BR.md",
         ROOT / "data" / "README.md",
-        ROOT / "data" / "README.pt-BR.md",
         *sorted((ROOT / "data").glob("*/README.md")),
         *sorted((ROOT / "docs").glob("*.md")),
         *sorted((ROOT / "docs").glob("*/*.md")),
@@ -80,7 +78,6 @@ KNOWN_TOP = {
 ROOT_FILES = {
     "README.md",
     "README.pt-BR.md",
-    "CONTRIBUTING.pt-BR.md",
     "CLAUDE.md",
     "AGENTS.md",
     "CONTRIBUTING.md",

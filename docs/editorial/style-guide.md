@@ -1,14 +1,13 @@
 # Style guide for the prose of this repository
 
-Every human-read page of this repository -- the two READMEs, the entry pages,
+Every human-read page of this repository -- the README, the entry pages,
 the governance files, the notes and the study -- follows
 these rules. ADR-0023 and ADR-0024 make Markdown the only format and English
-the only language; the rules below that speak of Portuguese pages apply to a page until it is
-migrated, and to nothing new. They are checked by `scripts/check_docs_paths.py` (paths and
+the only language. They are checked by `scripts/check_docs_paths.py` (paths and
 commands and relative links), `scripts/check_markdown_math.py` (math
-delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary),
-`scripts/check_prose_numbers.py` (numbers) and `scripts/check_readme_parity.py`
-(the two READMEs), and read by the editors who review a change.
+delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary)
+and `scripts/check_prose_numbers.py` (numbers), and read by the editors who
+review a change.
 
 1. **Confident and declarative.** State what the repository does and what the
    article found. No hedging clauses, no self-labels ("honest", "declared, not
@@ -23,7 +22,7 @@ delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary),
 4. **Every number is printed by a script.** A number in the entry pages is a
    value of `reports/summary.json` (`airline-delays summary`), rounded as the
    manifest rounds it, or a transcription from a cited outside document marked
-   as such: "(article, Table 1)", "(monografia -- documento externo)". Years,
+   as such: "(article, Table 1)", "(monograph, outside document)". Years,
    DOIs, versions, ADR and table numbers are not measurements. Never recompute
    in prose.
 5. **Lists the code can print are rendered, never typed:** the columns the
@@ -47,11 +46,10 @@ delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary),
    economics sense inside the study's theory chapters (the Cournot, atomistic
    and monopoly reference cases); new theory prose prefers "reference case" /
    "caso de referência".
-8. **The two panels.** English: "the article's estimation panel" (first
+8. **The two panels.** "The article's estimation panel" (first
    mention: "the panel the authors estimated Tables 2-7 on, published here")
    and "the open reconstruction panel" ("the reconstruction panel" after the
-   first mention). Portuguese: "o painel de estimação do artigo" and "o painel
-   reconstruído". Never "public panel", "private panel". Their relation is
+   first mention). Never "public panel", "private panel". Their relation is
    always "the same definitions" (universe, node map, carrier sets, delay
    rules), never "agreement", "verification", "reconciliation".
 9. **The article and its authors.** First mention in every file: "Bendinelli,
@@ -62,19 +60,18 @@ delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary),
 10. **ANAC and the other holders.** Raw data: "ANAC, Voo Regular Ativo (VRA),
     via dados.gov.br" -- that exact string in every licence statement. Other
     sources by their holder's name, as in `docs/data-availability.md`.
-11. **The monograph.** "The author's 2013 undergraduate monograph (USP)" /
-    "a monografia de graduação do autor (USP, 2013)": an outside document,
+11. **The monograph.** "The author's 2013 undergraduate monograph (USP)": an outside document,
     cited, not redistributed; the institution is USP alone, and nothing about
     its supervision, the master's programme, the dissertation, seminars or the
     article's peer review is written anywhere in the repository; its numbers
-    are transcriptions marked "(monografia -- documento externo)"; the
+    are transcriptions marked "(monograph, outside document)"; its literal
+    excerpts stay in Portuguese, in quotation marks, with an English gloss; the
     placeholder `[DOI-MONOGRAFIA]` stays verbatim until the Zenodo deposit.
-12. **Bilingual conventions.** English: `13,652,322`, `0.715`, `2000-2013`,
-    "route x month", "2SGMM", "ADR-0001". Portuguese: `13.652.322`, `0,715`,
-    `2000-2013`, "rota x mês", "2SGMM", "ADR-0001". Dates `YYYY-MM-DD` in both.
-    Column names, CLI commands and file paths are identical in both languages.
-    Pages that are Portuguese by ADR-0006 open with "Português (ADR-0006)";
-    their index page carries one English paragraph.
+12. **Number and name conventions.** `13,652,322`, `0.715`, `-0.423` (an ASCII
+    hyphen for the minus sign), `2000-2013`, "route x month", "2SGMM",
+    "ADR-0001". Dates `YYYY-MM-DD`. No em-dash and no en-dash as punctuation in
+    a new page. The one Portuguese page, `README.pt-BR.md`, writes `13.652.322`
+    and `0,715`; column names, CLI commands and file paths are the same there.
 13. **Limits are scope, not confession.** "Use and limits" and each module's
     closing section say what the product covers and what the next step is.
 14. **Headings.** README H2s are fixed by `readme-outline.md`; H3s are free;
@@ -91,9 +88,9 @@ delimiters, tables, fences), `tests/test_prose_vocabulary.py` (vocabulary),
     `scripts/check_markdown_math.py` enforces the delimiters, a blank line
     before every table and closed fences.
 17. **The study.** `docs/study/` is one work: every chapter opens with
-    "Português (ADR-0006)." and a paragraph on what the reader gets, cites the
+    a paragraph on what the reader gets, cites the
     article in full on first mention, cross-references other chapters by
     number with a relative link (never a module code), embeds its figures from
     `reports/theory/figures/` with a caption, labels theory statements [BVD],
-    [monografia] or [aqui], and closes with "Onde conferir" naming the
+    [monograph] or [here], and closes with "Where to check" naming the
     artefacts its numbers come from.

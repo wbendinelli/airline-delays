@@ -63,21 +63,20 @@ A red job is fixed at its cause, never by weakening the check.
 
 ## Documentation changes
 
-`README.md` and `README.pt-BR.md` share one skeleton (`docs/editorial/readme-outline.md`)
-and change together; `scripts/check_readme_parity.py` fails when they quote
-different numbers, paths or recipes. The prose follows
+`README.md` follows the skeleton in `docs/editorial/readme-outline.md`.
+`README.pt-BR.md` is a short Portuguese summary of it, not a mirror; when a
+fact it states changes, change it there too. The prose follows
 `docs/editorial/style-guide.md`. Before opening a pull request that touches
-prose, run the four checks:
+prose, run the three checks:
 
 ```bash
 uv run python scripts/check_docs_paths.py
 uv run python scripts/check_markdown_math.py
 uv run python scripts/check_prose_numbers.py
-uv run python scripts/check_readme_parity.py
 ```
 
-The study (`docs/study/`) and the notes are in Portuguese until they are
-migrated to English (`DECISIONS.md`, ADR-0024); everything else is English.
+Every page is English (`DECISIONS.md`, ADR-0024). Portuguese appears only in
+`README.pt-BR.md` and in literal quotations of a source written in Portuguese.
 Mathematics in Markdown is written for GitHub's renderer -- inline as $`...`$,
 display inside a ```math fence -- and `scripts/check_markdown_math.py` rejects
 anything else.
