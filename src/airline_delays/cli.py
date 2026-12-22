@@ -473,7 +473,7 @@ def theory(ctx: typer.Context) -> None:
     name="learning", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
 )
 def learning(ctx: typer.Context) -> None:
-    """[Extension] Carriers that learn at the airport stage, a pilot -> reports/theory/."""
+    """[Extension] Carriers that learn at the airport stage, a pilot -> reports/theory/ (about 45 minutes)."""
     from airline_delays.theory import learning_report
 
     _passthrough(learning_report.main, ctx)

@@ -24,6 +24,8 @@ from airline_delays.theory.sapians_style import COLORS, save
 from airline_delays.theory.unified_report import PARAMETERS
 
 FIGURE = "figures/learning_carriers.svg"
+#: The finding, which `tests/test_theory_learning.py` holds against the JSON.
+TITLE = "Carriers that learn fly less than Cournot,\nwith patience and without it"
 WORDS = {2: "Two carriers", 3: "Three carriers"}
 
 
@@ -94,7 +96,7 @@ def assemble(results: list[dict[str, Any]], run: dict[str, Any]) -> dict[str, An
     below = sum(row["delta_high"] < 0 for row in tested)
     first = [lab.best_responses(carriers) for carriers in lab.CARRIERS]
     gate_0 = {"passes": all(row["passes"] for row in first), "tolerance": lab.TOLERANCE}
-    payload = {
+    payload: dict[str, Any] = {
         "meta": {
             "generated_by": "airline-delays learning",
             "status": "Extension: beyond the article, which contains none of it. Simulated at "
@@ -142,7 +144,58 @@ def assemble(results: list[dict[str, Any]], run: dict[str, Any]) -> dict[str, An
             for row in results
         ],
     }
+    payload["after_the_fact"] = after_the_fact(payload["cells"])
     return _round(payload)
+
+
+def after_the_fact(cells: list[dict[str, Any]]) -> dict[str, Any]:
+    """Two readings of the cells that the protocol did not fix. They change no gate.
+
+    ``by_exploration`` averages the cells over the learning rates.
+    ``against_the_control`` takes from each cell the cell with the same carriers,
+    learning rate and exploration at rho = 0. The two share their random draws, so
+    the half-width used is the sum of the two, which bounds it for any correlation.
+    """
+    find = {(c["carriers"], c["patience"], c["rate"], c["visits"]): c for c in cells}
+
+    def mean(carriers: int, rho: float, visits: float) -> float:
+        rows = [find[carriers, rho, rate, visits]["delta_mean"] for rate in lab.RATES]
+        return float(np.mean(rows))
+
+    def gaps(carriers: int, rho: float) -> dict[str, Any]:
+        found = []
+        for rate in lab.RATES:
+            for visits in lab.VISITS:
+                cell, zero = find[carriers, rho, rate, visits], find[carriers, 0.0, rate, visits]
+                half = sum(c["delta_high"] - c["delta_mean"] for c in (cell, zero))
+                found.append((cell["delta_mean"] - zero["delta_mean"], half))
+        return {
+            "carriers": carriers,
+            "rho": rho,
+            "mean_gap": float(np.mean([gap for gap, _ in found])),
+            "lowest_gap": min(gap for gap, _ in found),
+            "highest_gap": max(gap for gap, _ in found),
+            "cells_above_the_control": sum(gap > half for gap, half in found),
+            "cells_below_the_control": sum(gap < -half for gap, half in found),
+            "cells": len(found),
+        }
+
+    return _round(
+        {
+            "against_the_control": [
+                gaps(carriers, rho) for carriers in lab.CARRIERS for rho in lab.PATIENCE if rho > 0
+            ],
+            "by_exploration": [
+                {
+                    "carriers": carriers,
+                    "visits": visits,
+                    **{f"rho = {rho:g}": mean(carriers, rho, visits) for rho in lab.PATIENCE},
+                }
+                for carriers in lab.CARRIERS
+                for visits in lab.VISITS
+            ],
+        }
+    )
 
 
 # -------------------------------------------------------------------- the figure
@@ -198,9 +251,6 @@ def draw(payload: dict[str, Any], path: Path) -> None:
     save(fig, path)
 
 
-TITLE = "Learned traffic against patience,\nat an airport with two and with three carriers"
-
-
 # ------------------------------------------------------------------ the markdown
 def _yes(value: bool) -> str:
     return "passes" if value else "does not pass"
@@ -231,13 +281,17 @@ def tables(payload: dict[str, Any]) -> dict[str, list[str]]:
         "index": _table(payload["index"]),
         "traffic": _table(payload["traffic"]),
         "grid_game": _table(payload["one_period_game_on_the_grid"]),
+        "against_the_control": _table(payload["after_the_fact"]["against_the_control"]),
+        "by_exploration": _table(payload["after_the_fact"]["by_exploration"]),
+        "convergence": _table([payload["convergence"]]),
+        "run": _table([payload["meta"]["run"]]),
         "cells": _table(cells),
     }
 
 
 def write_markdown(payload: dict[str, Any]) -> str:
     meta, design, shown = payload["meta"], payload["design"], tables(payload)
-    gate, ends = payload["gate_1"], payload["convergence"]
+    gate = payload["gate_1"]
     given = ", ".join(f"{key} = {val:g}" for key, val in design["parameters"].items())
     seeds = design["seeds"]
     lines = [
@@ -283,13 +337,26 @@ def write_markdown(payload: dict[str, Any]) -> str:
         "The index of its equilibria, which is what an index near zero is read against.",
         "",
         *shown["grid_game"],
-        "## Convergence",
+        "## Against the control",
         "",
         (
-            f"Runs: {ends['runs']}. Share that reached the cap: {ends['share_at_the_cap']:g}. "
-            f"Largest share in a cell: {ends['largest_share_of_a_cell']:g}. "
-            f"Cells with such a run: {ends['cells_with_a_run_at_the_cap']}."
+            "Not in the protocol, and no gate reads it. Each cell less the cell with the same learning "
+            "rate and exploration at rho = 0. A cell counts as above or below when the gap exceeds the "
+            "two half-widths added."
         ),
+        "",
+        *shown["against_the_control"],
+        "The index by exploratory visits per cell, over the three learning rates.",
+        "",
+        *shown["by_exploration"],
+        "## Convergence",
+        "",
+        *shown["convergence"],
+        "## The run",
+        "",
+        "Minutes on the clock, minutes of processor summed over the processes, and processes.",
+        "",
+        *shown["run"],
         "",
         "## Every cell",
         "",
@@ -318,6 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     outdir = Path(args.outdir) if args.outdir else REPORT_DIR
     if args.render:
         payload = json.loads((outdir / "learning.json").read_text(encoding="utf-8"))
+        payload["after_the_fact"] = after_the_fact(payload["cells"])
     else:
         started = time.perf_counter()
         for carriers in lab.CARRIERS:

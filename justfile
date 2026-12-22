@@ -96,7 +96,7 @@ discussions:
     uv run python discussions/2026-12-22/reproduce.py
 
 [group('8-theory')]
-[doc('[Extension] Carriers that learn at the airport stage, a pilot; `--render` writes the page from the JSON -> reports/theory/')]
+[doc('[Extension] Carriers that learn at the airport stage, a pilot, about 45 minutes; `--render` writes the page from the JSON -> reports/theory/')]
 learning *args:
     uv run airline-delays learning {{args}}
 
