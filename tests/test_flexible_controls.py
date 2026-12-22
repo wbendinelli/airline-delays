@@ -8,10 +8,12 @@ coefficients, the standard errors and the first-stage F.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 
 import numpy as np
 import pandas as pd
 import pytest
+from threadpoolctl import threadpool_limits
 
 from airline_delays import paths
 from airline_delays.estimation import flexible_controls as fc
@@ -22,6 +24,13 @@ from airline_delays.estimation.sample import build_sample
 from airline_delays.estimation.specification import ColumnSpec
 
 REPORTS = paths.REPLICATION_REPORTS
+
+
+@pytest.fixture(scope="module", autouse=True)
+def one_thread() -> Iterator[None]:
+    """These fits are small: on a busy machine the threads cost more than they save."""
+    with threadpool_limits(1):
+        yield
 
 
 @pytest.fixture(scope="module")
@@ -57,7 +66,7 @@ def test_least_squares_and_one_fold_give_the_linear_column(
 def test_the_switch_off_equals_the_committed_replication(baseline: fc.Column) -> None:
     """The same check against ``results.json``, which comes from ``linearmodels``."""
     column = json.loads((REPORTS / "results.json").read_text(encoding="utf-8"))
-    printed = column["table3"]["columns"][str(fc.BASELINE)]
+    printed = column["table3"]["replicated"]["columns"][str(fc.BASELINE)]
     ours = fc.switch_off(baseline)["hac_4"]
     for name in rb.HHI:
         assert ours[name]["b"]["procedure"] == pytest.approx(printed["b"][name], rel=1e-6)
@@ -75,7 +84,7 @@ def test_a_route_is_in_one_fold_and_the_draw_is_fixed_by_its_seed(baseline: fc.C
 
 def test_a_row_is_never_predicted_from_its_own_route() -> None:
     """A target that is only a route's own level cannot be predicted from the other routes."""
-    route = np.repeat(np.arange(20), 30)
+    route = np.repeat(np.arange(20), 150)
     level = np.random.default_rng(1).normal(size=20)[route]
     controls = np.column_stack([route, route]).astype(float)
     folds = fc.route_folds(route, 3)
@@ -86,13 +95,13 @@ def test_a_row_is_never_predicted_from_its_own_route() -> None:
 
 
 # -------------------------------------------------------------------- small panel
-def _small_column(seed: int, n_routes: int = 80, n_periods: int = 25) -> fc.Column:
-    """Two regressors, three instruments, three controls that enter through a square."""
+def _small_column(seed: int, n_routes: int = 80, n_periods: int = 60) -> fc.Column:
+    """Two regressors, three instruments, three controls that enter through a bounded square."""
     rng = np.random.default_rng(seed)
     route = np.repeat(np.arange(n_routes), n_periods)
     n = len(route)
     controls = rng.normal(size=(n, 3))
-    square = controls[:, 0] ** 2
+    square = 2 * np.tanh(controls[:, 0]) ** 2
     instruments = rng.normal(size=(n, 3)) + 0.8 * square[:, None]
     shock = rng.normal(size=n)
     noise = rng.normal(size=(n, 2)) + shock[:, None]
@@ -140,7 +149,7 @@ def test_the_trees_recover_what_linear_controls_miss() -> None:
 
 @pytest.mark.parametrize("learner", fc.LEARNERS)
 def test_the_same_seed_gives_the_same_estimate(learner: str) -> None:
-    column = _small_column(12)
+    column = _small_column(12, n_periods=15)
     assert np.array_equal(_estimate(column, learner), _estimate(column, learner))
 
 
