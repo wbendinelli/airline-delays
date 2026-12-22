@@ -11,6 +11,17 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Changed
 
+- **Two more decisions, taken by a review panel** (`DECISIONS.md`,
+  `docs/notes/review-panel-2026-12-22.md`). ADR-0026 names the second
+  prediction horizon for what it knows, "inbound delay known", and keeps
+  `H-1` as its key; it amends the naming in ADR-0009. ADR-0027 gives the
+  study a Part IV with one chapter for the game written from the article's
+  words, an Appendix E for the estimates under inference choices the article
+  did not make, and `docs/extensions/` for pages that go beyond the article;
+  it amends the layout of ADR-0022, keeps the study's length and deletes no
+  figure. Three opinions, written independently, are reproduced in full in
+  the note. This entry records the decisions; the pull requests that carry
+  them out follow.
 - **Three decisions, recorded before anything is moved** (`DECISIONS.md`).
   ADR-0023: Markdown is the only format; the Typst reports, their design
   package and the tracked PDFs are retired. ADR-0024: English is the language
