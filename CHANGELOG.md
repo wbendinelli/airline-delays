@@ -87,6 +87,17 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **The result on the low-cost carrier is stated as the article states it.**
+  The README, the overview and chapter 7 said that a low-cost carrier in an
+  endpoint city reduces the delay of the incumbents. The article is more
+  guarded (Section 4): some evidence of extra internalisation after entry, for
+  the odds of a delay and not for its length. The coefficient of `maxalccfu`
+  has two stars in the odds column of Table 3 and none in the two columns in
+  minutes, -0.4861 (1.683) and -0.823 (1.706), and Table 2 gives the variable
+  a mean of 1.00 and a standard deviation of 0.04. The three pages now say so,
+  and `reports/summary.json` carries the published values they quote
+  (`published.table3.col4`, `.col6` and `published.table2.maxalccfu`).
+  Chapter 4 already read the result this way.
 - **The at-the-gate horizon is an upper bound, and the pages now say so with
   the number.** H-1 adds the inbound leg's realised delay whether or not that
   leg had landed one hour before departure: ADR-0009 defines the horizon by

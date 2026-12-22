@@ -39,10 +39,10 @@ concentrated endpoint city of the route comes with less delay for the
 full-service carriers**: the dominant airline internalises the congestion it
 imposes on itself. Second: **more concentration on the route itself comes
 with more delay**: on the route, the channel is the quality of competition,
-not internalisation. Third: **a low-cost carrier in one of the endpoint cities
-reduces the delay of the incumbents**, the "non-price spillover" of the title,
-while its presence on the route itself is not significant for the odds of
-delay.
+not internalisation. Third, and more guardedly: **a low-cost carrier in one of
+the endpoint cities lowers the odds that the incumbents are late**, though not
+the length of their delays, the "non-price spillover" of the title, while its
+presence on the route itself is not significant for the odds of delay.
 
 | Regressor | 2SGMM (article, Table 3, column 2) | OLS (article, Table 6, column 2) |
 |---|---|---|

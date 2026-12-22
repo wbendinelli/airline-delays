@@ -177,6 +177,28 @@ def _published() -> dict[str, Any]:
                 },
             }
         out[table] = cells
+    # What the article's guarded reading of H3 rests on: the two low-cost
+    # variables in the columns in minutes of Table 3, and the published moments
+    # of the potential-competition dummy in Table 2.
+    low_cost = ("lcc", "maxalccfu")
+    for key in ("4", "6"):
+        column = published["table3"]["columns"][key]
+        out["table3"][f"col{key}"] = {
+            "regressand": column["regressand"],
+            **{
+                name: {
+                    "b": column["b"].get(name),
+                    "se": column["se"].get(name),
+                    "stars": column.get("stars", {}).get(name, ""),
+                }
+                for name in low_cost
+                if name in column["b"]
+            },
+        }
+    univariate = published["table2"]["univariate"]
+    out["table2"] = {
+        "maxalccfu": {stat: univariate[stat]["maxalccfu"] for stat in ("mean", "sd", "min", "max")}
+    }
     return out
 
 
