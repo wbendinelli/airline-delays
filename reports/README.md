@@ -14,6 +14,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
 | Evidence exhibits | `exhibits/results.md` | `exhibits/{delay_by_year,magnitudes,prediction_horizons}.json`, `exhibits/figures/*.svg` | `just exhibits` |
+| Extension: low-cost entry as an event | `extensions/entry_event_study.md` | `extensions/entry_event_study.json`, `extensions/figures/entry_event_study.svg` | `just event-study` |
 
 The study that reads these numbers is `docs/study/`. The figures under
 `theory/figures/` are drawn by `src/airline_delays/theory/figures.py` with

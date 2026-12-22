@@ -67,6 +67,21 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **[Extension] The low-cost carrier's arrival as a staggered event**
+  (`docs/extensions/low-cost-entry-as-an-event.md`, `airline-delays
+  event-study`, `just event-study`, `reports/extensions/`). The article
+  leaves the effect of low-cost pressure on delays as an empirical matter
+  and its panel opens a year after the first arrival. The reconstruction
+  panel opens in 2000, so an imputation event study (Borusyak, Jaravel and
+  Spiess 2024) asks whether the incumbents' delays change on the threat or
+  on the entry. The design was written before any estimate and not changed.
+  The answer is inconclusive, and the page says so in its first lines: the
+  threat fails its own pre-trend test (p = 0.006), because 86 of its 122
+  treated routes are one cohort; the entry shows no detectable change, +1.4
+  percentage points with a 95% interval of [-0.6, +3.4] by route and
+  [-1.0, +3.8] with a dyadic variance. Eleven sensitivities are all
+  reported. `reports/summary.json` gains the block `entry_event_study`. No
+  existing number changes.
 - **Three evidence exhibits** (`airline-delays exhibits`, `just exhibits`,
   `reports/exhibits/`), each a figure with the finding as its title and a
   JSON file behind every number. Late arrivals by year with the events

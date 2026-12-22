@@ -20,6 +20,7 @@ GROUPS = (
     "prediction",
     "theory",
     "exhibits",
+    "entry_event_study",
     "registry",
     "external",
     "fixture",

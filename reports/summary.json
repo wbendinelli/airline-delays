@@ -850,6 +850,51 @@
   "inbound_delay_known_gain_auc_min": 0.042,
   "inbound_delay_known_gain_auc_max": 0.093
  },
+ "entry_event_study": {
+  "variation": {
+   "reconstruction_no_lcc_with_log_odds": 2380,
+   "reconstruction_no_lcc_with_share": 2504,
+   "article_no_lcc_with_share": 26,
+   "article_no_lcc_with_log_odds": 26,
+   "article_first_ym": 200201,
+   "routes_first_threatened_2001_01": 106,
+   "cities": 27,
+   "cities_reached_2001_01": 7,
+   "last_city_reached_ym": 200509,
+   "route_months_after_entry": 19079,
+   "route_months_after_entry_without_lcc": 1474
+  },
+  "threat": {
+   "routes": 153,
+   "treated_routes": 122,
+   "b": 0.00988,
+   "ci": [
+    -0.01649,
+    0.03624
+   ],
+   "ci_dyadic": [
+    -0.02798,
+    0.04774
+   ],
+   "pre_trend_p": 0.00574,
+   "verdict": "pre_trend_fails"
+  },
+  "entry": {
+   "routes": 180,
+   "treated_routes": 144,
+   "b": 0.01395,
+   "ci": [
+    -0.006,
+    0.0339
+   ],
+   "ci_dyadic": [
+    -0.01,
+    0.0379
+   ],
+   "pre_trend_p": 0.812,
+   "verdict": "no_detectable_change"
+  }
+ },
  "registry": {
   "layers": 7,
   "columns_total": 636,
@@ -892,7 +937,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "02fbc9a",
+  "git_commit": "ea0dd3b",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -905,6 +950,7 @@
    "reports/prediction/{dataset,rolling,fixed,leakage}.json",
    "reports/theory/{model,figures}.json",
    "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
+   "reports/extensions/entry_event_study.json",
    "data/external/*.csv",
    "tests/fixtures/vra_sample.parquet",
    "DECISIONS.md"

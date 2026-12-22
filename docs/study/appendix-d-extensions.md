@@ -26,6 +26,12 @@ entry and the exit of a group on the route (`is_entry`, `is_exit`,
 group's entry on the route, not a fixed calendar date), partitions
 `sh_flights_lcc` into two regressors.
 
+**What was done since.** The arrival itself was studied as a staggered event, in
+[low-cost-entry-as-an-event.md](../extensions/low-cost-entry-as-an-event.md),
+which goes beyond the article. It follows the incumbents' delays month by month
+after the threat and after the entry, and is inconclusive on both. It does not
+replace the pair of regressors described here.
+
 ## 2. Passenger-weighted HHI
 
 **What already exists.** `passenger_weighted_hhi()`, in

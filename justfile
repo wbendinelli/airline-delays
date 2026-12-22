@@ -7,11 +7,11 @@
 default:
     @just --list
 
-# Stages 3-9 from data/staged/: reference, fact, panel, estimate, robustness, theory, exhibits, summary, check.
-pipeline: reference fact panel estimate robustness theory exhibits summary check-analysis
+# Stages 3-9 from data/staged/: reference, fact, panel, estimate, robustness, event-study, theory, exhibits, summary, check.
+pipeline: reference fact panel estimate robustness event-study theory exhibits summary check-analysis
 
 # Everything, from ANAC's servers to the numbers manifest (about 45 minutes).
-pipeline-full: fetch stage reference fact panel estimate robustness predict theory exhibits summary
+pipeline-full: fetch stage reference fact panel estimate robustness event-study predict theory exhibits summary
 
 [group('1-ingest')]
 [doc('Download the monthly ANAC VRA CSVs into data/raw/ and write manifest.json (about 17 min, 2.2 GB)')]
@@ -59,6 +59,10 @@ estimate *args:
 [doc('Extension: the 2SGMM columns under other inference choices (about a minute and a half) -> reports/replication/robustness.*')]
 robustness *args:
     uv run airline-delays robustness {{args}}
+
+[doc("[Extension] The low-cost carrier's arrival as a staggered event -> reports/extensions/ (about 15 s)")]
+event-study:
+    uv run airline-delays event-study
 
 [group('7-prediction')]
 [doc('The flight-level modelling table -> data/derived/ml/ (one DuckDB scan per year, about 25 s)')]

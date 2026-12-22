@@ -1,0 +1,1189 @@
+{
+ "meta": {
+  "label": "[Extension]",
+  "generated_by": "airline-delays event-study",
+  "outcome": "fsc_prdelarr",
+  "outcome_unit": "share of the incumbents' realised flights",
+  "estimator": "imputation (Borusyak, Jaravel and Spiess 2024)",
+  "study_period": [
+   200001,
+   200703
+  ],
+  "min_pre_months": 6,
+  "min_control_routes": 10,
+  "headline_event_months": [
+   0,
+   11
+  ],
+  "leads": [
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1
+  ],
+  "incumbents": [
+   "TAM",
+   "VARIG",
+   "TRANSBRASIL",
+   "VASP"
+  ],
+  "low_cost": [
+   "GOL",
+   "AZUL"
+  ]
+ },
+ "variation": {
+  "reconstruction_no_lcc_with_log_odds": 2380,
+  "reconstruction_no_lcc_with_share": 2504,
+  "article_no_lcc_with_share": 26,
+  "article_no_lcc_with_log_odds": 26,
+  "article_first_ym": 200201,
+  "routes_first_threatened_2001_01": 106,
+  "cities": 27,
+  "cities_reached_2001_01": 7,
+  "last_city_reached_ym": 200509,
+  "route_months_after_entry": 19079,
+  "route_months_after_entry_without_lcc": 1474
+ },
+ "threat": {
+  "sample": {
+   "routes_with_outcome": 195,
+   "route_months_with_outcome": 6865,
+   "routes_treated_from_first_month": 25,
+   "routes": 153,
+   "routes_dropped": 42,
+   "city_pairs": 78,
+   "route_months": 4267,
+   "ym_range": [
+    200001,
+    200211
+   ],
+   "untreated_route_months": 2390,
+   "treated_routes_headline": 122,
+   "treated_route_months_headline": 1242,
+   "cohorts": {
+    "200101": 86,
+    "200104": 10,
+    "200109": 8,
+    "200110": 6,
+    "200112": 6,
+    "200206": 6
+   },
+   "control_only_routes": 31,
+   "pre_event_mean": 0.20632
+  },
+  "headline": {
+   "b": 0.00988,
+   "n_obs": 1242,
+   "se": 0.01334,
+   "ci": [
+    -0.01649,
+    0.03624
+   ],
+   "p": 0.46037,
+   "df": 152
+  },
+  "headline_by_cluster": {
+   "route": {
+    "se": 0.01334,
+    "ci": [
+     -0.01649,
+     0.03624
+    ],
+    "p": 0.46037,
+    "df": 152
+   },
+   "city_pair": {
+    "se": 0.01608,
+    "ci": [
+     -0.02215,
+     0.0419
+    ],
+    "p": 0.54097,
+    "df": 77
+   },
+   "dyadic": {
+    "se": 0.01842,
+    "ci": [
+     -0.02798,
+     0.04774
+    ],
+    "p": 0.59637,
+    "df": 26
+   }
+  },
+  "pre_trend": {
+   "f": 3.17994,
+   "df": [
+    6,
+    152
+   ],
+   "p": 0.00574,
+   "n_obs": 2390,
+   "leads": [
+    {
+     "k": -6,
+     "b": -0.00492,
+     "se": 0.01323,
+     "ci": [
+      -0.03105,
+      0.02121
+     ],
+     "n_obs": 147
+    },
+    {
+     "k": -5,
+     "b": 0.02342,
+     "se": 0.01197,
+     "ci": [
+      -0.00022,
+      0.04706
+     ],
+     "n_obs": 144
+    },
+    {
+     "k": -4,
+     "b": 0.02947,
+     "se": 0.01534,
+     "ci": [
+      -0.00084,
+      0.05978
+     ],
+     "n_obs": 145
+    },
+    {
+     "k": -3,
+     "b": 0.02458,
+     "se": 0.01568,
+     "ci": [
+      -0.0064,
+      0.05557
+     ],
+     "n_obs": 145
+    },
+    {
+     "k": -2,
+     "b": -0.02597,
+     "se": 0.01475,
+     "ci": [
+      -0.05511,
+      0.00317
+     ],
+     "n_obs": 144
+    },
+    {
+     "k": -1,
+     "b": -0.00842,
+     "se": 0.01365,
+     "ci": [
+      -0.03538,
+      0.01854
+     ],
+     "n_obs": 143
+    }
+   ]
+  },
+  "minimum_detectable_effect": {
+   "route": 0.03759,
+   "city_pair": 0.04556,
+   "dyadic": 0.05336
+  },
+  "pre_trend_city_pair": {
+   "f": 2.7181,
+   "df": [
+    6,
+    77
+   ],
+   "p": 0.019,
+   "n_obs": 2390
+  },
+  "by_event_month": [
+   {
+    "k": 0,
+    "b": 0.00822,
+    "routes": 120,
+    "se": 0.01312,
+    "ci": [
+     -0.01771,
+     0.03415
+    ],
+    "p": 0.53217,
+    "df": 152
+   },
+   {
+    "k": 1,
+    "b": 0.0021,
+    "routes": 120,
+    "se": 0.01512,
+    "ci": [
+     -0.02777,
+     0.03196
+    ],
+    "p": 0.88995,
+    "df": 152
+   },
+   {
+    "k": 2,
+    "b": 0.00759,
+    "routes": 120,
+    "se": 0.01352,
+    "ci": [
+     -0.01912,
+     0.0343
+    ],
+    "p": 0.57529,
+    "df": 152
+   },
+   {
+    "k": 3,
+    "b": -0.00851,
+    "routes": 116,
+    "se": 0.01516,
+    "ci": [
+     -0.03846,
+     0.02145
+    ],
+    "p": 0.5756,
+    "df": 152
+   },
+   {
+    "k": 4,
+    "b": 0.00703,
+    "routes": 107,
+    "se": 0.01966,
+    "ci": [
+     -0.03182,
+     0.04588
+    ],
+    "p": 0.72136,
+    "df": 152
+   },
+   {
+    "k": 5,
+    "b": 0.02921,
+    "routes": 107,
+    "se": 0.02018,
+    "ci": [
+     -0.01066,
+     0.06907
+    ],
+    "p": 0.14982,
+    "df": 152
+   },
+   {
+    "k": 6,
+    "b": 0.02226,
+    "routes": 98,
+    "se": 0.02504,
+    "ci": [
+     -0.02722,
+     0.07173
+    ],
+    "p": 0.37556,
+    "df": 152
+   },
+   {
+    "k": 7,
+    "b": 0.0118,
+    "routes": 99,
+    "se": 0.02165,
+    "ci": [
+     -0.03097,
+     0.05457
+    ],
+    "p": 0.58651,
+    "df": 152
+   },
+   {
+    "k": 8,
+    "b": 0.02205,
+    "routes": 95,
+    "se": 0.02091,
+    "ci": [
+     -0.01927,
+     0.06337
+    ],
+    "p": 0.29343,
+    "df": 152
+   },
+   {
+    "k": 9,
+    "b": 0.03044,
+    "routes": 91,
+    "se": 0.02152,
+    "ci": [
+     -0.01208,
+     0.07296
+    ],
+    "p": 0.15924,
+    "df": 152
+   },
+   {
+    "k": 10,
+    "b": 0.01067,
+    "routes": 89,
+    "se": 0.0231,
+    "ci": [
+     -0.03497,
+     0.0563
+    ],
+    "p": 0.6449,
+    "df": 152
+   },
+   {
+    "k": 11,
+    "b": -0.0242,
+    "routes": 80,
+    "se": 0.03046,
+    "ci": [
+     -0.08437,
+     0.03598
+    ],
+    "p": 0.42819,
+    "df": 152
+   },
+   {
+    "k": 12,
+    "b": 0.00075,
+    "routes": 74,
+    "se": 0.02135,
+    "ci": [
+     -0.04143,
+     0.04293
+    ],
+    "p": 0.97194,
+    "df": 152
+   },
+   {
+    "k": 13,
+    "b": -0.02707,
+    "routes": 68,
+    "se": 0.03468,
+    "ci": [
+     -0.09558,
+     0.04144
+    ],
+    "p": 0.4363,
+    "df": 152
+   },
+   {
+    "k": 14,
+    "b": 0.00417,
+    "routes": 67,
+    "se": 0.02768,
+    "ci": [
+     -0.05052,
+     0.05885
+    ],
+    "p": 0.88051,
+    "df": 152
+   },
+   {
+    "k": 15,
+    "b": -0.03191,
+    "routes": 61,
+    "se": 0.02837,
+    "ci": [
+     -0.08797,
+     0.02415
+    ],
+    "p": 0.26248,
+    "df": 152
+   },
+   {
+    "k": 16,
+    "b": -0.04563,
+    "routes": 57,
+    "se": 0.03237,
+    "ci": [
+     -0.10959,
+     0.01832
+    ],
+    "p": 0.16069,
+    "df": 152
+   },
+   {
+    "k": 17,
+    "b": -0.00767,
+    "routes": 57,
+    "se": 0.02693,
+    "ci": [
+     -0.06089,
+     0.04554
+    ],
+    "p": 0.77608,
+    "df": 152
+   }
+  ],
+  "two_way_fixed_effects": {
+   "b": 0.004,
+   "se": 0.01203
+  },
+  "verdict": "pre_trend_fails",
+  "sensitivity": {
+   "weighted": {
+    "label": "Weighted by the incumbents' realised flights",
+    "b": 0.01943,
+    "se": 0.01213,
+    "ci": [
+     -0.00454,
+     0.04339
+    ],
+    "ci_dyadic": [
+     -0.01411,
+     0.05296
+    ],
+    "pre_trend_p": 0.0,
+    "routes": 153,
+    "treated_routes": 122,
+    "last_ym": 200211,
+    "pre_event_mean": 0.20578
+   },
+   "min_30_flights": {
+    "label": "Route-months with at least 30 incumbent flights",
+    "b": 0.00999,
+    "se": 0.01349,
+    "ci": [
+     -0.01667,
+     0.03665
+    ],
+    "ci_dyadic": [
+     -0.03031,
+     0.05029
+    ],
+    "pre_trend_p": 0.00161,
+    "routes": 150,
+    "treated_routes": 117,
+    "last_ym": 200210,
+    "pre_event_mean": 0.21098
+   },
+   "by_carrier": {
+    "label": "Route x incumbent carrier as the unit",
+    "b": 0.00294,
+    "se": 0.01257,
+    "ci": [
+     -0.02189,
+     0.02777
+    ],
+    "ci_dyadic": [
+     -0.02835,
+     0.03423
+    ],
+    "pre_trend_p": 0.00351,
+    "routes": 153,
+    "treated_routes": 122,
+    "last_ym": 200211,
+    "pre_event_mean": 0.19852
+   },
+   "anticipation_3": {
+    "label": "Three months of anticipation allowed",
+    "b": 0.00801,
+    "se": 0.01644,
+    "ci": [
+     -0.02448,
+     0.04049
+    ],
+    "ci_dyadic": [
+     -0.03176,
+     0.04778
+    ],
+    "pre_trend_p": 0.01098,
+    "routes": 153,
+    "treated_routes": 120,
+    "last_ym": 200208,
+    "pre_event_mean": 0.20741
+   },
+   "without_2001_01": {
+    "label": "Without the cohort of January 2001",
+    "b": -0.02238,
+    "se": 0.02012,
+    "ci": [
+     -0.06282,
+     0.01807
+    ],
+    "ci_dyadic": [
+     -0.08842,
+     0.04367
+    ],
+    "pre_trend_p": 0.13203,
+    "routes": 49,
+    "treated_routes": 36,
+    "last_ym": 200211,
+    "pre_event_mean": 0.21779
+   },
+   "share_30_min": {
+    "label": "Share more than 30 minutes late",
+    "b": 0.00292,
+    "se": 0.01133,
+    "ci": [
+     -0.01946,
+     0.02529
+    ],
+    "ci_dyadic": [
+     -0.02384,
+     0.02967
+    ],
+    "pre_trend_p": 0.01742,
+    "routes": 153,
+    "treated_routes": 122,
+    "last_ym": 200211,
+    "pre_event_mean": 0.12575
+   },
+   "log_odds": {
+    "label": "Log odds of delay (the article's ODDS)",
+    "b": 0.08922,
+    "se": 0.07742,
+    "ci": [
+     -0.06374,
+     0.24218
+    ],
+    "ci_dyadic": [
+     -0.09056,
+     0.26899
+    ],
+    "pre_trend_p": 0.0026,
+    "routes": 152,
+    "treated_routes": 121,
+    "last_ym": 200209,
+    "pre_event_mean": -1.48359
+   },
+   "own_minutes": {
+    "label": "Mean positive delay in minutes, own flights",
+    "b": 0.03839,
+    "se": 0.79352,
+    "ci": [
+     -1.52937,
+     1.60614
+    ],
+    "ci_dyadic": [
+     -1.7812,
+     1.85797
+    ],
+    "pre_trend_p": 0.01337,
+    "routes": 153,
+    "treated_routes": 122,
+    "last_ym": 200211,
+    "pre_event_mean": 10.228
+   },
+   "not_stopped_at_entry": {
+    "label": "Routes kept after a low-cost carrier enters them",
+    "b": 0.00446,
+    "se": 0.01341,
+    "ci": [
+     -0.02203,
+     0.03095
+    ],
+    "ci_dyadic": [
+     -0.03519,
+     0.0441
+    ],
+    "pre_trend_p": 0.00574,
+    "routes": 153,
+    "treated_routes": 142,
+    "last_ym": 200211,
+    "pre_event_mean": 0.20632
+   }
+  }
+ },
+ "entry": {
+  "sample": {
+   "routes_with_outcome": 200,
+   "route_months_with_outcome": 13224,
+   "routes_treated_from_first_month": 5,
+   "routes": 180,
+   "routes_dropped": 20,
+   "city_pairs": 91,
+   "route_months": 13066,
+   "ym_range": [
+    200001,
+    200703
+   ],
+   "untreated_route_months": 6819,
+   "treated_routes_headline": 144,
+   "treated_route_months_headline": 1567,
+   "cohorts": {
+    "200101": 18,
+    "200104": 2,
+    "200105": 8,
+    "200109": 4,
+    "200110": 6,
+    "200112": 5,
+    "200202": 6,
+    "200205": 6,
+    "200211": 4,
+    "200212": 13,
+    "200305": 8,
+    "200307": 2,
+    "200311": 2,
+    "200312": 8,
+    "200407": 5,
+    "200410": 5,
+    "200411": 2,
+    "200412": 3,
+    "200501": 1,
+    "200506": 1,
+    "200507": 4,
+    "200509": 2,
+    "200510": 11,
+    "200511": 1,
+    "200601": 4,
+    "200603": 1,
+    "200605": 5,
+    "200611": 2,
+    "200612": 5
+   },
+   "control_only_routes": 36,
+   "pre_event_mean": 0.22339
+  },
+  "headline": {
+   "b": 0.01395,
+   "n_obs": 1567,
+   "se": 0.01011,
+   "ci": [
+    -0.006,
+    0.0339
+   ],
+   "p": 0.16935,
+   "df": 179
+  },
+  "headline_by_cluster": {
+   "route": {
+    "se": 0.01011,
+    "ci": [
+     -0.006,
+     0.0339
+    ],
+    "p": 0.16935,
+    "df": 179
+   },
+   "city_pair": {
+    "se": 0.01131,
+    "ci": [
+     -0.00852,
+     0.03642
+    ],
+    "p": 0.22058,
+    "df": 90
+   },
+   "dyadic": {
+    "se": 0.01165,
+    "ci": [
+     -0.01,
+     0.0379
+    ],
+    "p": 0.24209,
+    "df": 26
+   }
+  },
+  "pre_trend": {
+   "f": 0.4944,
+   "df": [
+    6,
+    179
+   ],
+   "p": 0.812,
+   "n_obs": 6819,
+   "leads": [
+    {
+     "k": -6,
+     "b": -0.0149,
+     "se": 0.01143,
+     "ci": [
+      -0.03746,
+      0.00765
+     ],
+     "n_obs": 141
+    },
+    {
+     "k": -5,
+     "b": -0.0056,
+     "se": 0.01118,
+     "ci": [
+      -0.02765,
+      0.01645
+     ],
+     "n_obs": 141
+    },
+    {
+     "k": -4,
+     "b": 0.00379,
+     "se": 0.0113,
+     "ci": [
+      -0.01851,
+      0.02609
+     ],
+     "n_obs": 141
+    },
+    {
+     "k": -3,
+     "b": 0.0025,
+     "se": 0.01213,
+     "ci": [
+      -0.02143,
+      0.02644
+     ],
+     "n_obs": 141
+    },
+    {
+     "k": -2,
+     "b": -0.0005,
+     "se": 0.01238,
+     "ci": [
+      -0.02492,
+      0.02393
+     ],
+     "n_obs": 141
+    },
+    {
+     "k": -1,
+     "b": 0.00025,
+     "se": 0.01227,
+     "ci": [
+      -0.02396,
+      0.02447
+     ],
+     "n_obs": 138
+    }
+   ]
+  },
+  "minimum_detectable_effect": {
+   "route": 0.02846,
+   "city_pair": 0.03198,
+   "dyadic": 0.03376
+  },
+  "pre_trend_city_pair": {
+   "f": 0.48958,
+   "df": [
+    6,
+    90
+   ],
+   "p": 0.81458,
+   "n_obs": 6819
+  },
+  "by_event_month": [
+   {
+    "k": 0,
+    "b": -0.00221,
+    "routes": 140,
+    "se": 0.0133,
+    "ci": [
+     -0.02844,
+     0.02403
+    ],
+    "p": 0.86831,
+    "df": 179
+   },
+   {
+    "k": 1,
+    "b": 0.0112,
+    "routes": 137,
+    "se": 0.01149,
+    "ci": [
+     -0.01148,
+     0.03388
+    ],
+    "p": 0.33108,
+    "df": 179
+   },
+   {
+    "k": 2,
+    "b": 0.00946,
+    "routes": 133,
+    "se": 0.01169,
+    "ci": [
+     -0.01361,
+     0.03253
+    ],
+    "p": 0.41946,
+    "df": 179
+   },
+   {
+    "k": 3,
+    "b": -0.00126,
+    "routes": 135,
+    "se": 0.01135,
+    "ci": [
+     -0.02366,
+     0.02114
+    ],
+    "p": 0.91201,
+    "df": 179
+   },
+   {
+    "k": 4,
+    "b": 0.01014,
+    "routes": 131,
+    "se": 0.01253,
+    "ci": [
+     -0.01459,
+     0.03487
+    ],
+    "p": 0.41944,
+    "df": 179
+   },
+   {
+    "k": 5,
+    "b": -0.0056,
+    "routes": 129,
+    "se": 0.01551,
+    "ci": [
+     -0.0362,
+     0.025
+    ],
+    "p": 0.71848,
+    "df": 179
+   },
+   {
+    "k": 6,
+    "b": -0.0014,
+    "routes": 128,
+    "se": 0.01521,
+    "ci": [
+     -0.03142,
+     0.02861
+    ],
+    "p": 0.92663,
+    "df": 179
+   },
+   {
+    "k": 7,
+    "b": 0.00797,
+    "routes": 127,
+    "se": 0.01413,
+    "ci": [
+     -0.01991,
+     0.03586
+    ],
+    "p": 0.57327,
+    "df": 179
+   },
+   {
+    "k": 8,
+    "b": 0.01952,
+    "routes": 126,
+    "se": 0.01564,
+    "ci": [
+     -0.01134,
+     0.05039
+    ],
+    "p": 0.21351,
+    "df": 179
+   },
+   {
+    "k": 9,
+    "b": 0.04212,
+    "routes": 126,
+    "se": 0.01671,
+    "ci": [
+     0.00915,
+     0.07508
+    ],
+    "p": 0.01257,
+    "df": 179
+   },
+   {
+    "k": 10,
+    "b": 0.04186,
+    "routes": 130,
+    "se": 0.01658,
+    "ci": [
+     0.00914,
+     0.07457
+    ],
+    "p": 0.01244,
+    "df": 179
+   },
+   {
+    "k": 11,
+    "b": 0.03918,
+    "routes": 125,
+    "se": 0.01482,
+    "ci": [
+     0.00992,
+     0.06843
+    ],
+    "p": 0.00895,
+    "df": 179
+   },
+   {
+    "k": 12,
+    "b": 0.00143,
+    "routes": 125,
+    "se": 0.01658,
+    "ci": [
+     -0.0313,
+     0.03415
+    ],
+    "p": 0.93156,
+    "df": 179
+   },
+   {
+    "k": 13,
+    "b": 0.01099,
+    "routes": 125,
+    "se": 0.01592,
+    "ci": [
+     -0.02042,
+     0.0424
+    ],
+    "p": 0.49092,
+    "df": 179
+   },
+   {
+    "k": 14,
+    "b": -0.00285,
+    "routes": 126,
+    "se": 0.01705,
+    "ci": [
+     -0.03649,
+     0.03078
+    ],
+    "p": 0.8672,
+    "df": 179
+   },
+   {
+    "k": 15,
+    "b": 0.01667,
+    "routes": 121,
+    "se": 0.01671,
+    "ci": [
+     -0.01629,
+     0.04964
+    ],
+    "p": 0.31959,
+    "df": 179
+   },
+   {
+    "k": 16,
+    "b": 0.02213,
+    "routes": 119,
+    "se": 0.0171,
+    "ci": [
+     -0.01162,
+     0.05588
+    ],
+    "p": 0.19737,
+    "df": 179
+   },
+   {
+    "k": 17,
+    "b": 0.00297,
+    "routes": 117,
+    "se": 0.0154,
+    "ci": [
+     -0.02743,
+     0.03336
+    ],
+    "p": 0.84744,
+    "df": 179
+   }
+  ],
+  "two_way_fixed_effects": {
+   "b": 0.01227,
+   "se": 0.00977
+  },
+  "verdict": "no_detectable_change",
+  "sensitivity": {
+   "weighted": {
+    "label": "Weighted by the incumbents' realised flights",
+    "b": 0.0015,
+    "se": 0.00548,
+    "ci": [
+     -0.00932,
+     0.01232
+    ],
+    "ci_dyadic": [
+     -0.01168,
+     0.01468
+    ],
+    "pre_trend_p": 0.0338,
+    "routes": 180,
+    "treated_routes": 144,
+    "last_ym": 200703,
+    "pre_event_mean": 0.20483
+   },
+   "min_30_flights": {
+    "label": "Route-months with at least 30 incumbent flights",
+    "b": 0.00818,
+    "se": 0.00899,
+    "ci": [
+     -0.00956,
+     0.02592
+    ],
+    "ci_dyadic": [
+     -0.01859,
+     0.03495
+    ],
+    "pre_trend_p": 0.17079,
+    "routes": 163,
+    "treated_routes": 127,
+    "last_ym": 200610,
+    "pre_event_mean": 0.22016
+   },
+   "by_carrier": {
+    "label": "Route x incumbent carrier as the unit",
+    "b": 0.00063,
+    "se": 0.00759,
+    "ci": [
+     -0.01434,
+     0.0156
+    ],
+    "ci_dyadic": [
+     -0.02034,
+     0.0216
+    ],
+    "pre_trend_p": 0.21383,
+    "routes": 180,
+    "treated_routes": 141,
+    "last_ym": 200703,
+    "pre_event_mean": 0.21909
+   },
+   "anticipation_3": {
+    "label": "Three months of anticipation allowed",
+    "b": 0.01232,
+    "se": 0.01103,
+    "ci": [
+     -0.00944,
+     0.03408
+    ],
+    "ci_dyadic": [
+     -0.01414,
+     0.03878
+    ],
+    "pre_trend_p": 0.92219,
+    "routes": 178,
+    "treated_routes": 142,
+    "last_ym": 200703,
+    "pre_event_mean": 0.22597
+   },
+   "without_2001_01": {
+    "label": "Without the cohort of January 2001",
+    "b": 0.01945,
+    "se": 0.01151,
+    "ci": [
+     -0.00329,
+     0.04218
+    ],
+    "ci_dyadic": [
+     -0.00751,
+     0.0464
+    ],
+    "pre_trend_p": 0.93209,
+    "routes": 162,
+    "treated_routes": 126,
+    "last_ym": 200703,
+    "pre_event_mean": 0.2276
+   },
+   "share_30_min": {
+    "label": "Share more than 30 minutes late",
+    "b": 0.00957,
+    "se": 0.00709,
+    "ci": [
+     -0.00442,
+     0.02356
+    ],
+    "ci_dyadic": [
+     -0.00681,
+     0.02596
+    ],
+    "pre_trend_p": 0.78875,
+    "routes": 180,
+    "treated_routes": 144,
+    "last_ym": 200703,
+    "pre_event_mean": 0.14371
+   },
+   "log_odds": {
+    "label": "Log odds of delay (the article's ODDS)",
+    "b": 0.05315,
+    "se": 0.06121,
+    "ci": [
+     -0.06765,
+     0.17394
+    ],
+    "ci_dyadic": [
+     -0.0731,
+     0.1794
+    ],
+    "pre_trend_p": 0.25497,
+    "routes": 177,
+    "treated_routes": 139,
+    "last_ym": 200703,
+    "pre_event_mean": -1.38008
+   },
+   "own_minutes": {
+    "label": "Mean positive delay in minutes, own flights",
+    "b": 0.76692,
+    "se": 0.68339,
+    "ci": [
+     -0.58161,
+     2.11545
+    ],
+    "ci_dyadic": [
+     -1.29925,
+     2.8331
+    ],
+    "pre_trend_p": 0.43383,
+    "routes": 180,
+    "treated_routes": 144,
+    "last_ym": 200703,
+    "pre_event_mean": 11.37621
+   },
+   "threatened_only": {
+    "label": "Only route-months already under threat",
+    "b": 0.02758,
+    "se": 0.01286,
+    "ci": [
+     0.00215,
+     0.05302
+    ],
+    "ci_dyadic": [
+     -0.0013,
+     0.05647
+    ],
+    "pre_trend_p": 0.78226,
+    "routes": 139,
+    "treated_routes": 108,
+    "last_ym": 200703,
+    "pre_event_mean": 0.22988
+   },
+   "without_crisis": {
+    "label": "Without the crisis months from October 2006",
+    "b": 0.01319,
+    "se": 0.00986,
+    "ci": [
+     -0.00628,
+     0.03265
+    ],
+    "ci_dyadic": [
+     -0.00812,
+     0.0345
+    ],
+    "pre_trend_p": 0.84372,
+    "routes": 176,
+    "treated_routes": 137,
+    "last_ym": 200609,
+    "pre_event_mean": 0.22149
+   },
+   "to_2013": {
+    "label": "Study period allowed to run to 2013",
+    "b": 0.01381,
+    "se": 0.01001,
+    "ci": [
+     -0.00595,
+     0.03358
+    ],
+    "ci_dyadic": [
+     -0.01139,
+     0.03902
+    ],
+    "pre_trend_p": 0.67258,
+    "routes": 180,
+    "treated_routes": 147,
+    "last_ym": 200708,
+    "pre_event_mean": 0.22914
+   }
+  }
+ }
+}

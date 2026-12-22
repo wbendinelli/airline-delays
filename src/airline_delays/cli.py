@@ -484,6 +484,16 @@ def robustness(ctx: typer.Context) -> None:
     _passthrough(robustness_run.main, ctx)
 
 
+@app.command(
+    name="event-study", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
+)
+def event_study(ctx: typer.Context) -> None:
+    """[Extension] The low-cost carrier's arrival as a staggered event -> reports/extensions/."""
+    from airline_delays.reporting import event_study_report
+
+    _passthrough(event_study_report.main, ctx)
+
+
 @app.command(name="predict-dataset")
 def predict_dataset() -> None:
     """The flight-level modelling table -> data/derived/ml/ (one DuckDB scan per year)."""
