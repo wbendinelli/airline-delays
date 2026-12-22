@@ -9,10 +9,15 @@ updates:
     labels:
       - "dependencies"
 
+  # Python: security updates only. A limit of zero turns version updates off
+  # for this ecosystem; security updates have a limit of their own and still
+  # open a pull request. The stored results were produced with the versions
+  # in `uv.lock`, so a version bump here is a re-run, not upkeep.
   # `uv` reads and rewrites `uv.lock`; `pip` only edits `pyproject.toml` and leaves the lock stale.
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "monthly"
+    open-pull-requests-limit: 0
     labels:
       - "dependencies"

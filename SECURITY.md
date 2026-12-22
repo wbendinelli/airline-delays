@@ -58,9 +58,12 @@ data that is not this repository's to redistribute, or data about people.
 ## Dependencies
 
 Python packages (`pyproject.toml`) and GitHub Actions (`.github/workflows/`)
-are tracked by Dependabot (`.github/dependabot.yml`): github-actions weekly,
-pip monthly. `uv.lock` pins the resolved set; `uv sync --locked` in CI fails
-rather than silently re-resolving.
+are tracked by Dependabot (`.github/dependabot.yml`). GitHub Actions get
+version updates weekly. Python packages get security updates only: the stored
+results were produced with the versions in `uv.lock`, so a version bump is a
+re-run of the pipeline and is made on purpose, not proposed every month.
+`uv.lock` pins the resolved set; `uv sync --locked` in CI fails rather than
+silently re-resolving.
 
 ### Advisories without a fix
 
