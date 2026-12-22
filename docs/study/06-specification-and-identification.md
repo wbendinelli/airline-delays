@@ -5,15 +5,13 @@ This chapter writes out the econometrics of Bendinelli, Bettini & Oliveira
 10.1016/j.tra.2016.01.001) in full, with the definitions of this repository's
 column registry. By the end of it, the reader knows what the six regressands
 are and why the main one is a log-odds; what the estimated equation is,
-regressor by regressor; how the route, time and seasonal dummies are rebuilt
-by the code; which the seven instruments are and why there are two lists; what
+regressor by regressor; how the route, time and seasonal dummies are rebuilt by
+the code; which the seven instruments are and why there are two lists; what
 2SGMM, LIML and OLS do differently and how the HAC standard errors are
 computed; in what order the article's sample filters apply; what the
 Kleibergen-Paap statistic tests and how it was written and validated here; and
-how to read a column of Table 3. From here on, "the article". The constants of
-the specification live in
-`src/airline_delays/estimation/specification.py`; the economics behind each
-regressor is chapter 4
+how to read a column of Table 3. From here on, "the article". The economics
+behind each regressor is chapter 4
 ([04-from-the-model-to-the-hypotheses.md](04-from-the-model-to-the-hypotheses.md));
 the data are chapter 5 ([05-the-data.md](05-the-data.md)); the results, chapter
 7 ([07-results-and-replication.md](07-results-and-replication.md)).
@@ -23,10 +21,10 @@ the data are chapter 5 ([05-the-data.md](05-the-data.md)); the results, chapter
 The unit of observation is the route-month $`(r, t)`$: a directional pair of
 nodes in a month, in the article's estimation panel. The delay measured is that
 of the full-service carriers (TAM, the Varig group until 2007-03, Transbrasil
-and Vasp; ADR-0013), because the question is what market structure does to the
-delay of the incumbents. Let $`p_{rt}`$ be the proportion of these carriers'
-arrivals in the route-month that are more than 15 minutes late. The main
-regressand is its log-odds:
+and Vasp), because the question is what market structure does to the delay of
+the incumbents. Let $`p_{rt}`$ be the proportion of these carriers' arrivals in
+the route-month that are more than 15 minutes late. The main regressand is its
+log-odds:
 
 ```math
 \mathrm{ODDS}_{rt} = \ln\frac{p_{rt}}{1 - p_{rt}} \tag{6.1}
@@ -36,9 +34,8 @@ The transformation takes the interval $`(0, 1)`$ to the whole real line, treats
 being late and not being late symmetrically, and makes a coefficient an effect
 on the logarithm of the odds, comparable across routes with different levels of
 delay. It has a cost: it does not exist when $`p_{rt}`$ is 0 or 1. That is why
-`fsc_oddsarr` has 3,934 nulls in the panel
-(`data/analysis/article_panel_manifest.json`, `nulls`), and that is why the
-sample filter of section 7 bites through it.
+`fsc_oddsarr` has 3,934 nulls in the panel, and that is why the sample filter
+of section 7 bites through it.
 
 | Article's label | Column | Definition (`docs/dictionary.md`, layer `article_panel`) | Where it enters |
 |---|---|---|---|
@@ -62,8 +59,7 @@ the regressands of section 1:
 y_{rt} = x_{rt}'\beta + \gamma_1\,\mathrm{rthhi}_{rt} + \gamma_2\,\mathrm{maxcthhi}_{rt} + \delta_1\,\mathrm{lcc}_{rt} + \delta_2\,\mathrm{maxalccfu}_{rt} + \alpha_r + \theta_t + \phi_{g(r),\,m(t)} + \varepsilon_{rt} \tag{6.2}
 ```
 
-The terms, in the order in which the article prints them (`COEF_ORDER` and
-`COEF_LABEL`, in `specification.py`; definitions from `docs/dictionary.md`):
+The terms, in the order in which the article prints them:
 
 | Symbol | Column | Label printed by the article | Definition | Role |
 |---|---|---|---|---|
@@ -87,32 +83,28 @@ concentrations are the objects of the game and the only instrumented variables.
 The two low-cost dummies are exogenous by a decision of the authors' code. This
 contradicts the article's introduction, which speaks of instrumenting *all of
 the market structure variables*, but it is unequivocal in the code and it is
-what reproduces the published degrees of freedom of the J test
-(`docs/notes/replication.md`). The reference exposition of this chapter's
-estimators is Wooldridge (2010).
+what reproduces the published degrees of freedom of the J test. The reference
+exposition of this chapter's estimators is Wooldridge (2010).
 
 ## 3. The dummies rebuilt by the code
 
-The published panel carries no dummy at all. `add_dummies()`
-(`src/airline_delays/estimation/loader.py`) rebuilds, from `ym`,
-`o_region` and `d_region`, the 144 time dummies `t_1..t_144` (one per month from
-2002-01 to 2013-12) and the 60 seasonal dummies `sz_{region}_m_{month}` (five
-regions times twelve months), by the rule: the dummy of region $`g`$ and month
-$`m`$ is 1 when the month of the observation is $`m`$ and the route touches
-region $`g`$ at one of its ends. Each row switches on one or two seasonal
-dummies. The rebuilt dummies coincide with those recorded in the authors'
-dataset in all 24,589 rows (`loader.py`, docstring of `add_dummies()`).
+The published panel carries no dummy at all. The code rebuilds, from `ym`,
+`o_region` and `d_region`, the 144 time dummies `t_1..t_144` (one per month
+from 2002-01 to 2013-12) and the 60 seasonal dummies `sz_{region}_m_{month}`
+(five regions times twelve months), by the rule: the dummy of region $`g`$ and
+month $`m`$ is 1 when the month of the observation is $`m`$ and the route
+touches region $`g`$ at one of its ends. Each row switches on one or two
+seasonal dummies. The rebuilt dummies coincide with those recorded in the
+authors' dataset in all 24,589 rows.
 
 The route dummies are rebuilt after the sample cut of section 7, not before:
 those recorded in the dataset covered 209 routes, and after the cut 190
-survive; recreating them avoids identically null columns (`route_dummies()`, in
-`src/airline_delays/estimation/sample.py`). Everything enters the design matrix
-explicitly (the authors' code uses neither `partial()` nor `xtivreg2`), one
-route dummy is omitted against the constant, and the exactly collinear columns
-are dropped by a rank-revealing QR (`drop_collinear()`). The result, in columns
+survive; recreating them avoids identically null columns. Everything enters the
+design matrix explicitly (the authors' code uses neither `partial()` nor
+`xtivreg2`), one route dummy is omitted against the constant, and the exactly
+collinear columns are dropped by a rank-revealing QR. The result, in columns
 (1) and (2) of Table 3, is 396 and 398 parameters with the seasonal dummies and
-341 and 343 without them (`reports/replication/sensitivity.json`,
-`cells[].stats.n_params`).
+341 and 343 without them.
 
 ## 4. The seven instruments, in two lists
 
@@ -132,18 +124,17 @@ they are.
 | `l1h2_maxcthhi` | `h2_maxcthhi` in the previous month; null in the route's first month | yes | n/a |
 | `h2_rthhi` | the route concentration of the neighbouring pairs, band 2 | yes | n/a |
 
-There are two lists (`INSTRUMENTS_ODDS`, `INSTRUMENTS_MINS`): five excluded
-instruments for the ODDS and ODDSD columns, three for the columns in minutes.
-The article presents a single identification strategy and does not explain the
-difference; it is not unified here. The evidence that the two lists are the
-ones that generated the tables is in the degrees of freedom: with two
-endogenous variables, Hansen's J has $`5 - 2 = 3`$ degrees of freedom in the
-ODDS block and $`3 - 2 = 1`$ in the MINS block, and those are exactly the
-degrees of freedom that the published pairs (J, p-value) imply when inverted
-(`docs/notes/replication.md`). The exclusion hypothesis is that of chapter 4,
-section 3: an airline's strategy and cost shocks are reflected in its
-concentration in several cities at the same time, and the delay of a
-route-month does not change the concentration of the neighbouring pairs.
+There are two lists: five excluded instruments for the ODDS and ODDSD columns,
+three for the columns in minutes. The article presents a single identification
+strategy and does not explain the difference; it is not unified here. The
+evidence that the two lists are the ones that generated the tables is in the
+degrees of freedom: with two endogenous variables, Hansen's J has $`5 - 2 = 3`$
+degrees of freedom in the ODDS block and $`3 - 2 = 1`$ in the MINS block, and
+those are exactly the degrees of freedom that the published pairs (J, p-value)
+imply when inverted. The exclusion hypothesis is that of chapter 4, section 3:
+an airline's strategy and cost shocks are reflected in its concentration in
+several cities at the same time, and the delay of a route-month does not change
+the concentration of the neighbouring pairs.
 
 ## 5. The estimators
 
@@ -160,14 +151,13 @@ and the two-step GMM estimator is
 \hat\beta = (X'Z\,\hat W\,Z'X)^{-1}\, X'Z\,\hat W\, Z'y, \qquad \hat W = \hat S^{-1} \tag{6.4}
 ```
 
-The first step is 2SLS, with $`\hat W = (Z'Z)^{-1}`$; its residuals estimate the
-long-run covariance $`\hat S`$ of the moments, with the kernel of section 6, and
-the second step uses $`\hat W = \hat S^{-1}`$, the efficient weight under
-heteroskedasticity and autocorrelation. This is what
-`IVGMM(...).fit(iter_limit=2)` of `linearmodels` does
-(`src/airline_delays/estimation/estimators.py`). With more instruments than
-endogenous variables the system is overidentified, and the Hansen J test uses
-the slack:
+The first step is 2SLS, with $`\hat W = (Z'Z)^{-1}`$; its residuals estimate
+the long-run covariance $`\hat S`$ of the moments, with the kernel of section
+6, and the second step uses $`\hat W = \hat S^{-1}`$, the efficient weight
+under heteroskedasticity and autocorrelation. This is what
+`IVGMM(...).fit(iter_limit=2)` of `linearmodels` does. With more instruments
+than endogenous variables the system is overidentified, and the Hansen J test
+uses the slack:
 
 ```math
 J = N\,\bar g'\,\hat S^{-1}\,\bar g \;\sim\; \chi^2_{L - k_2} \tag{6.5}
@@ -205,22 +195,21 @@ $`b`$ lags:
 w_j = 1 - \frac{j}{b + 1} \tag{6.7}
 ```
 
-The bandwidth is $`b = 4`$ in the convention of `linearmodels`
-(`estimation.bandwidth`; `HAC_BANDWIDTH`). It is the same thing as `bw(5)` of
-Stata's `ivreg2`, which weights lag $`j`$ by $`1 - j/5`$ for
-$`j = 0, \dots, 4`$: four here is five there, and five is the $`T^{1/3}`$ with
-$`T = 144`$ months that the article declares: 5.24, which rounds to 5
-(`specification.py`). A test fixes the convention: `bartlett_weights(4)`
-returns $`[0.8;\ 0.6;\ 0.4;\ 0.2]`$ (`tests/test_estimation_kp.py`).
+The bandwidth is $`b = 4`$ in the convention of `linearmodels`. It is the same
+thing as `bw(5)` of Stata's `ivreg2`, which weights lag $`j`$ by $`1 - j/5`$
+for $`j = 0, \dots, 4`$: four here is five there, and five is the $`T^{1/3}`$
+with $`T = 144`$ months that the article declares: 5.24, which rounds to 5. A
+test fixes the convention: `bartlett_weights(4)` returns
+$`[0.8;\ 0.6;\ 0.4;\ 0.2]`$.
 
 Two decisions go with the kernel. The lag is measured in the order of the rows,
 the panel being sorted by route and month, which is what `linearmodels` does;
-`hac_moment_cov()` (`src/airline_delays/estimation/kp.py`) also offers the
-version that measures the lag only within the same route, like a `tsset`, and
-the difference between the two is a measured quantity, not a matter of taste.
-The finite-sample correction is on (`debiased=True`): `ivreg2` without `small`
-divides by $`N`$, with `small` it divides by $`N - K`$ and only then prints an
-F statistic, and the published tables print one.
+this repository's own function also offers the version that measures the lag
+only within the same route, like a `tsset`, and the difference between the two
+is a measured quantity, not a matter of taste. The finite-sample correction is
+on (`debiased=True`): `ivreg2` without `small` divides by $`N`$, with `small`
+it divides by $`N - K`$ and only then prints an F statistic, and the published
+tables print one.
 
 | Question | Decision | Basis |
 |---|---|---|
@@ -233,10 +222,8 @@ F statistic, and the published tables print one.
 
 ## 7. The sample, in the order in which the article applies it
 
-Each table opens with the same block of filters, reproduced by
-`build_sample()` (`src/airline_delays/estimation/sample.py`) in the order in
-which the authors' code runs it. The numbers are from `reports/summary.json`,
-block `estimation.sample`.
+Each table opens with the same block of filters, reproduced here in the order
+in which the authors' code runs it.
 
 | Step | Rule | Route-months | Routes |
 |---|---|---|---|
@@ -245,16 +232,16 @@ block `estimation.sample`.
 | `findsingletons k ; drop if _count_k<=5` | removes the route with five or fewer observations (`SINGLETON_CUTOFF`) | 20,630 | 190 |
 
 Two details of the filter are not redundancy. First, it bites through the ODDS
-regressand in every column of the table, including the columns in minutes, whose
-regressand is never null: this is deliberate, so that the six columns of a table
-run on the same sample. Table 7 replaces the filter with `fsc_oddsdep`, and that
-is why its published N is 19,408 and 19,579, and not 19,419 and 19,590 (article,
-Tables 3 and 7). Second, columns (1) and (2) also lose the route-months in which
-the lagged instruments do not exist (the first month of each route in the
-panel), and so their re-estimated N is 20,450, against 20,630 in the columns in
-minutes (`reports/replication/summary.json`, `table3.n_obs`). Column (4) of
-Table 4, OLS without concentrations, does not need the instruments and is the
-only one in the table with the larger sample.
+regressand in every column of the table, including the columns in minutes,
+whose regressand is never null: this is deliberate, so that the six columns of
+a table run on the same sample. Table 7 replaces the filter with `fsc_oddsdep`,
+and that is why its published N is 19,408 and 19,579, and not 19,419 and 19,590
+(article, Tables 3 and 7). Second, columns (1) and (2) also lose the
+route-months in which the lagged instruments do not exist (the first month of
+each route in the panel), and so their re-estimated N is 20,450, against 20,630
+in the columns in minutes. Column (4) of Table 4, OLS without concentrations,
+does not need the instruments and is the only one in the table with the larger
+sample.
 
 ## 8. Kleibergen-Paap, written from scratch
 
@@ -274,11 +261,10 @@ prints with HAC standard errors.
 checked in the installed code, not only in the documentation: `linearmodels`
 gives the first-stage partial F and partial R², Hansen's J, Wu-Hausman and
 Sargan; `pyfixest` has the effective F for a single endogenous variable;
-`ivmodels` has a Cragg-Donald rank test and an LM test for $`\beta`$, which is a
-parameter test, not a rank test. Outside Python, the reference implementations
-are Stata's `ranktest` and R's `ivreg2r`.
-`src/airline_delays/estimation/kp.py` writes it from the original article, in
-four steps.
+`ivmodels` has a Cragg-Donald rank test and an LM test for $`\beta`$, which is
+a parameter test, not a rank test. Outside Python, the reference
+implementations are Stata's `ranktest` and R's `ivreg2r`. This repository
+writes it from the original article, in four steps.
 
 ```math
 \hat\Pi = (\tilde Z'\tilde Z)^{-1}\,\tilde Z'\tilde Y \tag{6.8}
@@ -320,25 +306,18 @@ the underidentification null, the two versions have to collapse into quantities
 with a closed form: the Wald into the Cragg-Donald statistic,
 $`N\lambda/(1 - \lambda)`$, and the LM into Anderson's canonical correlation
 statistic, $`N\lambda`$, with $`\lambda`$ the smallest squared canonical
-correlation between the partialled-out endogenous variables and instruments. The
-two identities hold to machine precision, in several problem shapes, against
-`cragg_donald()` in the same file, which goes through a QR of each block and a
-singular value decomposition of the projections and shares no code with
-`kp_rk()`. If the normalisation of (6.9) were wrong, neither of the two would
-close. The tests are in `tests/test_estimation_kp.py`:
-`test_wald_collapses_to_cragg_donald_under_iid_errors`,
-`test_lm_collapses_to_anderson_under_iid_errors`,
-`test_collapse_holds_across_shapes`, `test_normalisation_matters` and, against
-the article's estimation panel,
-`test_identification_statistics_against_the_published_table_3`.
+correlation between the partialled-out endogenous variables and instruments.
+The two identities hold to machine precision, in several problem shapes,
+against a separate Cragg-Donald routine, which goes through a QR of each block
+and a singular value decomposition of the projections and shares no code with
+it. If the normalisation of (6.9) were wrong, neither of the two would close.
+Four tests pin the algebra, and a fifth runs against the article's estimation
+panel.
 
 **Against the published values.** The table compares, in the four distinct
 columns of Table 3, the published KP with the re-estimated one. Columns (5) and
 (6) repeat the statistics of (3) and (4), because they have the same endogenous
-variables, the same instruments and the same sample
-(`reports/replication/results.json`,
-`table3.comparison.<column>.stats.kp_lm` and `weak_kp_f`, with
-`relative_difference`).
+variables, the same instruments and the same sample.
 
 | Column | Block | KP (rk LM) published | re-estimated | relative difference | Weak KP (rk Wald F) published | re-estimated | relative difference |
 |---|---|---|---|---|---|---|---|
@@ -360,8 +339,7 @@ precision is the algebra; what follows the sample is the level.
 A published column carries coefficients with the standard error in parentheses
 and stars (\*\*\* at 1%, \*\* at 5%, \* at 10%), followed by the column's
 statistics. Column (2), the baseline model with the low-cost dummies, reads as
-follows (article, Table 3; `src/airline_delays/estimation/published.json`,
-`table3.columns.2`).
+follows (article, Table 3).
 
 | Row of the column | Published value | What it says |
 |---|---|---|
@@ -385,18 +363,39 @@ reads each published column and its re-estimation.
 ## Scope and next steps
 
 This chapter fixes the specification and the identification; it re-estimates
-nothing. The constants of sections 2 to 7 are in
-`src/airline_delays/estimation/specification.py`, and any route-month panel that
-carries the `REQUIRED_COLUMNS` contract (the article's own variable names) goes
-into `airline-delays estimate --panel`; one that lacks a column is refused with
-the name of what is missing, because a column that measures something similar is
-not a substitute. The next step is chapter 7: Tables 2-7 re-estimated on the
-article's estimation panel, cell by cell against the published ones. For the
-Kleibergen-Paap statistic, the next step is a synthetic panel with statistics
-known in closed form, which would make the check against Table 3 independent of
-the article (`ROADMAP.md`).
+nothing. Any route-month panel that carries the `REQUIRED_COLUMNS` contract
+(the article's own variable names) goes into `airline-delays estimate --panel`;
+one that lacks a column is refused with the name of what is missing, because a
+column that measures something similar is not a substitute. The next step is
+chapter 7: Tables 2-7 re-estimated on the article's estimation panel, cell by
+cell against the published ones. For the Kleibergen-Paap statistic, the next
+step is a synthetic panel with statistics known in closed form, which would
+make the check against Table 3 independent of the article.
 
 ## Where to check
+
+The key, file or decision behind each sentence, in order:
+
+| Section | What it supports | Where |
+|---|---|---|
+| 1 | the full-service carriers of the regressand | `DECISIONS.md` ADR-0013 |
+| 1 | 3,934 nulls in `fsc_oddsarr` | `nulls` of `data/analysis/article_panel_manifest.json` |
+| 2 | the order and the labels of the regressors; their definitions | `COEF_ORDER`, `COEF_LABEL` in `src/airline_delays/estimation/specification.py`; `docs/dictionary.md` |
+| 2 | the low-cost dummies are exogenous in the authors' code | `docs/notes/replication.md` |
+| 3 | the dummies rebuilt, and their match with the authors' dataset in 24,589 rows | `add_dummies()` and its docstring in `src/airline_delays/estimation/loader.py` |
+| 3 | the route dummies recreated after the cut; the QR | `route_dummies()`, `drop_collinear()` in `src/airline_delays/estimation/sample.py` |
+| 3 | 396 and 398 parameters; 341 and 343 | `cells[].stats.n_params` of `reports/replication/sensitivity.json` |
+| 4 | the two lists, and the degrees of freedom they imply | `INSTRUMENTS_ODDS`, `INSTRUMENTS_MINS` in `src/airline_delays/estimation/specification.py`; `docs/notes/replication.md` |
+| 5 | the two-step estimator | `src/airline_delays/estimation/estimators.py` |
+| 6 | the bandwidth of 4, from 5.24 | `estimation.bandwidth` of `reports/summary.json`; `HAC_BANDWIDTH` in `src/airline_delays/estimation/specification.py` |
+| 6 | the Bartlett weights; the lag within the route | `tests/test_estimation_kp.py`; `hac_moment_cov()` in `src/airline_delays/estimation/kp.py` |
+| 7 | the filters and the table of the sample | `build_sample()` in `src/airline_delays/estimation/sample.py`; `estimation.sample` of `reports/summary.json` |
+| 7 | the re-estimated N, 20,450 and 20,630 | `table3.n_obs` of `reports/replication/summary.json` |
+| 8 | the statistic and the Cragg-Donald check | `kp_rk()`, `cragg_donald()` in `src/airline_delays/estimation/kp.py` |
+| 8 | the validation | `tests/test_estimation_kp.py`: `test_wald_collapses_to_cragg_donald_under_iid_errors`, `test_lm_collapses_to_anderson_under_iid_errors`, `test_collapse_holds_across_shapes`, `test_normalisation_matters`, `test_identification_statistics_against_the_published_table_3` |
+| 8 | the published KP against the re-estimated one | `table3.comparison.<column>.stats`: `kp_lm`, `weak_kp_f`, `relative_difference`, in `reports/replication/results.json` |
+| 9 | column (2) of Table 3 | `table3.columns.2` of `src/airline_delays/estimation/published.json` |
+| Scope | the constants of sections 2 to 7; the synthetic panel as next step | `src/airline_delays/estimation/specification.py`; `ROADMAP.md` |
 
 - `src/airline_delays/estimation/specification.py`: `EXOG_PARTIAL`,
   `LCC_TERMS`, `ENDOG`, `INSTRUMENTS_ODDS`, `INSTRUMENTS_MINS`,

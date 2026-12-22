@@ -15,11 +15,10 @@ delay and why the article's answer was to instrument it; and where each
 variable lives in this repository's column registry.
 
 There are two provenance rules. What the article argues is paraphrased and
-cited as "(article, Section N)". Every published coefficient comes from
-`src/airline_delays/estimation/published.json`, read through the `bridge` of
-`reports/theory/model.json`, and is cited as "(article, Table N)"; every number
-of the model comes from the same `model.json`; nothing is re-estimated here.
-The replication is chapter 7
+cited as "(article, Section N)". Every published coefficient is transcribed and
+cited as "(article, Table N)"; every number of the model is printed by the code
+of chapter 3; "Where to check" gives the key of each. Nothing is re-estimated
+here. The replication is chapter 7
 ([07-results-and-replication.md](07-results-and-replication.md)). The author's
 undergraduate monograph (USP, 2013) enters as an outside document, the origin
 of the game of chapter 3, cited and not redistributed.
@@ -76,19 +75,15 @@ flights feels, of that damage, only the slice that falls on its own flights,
 $`f_i\,c'`$. Proposition 1 of chapter 3 gives what remains to be charged to
 take the equilibrium to the optimum: at the symmetric optimum, the leader's
 toll is $`(1 + \lambda)/2`$ of the marginal damage, with
-$`\lambda = -\partial f_2/\partial f_1`$ between 1/2 and 1
-(`reaction_slope.lambda_lower`, `reaction_slope.lambda_upper_exclusive`), and
-exactly 3/4 under linear cost (`tolls.leader_over_MCD_linear` = 0.75). The
-reference cases give the scale: Cournot 1/2, atomistic behaviour 1, monopoly 0
-(`tolls.cournot_over_MCD`, `tolls.atomistic_over_MCD`,
-`tolls.monopoly_over_MCD`). The larger the share, the larger the fraction of
-the damage the airline already pays and the smaller the toll that is missing.
-A negative `maxcthhi` has the sign this argument predicts; it does not measure
-the proposition, which is about the share of the damage an airline bears and
-not about the index. In the example of chapter 3 the two part: the Stackelberg
-duopoly is more concentrated than the Cournot one, with an index of 0.556
-against 0.50, and flies more, 67.5 against 60 (`duopolies_of_chapter_3` of
-`reports/theory/unified.json`).
+$`\lambda = -\partial f_2/\partial f_1`$ between 1/2 and 1, and exactly 3/4
+under linear cost (0.75). The reference cases give the scale: Cournot 1/2,
+atomistic behaviour 1, monopoly 0. The larger the share, the larger the
+fraction of the damage the airline already pays and the smaller the toll that
+is missing. A negative `maxcthhi` has the sign this argument predicts; it does
+not measure the proposition, which is about the share of the damage an airline
+bears and not about the index. In the example of chapter 3 the two part: the
+Stackelberg duopoly is more concentrated than the Cournot one, with an index of
+0.556 against 0.50, and flies more, 67.5 against 60.
 
 ### 1.2 The route: competition and quality
 
@@ -124,8 +119,8 @@ internalização do congestionamento, uma vez que não há consenso na literatur
 sobre o tema" (it is expected that there may or may not be internalisation of
 congestion, since there is no consensus in the literature on the subject)
 (monograph, section 5, outside document). The article does not leave it open.
-It takes the direction from the competition-quality literature, and the
-positive coefficient it finds is that hypothesis confirmed. The sign of
+It takes the direction from the competition-quality literature, and it reads
+the positive coefficient it finds as evidence for that hypothesis. The sign of
 `rthhi` belongs to the article's second literature, not to the game.
 
 ### 1.3 What each literature assumed away
@@ -215,20 +210,17 @@ about the entrant, and it has a direction:
 "Pressuposição 3" is verbal. Chapter 3 converts it into a printable example,
 marked as an extension of this repository: in a Cournot triopoly with linear
 cost and an entrant with a lower cost per seat, total traffic rises from 60 in
-the Cournot duopoly to 75 (`extension_lcc.duopoly_cournot.F`,
-`extension_lcc.triopoly.F`); the entrant flies 45 of those flights against 15
-for each incumbent (`extension_lcc.triopoly.flights`) and internalises 0.6 of
-the marginal damage against 0.2 for each of them
-(`extension_lcc.triopoly.internalised_share`). The entrant internalises more
-because it flies more, and it flies more because it costs less: it is an
-argument of size, not of virtue.
+the Cournot duopoly to 75; the entrant flies 45 of those flights against 15 for
+each incumbent and internalises 0.6 of the marginal damage against 0.2 for each
+of them. The entrant internalises more because it flies more, and it flies more
+because it costs less: it is an argument of size, not of virtue.
 
 The assumption and the hypothesis are two different statements. "Pressuposição
 3" is about the entrant's own behaviour, and the monograph's Table 1 expected
 its two low-cost dummies to reduce delay. H3 is about the response of the
 incumbents, and the article gives it no sign. This repository keeps both and
-does not use the first to sign the second: in `bridge.rows`, `lcc` and
-`maxalccfu` carry no expected sign.
+does not use the first to sign the second: `lcc` and `maxalccfu` carry no
+expected sign.
 
 ### 1.5 The conceptual model and the controls
 
@@ -264,9 +256,8 @@ cooperation outside the game and has no expected sign. The table summarises:
 | control | airport | `maxprdel` | + | the state of the airport, everybody's $`c(F)`$ |
 | control | route | `cshare` | none | cooperation outside the game |
 
-The hypotheses, the signs and the objects are the rows of `bridge.rows` in
-`reports/theory/model.json`: `hypothesis` and `expected_sign` are the
-article's, `theory_object` is this repository's reading.
+The hypotheses and the expected signs are the article's; the object of the game
+is this repository's reading.
 
 ## 2. The bridge table: each hypothesis and what was published
 
@@ -274,18 +265,18 @@ article's, `theory_object` is this repository's reading.
 
 *Figure 11 sets side by side, for the four market-structure regressors, the OLS
 coefficient of column (2) of Table 6 and the 2SGMM coefficient of column (2) of
-Table 3, with the published stars; the finding in the title is that 2SGMM
-reverses the sign of the two concentrations. The values are those of
-`src/airline_delays/estimation/published.json`, listed in
-`reports/theory/figures.json` (`fig11.quantities`); nothing is re-estimated.*
+Table 3, with the published stars. The bars are 95% intervals, computed here
+from the published standard errors under the normal approximation. The point
+estimates of both concentrations change sign. The reversal is firm for the
+route: -0.446 to -0.179 by OLS, 0.016 to 1.623 by 2SGMM, the second barely above zero. For the city, the OLS interval, -0.278 to 0.490, contains zero,
+so the figure shows a negative 2SGMM coefficient, -2.547 to -0.481, where OLS
+finds nothing distinguishable from zero. Nothing is re-estimated.*
 
-The table has one row per regressor, in the order of `bridge.rows`. The
-expected sign is the article's (section 1); the two results columns are the published coefficient with its stars, read from
-`bridge.tables.table3.variables.<var>.columns.2` and from
-`bridge.tables.table6.variables.<var>.columns.2`: column (2) of Table 3 is the
-2SGMM with the LCC dummies, the article's base model; column (2) of Table 6 is
-the same specification by OLS, without instruments. Stars: \*\*\* 1%, \*\* 5%,
-\* 10%.
+The table has one row per regressor. The expected sign is the article's
+(section 1); the two results columns are the published coefficient with its
+stars: column (2) of Table 3 is the 2SGMM with the LCC dummies, the article's
+base model; column (2) of Table 6 is the same specification by OLS, without
+instruments. Stars: \*\*\* 1%, \*\* 5%, \* 10%.
 
 | Object of the game | Variable | Expected sign (article, Section 2) | Table 3, col. (2), 2SGMM (article, Table 3) | Table 6, col. (2), OLS (article, Table 6) | Reading |
 |---|---|---|---|---|---|
@@ -296,16 +287,14 @@ the same specification by OLS, without instruments. Stars: \*\*\* 1%, \*\* 5%,
 | non-strategic delay: aircraft rotation (code RA) | `pr_connc` | + | +2.4781 \*\*\* | +2.3032 \*\*\* | outside the game |
 | the airport's congestion state: the larger delay share of the two endpoint cities | `maxprdel` | + | +1.5460 \*\*\* | +1.6945 \*\*\* | $`c(F)`$ belongs to everybody |
 | cooperation outside the game | `cshare` | none | +0.0081 | +0.0132 | no star in either |
-| market power on the route: $`d' < 0`$ in equation (12) | `rthhi` | +, H2 | **+0.8192 \*\*** | **-0.3126 \*\*\*** | H2 confirmed in 2SGMM; OLS has the opposite sign |
-| internalisation at the airport: the own share of the marginal damage, Proposition 1 | `maxcthhi` | -, H1 | **-1.5144 \*\*\*** | **+0.1057** | H1 confirmed in 2SGMM; OLS misses it |
+| market power on the route: $`d' < 0`$ in equation (12) | `rthhi` | +, H2 | **+0.8192 \*\*** | **-0.3126 \*\*\*** | the sign H2 expects in 2SGMM; OLS has the opposite sign |
+| internalisation at the airport: the own share of the marginal damage, Proposition 1 | `maxcthhi` | -, H1 | **-1.5144 \*\*\*** | **+0.1057** | the sign H1 expects in 2SGMM; OLS misses it |
 | an LCC on the route: "Pressuposição 3" | `lcc` | none imposed, H3b | -0.0412 | -0.1636 \*\*\* | no response on the route once concentration is instrumented |
 | an LCC in an endpoint city: the non-price *spillover* | `maxalccfu` | none imposed, H3a | **-0.4234 \*\*** | -0.1793 | a response through the city, on the odds of delay; it is the article's title |
 | the follower's reaction, $`\partial f_2/\partial f_1 = -\lambda`$ | no variable: it is the endogeneity | n/a | $`N`$ = 19,419; KP LM 139.2305; $`J`$ = 3.2199 ($`p`$ = 0.3589) | $`N`$ = 19,590; no instrument | the reaction becomes identification design, not a regressor |
 
-The statistics in the last row are `table3.columns.2.stats` and
-`table6.columns.2.stats` of `src/airline_delays/estimation/published.json`;
-column (1) of Table 3, without the LCC dummies, has the same $`N`$ = 19,419,
-KP LM 154.2698 and $`J`$ = 3.1132 ($`p`$ = 0.3745) (article, Table 3).
+Column (1) of Table 3, without the LCC dummies, has the same $`N`$ = 19,419, KP
+LM 154.2698 and $`J`$ = 3.1132 ($`p`$ = 0.3745) (article, Table 3).
 
 Three readings.
 
@@ -315,29 +304,27 @@ positive with no star; in 2SGMM both reverse: `rthhi` +0.8192 at 5%, `maxcthhi`
 -1.5144 at 1% (article, Tables 3 and 6). Concentration on the route associated
 with more delay is H2, the competition-quality relation; concentration at the
 airport associated with less delay is H1, internalisation. In Table 3 the two
-signs hold in all six columns, `rthhi` at 5% or better and `maxcthhi` at 1%
-(`bridge.tables.table3.variables`), which is how the article reads them: both
-hypotheses confirmed (article, Section 4). The reversal is not an anecdote
-of one cell: it occurs in the two ODDS columns of each table and in no MINS
-column, where OLS and 2SGMM already have the same sign and only the magnitude
-changes. The full pattern, and its replication, are in chapter 7.
+signs hold in all six columns, `rthhi` at 5% or better and `maxcthhi` at 1%,
+which the article reads as clear evidence of internalisation and as evidence
+for the competition-quality relation (article, Section 4). The reversal is not an anecdote of one cell: it occurs in the two
+ODDS columns of each table and in no MINS column, where OLS and 2SGMM already
+have the same sign and only the magnitude changes. The full pattern, and its
+replication, are in chapter 7.
 
 **(b) The low-cost entrant acts through the city, not through the route.** H3
 had no sign to confirm; what the estimates give it is a direction and a level.
-In column (2) of
-Table 3, `lcc` is -0.0412 with no star and `maxalccfu` is -0.4234 at 5%. In OLS
-the order is reversed: `lcc` -0.1636 at 1% and `maxalccfu` -0.1793 with no star
-(article, Tables 3 and 6). Instrumenting the concentrations shifts the effect
-from the route to the city, and it is the city effect, the spillover onto routes
-that the entrant does not fly, that gives the article its title. In the columns
-in minutes, `lcc` changes sign and comes out positive at 10% (+2.4889 and
-+2.7123 in columns (4) and (6)), while `maxalccfu` remains negative and with no
-star (article, Table 3); the pattern by column is in
-`bridge.tables.table3.variables.lcc.pattern`. The article's own reading is
-measured: for H3a, some evidence that incumbents internalise more after entry,
-in the odds of a delay and not in its length; for H3b, a response on the route
-that is absent or significant only at 10%; and not enough evidence for the
-cost-cutting response of Prince and Simon (2015) (article, Section 4).
+In column (2) of Table 3, `lcc` is -0.0412 with no star and `maxalccfu` is
+-0.4234 at 5%. In OLS the order is reversed: `lcc` -0.1636 at 1% and
+`maxalccfu` -0.1793 with no star (article, Tables 3 and 6). Instrumenting the
+concentrations shifts the effect from the route to the city, and it is the city
+effect, the spillover onto routes that the entrant does not fly, that gives the
+article its title. In the columns in minutes, `lcc` changes sign and comes out
+positive at 10% (+2.4889 and +2.7123 in columns (4) and (6)), while `maxalccfu`
+remains negative and with no star (article, Table 3). The article's own reading
+is measured: for H3a, some evidence that incumbents internalise more after
+entry, in the odds of a delay and not in its length; for H3b, a response on the
+route that is absent or significant only at 10%; and not enough evidence for
+the cost-cutting response of Prince and Simon (2015) (article, Section 4).
 
 **(c) The controls are stable.** In column (2) of each table, weather,
 incidents, rotation and the state of the airport come out positive at 1% with
@@ -397,16 +384,16 @@ as the article's sharpest claim and the cheapest one to check.
 
 Each variable of the model has an address in the registry
 `src/airline_delays/schema/columns.py`, rendered in `docs/dictionary.md`. The
-`article_panel` layer is the article's estimation panel (52 columns, ADR-0020);
-the `panel` layer is the reconstruction panel (228 columns), which carries the
-same definitions where the VRA ("Voo Regular Ativo", ANAC's flight-leg record)
+`article_panel` layer is the article's estimation panel (52 columns); the
+`panel` layer is the reconstruction panel (228 columns), which carries the same
+definitions where the VRA ("Voo Regular Ativo", ANAC's flight-leg record)
 supports them and declares its own where it does not. Two choices of the
 article shape the columns. The market is the city pair, not the airport pair,
 the definition that Brueckner, Lee and Singer (2014) support for many analyses
 of air transport. And city concentration takes the larger value of the two
-endpoint cities, as in Boguslaski, Ito and Lee (2004), on the argument that
-one concentrated endpoint is enough to produce the effect (article,
-Section 3.3). The table says where each object lives.
+endpoint cities, as in Boguslaski, Ito and Lee (2004), on the argument that one
+concentrated endpoint is enough to produce the effect (article, Section 3.3).
+The table says where each object lives.
 
 | Object of the model | Variable in the article (layer `article_panel`) | Definition in the registry | In the reconstruction panel (layer `panel`) |
 |---|---|---|---|
@@ -421,13 +408,11 @@ Section 3.3). The table says where each object lives.
 | the follower's reaction, $`-\lambda`$ | `h1_maxcthhi`, `h2_maxcthhi`, `h3_maxcthhi`, `lnh1_maxcthhi`, `l1h1_maxcthhi`, `l1h2_maxcthhi`, `h2_rthhi` | concentration of other city pairs, by neighbourhood band and lag: the seven instruments | not loaded: they derive from the passenger HHIs |
 | tolls $`T_1`$, $`T_2`$ and slots | no regressor | n/a | `data/external/slots.csv`, `data/external/capacity.csv` (ADR-0007) |
 
-What the reconstruction panel does not carry with a value is the list
-`reconstruction.article_columns_missing` of `reports/summary.json`, rendered in
-chapter 5 ([05-the-data.md](05-the-data.md)); the reason is the source, except
-for `maxprdel`, whose exact definition was not recovered: the passenger HHIs
-and the instruments await ANAC's statistical
-data, the peak counts await the capacity declarations
-(`docs/data-availability.md`, sources 3 and 6).
+What the reconstruction panel does not carry with a value is listed in chapter
+5 ([05-the-data.md](05-the-data.md)); the reason is the source, except for
+`maxprdel`, whose exact definition was not recovered: the passenger HHIs and
+the instruments await ANAC's statistical data, the peak counts await the
+capacity declarations.
 
 ## 5. The 2018 critique
 
@@ -460,17 +445,34 @@ and the identification.
 
 ## Where to check
 
+The key of each number in the text, in order. All are in
+`reports/theory/model.json` unless another file is named:
+
+| Section | What it supports | Where |
+|---|---|---|
+| 1.1 | the bounds of $`\lambda`$ and the tolls: 3/4, 1/2, 1 and 0 | `reaction_slope`: `lambda_lower`, `lambda_upper_exclusive`; `tolls`: `leader_over_MCD_linear`, `cournot_over_MCD`, `atomistic_over_MCD`, `monopoly_over_MCD` |
+| 1.1 | the two duopolies: 0.556 against 0.50, 67.5 against 60 | `duopolies_of_chapter_3` of `reports/theory/unified.json` |
+| 1.4 | the triopoly: 60 to 75 flights, 45 against 15, 0.6 against 0.2 | `extension_lcc.duopoly_cournot.F`; `extension_lcc.triopoly`: `F`, `flights`, `internalised_share` |
+| 1.4, 1.5 | the hypotheses, the expected signs and the objects of the game | `bridge.rows`: `hypothesis`, `expected_sign`, `theory_object` |
+| 2 | Figure 11: coefficients, standard errors and intervals | `figures.fig11.quantities` of `reports/theory/figures.json`, from `src/airline_delays/estimation/published.json` |
+| 2 | the two results columns of the table | `bridge.tables.table3.variables.<var>.columns.2`, `bridge.tables.table6.variables.<var>.columns.2`, in the order of `bridge.rows` |
+| 2 | the statistics of the last row | `table3.columns.2.stats`, `table6.columns.2.stats` of `src/airline_delays/estimation/published.json` |
+| 2, (a) | the signs of the two concentrations in all six columns | `bridge.tables.table3.variables` |
+| 2, (b) | the pattern of `lcc` by column | `bridge.tables.table3.variables.lcc.pattern` |
+| 4 | the publication of the article's estimation panel | `DECISIONS.md` ADR-0020 |
+| 4 | the columns the reconstruction panel does not carry, and the sources they await | `reconstruction.article_columns_missing` of `reports/summary.json`; `docs/data-availability.md`, sources 3 and 6 |
+
 - The article, Sections 1 and 2 (the two literatures, H1, H2, H3 and Fig. 1),
   3.3 and 3.4 (the variables and the instruments) and 4 (the reading of the
   results).
 - `reports/theory/model.json`: `bridge.rows` (hypotheses, expected signs,
-  objects of the game),
-  `bridge.tables.table3` and `bridge.tables.table6` (published coefficients by
-  column and sign pattern), `tolls`, `reaction_slope`, `extension_lcc`.
-  Regenerated by `just theory`.
+  objects of the game), `bridge.tables.table3` and `bridge.tables.table6`
+  (published coefficients by column and sign pattern), `tolls`,
+  `reaction_slope`, `extension_lcc`. Regenerated by `just theory`.
 - `src/airline_delays/estimation/published.json`: Tables 2-7 transcribed from
   the article, including the `stats` of each column.
-- `reports/theory/figures.json`, `fig11`: the values drawn in Figure 11.
+- `reports/theory/figures.json`, `fig11`: the values and intervals drawn in
+  Figure 11.
 - `docs/dictionary.md`, layers `article_panel` and `panel`: the definition of
   each column of section 4.
 

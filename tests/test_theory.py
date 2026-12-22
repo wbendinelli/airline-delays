@@ -365,6 +365,42 @@ class TestFigures:
         q3 = payload["figures"]["fig3"]["quantities"]
         assert q3["elastic_still_congested_after"] and q3["inelastic_uncongested_after"]
 
+    def test_figure_11_draws_the_published_cells_with_their_intervals(
+        self, drawn: tuple[Path, dict[str, Any]]
+    ) -> None:
+        _, payload = drawn
+        info = payload["figures"]["fig11"]
+        q = info["quantities"]
+        published = json.loads(
+            (ROOT / "src/airline_delays/estimation/published.json").read_text(encoding="utf-8")
+        )
+        for prefix, column, table in (
+            ("ols", "ols_table6_col2", "table6"),
+            ("gmm", "gmm_table3_col2", "table3"),
+        ):
+            cells = published[table]["columns"]["2"]
+            for i, name in enumerate(q["variables"]):
+                b, se = cells["b"][name], cells["se"][name]
+                assert q[column][i] == b and q[f"{prefix}_se"][i] == se
+                assert q[f"stars_{table}_col2"][i] == cells["stars"][name]
+                assert q[f"{prefix}_ci95"][i] == pytest.approx(
+                    [b - 1.959964 * se, b + 1.959964 * se], abs=1e-5
+                )
+
+    def test_figure_11_claims_a_reversal_only_for_the_route(
+        self, drawn: tuple[Path, dict[str, Any]]
+    ) -> None:
+        _, payload = drawn
+        info = payload["figures"]["fig11"]
+        q = info["quantities"]
+        route, city = q["variables"].index("rthhi"), q["variables"].index("maxcthhi")
+        assert q["ols_ci95"][route][1] < 0 < q["gmm_ci95"][route][0]
+        assert q["ols_ci95"][city][0] < 0 < q["ols_ci95"][city][1]
+        assert q["gmm_ci95"][city][1] < 0 and q["stars_table6_col2"][city] == ""
+        assert q["reversal_with_both_intervals_off_zero"] == [True, False, False, False]
+        assert "reverses the sign of the route HHI" in info["insight"]
+        assert "both" not in info["insight"]
+
 
 # ------------------------------------------------------------- 4. the report
 def _close(left: Any, right: Any, path: str = "") -> None:

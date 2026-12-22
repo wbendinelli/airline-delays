@@ -5,18 +5,19 @@ the rest of the study depends. The reader comes away knowing why airport
 congestion is a negative externality, why the efficient level of congestion is
 not zero, how a toll per flight and a slot quota reach the same point and when
 each one errs, what a new runway does and what it does not do, why the
-*hub-and-spoke* network pulls in the opposite direction, and how the
-literature arrived at the question that Bendinelli, Bettini & Oliveira (2016,
-*Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001)
-took to the data: whether the airline that dominates an airport already builds
-into its own decisions the delay it causes. The text follows sections 2 and 3
-of the author's undergraduate monograph (USP, 2013), cited as an outside
-document. The five figures are parametric redrawings made by
-`src/airline_delays/theory/figures.py`, adapted from Cohen and Coughlin (2003)
-and from Cohen, Coughlin and Ott (2009), not copied: every number in the prose
-is a coordinate of `reports/theory/figures.json`, with the key named, or a
-transcription marked "(monograph, outside document)". Nothing here is
-estimated.
+*hub-and-spoke* network pulls in the opposite direction, and how the literature
+arrived at the question that Bendinelli, Bettini & Oliveira (2016,
+*Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001) took
+to the data: whether the airline that dominates an airport already builds into
+its own decisions the delay it causes. The text follows sections 2 and 3 of the
+author's undergraduate monograph (USP, 2013), cited as an outside document.
+Figures 1 to 5 are parametric redrawings, adapted from Cohen and Coughlin
+(2003) and from Cohen, Coughlin and Ott (2009), not copied. Figure 1 is in this
+chapter; Figures 2 to 5 are in Appendix F
+([appendix-f-supporting-figures.md](appendix-f-supporting-figures.md)). Every
+number in the prose is a coordinate printed by the code that draws them, or a
+transcription marked "(monograph, outside document)"; "Where to check" gives
+the key. Nothing here is estimated.
 
 ## 1. Congestion as a negative externality
 
@@ -46,10 +47,10 @@ Everything that follows derives from $`\mathrm{MEC}(Q) > 0`$ above a certain
 traffic. Below the capacity threshold one more flight delays nobody; above it,
 each additional flight delays all those already competing for the runway, and
 the delay grows with the queue. The threshold is a physical number: at
-Congonhas, 33 movements per hour for commercial aviation after 2007
-(`data/external/capacity.csv`). The monograph measures the scale of the problem
-with two ANAC numbers: 33.6% of flights delayed in 2007 and 12.9% in 2012
-(monograph, introduction, outside document), neither recomputed here.
+Congonhas, 33 movements per hour for commercial aviation after 2007. The
+monograph measures the scale of the problem with two ANAC numbers: 33.6% of
+flights delayed in 2007 and 12.9% in 2012 (monograph, introduction, outside
+document), neither recomputed here.
 
 **[here]** The same object reappears in Part II under another name. There the
 traffic is $`F`$ flights and $`c(F)`$ is the congestion cost per flight; the
@@ -120,20 +121,20 @@ $`Q_P`$; with $`\mathrm{PMC}`$ already sloping in that stretch,
 $`P_S - P_P`$ understates the toll required. It is the toll of (1.3) that Part
 II generalises to airlines with market power.
 
-**Price or quantity.** The toll is the price instrument. The quantity instrument
-is to limit landings and take-offs per time window, the concept of the slot, and
-to fix supply at $`Q_S`$. The two lead to the same point, but quantity brings a
-question that price does not: who gets the slots. *Grandfathering* protects the
-incumbent and may leave valuable times with those who value them least. The
-auction, with secondary resale, induces bids that reveal the true value and
-leaves the revenue with the public authority, the "value capture" of Cohen,
-Coughlin and Ott (2009), which could finance less efficient airports. Brueckner
-(2009) formalises the comparison with airlines that have market power and shows
-that a slot auction can reproduce the result of the congestion toll. Oliveira
-(2012) takes the discussion to the Brazilian case: grandfathering against the
-reallocative regulation of a scarce infrastructure. The dates on which Guarulhos
-and Santos Dumont came to have coordinated schedules, in 2009, are in
-`data/external/slots.csv`.
+**Price or quantity.** The toll is the price instrument. The quantity
+instrument is to limit landings and take-offs per time window, the concept of
+the slot, and to fix supply at $`Q_S`$. The two lead to the same point, but
+quantity brings a question that price does not: who gets the slots.
+*Grandfathering* protects the incumbent and may leave valuable times with those
+who value them least. The auction, with secondary resale, induces bids that
+reveal the true value and leaves the revenue with the public authority, the
+"value capture" of Cohen, Coughlin and Ott (2009), which could finance less
+efficient airports. Brueckner (2009) formalises the comparison with airlines
+that have market power and shows that a slot auction can reproduce the result
+of the congestion toll. Oliveira (2012) takes the discussion to the Brazilian
+case: grandfathering against the reallocative regulation of a scarce
+infrastructure. Guarulhos and Santos Dumont came to have coordinated schedules
+in 2009.
 
 ## 3. Price or quantity under uncertainty (Figure 2)
 
@@ -142,12 +143,8 @@ known and removes the knowledge of the benefits: the regulator acts on an
 expected marginal benefit, $`\mathrm{MB}_E`$, and the world delivers a realised
 one, $`\mathrm{MB}_R`$, which is higher.
 
-![Figure 2. Marginal benefit under uncertainty](../../reports/theory/figures/fig2_uncertainty.svg)
-
-*What to see: with the realised benefit above the expected one, the quota leaves
-too few flights (triangle ABC) and the toll leaves too many (triangle CEF); the
-smaller of the two triangles points to the instrument that errs less.
-Coordinates in `reports/theory/figures.json`, key `fig2`.*
+Figure 2 is in [Appendix F](appendix-f-supporting-figures.md); the triangles
+ABC and CEF named below are drawn there.
 
 Calibrated on the expectation, the regulator chooses a toll per flight or a
 quota of flights, and both are right for $`\mathrm{MB}_E`$. When the realised
@@ -176,21 +173,19 @@ the quota, it is held at the old volume, too few flights.
 > (monograph, section 2.3, outside document)
 
 **[here]** This is not an accident of the drawing, and the general rule has a
-name: Weitzman (1974). Two slopes decide, and neither is a curve of the
-figure. One is the marginal external cost, the gap between
-$`\mathrm{SMC}`$ and $`\mathrm{PMC}`$, which rises by 1 per flight. The other
-is the airline's net private marginal benefit, $`\mathrm{MB}`$ less
-$`\mathrm{PMC}`$, which falls by 1.5 per flight. The toll leaves the volume to
-the airline, and the airline answers the surprise along its net private
-benefit; the quota holds the volume and ignores the surprise. While the
-external cost is the flatter of the two, as here, the toll errs less. When it
-is the steeper, the quota errs less, and at equal slopes the two tie. The
-slope of $`\mathrm{SMC}`$ against that of $`\mathrm{MB}`$ does not decide:
-with an $`\mathrm{SMC}`$ slope of 3 in place of 1.5, still steeper than the
-benefit, the same surprise costs 28.125 under the quota and 78.125 under the
-toll (`counter_example_loss_quota`, `counter_example_loss_toll`). The
-monograph reaches its conclusion through the geometry of the figure, without
-citing the rule.
+name: Weitzman (1974). Two slopes decide, and neither is a curve of the figure.
+One is the marginal external cost, the gap between $`\mathrm{SMC}`$ and
+$`\mathrm{PMC}`$, which rises by 1 per flight. The other is the airline's net
+private marginal benefit, $`\mathrm{MB}`$ less $`\mathrm{PMC}`$, which falls by
+1.5 per flight. The toll leaves the volume to the airline, and the airline
+answers the surprise along its net private benefit; the quota holds the volume
+and ignores the surprise. While the external cost is the flatter of the two, as
+here, the toll errs less. When it is the steeper, the quota errs less, and at
+equal slopes the two tie. The slope of $`\mathrm{SMC}`$ against that of
+$`\mathrm{MB}`$ does not decide: with an $`\mathrm{SMC}`$ slope of 3 in place
+of 1.5, still steeper than the benefit, the same surprise costs 28.125 under
+the quota and 78.125 under the toll. The monograph reaches its conclusion
+through the geometry of the figure, without citing the rule.
 
 Four developments complete section 2.3 of the monograph. **Cost uncertainty.** If
 the doubt lies in the external cost, the part of $`\mathrm{SMC}`$ that the
@@ -214,12 +209,8 @@ Toll and slot move demand along the curves. Expanding the airport shifts
 $`\mathrm{PMC}`$ and $`\mathrm{SMC}`$ to the right and pushes the congestion
 threshold out.
 
-![Figure 3. Social and private marginal cost before and after an expansion](../../reports/theory/figures/fig3_expansion.svg)
-
-*What to see: the same cost curves before and after the threshold jumps. With
-elastic demand the equilibrium follows the capacity and remains congested; with
-inelastic demand it stays put and the queue disappears. Coordinates in
-`reports/theory/figures.json`, key `fig3`.*
+Figure 3, in [Appendix F](appendix-f-supporting-figures.md), draws the same
+cost curves before and after the threshold jumps.
 
 What decides the result is who responds to price. With elastic demand, volume
 grows until it nearly fills the new capacity: the equilibrium migrates beyond the
@@ -238,12 +229,11 @@ travel, not less queue, whenever demand responds.
 
 There remains what the comparison hides: whether the expansion is worth what it
 costs. Cohen and Coughlin (2003) weigh it against three benefits (congestion
-avoided, new trips and operating savings) and none of the three is automatic. In
-the repository, `data/external/capacity.csv` keeps the declared hourly capacity
-of which there is a record, and `DECISIONS.md` ADR-0007 records that the
-congestion measure by declared capacity awaits the collection of ANAC's seasonal
-declarations; the article's estimation panel carries the counts of peak and
-off-peak flights made by the authors themselves.
+avoided, new trips and operating savings) and none of the three is automatic.
+The repository keeps the declared hourly capacity of which there is a record,
+and its congestion measure by declared capacity awaits the collection of ANAC's
+seasonal declarations; the article's estimation panel carries the counts of
+peak and off-peak flights made by the authors themselves.
 
 ## 5. Network externalities (Figures 4 and 5)
 
@@ -252,12 +242,8 @@ boards at a *spoke* benefits those who connect at the *hub*, and that benefit
 does not enter the local planner's account. It is a **positive** externality, and
 it calls for the remedy symmetrical to that of section 2.
 
-![Figure 4. Airport expansion taking network externalities into account](../../reports/theory/figures/fig4_network_externality.svg)
-
-*What to see: the local marginal benefit stops at $`Q_0`$; the social benefit,
-which includes the network, justifies $`Q_1`$; the vertical distance between the
-two curves at $`Q_1`$ is the subsidy. Coordinates in
-`reports/theory/figures.json`, key `fig4`.*
+Figure 4, in [Appendix F](appendix-f-supporting-figures.md), draws the local
+and the social marginal benefit against the marginal cost.
 
 The planner who equates the **local** marginal benefit to the marginal cost stops
 at $`Q_0`$; the **social** marginal benefit, which includes the network, lies
@@ -265,15 +251,9 @@ above, and the efficient volume is $`Q_1`$. The difference between the curves at
 $`Q_1`$ is the subsidy, or the intergovernmental transfer, that takes $`Q_0`$ to
 $`Q_1`$: the toll of section 2 with the sign reversed.
 
-Together, the two externalities point to opposite sides, and Figure 5 puts them
-in the same graph.
-
-![Figure 5. Congestion and network externalities](../../reports/theory/figures/fig5_congestion_and_network.svg)
-
-*What to see: correcting only the congestion would reduce the volume; correcting
-only the network would increase it; correcting both, the optimum falls on the
-market volume, because the figure was calibrated for the effects to cancel out.
-Coordinates in `reports/theory/figures.json`, key `fig5`.*
+Together, the two externalities point to opposite sides, and Figure 5, in
+[Appendix F](appendix-f-supporting-figures.md), puts them in the same graph,
+calibrated so that the two effects cancel.
 
 | quantity | value | key |
 |---|---|---|
@@ -426,20 +406,20 @@ advantage, and it weighs more where there are competitors.
 
 **Why the entrant changes the incentives.** The literature of section 6 deals
 with airlines whose position is given; the entrant changes the position of all.
-In terms of the game, three things happen at the same time. First, the number of
-players changes: with $`n`$ airlines in Cournot, each internalises its share
+In terms of the game, three things happen at the same time. First, the number
+of players changes: with $`n`$ airlines in Cournot, each internalises its share
 $`f_i/F`$ of the marginal damage, and the sum of the shares is always one; the
-entrant takes share from the incumbents, which come to internalise less. Second,
-who has size changes: the lower-cost airline flies more and, for that reason,
-internalises more. Third, the structure changes: a leader that anticipated a
-single follower loses the predictability on which the Stackelberg model depends.
-This is the ground of the monograph's **Pressuposição 3** (Assumption 3):
-**[monograph]** the hypothesis that the entry of a low-cost carrier breaks the
-Stackelberg game and that such an airline has a reason of its own to internalise
-congestion, stated and discussed in chapter 3. **[here]** This repository's
-numerical extension gives a size to the first two effects, with an entrant of
-lower cost per seat in a Cournot triopoly with linear cost (`extension_lcc` in
-`reports/theory/model.json`):
+entrant takes share from the incumbents, which come to internalise less.
+Second, who has size changes: the lower-cost airline flies more and, for that
+reason, internalises more. Third, the structure changes: a leader that
+anticipated a single follower loses the predictability on which the Stackelberg
+model depends. This is the ground of the monograph's **Pressuposição 3**
+(Assumption 3): **[monograph]** the hypothesis that the entry of a low-cost
+carrier breaks the Stackelberg game and that such an airline has a reason of
+its own to internalise congestion, stated and discussed in chapter 3.
+**[here]** This repository's numerical extension gives a size to the first two
+effects, with an entrant of lower cost per seat in a Cournot triopoly with
+linear cost:
 
 | quantity | duopoly of incumbents | triopoly with the entrant | key in `extension_lcc` |
 |---|---|---|---|
@@ -456,20 +436,19 @@ does to everyone's delay.
 
 ## 8. Scope and next steps
 
-The figures are stylised: piecewise linear curves with parameters chosen in
-`src/airline_delays/theory/figures.py`, not calibrated to Brazilian data; the
-areas and tolls of sections 2 to 5 are properties of the drawing, not of the
-world. The review in section 6 covers the literature up to 2012, which is the
-monograph's; what came later, Guo, Jiang and Wan (2018) and the reception of the
-article, is in chapter 3
+The figures are stylised: piecewise linear curves with chosen parameters, not
+calibrated to Brazilian data; the areas and tolls of sections 2 to 5 are
+properties of the drawing, not of the world. The review in section 6 covers the
+literature up to 2012, which is the monograph's; what came later, Guo, Jiang
+and Wan (2018) and the reception of the article, is in chapter 3
 ([03-the-congestion-game.md](03-the-congestion-game.md)) and in chapter 8
 ([08-reception.md](08-reception.md)). The ANAC percentages of section 1 are
-transcriptions from the monograph and are not to be compared with the numbers of
-the replication without checking definition and universe. Five works in the
+transcriptions from the monograph and are not to be compared with the numbers
+of the replication without checking definition and universe. Five works in the
 bibliography, Morrison (1987), Schank (2005), Czerny (2010), Santos and Robin
 (2010) and de Neufville and Odoni (2013), are supporting reading for this
-chapter, on runway pricing, congestion management, the determinants of delays and
-airport planning, and are not discussed here.
+chapter, on runway pricing, congestion management, the determinants of delays
+and airport planning, and are not discussed here.
 
 The next step is formal. This chapter said **what** internalising is and **why**
 market structure matters; it remains to say **how** an airline decides how many
@@ -484,15 +463,28 @@ model's tolls divide up.
 
 ## Where to check
 
+The sentences of this chapter that rest on a file or a decision, in order:
+
+| Section | What it supports | Where |
+|---|---|---|
+| 1 | Congonhas, 33 movements per hour after 2007 | `data/external/capacity.csv` |
+| 2 | coordinated schedules at Guarulhos and Santos Dumont in 2009 | `data/external/slots.csv` |
+| 3 | the counter-example: an $`\mathrm{SMC}`$ slope of 3, losses of 28.125 and 78.125 | `counter_example_SMC_slope`, `counter_example_loss_quota`, `counter_example_loss_toll`, in `figures.fig2.quantities` of `reports/theory/figures.json` |
+| 4 | the declared capacity on record; the measure that awaits ANAC's declarations | `data/external/capacity.csv`; `DECISIONS.md` ADR-0007 |
+| 7 | the triopoly with the low-cost entrant | `extension_lcc` in `reports/theory/model.json` |
+| 8 | the parameters of the curves | `src/airline_delays/theory/figures.py` |
+
 - `reports/theory/figures.json`: the curves, the points and the quantities of
   Figures 1 to 5, keys `fig1` to `fig5`; the SVGs are in
-  `reports/theory/figures/`.
+  `reports/theory/figures/`, and Figures 2 to 5 are shown in
+  [Appendix F](appendix-f-supporting-figures.md).
 - `src/airline_delays/theory/figures.py`: the code that draws the five figures
   and prints those quantities; `tests/test_theory.py` checks that each labelled
   point lies on the curves that define it.
 - `reports/theory/model.json`: the block `extension_lcc` of section 7.
-- `data/external/capacity.csv` and `data/external/slots.csv`: the hourly capacity
-  of Congonhas and the dates of schedule coordination.
-- `uv run airline-delays theory` (or `just theory`) rewrites all of this in about
-  one second, offline; a second run on the unchanged tree changes nothing.
+- `data/external/capacity.csv` and `data/external/slots.csv`: the hourly
+  capacity of Congonhas and the dates of schedule coordination.
+- `uv run airline-delays theory` (or `just theory`) rewrites all of this in
+  about one second, offline; a second run on the unchanged tree changes
+  nothing.
 - Full references in [bibliography.md](bibliography.md).

@@ -20,14 +20,13 @@ means for Bendinelli, Bettini & Oliveira
 10.1016/j.tra.2016.01.001), from here on "the article".
 
 The notation is that of chapter 3, so that the reader arrives there fluent.
-Every number in this chapter comes from `reports/theory/model.json`: the
-running example is the `examples.linear` block, and the two-strategy game is
-the `primer` block, which `src/airline_delays/theory/primer.py` cuts out of the
-same linear example. The two tell the same story with the same parameters. The
-standard definitions of game, Nash equilibrium, Cournot and Stackelberg are
-those of any strategy course, for example Besanko et al. (2012); the
-application to congestion is that of Brueckner (2002) and Brueckner and Van
-Dender (2008).
+Every number in this chapter is printed by this repository's code, and "Where
+to check" gives its key. The running example has a linear cost, and the
+two-strategy game is cut out of the same example, so the two tell the same
+story with the same parameters. The standard definitions of game, Nash
+equilibrium, Cournot and Stackelberg are those of any strategy course, for
+example Besanko et al. (2012); the application to congestion is that of
+Brueckner (2002) and Brueckner and Van Dender (2008).
 
 | symbol | name in `src/airline_delays/theory/model.py` | what it is |
 |---|---|---|
@@ -101,24 +100,21 @@ is the delay that Tables 2-7 explain.
 ## 2. Dominant strategy and Nash equilibrium: the dilemma of peak flights
 
 Before continuous quantities, a two-strategy game. Reduce each airline's
-options to two: schedule **22.5** flights in the peak, the volume per
-airline that a planner would choose, $`f^{*}`$, or schedule **30**, the
-volume that each one chooses on its own in the Cournot equilibrium of section
-3. The two numbers come from the linear example
-(`primer.two_by_two.strategies.low.volume` and `.high.volume`), so that the
-small game and the large model tell the same story. The profits of the four
-combinations come from (2.1): the margin per flight,
-$`(p - \tau)\,s - c(F)`$, times the airline's own flights.
+options to two: schedule **22.5** flights in the peak, the volume per airline
+that a planner would choose, $`f^{*}`$, or schedule **30**, the volume that
+each one chooses on its own in the Cournot equilibrium of section 3. The two
+numbers come from the linear example, so that the small game and the large
+model tell the same story. The profits of the four combinations come from
+(2.1): the margin per flight, $`(p - \tau)\,s - c(F)`$, times the airline's own
+flights.
 
 | profit of airline 1, profit of airline 2 | airline 2 flies 22.5 | airline 2 flies 30 |
 |---|---|---|
 | **airline 1 flies 22.5** | 101,250, 101,250 | 84,375, 112,500 |
 | **airline 1 flies 30** | 112,500, 84,375 | 90,000, 90,000 |
 
-The cells are `primer.two_by_two.cells.low_low`, `.low_high`, `.high_low`
-and `.high_high`, the first position of the key being the strategy of airline
-1; `profit1` and `profit2` are the two profits of each cell. What changes from
-one cell to another is total traffic and, with it, the cost of each flight:
+What changes from one cell to another is total traffic and, with it, the cost
+of each flight:
 
 | cell | $`F`$ | $`c(F)`$ | total profit | keys in `primer.two_by_two.cells` |
 |---|---|---|---|---|
@@ -139,27 +135,22 @@ a best response to the other, so no one gains by deviating alone:
 
 Read the table along the row of airline 1. If airline 2 flies 22.5, airline 1
 compares 101,250 (fly 22.5) with 112,500 (fly 30) and chooses 30. If airline 2
-flies 30, airline 1 compares 84,375 with 90,000 and chooses 30 again
-(`primer.two_by_two.best_response_of_airline_1`: `to_low` and `to_high` are
-`high`). Flying 30 is dominant (`dominant_strategy`). The game is symmetric,
-and airline 2 reasons in the same way. The only cell in which the two give a
-best response to each other is (30, 30), the Nash equilibrium (`nash`), with
-90,000 for each one. The cooperative cell (22.5, 22.5) would give 101,250 to
-each one (`cooperative`), and the total profit there, 202,500, is exactly the
-welfare of the social optimum (`cooperative_total_equals_welfare_star`;
-`examples.linear.social_optimum.welfare_star`). Both prefer cooperation to the
-equilibrium, and neither of them can get there alone.
+flies 30, airline 1 compares 84,375 with 90,000 and chooses 30 again. Flying 30
+is dominant. The game is symmetric, and airline 2 reasons in the same way. The
+only cell in which the two give a best response to each other is (30, 30), the
+Nash equilibrium, with 90,000 for each one. The cooperative cell (22.5, 22.5)
+would give 101,250 to each one, and the total profit there, 202,500, is exactly
+the welfare of the social optimum. Both prefer cooperation to the equilibrium,
+and neither of them can get there alone.
 
 This pattern has a name: **prisoner's dilemma**. The four payoffs of a player
 are ordered as temptation, reward, punishment and the loss of the one who
-cooperates alone: 112,500 above 101,250, above 90,000, above
-84,375 (`primer.two_by_two.ordering`; `is_prisoners_dilemma` is true).
-The externality fits in one line of arithmetic. When an airline goes from 22.5
-to 30 flights with its rival standing still, it adds 7.5 flights to the peak
-and raises the cost of **each** flight by 750; the rival's 22.5 flights carry
+cooperates alone: 112,500 above 101,250, above 90,000, above 84,375. The
+externality fits in one line of arithmetic. When an airline goes from 22.5 to
+30 flights with its rival standing still, it adds 7.5 flights to the peak and
+raises the cost of **each** flight by 750; the rival's 22.5 flights carry
 16,875 of that cost, and that is what the rival loses; the deviator gains
-11,250 and the total falls by
-5,625 (`primer.two_by_two.deviation_from_cooperation`).
+11,250 and the total falls by 5,625.
 
 | effect of one airline going from 22.5 to 30 flights, with the rival at 22.5 | value | key in `deviation_from_cooperation` |
 |---|---|---|
@@ -209,9 +200,9 @@ $`D - b\,(f_1 + f_2) - b\,f_2 = 0`$, and the reaction of airline 2 is
 f_2 = \frac{D - b\, f_1}{2b} \tag{2.3}
 ```
 
-(`primer.reaction_function.expression`). It has intercept $`D/2b`$, what
-airline 2 would fly alone, and slope $`-\tfrac{1}{2}`$: for each extra flight
-of the rival, the airline cuts half a flight.
+The line has intercept $`D/2b`$, what airline 2 would fly alone, and slope
+$`-\tfrac{1}{2}`$: for each extra flight of the rival, the airline cuts half a
+flight.
 
 | flights of airline 1, $`f_1`$ | best response of airline 2, $`f_2`$ | what this point is |
 |---|---|---|
@@ -222,19 +213,16 @@ of the rival, the airline cuts half a flight.
 | 60 | 15 | the response to twice the Cournot volume |
 | 90 | 0 | airline 2 leaves the peak: the atomistic traffic, `examples.linear.atomistic.F` |
 
-The pairs are `primer.reaction_function.points`; the intercept and the slope,
-`.intercept` (45) and `.slope` (-0.5). The table shows what the dilemma of
-section 2 hid: in the two-option game, 30 was dominant because it is the better
-of the two responses to any choice of the rival; in the continuous game, 30 is
-the exact best response to 30, and only to it.
+The table shows what the dilemma of section 2 hid: in the two-option game, 30
+was dominant because it is the better of the two responses to any choice of the
+rival; in the continuous game, 30 is the exact best response to 30, and only to
+it.
 
 The **Cournot equilibrium** is the Nash equilibrium of the continuous game with
 simultaneous moves: the pair in which each airline is on its reaction function.
 As the two reactions are symmetric, it lies on the diagonal, where
-$`f = (D - b\,f)/2b`$, that is $`f = D/3b`$
-(`linear_closed_forms.f_cournot`): 30 flights each, 60 in total
-(`examples.linear.cournot.f1`, `.F`), with 90,000 of profit for each one
-(`.profit1`). It is the Nash cell of section 2, found again.
+$`f = (D - b\,f)/2b`$, that is $`f = D/3b`$: 30 flights each, 60 in total, with
+90,000 of profit for each one. It is the Nash cell of section 2, found again.
 
 ![Figure 6. The follower's reaction function and the equilibria (linear example)](../../reports/theory/figures/fig6_reaction_function.svg)
 
@@ -243,8 +231,7 @@ airline 2; the second line is the reaction of airline 1 in the simultaneous
 game, and the crossing of the two is the Cournot point (30, 30). Also on the
 reaction of airline 2 is the Stackelberg point (45, 22.5) of section 4 and, off
 it, the symmetric optimum (22.5, 22.5) of section 6, which is no one's best
-response. Coordinates in `reports/theory/figures.json`, key `fig6`; the figure
-returns in chapter 3.*
+response. Coordinates in `reports/theory/figures.json`, key `fig6`.*
 
 The slope of the reaction is the central object of chapter 3, and there it is
 derived for any cost. Differentiating (7) for airline 2 by the implicit
@@ -254,15 +241,13 @@ function theorem,
 \frac{\partial f_2}{\partial f_1} = -\,\frac{c' + f_2\, c''}{2c' + f_2\, c''} \equiv -\lambda \tag{8}
 ```
 
-equation (8) of chapter 3 (`reaction_slope.expression`). The parameter
-$`\lambda`$ is **how many flights the follower cuts per extra flight of the
-leader**, and it always lies between one half and one: $`\lambda`$ is exactly
-$`\tfrac{1}{2}`$ when the cost is linear, $`c'' = 0`$
-(`reaction_slope.lambda_linear_cost`), and grows towards 1 the more convex the
-cost, without getting there
-(`reaction_slope.lambda_lower` and `.lambda_upper_exclusive`). Example, in the
-table above: when $`f_1`$ goes from 30 to 45, fifteen more flights, $`f_2`$
-falls from 30 to 22.5, seven and a half fewer flights: half.
+equation (8) of chapter 3. The parameter $`\lambda`$ is **how many flights the
+follower cuts per extra flight of the leader**, and it always lies between one
+half and one: $`\lambda`$ is exactly $`\tfrac{1}{2}`$ when the cost is linear,
+$`c'' = 0`$, and grows towards 1 the more convex the cost, without getting
+there. Example, in the table above: when $`f_1`$ goes from 30 to 45, fifteen
+more flights, $`f_2`$ falls from 30 to 22.5, seven and a half fewer flights:
+half.
 
 **What this means for the article.** The reaction function is not observed;
 what is observed is total traffic and each airline's share of it. The slope is
@@ -299,14 +284,12 @@ it with the four volumes that have already appeared:
 | 45 | 22.5 | 67.5 | 101,250 | 50,625 |
 | 60 | 15 | 75 | 90,000 | 22,500 |
 
-The rows are `primer.leader_profit_along_reaction`. The leader that flies 30,
-the Cournot volume, earns 90,000; the one that flies 45 earns 101,250, because
-it knows that the follower will retreat to 22.5. The **Stackelberg
-equilibrium** is that point: $`f_1 = 45`$, $`f_2 = 22.5`$, $`F = 67.5`$
-(`examples.linear.stackelberg.f1`, `.f2`, `.F`), with profits of 101,250 and
-50,625 (`.profit1`, `.profit2`). The **first-mover advantage** is the
-difference between the row of 45 and that of 30: the leader earns more than
-under Cournot, and the follower, less.
+The leader that flies 30, the Cournot volume, earns 90,000; the one that flies
+45 earns 101,250, because it knows that the follower will retreat to 22.5. The
+**Stackelberg equilibrium** is that point: $`f_1 = 45`$, $`f_2 = 22.5`$,
+$`F = 67.5`$, with profits of 101,250 and 50,625. The **first-mover advantage**
+is the difference between the row of 45 and that of 30: the leader earns more
+than under Cournot, and the follower, less.
 
 The leader's first-order condition is equation (9) of chapter 3. When
 $`\pi_1`$ is differentiated by the chain rule, $`F`$ moves by
@@ -328,8 +311,8 @@ and therefore
 f_1 = \frac{f_2}{1 - \lambda} \ge 2\, f_2 \tag{2.5}
 ```
 
-(`leader_follower.statement`): the leader operates at least twice the flights
-of the follower, exactly twice under linear cost: 45 against 22.5.
+The leader operates at least twice the flights of the follower, exactly twice
+under linear cost: 45 against 22.5.
 
 | structure | $`F`$ | welfare | fraction of $`W^{*}`$ lost | keys in `examples.linear` |
 |---|---|---|---|---|
@@ -360,12 +343,12 @@ marginal congestion damage,
 \mathrm{MCD} \equiv F\, c'(F) \tag{2.6}
 ```
 
-(`tolls.MCD`): what one more flight adds to the cost of **all** $`F`$
-flights, itself included. It is the $`\mathrm{MEC}`$ of chapter 1 written in
-the variables of the model. Each structure counts a fraction of it. The social
-planner counts $`F\,c'`$, all of it: this is equation (6) of section 6. The
-Cournot airline, and the Stackelberg follower, count $`f_i\,c'`$ in (7), the
-fraction $`f_i/F`$ of the MCD: its **share** of traffic. The leader counts
+This is what one more flight adds to the cost of **all** $`F`$ flights, itself
+included. It is the $`\mathrm{MEC}`$ of chapter 1 written in the variables of
+the model. Each structure counts a fraction of it. The social planner counts
+$`F\,c'`$, all of it: this is equation (6) of section 6. The Cournot airline,
+and the Stackelberg follower, count $`f_i\,c'`$ in (7), the fraction $`f_i/F`$
+of the MCD: its **share** of traffic. The leader counts
 $`f_1\,c'\,(1 - \lambda)`$ in (9), the fraction $`(1 - \lambda)\,f_1/F`$: its
 share, discounted by the follower's reaction. The atomistic airline, too small
 to affect the cost of the others, counts nothing. The monopolist, owner of all
@@ -380,15 +363,12 @@ the flights, counts everything.
 | atomistic airline | nothing | 0 | 0 | `atomistic` |
 
 Two things in the table deserve a pause. First, the fraction **not**
-internalised is what a toll will have to cover, and it is already in
-`model.json` as a fraction of the MCD: 0.5 for Cournot
-(`examples.linear.cournot.T1_over_MCD`) and 0.6667 for the leader and for the
-follower at the Stackelberg equilibrium (`examples.linear.stackelberg.T1_over_MCD`
-and `.T2_over_MCD`). Second, at the Stackelberg point leader and follower
+internalised is what a toll will have to cover, and it is, as a fraction of the
+MCD, 0.5 for Cournot and 0.6667 for the leader and for the follower at the
+Stackelberg equilibrium. Second, at the Stackelberg point leader and follower
 internalise the **same** fraction, one third, for opposite reasons: the leader
 flies twice as much and discounts half; the follower flies half as much and
-discounts nothing. It is the identity `T1_equals_T2_at_stackelberg` of chapter
-3.
+discounts nothing. It is one of the identities of chapter 3.
 
 **What this means for the article.** The airport share of the largest airline,
 `maxcthhi`, is the empirical counterpart of $`f_i/F`$, the fraction
@@ -410,69 +390,43 @@ p - \tau - \frac{F\, c'(F) + c(F)}{s} = 0 \tag{6}
 
 equation (6) of chapter 3. Compare with (7): where the airline carries
 $`f_i\,c'`$, the planner carries $`F\,c'`$, the whole MCD. Under linear cost
-efficient traffic is $`F^{*} = D/2b`$ (`linear_closed_forms.F_star`): 45
-flights, 22.5 per airline, with welfare of 202,500
-(`examples.linear.social_optimum.F_star`, `.f_star`, `.welfare_star`). It is
-the cooperative cell of section 2 and the point (22.5, 22.5) of Figure 6, which
-is on no one's reaction, and for that reason no airline reaches it alone.
+efficient traffic is $`F^{*} = D/2b`$: 45 flights, 22.5 per airline, with
+welfare of 202,500. It is the cooperative cell of section 2 and the point
+(22.5, 22.5) of Figure 6, which is on no one's reaction, and for that reason no
+airline reaches it alone.
 
 The **Pigouvian toll** is the mechanism that turns the cooperative cell into
 the equilibrium. Each airline is charged, per flight, exactly the fraction of
-the MCD that it does not count, evaluated at the optimum. For an airline that
-counts its own share, such as the Cournot airline or the follower, the toll is
-what is missing: $`T_2 = F\,c' - f_2\,c' = f_1\,c'`$, the flights of the
-**rival** times $`c'`$ (`tolls.follower`). For the leader, which counts less,
-the toll is larger:
-
-```math
-T_1 = F\, c' - f_1\, c'\,(1 - \lambda) \tag{10}
-```
-
-equation (10) of chapter 3. At the symmetric optimum, $`f_1 = f_2 = f^{*}`$ and
-$`\mathrm{MCD}^{*} = 2 f^{*} c'`$, the two become fractions of the MCD:
-
-```math
-T_1^{*} = \tfrac{1}{2}\,(1 + \lambda^{*})\,\mathrm{MCD}^{*}, \qquad T_2^{*} = \tfrac{1}{2}\,\mathrm{MCD}^{*} \tag{11}
-```
-
-equation (11) of chapter 3 (`tolls.leader_symmetric_share`,
-`tolls.follower_over_MCD`).
-
-| toll per flight at the symmetric optimum | value | fraction of $`\mathrm{MCD}^{*}`$ | key in `examples.linear.tolls_at_symmetric_optimum` |
-|---|---|---|---|
-| marginal damage at the optimum, $`\mathrm{MCD}^{*}`$ | 4,500 | 1 | `MCD_star` |
-| atomistic airline | 4,500 | 1 | `atomistic_toll` |
-| Stackelberg leader, $`T_1^{*}`$ | 3,375 | 0.75 | `T1_star`, `T1_star_over_MCD` |
-| Cournot airline, and the follower, $`T_2^{*}`$ | 2,250 | 0.5 | `T2_star` |
-| monopolist | 0 | 0 | `monopoly_toll` |
+the MCD that it does not count, evaluated at the optimum. For the Cournot
+airline, which counts only its own share, what is missing is the flights of the
+**rival** times $`c'`$: half of the MCD at the symmetric optimum, or 2,250 of
+the 4,500 of the linear example. The leader counts less than its share, so its
+toll is larger. Chapter 3, section 7
+([03-the-congestion-game.md](03-the-congestion-game.md)), derives both tolls,
+equations (10) and (11), and gives their values.
 
 See the mechanism work in the game of section 2. Charge each flight the Cournot
-toll at the optimum, 2,250 (`primer.two_by_two.with_toll.toll_per_flight`), and
-recompute the four cells:
+toll at the optimum, 2,250, and recompute the four cells:
 
 | profit of airline 1, profit of airline 2, with the toll | airline 2 flies 22.5 | airline 2 flies 30 |
 |---|---|---|
 | **airline 1 flies 22.5** | 50,625, 50,625 | 33,750, 45,000 |
 | **airline 1 flies 30** | 45,000, 33,750 | 22,500, 22,500 |
 
-(`primer.two_by_two.with_toll.cells`). Now, if the rival flies 22.5, flying
-22.5 yields 50,625 against 45,000; if the rival flies 30, flying 22.5 yields
-33,750 against 22,500. Flying 22.5 has become the dominant strategy
-(`with_toll.dominant_strategy` is `low`), and the Nash cell is the
-cooperative one (`with_toll.nash` is `low_low`). The toll did not destroy
-value: in each cell, profits plus toll revenue add up to the total profit of
-the cell without the toll. In (22.5, 22.5), 101,250 of profit and 101,250 of
-revenue (`with_toll.cells.low_low.total_profit` and `.toll_revenue`) restore
-the 202,500 of the optimum. The toll is a transfer that changes incentives, and
-`tests/test_theory.py` checks both things: the Nash cell that changes and the
-sum that does not.
+Now, if the rival flies 22.5, flying 22.5 yields 50,625 against 45,000; if the
+rival flies 30, flying 22.5 yields 33,750 against 22,500. Flying 22.5 has
+become the dominant strategy, and the Nash cell is the cooperative one. The
+toll did not destroy value: in each cell, profits plus toll revenue add up to
+the total profit of the cell without the toll. In (22.5, 22.5), 101,250 of
+profit and 101,250 of revenue restore the 202,500 of the optimum. The toll is a
+transfer that changes incentives: the Nash cell changes and the sum does not.
 
 **What this means for the article.** In the Brazil of 2000-2013 there was no
 congestion toll; the instrument that reached the saturated airports was that of
 quantity, the schedule coordination of Guarulhos and Santos Dumont from 2009
-onwards (`data/external/slots.csv`). Without the price mechanism, what can move
-the airlines from the Nash cell towards the cooperative one is market
-structure, and that is what the article tests.
+onwards. Without the price mechanism, what can move the airlines from the Nash
+cell towards the cooperative one is market structure, and that is what the
+article tests.
 
 ## 7. The hierarchy of internalisation by market structure
 
@@ -480,26 +434,14 @@ Put sections 5 and 6 together and internalisation falls into order. The toll
 that each structure needs is the fraction of the MCD that it does not count,
 and that fraction depends on who decides and on how the rival reacts.
 
-![Figure 7. Tolls at the symmetric optimum by market structure](../../reports/theory/figures/fig7_tolls_by_market_structure.svg)
+A monopoly needs no toll and an atomistic airline needs the whole MCD. A
+Cournot airline needs half, and a Stackelberg leader needs more than a Cournot
+airline and less than an atomistic one: three quarters under linear cost, and
+the closer to all of it the more the follower reacts. Figure 7 draws this order
+in chapter 3, section 7
+([03-the-congestion-game.md](03-the-congestion-game.md)), where the table
+beside it gives each toll and its formula.
 
-*What to see: the efficient toll of each structure as a fraction of the
-marginal damage, from monopoly (zero) to atomism (all); the Stackelberg leader
-lies between Cournot and atomism, and rises with the convexity of the cost.
-Values in `reports/theory/figures.json`, key `fig7`; the figure returns in
-chapter 3.*
-
-| structure | who counts what | toll as a fraction of $`\mathrm{MCD}^{*}`$ | key |
-|---|---|---|---|
-| monopoly | everything: all the flights are its own | 0 | `tolls.monopoly_over_MCD` |
-| Cournot, and the Stackelberg follower | its own share | 0.5 | `tolls.cournot_over_MCD`, `tolls.follower_over_MCD` |
-| Stackelberg leader, linear cost | its share discounted by $`1 - \lambda`$, $`\lambda = \tfrac{1}{2}`$ | 0.75 | `tolls.leader_over_MCD_linear` |
-| Stackelberg leader, quadratic cost | the same, with $`\lambda^{*}`$ of 0.5670 | 0.7835 | `figures.fig7.quantities.stackelberg_leader_quadratic`, `.lambda_star_quadratic` |
-| atomism | nothing | 1 | `tolls.atomistic_over_MCD` |
-
-The general formula for the leader is $`\tfrac{1}{2}\,(1 + \lambda^{*})`$
-(`tolls.leader_symmetric_share`). As $`\lambda`$ lies between one half and one,
-the leader's toll lies between three quarters and one: above Cournot, below
-atomism, and the closer to atomism the more the follower reacts.
 **[BVD]** This is Proposition 1 of Brueckner and Van Dender (2008), which
 chapter 3 derives and states. The economic reading is the one that chapter 1
 announced: internalisation is a consequence of size and of structure, not of
@@ -508,16 +450,15 @@ its own; the atomistic airline nothing, because none is; the Cournot airline
 its share; the leader less than its share, because the follower gives back part
 of each flight that it cuts. **[here]** The same principle gives the result of
 the low-cost entrant of chapter 1: the one that flies more internalises more,
-and the one that costs less flies more
-(`extension_lcc.triopoly.internalised_share`).
+and the one that costs less flies more.
 
 **What this means for the article.** The hierarchy is the article's hypothesis
 in one line: more concentration at the airport, more internalisation, less
 delay. It is tempered by leadership, which weakens the effect, and
 redistributed by the entry of a low-cost carrier, which changes everyone's
 shares. The article's two low-cost dummies, `lcc` on the route and `maxalccfu`
-in the cities of the route, carry this second part, and the negative sign
-expected of them is that of the internalised fraction that grows.
+in the cities of the route, carry this second part, and the article expects no
+sign of them (chapter 4).
 
 ## 8. Reading map for chapter 3
 
@@ -568,6 +509,35 @@ model.
 
 ## Where to check
 
+The key of each number in the text, in order. All are in
+`reports/theory/model.json` unless another file is named:
+
+| Section | What it supports | Where |
+|---|---|---|
+| 2 | the two volumes, 22.5 and 30 | `primer.two_by_two.strategies.low.volume`, `primer.two_by_two.strategies.high.volume` |
+| 2 | the payoff table | `primer.two_by_two.cells`: `low_low`, `low_high`, `high_low`, `high_high`, the first word being the strategy of airline 1; `profit1` and `profit2` in each cell |
+| 2 | flying 30 is the best response to both volumes, hence dominant | `primer.two_by_two.best_response_of_airline_1` (`to_low` and `to_high` are `high`), `primer.two_by_two.dominant_strategy` |
+| 2 | the Nash cell and the cooperative cell | `primer.two_by_two.nash`, `primer.two_by_two.cooperative` |
+| 2 | 202,500 is the welfare of the optimum | `primer.two_by_two.cooperative_total_equals_welfare_star`, `examples.linear.social_optimum.welfare_star` |
+| 2 | the order of the four payoffs | `primer.two_by_two.ordering`, `primer.two_by_two.is_prisoners_dilemma` |
+| 2 | the arithmetic of the deviation | `primer.two_by_two.deviation_from_cooperation` |
+| 3 | the reaction function (2.3), its intercept and slope, and the pairs of the table | `primer.reaction_function`: `expression`, `intercept` (45), `slope` (-0.5), `points` |
+| 3 | the Cournot equilibrium: $`D/3b`$, 30 each, 60 in total, 90,000 of profit | `linear_closed_forms.f_cournot`; `examples.linear.cournot`: `f1`, `F`, `profit1` |
+| 3 | equation (8) and the bounds of $`\lambda`$ | `reaction_slope`: `expression`, `lambda_linear_cost`, `lambda_lower`, `lambda_upper_exclusive` |
+| 4 | the leader's profit along the follower's reaction | `primer.leader_profit_along_reaction` |
+| 4 | the Stackelberg equilibrium and its profits | `examples.linear.stackelberg`: `f1`, `f2`, `F`, `profit1`, `profit2` |
+| 4 | the leader flies at least twice the follower's flights, (2.5) | `leader_follower.statement` |
+| 5 | the marginal congestion damage, (2.6) | `tolls.MCD` |
+| 5 | the fraction not internalised: 0.5 and 0.6667 | `examples.linear.cournot.T1_over_MCD`; `examples.linear.stackelberg`: `T1_over_MCD`, `T2_over_MCD` |
+| 5 | leader and follower internalise the same fraction | identity `T1_equals_T2_at_stackelberg` (chapter 3, section 14) |
+| 6 | the efficient traffic, 45, 22.5 per airline, and its welfare | `linear_closed_forms.F_star`; `examples.linear.social_optimum`: `F_star`, `f_star`, `welfare_star` |
+| 6 | the Cournot toll, 2,250, and the 4,500 it halves | `examples.linear.tolls_at_symmetric_optimum`: `T2_star`, `MCD_star`; `primer.two_by_two.with_toll.toll_per_flight` |
+| 6 | the game with the toll: cells, dominant strategy, Nash cell, revenue | `primer.two_by_two.with_toll`: `cells`, `dominant_strategy` (`low`), `nash` (`low_low`), `cells.low_low.total_profit`, `cells.low_low.toll_revenue` |
+| 6 | the Nash cell changes and the sum does not | `tests/test_theory.py` |
+| 6 | schedule coordination at Guarulhos and Santos Dumont from 2009 | `data/external/slots.csv` |
+| 7 | the leader's three quarters under linear cost | `tolls.leader_over_MCD_linear` |
+| 7 | the airline that flies more internalises more | `extension_lcc.triopoly.internalised_share` |
+
 - `reports/theory/model.json`: the `primer` block (the 2×2 game with and
   without the toll, the reaction function, the leader's profit along it, the
   internalised fractions) and the `examples.linear` block; the keys `tolls`,
@@ -579,8 +549,9 @@ model.
   linear example.
 - `reports/theory/results.md`, section 9: the two payoff matrices printed by
   the same command.
-- `reports/theory/figures.json`, keys `fig6` and `fig7`, with the SVGs in
-  `reports/theory/figures/`.
+- `reports/theory/figures.json`, key `fig6`, with the SVG in
+  `reports/theory/figures/`; Figure 7 and its key `fig7` are in chapter 3,
+  section 7.
 - `uv run airline-delays theory` (or `just theory`) regenerates everything in
   about one second, offline; `uv run pytest -q tests/test_theory.py` runs the
   theory suite.
