@@ -39,9 +39,10 @@ publicados pelo seu primeiro autor.
 
 Os voos domésticos regulares no universo da replicação -- tipos de linha N, R e
 E, DI 0, todos os aeroportos -- passaram de 659.301 em 2000 para 984.956 em
-2013, uma alta de 49,4 por cento. A crise de 2006-2007 -- dois acidentes fatais
-e o apagão aéreo que se seguiu -- fez do congestionamento aeroportuário uma
-questão de política nacional (`data/external/events.csv`). Duas hipóteses
+2013, uma alta de 49,4 por cento. A crise de 2006-2007, o apagão aéreo que
+começou depois de um acidente fatal e ainda corria quando o segundo aconteceu,
+fez do congestionamento aeroportuário uma questão de política nacional
+(`data/external/events.csv`). Duas hipóteses
 concorrem: a companhia dominante internaliza o congestionamento que impõe aos
 próprios voos, ou a rivalidade disciplina os atrasos melhor do que a
 dominância.
@@ -91,7 +92,8 @@ artigo onde o artigo a enuncia e declara a sua própria onde ele não o faz.
 ## Início rápido
 
 Python 3.12 via `uv`. A menor reprodução roda sem rede, sobre a amostra de
-teste versionada de 19.910 etapas de voo, em cerca de um segundo; a
+teste versionada de 19.910 etapas de voo, em cerca de um segundo depois que o
+ambiente existe (o primeiro `uv run` o constrói, e isso leva mais); a
 reestimação das Tabelas 2-7 sobre o painel do artigo versionado leva menos de
 um minuto.
 
@@ -265,7 +267,8 @@ MIT para o código (`src/`, `scripts/`, `tests/`, `.github/`), em `LICENSE`. CC
 BY 4.0 para texto e dados curados -- esta página, `docs/`, a prosa de
 `reports/`, os dois painéis, a tabela-fato, as projeções por cidade e
 `data/external/` --, em `LICENSE-CC-BY-4.0.md`. Os registros brutos do VRA são
-da ANAC, redistribuídos com a atribuição "ANAC, Voo Regular Ativo (VRA), via
+da ANAC: são baixados de novo dos servidores da ANAC, não redistribuídos aqui,
+e as tabelas derivadas levam a atribuição "ANAC, Voo Regular Ativo (VRA), via
 dados.gov.br".
 
 ## Uso e limites

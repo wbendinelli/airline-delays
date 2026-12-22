@@ -188,8 +188,10 @@ mês anterior não observou nada.
 )
 
 Três leituras. #emph[Primeiro], o horizonte H−1 ganha em todos os anos, e o
-ganho é grande justamente onde a base é baixa — a informação da etapa anterior é
-o que a malha programada não tem. #emph[Segundo], as referências ingênuas não são
+ganho acompanha a fração de voos com etapa anterior ligada, não a taxa de base:
+é maior nos primeiros anos, quando a fração ligada e a base são as mais altas
+do período, e menor nos últimos. A informação da etapa anterior é o que a
+malha programada não tem. #emph[Segundo], as referências ingênuas não são
 espantalhos: a prevalência da rota no mês anterior já ordena os voos bem acima do
 acaso, e é contra ela, não contra 0,5, que o modelo precisa ser lido.
 #emph[Terceiro], sob a leitura B da ADR-0017 a taxa-base é da mesma ordem em toda
@@ -353,7 +355,8 @@ porque os dois discordam de um jeito legível: ganho premia a variável que é
 )
 
 Três coisas no ranking. O histórico do #emph[próprio número de voo] nos três
-meses anteriores é a variável isolada mais forte do D−1 e a segunda do H−1: a
+meses anteriores é a variável isolada mais forte nos dois horizontes, por
+margem estreita sobre o bloco previsto no H−1: a
 malha carrega atraso estrutural por horário e por trecho, e o número de voo é o
 identificador mais fino que existe sem tipo de aeronave. O bloco previsto e a
 distância vêm logo atrás nos dois horizontes, e são quase a mesma informação — o

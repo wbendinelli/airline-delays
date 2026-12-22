@@ -64,9 +64,10 @@ rebuilds the raw files (168 files, 2.17 GB) and the staged flight table
 (13,652,322 legs, one parquet per year) from ANAC's servers; `just fact` writes
 two intermediates under `data/derived/`; `just predict-dataset` writes the
 flight-level modelling table under `data/derived/ml/` (10,200,560 rows x 65
-columns); `just demo` writes under `data/derived/demo/`. The Zenodo record of
-release v1.0.0 archives the repository with its tracked tables; the regenerated
-layers are rebuilt from ANAC's files.
+columns); `just demo` writes under `data/derived/demo/`. No Zenodo record
+exists yet (`ROADMAP.md`); once a release is deposited, its record archives the
+repository with its tracked tables, and the regenerated layers are still
+rebuilt from ANAC's files.
 
 ## Which panel?
 
