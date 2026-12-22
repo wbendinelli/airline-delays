@@ -137,19 +137,21 @@ Extension of this repository, not of the monograph. Two incumbents at tau = 200 
 
 ## 7. Bridge to the 2016 article (published signs, Table 3 column 2 and Table 6 column 2)
 
-| variable | theory object | expected | Table 3 (2): b, stars | Table 6 (2): b, stars | pattern over the six columns of Table 3 |
-|---|---|---|---|---|---|
-| `dailyflcong` | flight volumes in the congested (peak) period: f1 + f2 with c' > 0 | + | 0.0043 * | 0.0016  | +6 / -0 / absent 0 |
-| `dailyflncong` | flight volumes off peak: the period where the model puts no congestion | + | 0.0044 ** | 0.0014  | +6 / -0 / absent 0 |
-| `prwheather` | non-strategic delay: weather and airport restrictions | + | 4.7145 *** | 4.7385 *** | +6 / -0 / absent 0 |
-| `princident` | non-strategic delay: incidents | + | 6.1807 *** | 6.3062 *** | +6 / -0 / absent 0 |
-| `pr_connc` | non-strategic delay: aircraft rotation (code RA) | + | 2.4781 *** | 2.3032 *** | +6 / -0 / absent 0 |
-| `maxprdel` | the airport's congestion state: delays of all carriers at the busier endpoint | + | 1.5460 *** | 1.6945 *** | +6 / -0 / absent 0 |
-| `cshare` | cooperation outside the model | none | 0.0081  | 0.0132  | +6 / -0 / absent 0 |
-| `rthhi` | market power on the route: d' < 0 in equation (12) | none | 0.8192 ** | -0.3126 *** | +6 / -0 / absent 0 |
-| `maxcthhi` | internalisation at the airport: the dominant carrier's own share of MCD, Proposition 1 | - | -1.5144 *** | 0.1057  | +0 / -6 / absent 0 |
-| `lcc` | a low-cost carrier on the route: 'Pressuposição 3' (Assumption 3) | - | -0.0412  | -0.1636 *** | +2 / -1 / absent 3 |
-| `maxalccfu` | a low-cost carrier at either endpoint city: the non-price spillover | - | -0.4234 ** | -0.1793  | +0 / -3 / absent 3 |
+| variable | theory object | hypothesis | expected sign | Table 3 (2): b, stars | Table 6 (2): b, stars | pattern over the six columns of Table 3 |
+|---|---|---|---|---|---|---|
+| `dailyflcong` | flight volumes in the congested (peak) period: f1 + f2 with c' > 0 | control | + | 0.0043 * | 0.0016  | +6 / -0 / absent 0 |
+| `dailyflncong` | flight volumes off peak: the period where the model puts no congestion | control | + | 0.0044 ** | 0.0014  | +6 / -0 / absent 0 |
+| `prwheather` | non-strategic delay: weather and airport restrictions | control | + | 4.7145 *** | 4.7385 *** | +6 / -0 / absent 0 |
+| `princident` | non-strategic delay: incidents | control | + | 6.1807 *** | 6.3062 *** | +6 / -0 / absent 0 |
+| `pr_connc` | non-strategic delay: aircraft rotation (code RA) | control | + | 2.4781 *** | 2.3032 *** | +6 / -0 / absent 0 |
+| `maxprdel` | the airport's congestion state: the larger share of delayed flights of the two endpoint cities, all carriers | control | + | 1.5460 *** | 1.6945 *** | +6 / -0 / absent 0 |
+| `cshare` | cooperation outside the model | control | none | 0.0081  | 0.0132  | +6 / -0 / absent 0 |
+| `rthhi` | market power on the route: d' < 0 in equation (12) | H2 | + | 0.8192 ** | -0.3126 *** | +6 / -0 / absent 0 |
+| `maxcthhi` | internalisation at the airport: the dominant carrier's own share of MCD, Proposition 1 | H1 | - | -1.5144 *** | 0.1057  | +0 / -6 / absent 0 |
+| `lcc` | a low-cost carrier on the route: 'Pressuposição 3' (Assumption 3) | H3b | none | -0.0412  | -0.1636 *** | +2 / -1 / absent 3 |
+| `maxalccfu` | a low-cost carrier at either endpoint city: the non-price spillover | H3a | none | -0.4234 ** | -0.1793  | +0 / -3 / absent 3 |
+
+The hypotheses and their signs are the article's (Section 2): H1 and H2 have a direction, and H3, with H3a through the airport and H3b through the route, has none. The theory object is this repository's reading of the game.
 
 ## 8. The figures
 

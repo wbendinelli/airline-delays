@@ -46,10 +46,10 @@ chapter 3 seen in the data (whoever suffers most of the congestion it causes to
 itself schedules more carefully) and hypothesis H1 confirmed.
 
 **Competition on the route.** The coefficient of `rthhi` is positive at 5%: more
-concentration on the route itself comes with higher odds of delay. The model
-left the sign open, between fewer flights and less incentive to keep to
-schedule; the article reads the positive sign as the competition-quality
-channel. The separation between `rthhi` and `maxcthhi` is what allows the two
+concentration on the route itself comes with higher odds of delay. The game of
+chapter 3 leaves that sign open; the article does not. Its hypothesis H2, taken
+from the competition-quality literature, expects it positive, and this is H2
+confirmed. The separation between `rthhi` and `maxcthhi` is what allows the two
 channels to be measured at the same time: market power where the airline sells,
 internalisation where it congests.
 
@@ -57,8 +57,9 @@ internalisation where it congests.
 `lcc`, is not significant in 2SGMM; its presence in one of the endpoint cities,
 `maxalccfu`, reduces the odds of delay of the incumbents at 5%. The effect
 operates through the city, on routes the entrant does not even fly. It is the
-non-price *spillover* of the article's title, and the monograph's "Pressuposição
-3" (Assumption 3) measured where the model placed it.
+non-price *spillover* of the article's title. The article gave its third
+hypothesis no expected sign; the sign it found is the one that the monograph's
+"Pressuposição 3" (Assumption 3) expected.
 
 **The sign reversal.** In OLS the two concentrations have the opposite sign:
 `rthhi` negative at 1%, `maxcthhi` positive with no star. If endogeneity were

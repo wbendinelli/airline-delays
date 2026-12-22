@@ -56,6 +56,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- `docs/study/bibliography.md`: the 18 works that the article cites and the
+  study did not list, so the List carries the article's 26 references.
+  Chapter 4 cites each one where the article uses it. Eleven have a DOI
+  confirmed at Crossref on 2026-12-22; the seven without one are transcribed
+  from the article's reference list, and the page says which search failed.
 - `reports/prediction/results.md` prints what only the Typst report printed:
   the calibration of the last rolling fold, both horizons side by side
   (`calibration.json`); every leakage check with its result on the real
@@ -82,6 +87,32 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **The hypotheses are the article's, with the article's signs.** Chapter 4
+  gave route concentration an ambiguous expected sign and both low-cost
+  variables a negative one, and derived the three hypotheses from the game of
+  chapter 3. Section 2 of the article does neither. It takes H1 (airport
+  concentration, more internalisation) and H2 (route concentration, less
+  incentive to keep the schedule) from two literatures and gives each a
+  direction, and it states H3, with H3a through the airport and H3b through
+  the route, without a sign restriction. `bridge.py` now records that:
+  `rthhi` expects a positive sign, `lcc` and `maxalccfu` expect none, and each
+  row of `bridge.rows` names its hypothesis. The generated table of
+  `reports/theory/results.md` gains the column. No published coefficient and
+  no number of the model changes.
+- `docs/study/04-from-the-model-to-the-hypotheses.md`, section 1, is rewritten
+  from Section 2 of the article: the airport literature and the route
+  literature, what each assumed away (route symmetry; no effect from the
+  airport), the framework that drops both assumptions, the three hypotheses
+  and the article's conceptual model. Each section says where the game of
+  chapter 3 stands: it delivers H1 in closed form, it has no quality choice
+  and so does not deliver H2, and the monograph's assumption about the entrant
+  is a statement about the entrant, not about the incumbents' response.
+  Chapters 0, 3 and 7 say the same.
+- The description of `maxprdel` in the bridge said "the busier endpoint". The
+  registry defines it as the larger share of delayed flights of the two
+  endpoint cities, all carriers, and the bridge now says that.
+- `docs/study/bibliography.md` listed Brueckner and Van Dender (2008) as cited
+  in chapter 4, which does not cite it.
 - `reports/theory/results.md`, the table that leads from the model to the
   article: the column of expected signs printed a hyphen both for a negative
   sign and for no expected sign, so `cshare` and `rthhi` (none) read like
