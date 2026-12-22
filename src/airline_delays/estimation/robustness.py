@@ -233,9 +233,11 @@ def city_pair(od: str) -> str:
 
 
 def partial_block(sample: pd.DataFrame, spec: ColumnSpec) -> Block:
-    """The rows ``estimators.fit`` uses, with the same dummies projected out."""
-    if not spec.is_iv:
-        raise ValueError("only the instrumented columns are re-estimated here")
+    """The rows ``estimators.fit`` uses, with the same dummies projected out.
+
+    A least-squares column has no excluded instrument: its regressors are their
+    own instruments, so ``z`` is ``x``.
+    """
     names = [*spec.endog, *spec.exog]
     needed = [spec.regressand, *names, *spec.instruments]
     data = sample.dropna(subset=needed).sort_values(["od", "ym"]).reset_index(drop=True)
@@ -249,10 +251,11 @@ def partial_block(sample: pd.DataFrame, spec: ColumnSpec) -> Block:
     if np.linalg.matrix_rank(values / np.linalg.norm(raw, axis=0), tol=1e-7) < len(needed):
         raise ValueError("a variable is a combination of the dummies and the others")
     k2, k = len(spec.endog), len(names)
+    x = values[:, 1 : 1 + k]
     return Block(
         y=values[:, 0],
-        x=values[:, 1 : 1 + k],
-        z=np.hstack([values[:, 1 + k2 : 1 + k], values[:, 1 + k :]]),
+        x=x,
+        z=np.hstack([x[:, k2:], values[:, 1 + k :]]) if spec.is_iv else x,
         basis=basis,
         names=tuple(names),
         n_endog=k2,
@@ -321,6 +324,8 @@ def two_step_gmm(block: Block, weight: Smoother, errors: Smoother | None = None)
         "se": dict(zip(block.names, np.sqrt(np.diag(variance)).tolist(), strict=True)),
         "j_stat": j_stat,
         "j_p": float(_stats.chi2.sf(j_stat, j_df)) if j_df else float("nan"),
+        # d b / d (Z'y / N) with the weight held: what a direct effect of Z is multiplied by.
+        "bread": bread,
     }
 
 

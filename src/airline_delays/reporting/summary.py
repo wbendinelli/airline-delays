@@ -322,6 +322,39 @@ def _robustness() -> dict[str, Any]:
             "beyond_twice": ruler["beyond_twice"],
             "beyond_twice_share": round(ruler["beyond_twice_share"], 4),
         },
+        "exclusion_smallest_delta": _smallest_delta(),
+        "specification_curve": _curve_counts(),
+    }
+
+
+def _smallest_delta() -> dict[str, Any]:
+    """The direct effect of the instruments at which each 95% interval includes zero."""
+    data = _json(paths.REPLICATION_REPORTS / "exclusion.json")
+    return {
+        f"table3_col{column}": {
+            key: {
+                name: {k: round(v, 4) for k, v in cell["smallest_delta"].items()}
+                for name, cell in cells.items()
+            }
+            for key, cells in block["by_covariance"].items()
+        }
+        for column, block in data["columns"].items()
+    }
+
+
+def _curve_counts() -> dict[str, Any]:
+    """How many specifications there are, by sign and level, overall and by variance choice."""
+    data = _json(paths.REPLICATION_REPORTS / "specification_curve.json")
+    return {
+        "n_specifications": data["meta"]["n_specifications"],
+        **{
+            name: {
+                "all": data["tally"][name]["all"],
+                "by_estimator": data["tally"][name]["by_choice"]["estimator"],
+                "by_variance": data["tally"][name]["by_choice"]["variance"],
+            }
+            for name in ("rthhi", "maxcthhi", "lcc")
+        },
     }
 
 
@@ -539,7 +572,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "data/analysis/article_panel_manifest.json",
             "data/analysis/*.parquet",
             "src/airline_delays/estimation/published.json",
-            "reports/replication/{summary,results,robustness}.json",
+            "reports/replication/{summary,results,robustness,exclusion,specification_curve}.json",
             "reports/prediction/{dataset,rolling,fixed,leakage}.json",
             "reports/theory/{model,figures}.json",
             "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",

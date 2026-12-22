@@ -424,9 +424,9 @@ def estimate(ctx: typer.Context) -> None:
 )
 def robustness(ctx: typer.Context) -> None:
     """Extension: Tables 3, 4 and 7 under other inference choices -> reports/replication/."""
-    from airline_delays.estimation import robustness as robustness_run
+    from airline_delays.reporting import specification_curve_report
 
-    _passthrough(robustness_run.main, ctx)
+    _passthrough(specification_curve_report.main, ctx)
 
 
 @app.command(

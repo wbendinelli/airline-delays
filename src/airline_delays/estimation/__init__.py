@@ -19,6 +19,9 @@ the article's own panel and compared with the published values (`airline-delays 
 ``compare`` / ``report`` / ``sensitivity`` / ``run``
     The comparison with the published values, the Markdown report, the seasonality grid and
     the orchestrator that writes ``reports/replication/``.
+``robustness`` / ``exclusion`` / ``specification_curve``
+    [Extension] Appendix E: the article's columns under other inference choices, with nearly
+    excluded instruments, and under every combination of the choices (`airline-delays robustness`).
 ``event_study``
     [Extension] The low-cost carrier's arrival as a staggered event, on the reconstruction
     panel (`airline-delays event-study`); it goes beyond the article.
@@ -32,10 +35,13 @@ from __future__ import annotations
 __all__ = [
     "common",
     "event_study",
+    "exclusion",
     "kp",
     "published",
+    "robustness",
     "run",
     "sensitivity",
+    "specification_curve",
     "table2",
     "table3",
     "table4",
