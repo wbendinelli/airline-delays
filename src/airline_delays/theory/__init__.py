@@ -40,7 +40,7 @@ Layout
     files and ``results.md``). Deterministic and offline: a second run on an
     unchanged tree changes nothing.
 
-Every number the Portuguese chapters under ``docs/study/`` quote about the
+Every number the chapters under ``docs/study/`` quote about the
 model comes from ``reports/theory/model.json``; every figure from
 ``reports/theory/figures/``. Nothing here is estimated on data.
 """

@@ -3,13 +3,13 @@
   "source": "Figures 1-5 redrawn from piecewise-linear curves after Cohen and Coughlin (2003) and Cohen, Coughlin and Ott (2009); nothing copied. Figures 6-11 from theory/equilibrium.py and theory/bridge.py. Stylised, not calibrated.",
   "figures": {
     "fig1": {
-      "file": "figures/fig1_nivel_eficiente.svg",
-      "title": "Figura 1 — O nível eficiente de congestionamento",
-      "insight": "Sem tarifa, o mercado voa 8 voos além do ótimo",
+      "file": "figures/fig1_efficient_level.svg",
+      "title": "Figure 1. The efficient level of congestion",
+      "insight": "Without a toll, the market flies 8 flights beyond the optimum",
       "curves": {
-        "CMgP": "30 for Q <= 40, 30 + 0.5 (Q - 40) beyond",
-        "CMgS": "30 + 1.5 (Q - 40) for Q >= 40",
-        "BMg": "100 - Q"
+        "PMC": "30 for Q <= 40, 30 + 0.5 (Q - 40) beyond",
+        "SMC": "30 + 1.5 (Q - 40) for Q >= 40",
+        "MB": "100 - Q"
       },
       "points": {
         "A": [
@@ -39,18 +39,18 @@
         "toll_AD_equals_PS_minus_PP": 8.0,
         "toll_pigou_at_QS": 12.0
       },
-      "note": "AD = P_S - P_P is what the monograph's text says; the Pigouvian toll t* = CMgS(Q_S) - CMgP(Q_S) coincides with it only when CMgP is flat between Q_S and Q_P."
+      "note": "AD = P_S - P_P is what the monograph's text says; the Pigouvian toll t* = SMC(Q_S) - PMC(Q_S) coincides with it only when PMC is flat between Q_S and Q_P."
     },
     "fig2": {
-      "file": "figures/fig2_incerteza.svg",
-      "title": "Figura 2 — Benefício marginal em condições de incerteza",
-      "insight": "Quando o benefício surpreende, a tarifa perde menos que a cota (20 contra 45)",
+      "file": "figures/fig2_uncertainty.svg",
+      "title": "Figure 2. Marginal benefit under uncertainty",
+      "insight": "When the benefit surprises, the toll loses less than the quota (20 against 45)",
       "curves": {
-        "CMgP": "as Figure 1",
-        "CMgS": "as Figure 1",
-        "BMgE": "100 - Q (expected)",
-        "BMgR": "115 - Q (realised)",
-        "CMgP + t": "CMgP shifted up by the toll set on BMgE"
+        "PMC": "as Figure 1",
+        "SMC": "as Figure 1",
+        "MB_E": "100 - Q (expected)",
+        "MB_R": "115 - Q (realised)",
+        "PMC + t": "PMC shifted up by the toll set on MB_E"
       },
       "points": {
         "A": [
@@ -77,22 +77,22 @@
       "quantities": {
         "toll_set_on_expectations": 12.0,
         "Q_Q_quota": 52.0,
-        "Q_S_efficient_under_BMgR": 58.0,
+        "Q_S_efficient_under_MB_R": 58.0,
         "P_S": 57.0,
         "Q_T_under_the_toll": 62.0,
         "triangle_ABC_area_quantity_regulation": 45.0,
         "triangle_CEF_area_price_regulation": 20.0
       },
-      "note": "With these slopes (|CMgS'| = 1.5 > |BMg'| = 1) the price instrument loses less: CEF < ABC, the case the monograph's text concludes with."
+      "note": "With these slopes (|SMC'| = 1.5 > |MB'| = 1) the price instrument loses less: CEF < ABC, the case the monograph's text concludes with."
     },
     "fig3": {
-      "file": "figures/fig3_expansao.svg",
-      "title": "Figura 3 — Custo marginal social e privado antes e depois de uma expansão",
-      "insight": "Expandir o aeroporto só descongestiona quem não responde ao preço",
+      "file": "figures/fig3_expansion.svg",
+      "title": "Figure 3. Social and private marginal cost before and after an expansion",
+      "insight": "Expanding the airport only relieves congestion when demand does not respond to price",
       "curves": {
-        "before": "CMgP/CMgS as Figure 1 with the congestion threshold at Q_T = 40",
+        "before": "PMC/SMC as Figure 1 with the congestion threshold at Q_T = 40",
         "after": "the same curves shifted right by 24 (threshold Q_TX = 64)",
-        "BMg": "100 - Q (elastic demand)",
+        "MB": "100 - Q (elastic demand)",
         "inelastic demand": "vertical at Q_I = 50"
       },
       "points": {
@@ -127,13 +127,13 @@
       "note": "Elastic demand: the equilibrium moves from Q_E to Q_E' and stays beyond the new threshold, so congestion persists. Inelastic demand: Q_I is below the new threshold, so the expansion removes congestion."
     },
     "fig4": {
-      "file": "figures/fig4_externalidade_de_rede.svg",
-      "title": "Figura 4 — Expansão do aeroporto levando em conta as externalidades de rede",
-      "insight": "O aeroporto-spoke para em 70 voos; a rede justifica 85",
+      "file": "figures/fig4_network_externality.svg",
+      "title": "Figure 4. Airport expansion taking network externalities into account",
+      "insight": "The spoke airport stops at 70 flights; the network justifies 85",
       "curves": {
-        "CMg": "30 (flat)",
-        "BMg local": "100 - Q",
-        "BMg social": "115 - Q"
+        "MC": "30 (flat)",
+        "MB local": "100 - Q",
+        "MB social": "115 - Q"
       },
       "points": {
         "Q_0": [
@@ -153,14 +153,14 @@
       "note": "The spoke airport that sets flights where its local marginal benefit meets marginal cost stops at Q_0; the network-wide benefit justifies Q_1, reached with a subsidy equal to the gap between the two benefit curves."
     },
     "fig5": {
-      "file": "figures/fig5_congestionamento_e_rede.svg",
-      "title": "Figura 5 — Congestionamento e externalidades de rede",
-      "insight": "Quando congestionamento e rede se compensam, o mercado já está no ótimo",
+      "file": "figures/fig5_congestion_and_network.svg",
+      "title": "Figure 5. Congestion and network externalities",
+      "insight": "When congestion and network effects offset each other, the market is already at the optimum",
       "curves": {
-        "CMgP": "as Figure 1",
-        "CMgS": "as Figure 1",
-        "BMg local": "100 - Q",
-        "BMg social": "120 - Q"
+        "PMC": "as Figure 1",
+        "SMC": "as Figure 1",
+        "MB local": "100 - Q",
+        "MB social": "120 - Q"
       },
       "points": {
         "market": [
@@ -191,9 +191,9 @@
       "note": "Drawn as the monograph describes its Figure 5: the two externalities offset each other exactly, so the market quantity Q_0 is already the efficient Q* and no intervention is needed."
     },
     "fig6": {
-      "file": "figures/fig6_funcao_de_reacao.svg",
-      "title": "Figura 6 — A função de reação da seguidora e os equilíbrios (exemplo linear)",
-      "insight": "A seguidora corta metade de cada voo extra da líder",
+      "file": "figures/fig6_reaction_function.svg",
+      "title": "Figure 6. The follower's reaction function and the equilibria (linear example)",
+      "insight": "The follower cuts half a flight for each extra flight of the leader",
       "points": {
         "stackelberg": [
           45.0,
@@ -218,9 +218,9 @@
       "note": "Linear example of model.json; the follower's reaction is f2 = (D - b f1)/(2b)."
     },
     "fig7": {
-      "file": "figures/fig7_tarifas_por_estrutura.svg",
-      "title": "Figura 7 — Tarifas no ótimo simétrico por estrutura de mercado",
-      "insight": "A líder de Stackelberg paga três quartos do dano marginal sob custo linear",
+      "file": "figures/fig7_tolls_by_market_structure.svg",
+      "title": "Figure 7. Tolls at the symmetric optimum by market structure",
+      "insight": "The Stackelberg leader pays three quarters of the marginal damage under linear cost",
       "quantities": {
         "monopoly": 0.0,
         "cournot_and_follower": 0.5,
@@ -232,9 +232,9 @@
       "note": "Proposition 1 of Brueckner and Van Dender (2008) as numbers; the quadratic bar is where lambda* > 1/2 lifts the leader's toll above three quarters."
     },
     "fig8": {
-      "file": "figures/fig8_estatica_curvatura.svg",
-      "title": "Figura 8 — Estática comparativa na curvatura do custo de congestionamento",
-      "insight": "Custo marginal mais curvo: a seguidora reage mais e a líder paga mais",
+      "file": "figures/fig8_cost_curvature.svg",
+      "title": "Figure 8. Comparative statics in the curvature of the congestion cost",
+      "insight": "A more curved marginal cost: the follower reacts more and the leader pays more",
       "quantities": {
         "q": [
           0.0,
@@ -272,9 +272,9 @@
       "note": "From model.json comparative_statics.cost_curvature."
     },
     "fig9": {
-      "file": "figures/fig9_demanda_inelastica.svg",
-      "title": "Figura 9 — Demanda inelástica: o total de Stackelberg contra o ótimo",
-      "insight": "Com demanda inclinada, o tráfego de Stackelberg cai abaixo do ótimo",
+      "file": "figures/fig9_inelastic_demand.svg",
+      "title": "Figure 9. Inelastic demand: the Stackelberg total against the optimum",
+      "insight": "With sloping demand, Stackelberg traffic falls below the optimum",
       "quantities": {
         "dd": [
           0.0,
@@ -316,9 +316,9 @@
       "note": "From model.json comparative_statics.demand_slope."
     },
     "fig10": {
-      "file": "figures/fig10_entrante_lcc.svg",
-      "title": "Figura 10 — A entrante de baixo custo e a parcela internalizada",
-      "insight": "A entrante de baixo custo internaliza a maior parcela do dano marginal",
+      "file": "figures/fig10_low_cost_entrant.svg",
+      "title": "Figure 10. The low-cost entrant and the internalised share",
+      "insight": "The low-cost entrant internalises the largest share of the marginal damage",
       "quantities": {
         "duopoly_shares": [
           0.5,
@@ -335,9 +335,9 @@
       "note": "From model.json extension_lcc; labelled as this repository's extension."
     },
     "fig11": {
-      "file": "figures/fig11_inversao_de_sinal.svg",
-      "title": "Figura 11 — OLS contra 2SGMM nos regressores de estrutura de mercado",
-      "insight": "O 2SGMM inverte o sinal das duas concentrações",
+      "file": "figures/fig11_sign_reversal.svg",
+      "title": "Figure 11. OLS against 2SGMM on the market-structure regressors",
+      "insight": "2SGMM reverses the sign of both concentrations",
       "quantities": {
         "variables": [
           "rthhi",

@@ -821,77 +821,66 @@
       {
         "variable": "dailyflcong",
         "theory_object": "flight volumes in the congested (peak) period: f1 + f2 with c' > 0",
-        "theory_object_pt": "volumes de voo no pico: f1 + f2, com c' > 0",
         "expected_sign": "+",
         "rationale": "more flights in congested hours raise c(F) and delays"
       },
       {
         "variable": "dailyflncong",
         "theory_object": "flight volumes off peak: the period where the model puts no congestion",
-        "theory_object_pt": "volumes fora do pico: o período sem congestionamento no modelo",
         "expected_sign": "+",
         "rationale": "the model predicts nothing here; the article finds the same positive sign as on peak"
       },
       {
         "variable": "prwheather",
         "theory_object": "non-strategic delay: weather and airport restrictions",
-        "theory_object_pt": "atraso não estratégico: clima e restrições de aeroporto",
         "expected_sign": "+",
         "rationale": "a control outside the game"
       },
       {
         "variable": "princident",
         "theory_object": "non-strategic delay: incidents",
-        "theory_object_pt": "atraso não estratégico: incidentes",
         "expected_sign": "+",
         "rationale": "a control outside the game"
       },
       {
         "variable": "pr_connc",
         "theory_object": "non-strategic delay: aircraft rotation (code RA)",
-        "theory_object_pt": "atraso não estratégico: rotação de aeronave (código RA)",
         "expected_sign": "+",
         "rationale": "a control outside the game"
       },
       {
         "variable": "maxprdel",
         "theory_object": "the airport's congestion state: delays of all carriers at the busier endpoint",
-        "theory_object_pt": "o estado de congestionamento do aeroporto: atrasos de todas as empresas na ponta mais movimentada",
         "expected_sign": "+",
         "rationale": "c(F) is a function of everybody's traffic"
       },
       {
         "variable": "cshare",
         "theory_object": "cooperation outside the model",
-        "theory_object_pt": "cooperação fora do modelo",
         "expected_sign": null,
         "rationale": "no prediction"
       },
       {
         "variable": "rthhi",
         "theory_object": "market power on the route: d' < 0 in equation (12)",
-        "theory_object_pt": "poder de mercado na rota: d' < 0 na equação (12)",
         "expected_sign": null,
         "rationale": "ambiguous: the monograph's Table 1 expected '-, +'; the 2016 article reads it as the competition-quality channel"
       },
       {
         "variable": "maxcthhi",
         "theory_object": "internalisation at the airport: the dominant carrier's own share of MCD, Proposition 1",
-        "theory_object_pt": "internalização no aeroporto: a parcela própria do dano marginal da dominante, Proposição 1",
         "expected_sign": "-",
         "rationale": "a carrier that faces its own congestion restrains flights; the toll it needs is smaller"
       },
       {
         "variable": "lcc",
-        "theory_object": "a low-cost carrier on the route: 'Pressuposição 3'",
-        "theory_object_pt": "uma LCC na rota: 'Pressuposição 3'",
+        "theory_object": "a low-cost carrier on the route: 'Pressuposição 3' (Assumption 3)",
         "expected_sign": "-",
         "rationale": "the monograph's Table 1 expects both LCC dummies to reduce delays"
       },
       {
         "variable": "maxalccfu",
         "theory_object": "a low-cost carrier at either endpoint city: the non-price spillover",
-        "theory_object_pt": "uma LCC em uma das cidades-extremo: o spillover não-preço",
         "expected_sign": "-",
         "rationale": "same expectation, at the city rather than the route"
       }

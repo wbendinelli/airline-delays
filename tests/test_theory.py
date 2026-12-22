@@ -336,8 +336,8 @@ class TestFigures:
             root = ET.fromstring(markup)
             assert root.tag == SVG_TAG, key
             assert info["insight"] and info["title"] and info["quantities"], key
-        economics = (out / "figures/fig1_nivel_eficiente.svg").read_text(encoding="utf-8")
-        assert "CMgS" in economics and "CMgP" in economics and "BMg" in economics
+        economics = (out / "figures/fig1_efficient_level.svg").read_text(encoding="utf-8")
+        assert "SMC" in economics and "PMC" in economics and "MB" in economics
 
     def test_points_lie_on_their_curves(self, drawn: tuple[Path, dict[str, Any]]) -> None:
         _, payload = drawn

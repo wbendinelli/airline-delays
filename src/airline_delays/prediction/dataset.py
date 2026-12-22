@@ -10,7 +10,7 @@ actual time is a field of the *Boletim de Alteração de Vôo*, which IAC 1504
 requires only "sempre que houver alguma alteração": an empty actual time on a
 realised flight is the absence of a reported alteration, not an unknown outcome.
 A panel of three reviewers read the instruction and the prediction outputs
-and adopted that reading (`docs/notes/colegiado-adr0012.md`).
+and adopted that reading (`docs/notes/review-panel-adr0012.md`).
 So a realised flight of a **pre-2010** year, operated by a carrier whose
 `groups.csv` class is FSC, LCC or regional, with an empty actual time, gets a
 delay of 0 and carries the flag ``on_time_no_bav``.

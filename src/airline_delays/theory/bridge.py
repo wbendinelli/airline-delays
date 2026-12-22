@@ -7,7 +7,7 @@ object each regressor stands for, and what sign the theory expects, is a
 judgment recorded once here (:data:`ROWS`); the published coefficients, signs
 and stars are read from ``src/airline_delays/estimation/published.json`` (written by
 ``src/airline_delays/estimation/published.py`` out of the article's text) and joined, never
-typed. ``docs/study/04-do-modelo-as-hipoteses.md`` quotes the result out of
+typed. ``docs/study/04-from-the-model-to-the-hypotheses.md`` quotes the result out of
 ``reports/theory/model.json``.
 """
 
@@ -25,7 +25,6 @@ TABLES = ("table3", "table6")
 class BridgeRow:
     variable: str
     theory_object: str
-    theory_object_pt: str
     expected_sign: str | None
     rationale: str
 
@@ -34,77 +33,66 @@ ROWS: tuple[BridgeRow, ...] = (
     BridgeRow(
         "dailyflcong",
         "flight volumes in the congested (peak) period: f1 + f2 with c' > 0",
-        "volumes de voo no pico: f1 + f2, com c' > 0",
         "+",
         "more flights in congested hours raise c(F) and delays",
     ),
     BridgeRow(
         "dailyflncong",
         "flight volumes off peak: the period where the model puts no congestion",
-        "volumes fora do pico: o período sem congestionamento no modelo",
         "+",
         "the model predicts nothing here; the article finds the same positive sign as on peak",
     ),
     BridgeRow(
         "prwheather",
         "non-strategic delay: weather and airport restrictions",
-        "atraso não estratégico: clima e restrições de aeroporto",
         "+",
         "a control outside the game",
     ),
     BridgeRow(
         "princident",
         "non-strategic delay: incidents",
-        "atraso não estratégico: incidentes",
         "+",
         "a control outside the game",
     ),
     BridgeRow(
         "pr_connc",
         "non-strategic delay: aircraft rotation (code RA)",
-        "atraso não estratégico: rotação de aeronave (código RA)",
         "+",
         "a control outside the game",
     ),
     BridgeRow(
         "maxprdel",
         "the airport's congestion state: delays of all carriers at the busier endpoint",
-        "o estado de congestionamento do aeroporto: atrasos de todas as empresas na ponta mais movimentada",
         "+",
         "c(F) is a function of everybody's traffic",
     ),
     BridgeRow(
         "cshare",
         "cooperation outside the model",
-        "cooperação fora do modelo",
         None,
         "no prediction",
     ),
     BridgeRow(
         "rthhi",
         "market power on the route: d' < 0 in equation (12)",
-        "poder de mercado na rota: d' < 0 na equação (12)",
         None,
         "ambiguous: the monograph's Table 1 expected '-, +'; the 2016 article reads it as the competition-quality channel",
     ),
     BridgeRow(
         "maxcthhi",
         "internalisation at the airport: the dominant carrier's own share of MCD, Proposition 1",
-        "internalização no aeroporto: a parcela própria do dano marginal da dominante, Proposição 1",
         "-",
         "a carrier that faces its own congestion restrains flights; the toll it needs is smaller",
     ),
     BridgeRow(
         "lcc",
-        "a low-cost carrier on the route: 'Pressuposição 3'",
-        "uma LCC na rota: 'Pressuposição 3'",
+        "a low-cost carrier on the route: 'Pressuposição 3' (Assumption 3)",
         "-",
         "the monograph's Table 1 expects both LCC dummies to reduce delays",
     ),
     BridgeRow(
         "maxalccfu",
         "a low-cost carrier at either endpoint city: the non-price spillover",
-        "uma LCC em uma das cidades-extremo: o spillover não-preço",
         "-",
         "same expectation, at the city rather than the route",
     ),

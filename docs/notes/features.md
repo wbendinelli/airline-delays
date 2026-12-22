@@ -1,282 +1,281 @@
-# Features, tabela-fato e painel reconstruído — o que cada coluna é e por que
+# Features, fact table and reconstruction panel: what each column is and why
 
-Nota de pesquisa em português (ADR-0006: código e nomes de coluna em inglês,
-notas e relatórios em português). Descreve o que `just fact` e `just panel`
-constroem a partir de `data/staged/`, quais decisões estão embutidas em cada
-número e o que o painel reconstruído compartilha com o painel de estimação do
-artigo. Todos os números foram medidos nesta base
+Research note. It describes what `just fact` and `just panel`
+build from `data/staged/`, which decisions are embedded in each
+number and what the reconstruction panel shares with the article's estimation
+panel. All the numbers were measured on this dataset
 (`data/analysis/manifest.json`, `data/analysis/panel_manifest.json`,
-`reports/summary.json`) e o dicionário completo, gerado do registro, está em
+`reports/summary.json`) and the full dictionary, generated from the registry, is in
 [`docs/dictionary.md`](../dictionary.md).
 
-## 1. Uma tabela-fato, e todo o resto é projeção dela
+## 1. One fact table, and everything else is a projection of it
 
-O ADR-0004 fixa **um** grão canônico — `grupo × rota × mês`, no universo de
-replicação — e obriga todo outro grão a ser uma projeção testada dele. A razão é
-simples e cara de aprender: duas tabelas construídas independentemente no mesmo
-recorte viram duas fontes de verdade, e a que estiver errada só aparece meses
-depois, dentro de uma regressão.
+ADR-0004 fixes **one** canonical grain, `group × route × month` in the replication
+universe, and requires every other grain to be a tested projection of it. The reason is
+simple and expensive to learn: two tables built independently on the same
+cut become two sources of truth, and the one that is wrong only shows up months
+later, inside a regression.
 
 ```
-data/staged/year=AAAA/part-0.parquet          13.652.322 etapas de voo
-        │  uma varredura por ano (airline_delays.fact.build.build_fact)
+data/staged/year=YYYY/part-0.parquet          13,652,322 flight legs
+        │  one scan per year (airline_delays.fact.build.build_fact)
         ▼
-data/analysis/fact_group_route_month.parquet  165.763 células × 87 colunas
-        │  airline_delays.fact.projections.aggregate(fact, grão)
-        ├─► route_month  ──► airline_delays.panel.build  ──► panel_route_month  31.313 × 228
-        ├─► city_month                                                          21.231 linhas
-        └─► airline_city_month                                                  49.801 linhas
+data/analysis/fact_group_route_month.parquet  165,763 cells × 87 columns
+        │  airline_delays.fact.projections.aggregate(fact, grain)
+        ├─► route_month  ──► airline_delays.panel.build  ──► panel_route_month  31,313 × 228
+        ├─► city_month                                                          21,231 rows
+        └─► airline_city_month                                                  49,801 rows
 ```
 
-Custo medido (`reports/summary.json`, `reconstruction.fact.seconds` e
-`reconstruction.panel.seconds`): cerca de **11 s** para a tabela-fato e as duas
-projeções de cidade, cerca de **8 s** para o painel, numa máquina de 16 GB. A
-varredura é ano a ano por regra do brief, não por lentidão — uma única
-varredura das catorze partições com um `GROUP BY` largo é a forma que faz a
-máquina usar swap.
+Measured cost (`reports/summary.json`, `reconstruction.fact.seconds` and
+`reconstruction.panel.seconds`): about **11 s** for the fact table and the two
+city projections, about **8 s** for the panel, on a 16 GB machine. The
+scan goes year by year as a rule of the brief, not because it is slow: a single
+scan of the fourteen partitions with a wide `GROUP BY` is the form that makes the
+machine swap.
 
-A unidade da varredura é o **ano civil do voo**, não o diretório
-`year=AAAA` (ADR-0016). O diretório é o ano do arquivo de origem e a coluna
-`year` vem de `flight_date`: as duas divergem em 3.723 linhas, e agrupar dentro
-do diretório e concatenar emitia a mesma célula duas vezes — 844 linhas sobre
-422 chaves na tabela-fato e 866 linhas sobre 433 chaves no painel, com contagens
-iguais e medianas diferentes, porque cada cópia calculava a sua sobre parte dos
-voos. `year_source_sql()` (`src/airline_delays/fact/build.py`) seleciona
-`WHERE year = <alvo>` sobre a árvore inteira (as estatísticas de row-group do
-parquet podam o resto, e o custo não muda), `build_fact()` afirma a unicidade
-na saída e `src/airline_delays/panel/build.py` na entrada.
+The unit of the scan is the **calendar year of the flight**, not the directory
+`year=YYYY` (ADR-0016). The directory is the year of the source file and the column
+`year` comes from `flight_date`: the two diverge in 3,723 rows, and grouping inside
+the directory and concatenating emitted the same cell twice (844 rows over
+422 keys in the fact table and 866 rows over 433 keys in the panel), with equal
+counts and different medians, because each copy computed its own over part of the
+flights. `year_source_sql()` (`src/airline_delays/fact/build.py`) selects
+`WHERE year = <target>` over the whole tree (the row-group statistics of the
+parquet prune the rest, and the cost does not change), `build_fact()` asserts uniqueness
+on output and `src/airline_delays/panel/build.py` on input.
 
-O teste de aditividade (`TestAdditivity`, em `tests/test_fact.py`) e a view
-`v_check_additivity` em `sql/views.sql` fecham o ciclo pelos dois lados: a soma
-da projeção tem de bater com a contagem direta feita sobre os voos. Na base
-completa a view devolve **zero linhas**.
+The additivity test (`TestAdditivity`, in `tests/test_fact.py`) and the view
+`v_check_additivity` in `sql/views.sql` close the loop from both sides: the sum
+of the projection has to match the direct count made over the flights. On the full
+dataset the view returns **zero rows**.
 
-### O que a tabela-fato carrega
+### What the fact table carries
 
-87 colunas: as oito chaves, as contagens de voos (`flights` = realizados +
-cancelados = o `f` do artigo), as famílias simétricas de partida e chegada
-(observações, atrasos acima de 0/15/30/60 minutos, antecipações, outliers, somas
-de minutos em três convenções), bloco programado e realizado com a soma dos
-quadrados (para o desvio-padrão sair exato em qualquer grão), recuperação em
-voo, folga de bloco, as sete categorias do ADR-0005 mais os três conjuntos do
-artigo, os motivos de cancelamento, **24 contagens horárias** e as marcas de
-entrada e saída de grupo na rota.
+87 columns: the eight keys, the flight counts (`flights` = realised +
+cancelled = the article's `f`), the symmetric departure and arrival families
+(observations, delays above 0/15/30/60 minutes, early operations, outliers, sums
+of minutes in three conventions), scheduled and actual block with the sum of
+squares (so that the standard deviation comes out exact at any grain), in-flight
+recovery, block buffer, the seven categories of ADR-0005 plus the three sets of the
+article, the cancellation reasons, **24 hourly counts** and the flags for
+group entry to and exit from the route.
 
-As 24 colunas horárias são o que permite recalcular `peak_hour_share`,
-`hhi_hours` e `sh_night` em qualquer grão sem voltar aos voos. Elas ficam na
-tabela-fato e são descartadas nas projeções: `slim()`
-(`src/airline_delays/fact/build.py`) as remove e arredonda os floats, porque a
-informação já saiu delas.
+The 24 hourly columns are what makes it possible to recompute `peak_hour_share`,
+`hhi_hours` and `sh_night` at any grain without going back to the flights. They stay in the
+fact table and are discarded in the projections: `slim()`
+(`src/airline_delays/fact/build.py`) removes them and rounds the floats, because the
+information has already been taken out of them.
 
-Estatísticas de ordem (mediana, p90) **não** estão na tabela-fato: mediana não
-soma. Elas são calculadas direto dos voos no grão rota-mês, dentro da mesma
-varredura, e é por isso que a convenção do ADR-0012 é um parâmetro de
-`build_fact()` e não uma decisão implícita.
+Order statistics (median, p90) are **not** in the fact table: medians do not
+add up. They are computed directly from the flights at the route-month grain, inside the same
+scan, and that is why the ADR-0012 convention is a parameter of
+`build_fact()` and not an implicit decision.
 
-## 2. O parâmetro que muda tudo: `empty_actual_means_on_time` (ADR-0012)
+## 2. The parameter that changes everything: `empty_actual_means_on_time` (ADR-0012)
 
-Nos arquivos de 2000–2009 um voo `REALIZADO` sem ocorrência vem com os horários
-reais **vazios**. Medido por ano na base inteira
-(`data/analysis/manifest.json`, bloco `missing_actual_by_year`):
+In the 2000-2009 files a `REALIZADO` flight without an occurrence comes with **empty** actual
+times. Measured by year on the whole dataset
+(`data/analysis/manifest.json`, block `missing_actual_by_year`):
 
-| ano | realizados no universo | sem chegada real | % |
+| year | realised in the universe | without actual arrival | % |
 |---|---|---|---|
-| 2000 | 587.007 | 470.274 | 80,1% |
-| 2001 | 610.676 | 462.913 | 75,8% |
-| 2002 | 564.375 | 433.947 | 76,9% |
-| 2003 | 431.646 | 332.415 | 77,0% |
-| 2004 | 456.323 | 345.947 | 75,8% |
-| 2005 | 476.192 | 337.941 | 71,0% |
-| 2006 | 493.853 | 339.684 | 68,8% |
-| 2007 | 513.081 | 303.510 | 59,2% |
-| 2008 | 600.121 | 420.910 | 70,1% |
-| 2009 | 686.216 | 533.389 | 77,7% |
-| 2010 | 796.922 | 146 | 0,02% |
-| 2011 | 898.923 | 145 | 0,02% |
-| 2012 | 942.587 | 115 | 0,01% |
-| 2013 | 894.671 | 11 | 0,001% |
+| 2000 | 587,007 | 470,274 | 80.1% |
+| 2001 | 610,676 | 462,913 | 75.8% |
+| 2002 | 564,375 | 433,947 | 76.9% |
+| 2003 | 431,646 | 332,415 | 77.0% |
+| 2004 | 456,323 | 345,947 | 75.8% |
+| 2005 | 476,192 | 337,941 | 71.0% |
+| 2006 | 493,853 | 339,684 | 68.8% |
+| 2007 | 513,081 | 303,510 | 59.2% |
+| 2008 | 600,121 | 420,910 | 70.1% |
+| 2009 | 686,216 | 533,389 | 77.7% |
+| 2010 | 796,922 | 146 | 0.02% |
+| 2011 | 898,923 | 145 | 0.02% |
+| 2012 | 942,587 | 115 | 0.01% |
+| 2013 | 894,671 | 11 | 0.001% |
 
-A quebra em 2010 é a mudança de layout, não de pontualidade.
+The break in 2010 is the change of layout, not of on-time performance.
 
-O painel de estimação do artigo adota a leitura "vazio = pontual" (ADR-0012);
-o staging deste repositório mantém o campo nulo, e a leitura mora na camada
-que declara qual convenção usa.
+The article's estimation panel adopts the reading "empty = on time" (ADR-0012);
+the staging of this repository keeps the field null, and the reading lives in the layer
+that declares which convention it uses.
 
-**O que a flag faz, exatamente.** Ela não imputa nada na tabela-fato, que carrega
-as duas contagens lado a lado: `arr_delay_obs` (existe horário real) e
-`arr_missing_actual` (realizado, sem horário real, com previsto). A flag escolhe
-o **denominador** das proporções e das médias, em `delay_denominator()`
+**What the flag does, exactly.** It imputes nothing in the fact table, which carries
+the two counts side by side: `arr_delay_obs` (an actual time exists) and
+`arr_missing_actual` (realised, without an actual time, with a scheduled one). The flag chooses
+the **denominator** of the proportions and of the means, in `delay_denominator()`
 (`src/airline_delays/fact/projections.py`):
 
-- `True` → `arr_delay_obs + arr_missing_actual`. O voo sem ocorrência entra no
-  denominador e não no numerador, que é exatamente "operou no horário".
-- `False` → `arr_delay_obs`. A ausência não é dado.
+- `True` → `arr_delay_obs + arr_missing_actual`. The flight without an occurrence enters the
+  denominator and not the numerator, which is exactly "operated on time".
+- `False` → `arr_delay_obs`. Absence is not data.
 
-**O que ela não faz.** Não muda nenhuma contagem de atraso e nenhuma soma de
-minutos — um voo imputado em 0 minuto não está "acima de 0" e soma zero. Isso
-está fixado por teste (`test_the_flag_does_not_move_a_single_delayed_count`,
-em `tests/test_fact.py`), e é a razão de a tabela-fato poder ser neutra em
-relação à convenção.
+**What it does not do.** It changes no delay count and no sum of
+minutes: a flight imputed at 0 minutes is not "above 0" and adds zero. This
+is fixed by a test (`test_the_flag_does_not_move_a_single_delayed_count`,
+in `tests/test_fact.py`), and it is the reason why the fact table can be neutral with
+respect to the convention.
 
-**Consequência prática.** Sob `False`, as taxas de atraso de chegada de
-2000–2009 são calculadas sobre os 20–40% de voos realizados que tiveram
-ocorrência — uma amostra selecionada justamente por ter tido ocorrência — e
-saem muito acima das publicadas. Não é um número melhor; é outra pergunta. O
-painel reconstruído usa `True`, a convenção do painel de estimação do artigo,
-e o valor vigente viaja com a tabela na coluna `empty_actual_means_on_time` e
-no manifesto (`data/analysis/manifest.json`). A camada de previsão lê o campo
-vazio pela ADR-0017, que supersede a metade de previsão da ADR-0012
+**Practical consequence.** Under `False`, the arrival delay rates of
+2000-2009 are computed over the 20-40% of realised flights that had an
+occurrence (a sample selected precisely for having had an occurrence) and
+come out far above the published ones. It is not a better number; it is another question. The
+reconstruction panel uses `True`, the convention of the article's estimation panel,
+and the value in force travels with the table in the column `empty_actual_means_on_time` and
+in the manifest (`data/analysis/manifest.json`). The prediction layer reads the empty
+field through ADR-0017, which supersedes the prediction half of ADR-0012
 (`docs/notes/prediction.md`).
 
-## 3. Sinal do atraso e truncamento (ADR-0008)
+## 3. Sign of the delay and truncation (ADR-0008)
 
-Este repositório mantém a antecipação negativa: um voo que chega adiantado tem
-atraso menor que zero, e a média de minutos o vê assim.
+This repository keeps early operations negative: a flight that arrives early has a
+delay below zero, and the mean of minutes sees it that way.
 
-Para contagens por limiar isso é irrelevante — `max(x,0) > 15` e `x > 15` são o
-mesmo teste —, então `fl_odel`, `fsc_prdelarr` e todos os `sh_*` são iguais sob
-as duas convenções. Para somas de minutos não é, e o painel publica as duas:
-`fsc_minsarr` com sinal e `fsc_minsarr_trunc` truncada em zero, idem na
-partida. O corte de outlier é 313,25 minutos por ADR-0008, aplicado só às
-somas e ao valor absoluto do atraso (ADR-0015): as contagens `*_outliers`
-ficam ao lado para que qualquer média possa ser refeita com ou sem eles.
+For threshold counts this is irrelevant (`max(x,0) > 15` and `x > 15` are the
+same test), so `fl_odel`, `fsc_prdelarr` and all the `sh_*` are equal under
+both conventions. For sums of minutes it is not, and the panel publishes both:
+`fsc_minsarr` signed and `fsc_minsarr_trunc` truncated at zero, likewise for
+departure. The outlier cut-off is 313.25 minutes by ADR-0008, applied only to the
+sums and to the absolute value of the delay (ADR-0015): the `*_outliers` counts
+stay alongside so that any mean can be redone with or without them.
 
-## 4. Grupos, classes e os conjuntos do artigo
+## 4. Groups, classes and the article's sets
 
-`data/external/groups.csv` é a tabela datada ao mês (ADR-0003). Duas coisas que
-parecem detalhe e não são:
+`data/external/groups.csv` is the table dated to the month (ADR-0003). Two things that
+look like a detail and are not:
 
-**A classe segue o grupo absorvedor.** Pantanal dentro da TAM é FSC a partir de
-2009-12; Trip e Total dentro da Azul são LCC a partir de 2012-05. A tabela já
-codifica isso, uma linha por período, e nada a jusante precisa de caso especial.
+**The class follows the absorbing group.** Pantanal inside TAM is FSC from
+2009-12; Trip and Total inside Azul are LCC from 2012-05. The table already
+encodes this, one row per period, and nothing downstream needs a special case.
 
-**Empresa sem rótulo é `other`, nunca nula** (ADR-0011). São 11.114 voos do
-universo, quase todos estrangeiros. Descartá-los encolheria silenciosamente o
-denominador de todo share; chamá-los de "regional" seria uma afirmação sobre
-modelo de negócio que ninguém verificou. O `group` cai no próprio código ICAO,
-então continuam competidores distinguíveis no HHI.
+**A carrier without a label is `other`, never null** (ADR-0011). They are 11,114 flights of the
+universe, almost all foreign. Discarding them would silently shrink the
+denominator of every share; calling them "regional" would be a claim about a
+business model that nobody has verified. The `group` falls back to the ICAO code itself,
+so they remain distinguishable competitors in the HHI.
 
-**Os conjuntos do artigo não são as classes.** O artigo usa quatro grupos como
-FSC (TAM, Varig, Transbrasil, Vasp) e o ADR-0003 classifica também a Avianca
-Brasil como FSC; o "LCC" do artigo são os grupos Gol e Azul, e a classe LCC
-inclui a Webjet enquanto independente. As duas versões são calculadas e as duas
-são publicadas: `fscc_*`/`lccclass_*` pela classe, `fsc_*`/`lccfu_*` pelo
-conjunto do artigo (ADR-0013). Nenhuma foi ajustada para a outra — e a seção 6
-diz qual das duas é a do painel de estimação do artigo.
+**The article's sets are not the classes.** The article uses four groups as
+FSC (TAM, Varig, Transbrasil, Vasp) and ADR-0003 also classifies Avianca
+Brasil as FSC; the article's "LCC" is the Gol and Azul groups, and the LCC class
+includes Webjet while independent. Both versions are computed and both
+are published: `fscc_*`/`lccclass_*` by the class, `fsc_*`/`lccfu_*` by the
+article's set (ADR-0013). Neither was adjusted to the other, and section 6
+says which of the two is that of the article's estimation panel.
 
-## 5. As famílias novas
+## 5. The new families
 
-**Estrutura de mercado.** `n_groups`, `hhi_flights` (Σ s² sobre participação em
-voos), `sh_leader`, `sh_flights_{fsc,lcc,regional,other}`, `n_entries`,
-`n_exits`, `entry_lcc`. O HHI é sempre **recalculado** no grão de destino, nunca
-promediado — `src/airline_delays/schema/columns.py` marca a regra e o teste
-`test_a_proportion_is_never_declared_additive` a cobra.
+**Market structure.** `n_groups`, `hhi_flights` (Σ s² over the share of
+flights), `sh_leader`, `sh_flights_{fsc,lcc,regional,other}`, `n_entries`,
+`n_exits`, `entry_lcc`. The HHI is always **recomputed** at the target grain, never
+averaged: `src/airline_delays/schema/columns.py` marks the rule and the test
+`test_a_proportion_is_never_declared_additive` enforces it.
 
-O HHI de passageiros do artigo (`rthhi`, `maxcthhi`, `gmchhi`) não sai do VRA,
-que é um arquivo de operação sem tráfego. As colunas existem e são inteiramente
-nulas; as versões por voo vão ao lado com outro nome (`rthhi_flights`, …).
+The article's passenger HHI (`rthhi`, `maxcthhi`, `gmchhi`) does not come out of the VRA,
+which is an operations file without traffic. The columns exist and are entirely
+null; the flight-based versions go alongside under another name (`rthhi_flights`, …).
 `passenger_weighted_hhi()` (`src/airline_delays/definitions/concentration.py`)
-é a função com a assinatura certa que devolve `None` até os dados estatísticos
-da ANAC serem coletados. Os nomes `gmchhi` e `maxcthhi` têm antecedente
-documentado de 2013: a monografia de graduação do autor já compunha os dois
-extremos da rota por uma média geométrica **ponderada** pelos voos planejados
-de cada ponta, enquanto aqui a média é a não ponderada — ver
-`docs/notes/monografia-2013.md` seção 3.
+is the function with the right signature that returns `None` until ANAC's statistical
+data are collected. The names `gmchhi` and `maxcthhi` have a documented
+antecedent from 2013: the author's undergraduate monograph already combined the two
+ends of the route by a geometric mean **weighted** by the planned flights
+of each end, whereas here the mean is the unweighted one; see
+`docs/notes/monograph-2013.md` section 3.
 
-**Congestionamento (ADR-0007).** `data/external/capacity.csv` tem **um**
-aeroporto, e uma linha não é um painel: `prcongested` fica nulo e declarado como
-não reproduzido. O proxy interno é o que dá para calcular hoje: dentro de um nó
-e de um **ano**, toma-se a distribuição de movimentos por dia-hora e chama-se
-congestionada toda dia-hora igual ou acima do p90 dessa distribuição. Duas
-propriedades importam — o limiar é relativo à escala do próprio aeroporto, então
-Congonhas não é congestionada só por ser grande; e o limiar é fixo no ano, então
-um mês pode ter mais ou menos que 10% de horas congestionadas, que é justamente
-o sinal. A unidade é o **movimento** (partida na origem + chegada no destino),
-sobre horários **programados**, o que a torna conhecível de véspera e livre de
-vazamento para a camada de previsão.
+**Congestion (ADR-0007).** `data/external/capacity.csv` has **one**
+airport, and one row is not a panel: `prcongested` stays null and declared as
+not reproduced. The internal proxy is what can be computed today: within a node
+and a **year**, take the distribution of movements per day-hour and call
+congested every day-hour at or above the p90 of that distribution. Two
+properties matter. The threshold is relative to the scale of the airport itself, so
+Congonhas is not congested merely for being large; and the threshold is fixed within the year, so
+a month can have more or less than 10% of congested hours, which is precisely
+the signal. The unit is the **movement** (departure at the origin + arrival at the destination),
+over **scheduled** times, which makes it knowable on the day before and free of
+leakage for the prediction layer.
 
-**Hub.** O artigo usa participação de passageiros em conexão da Infraero, que
-não é pública. O substituto é estrutural: a cidade é hub *de um grupo* quando
-ele tem ≥ 20% dos movimentos dela **e** essa participação é ≥ 2× a participação
-dele no sistema no mesmo mês, com piso de 100 movimentos na cidade-mês e 30 do
-próprio grupo. O piso é o que separa medida de ruído: sem ele, a razão promove
-uma regional com quatro movimentos mensais numa cidade pequena acima da Gol no
+**Hub.** The article uses Infraero's share of connecting passengers, which
+is not public. The substitute is structural: the city is a hub *of a group* when
+the group has ≥ 20% of its movements **and** that share is ≥ 2× the group's
+share of the system in the same month, with a floor of 100 movements in the city-month and 30 of
+the group itself. The floor is what separates measurement from noise: without it, the ratio promotes
+a regional carrier with four monthly movements in a small city above Gol in
 Rio de Janeiro.
 
-**Contexto fora do universo.** `n_rows_all`, `n_extra` (DI 1 e 2), `n_return`
-(DI 3), `n_intl_leg`, `n_cargo`, `n_postal`, `n_off_universe`. O universo é um
-filtro, não um fato sobre o mundo: esses voos ocupam a mesma pista na mesma
-hora e por isso entram no painel como contexto, sem nunca entrar em `f`.
+**Context outside the universe.** `n_rows_all`, `n_extra` (DI 1 and 2), `n_return`
+(DI 3), `n_intl_leg`, `n_cargo`, `n_postal`, `n_off_universe`. The universe is a
+filter, not a fact about the world: those flights occupy the same runway at the same
+hour and therefore enter the panel as context, without ever entering `f`.
 
-## 6. Os dois painéis: as mesmas definições
+## 6. The two panels: the same definitions
 
-Há dois painéis de rota-mês em `data/analysis/`, e eles são produtos
-diferentes:
+There are two route-month panels in `data/analysis/`, and they are different
+products:
 
-| | painel reconstruído | painel de estimação do artigo |
+| | reconstruction panel | the article's estimation panel |
 |---|---|---|
-| arquivo | `panel_route_month.parquet` | `article_panel_route_month.parquet` |
-| origem | os 168 CSV do VRA, pelo pipeline desta nota | a base final dos autores (dezembro de 2015), curada por `airline-delays article-panel` (ADR-0020) |
-| rota-meses × colunas | 31.313 × 228 | 24.589 × 52 |
-| rotas, meses | 310, 168 (2000-01 a 2013-12) | 209, 144 (2002-01 a 2013-12) |
-| papel | a base aberta estendida e a entrada do preditor | a entrada de `airline-delays estimate` (`docs/notes/replication.md`) |
-| chave em `reports/summary.json` | `reconstruction.panel` | `article_panel` |
+| file | `panel_route_month.parquet` | `article_panel_route_month.parquet` |
+| origin | the 168 CSV files of the VRA, through the pipeline of this note | the authors' final dataset (December 2015), curated by `airline-delays article-panel` (ADR-0020) |
+| route-months × columns | 31,313 × 228 | 24,589 × 52 |
+| routes, months | 310, 168 (2000-01 to 2013-12) | 209, 144 (2002-01 to 2013-12) |
+| role | the extended open dataset and the input of the predictor | the input of `airline-delays estimate` (`docs/notes/replication.md`) |
+| key in `reports/summary.json` | `reconstruction.panel` | `article_panel` |
 
-O que os liga são **as mesmas definições**, registradas em `DECISIONS.md` e
-restabelecidas pelo primeiro autor do artigo: o universo de voos (ADR-0002), o
-mapa de nós (ADR-0001), os conjuntos de companhias (ADR-0003 com ADR-0013), a
-taxonomia das causas (ADR-0005), o sinal e o corte do atraso (ADR-0008 com
-ADR-0015) e a leitura do horário real vazio (ADR-0012). O painel reconstruído
-carrega essa última como coluna, `empty_actual_means_on_time = 1` em toda
-linha (`tests/test_panel.py`,
+What links them is **the same definitions**, recorded in `DECISIONS.md` and
+re-established by the article's first author: the flight universe (ADR-0002), the
+node map (ADR-0001), the carrier sets (ADR-0003 with ADR-0013), the
+taxonomy of causes (ADR-0005), the sign and the cut-off of the delay (ADR-0008 with
+ADR-0015) and the reading of the empty actual time (ADR-0012). The reconstruction panel
+carries the last one as a column, `empty_actual_means_on_time = 1` in every
+row (`tests/test_panel.py`,
 `test_the_convention_travels_with_the_table`).
 
-**As colunas do artigo com o mesmo nome.** As contagens (`f`, `fl_can`,
-`fl_odel`, `fl_ddel`, `dailyfl`, `ndays`, `prcanc`), os seis regressandos
-(`fsc_oddsarr`, `fsc_minsarr`, `fsc_minsp15arr` e os três de partida) com as
-proporções `fsc_prdelarr`/`fsc_prdeldep`, as três participações de causa
-(`prwheather`, `princident`, `pr_connc`), as binárias de baixo custo (`lcc`,
-`olccfu`, `dlccfu`, `maxalccfu`) e as de presença (`pres_glo`, `pres_azu`,
-`pres_tam`) existem nos dois painéis sob o mesmo nome e a mesma definição —
-`docs/dictionary.md` traz as duas camadas, `panel` e `article_panel`, uma
-abaixo da outra. `rthhi`, `maxcthhi` e `gmchhi` existem nos dois, mas no
-reconstruído são inteiramente nulos (seção 5); `prcongested` idem (ADR-0007).
+**The article's columns with the same name.** The counts (`f`, `fl_can`,
+`fl_odel`, `fl_ddel`, `dailyfl`, `ndays`, `prcanc`), the six regressands
+(`fsc_oddsarr`, `fsc_minsarr`, `fsc_minsp15arr` and the three for departure) with the
+proportions `fsc_prdelarr`/`fsc_prdeldep`, the three cause shares
+(`prwheather`, `princident`, `pr_connc`), the low-cost dummies (`lcc`,
+`olccfu`, `dlccfu`, `maxalccfu`) and the presence ones (`pres_glo`, `pres_azu`,
+`pres_tam`) exist in both panels under the same name and the same definition;
+`docs/dictionary.md` has the two layers, `panel` and `article_panel`, one
+below the other. `rthhi`, `maxcthhi` and `gmchhi` exist in both, but in the
+reconstruction panel they are entirely null (section 5); likewise `prcongested` (ADR-0007).
 
-**As colunas do artigo que o reconstruído não traz com valor** são a lista
-`reconstruction.article_columns_missing` de `reports/summary.json`: `cshare`,
-`dailyflcong`, `dailyflncong`, `maxprdel`, `rthhi`, `maxcthhi` e os sete
-instrumentos `h1_maxcthhi`, `h2_maxcthhi`, `h3_maxcthhi`, `lnh1_maxcthhi`,
-`l1h1_maxcthhi`, `l1h2_maxcthhi`, `h2_rthhi`. Os dois HHI e os instrumentos
-esperam os dados estatísticos da ANAC (`docs/data-availability.md`, fonte 3);
-`dailyflcong`/`dailyflncong` esperam as declarações de capacidade (fonte 6);
-`cshare` esperaria uma tabela de codeshare por rota-mês; para `maxprdel` o
-painel traz `maxprdel_proxy`, sob outro nome, porque a definição exata do
-artigo não foi recuperada (`docs/dictionary.md`). As chaves e a geografia
-(`od`, `o`, `d`, `o_region`, `d_region`, `o_uf`, `d_uf`, `km`) têm outros
-nomes no reconstruído (`route`, `origin_node`, `dest_node`, `distance_km`), e
-`pres_web` não é publicado nele.
+**The article's columns that the reconstruction panel does not carry with a value** are the list
+`reconstruction.article_columns_missing` of `reports/summary.json`: `cshare`,
+`dailyflcong`, `dailyflncong`, `maxprdel`, `rthhi`, `maxcthhi` and the seven
+instruments `h1_maxcthhi`, `h2_maxcthhi`, `h3_maxcthhi`, `lnh1_maxcthhi`,
+`l1h1_maxcthhi`, `l1h2_maxcthhi`, `h2_rthhi`. The two HHIs and the instruments
+await ANAC's statistical data (`docs/data-availability.md`, source 3);
+`dailyflcong`/`dailyflncong` await the capacity declarations (source 6);
+`cshare` would await a codeshare table by route-month; for `maxprdel` the
+panel carries `maxprdel_proxy`, under another name, because the article's exact
+definition was not recovered (`docs/dictionary.md`). The keys and the geography
+(`od`, `o`, `d`, `o_region`, `d_region`, `o_uf`, `d_uf`, `km`) have other
+names in the reconstruction panel (`route`, `origin_node`, `dest_node`, `distance_km`), and
+`pres_web` is not published in it.
 
-**`fsc_*` e `fscc_*` são um fato definicional, não uma escolha de ajuste.** O
-`fsc_*` dos dois painéis usa o conjunto de companhias do artigo — TAM, Varig
-até 2007-03, Transbrasil e Vasp (ADR-0013); `fscc_*`, só no reconstruído, é a
-variante pela classe FSC do ADR-0003, que inclui a Avianca Brasil. Quem
-compara uma coluna `fsc_*` entre os dois painéis compara a mesma definição
-sobre duas leituras dos mesmos arquivos brutos, colhidos em datas diferentes
-(a base dos autores em 2015, o VRA de hoje em 2026-09-05,
+**`fsc_*` and `fscc_*` are a definitional fact, not a fitting choice.** The
+`fsc_*` of both panels uses the article's carrier set: TAM, Varig
+until 2007-03, Transbrasil and Vasp (ADR-0013); `fscc_*`, only in the reconstruction panel, is the
+variant by the FSC class of ADR-0003, which includes Avianca Brasil. Whoever
+compares an `fsc_*` column between the two panels compares the same definition
+over two readings of the same raw files, collected on different dates
+(the authors' dataset in 2015, today's VRA on 2026-09-05,
 `data/raw/manifest.json`).
 
-## 7. Como reproduzir
+## 7. How to reproduce
 
 ```bash
-uv run airline-delays reference    # valida data/external: procedência linha a linha e os conjuntos do ADR
-uv run airline-delays fact         # tabela-fato + cidade-mês + empresa-cidade-mês        (~11 s)
-uv run airline-delays panel        # painel rota-mês reconstruído, parquet e csv.gz        (~8 s)
-uv run airline-delays dictionary   # docs/dictionary.md, gerado do registro
-uv run airline-delays datapackage  # datapackage.json (Frictionless v2), idem
+uv run airline-delays reference    # validates data/external: provenance row by row and the ADR sets
+uv run airline-delays fact         # fact table + city-month + airline-city-month        (~11 s)
+uv run airline-delays panel        # reconstruction route-month panel, parquet and csv.gz (~8 s)
+uv run airline-delays dictionary   # docs/dictionary.md, generated from the registry
+uv run airline-delays datapackage  # datapackage.json (Frictionless v2), likewise
 ```
 
-`just fact` e `just panel` embrulham os mesmos comandos; `just panel` já
-regenera o dicionário e o datapackage. As tabelas de `data/analysis/` são
-versionadas (ADR-0014) junto com os manifestos que dizem como refazê-las, e
-`just check-analysis` falha quando uma tabela commitada deixa de corresponder
-ao código — ver [`data/analysis/README.md`](../../data/analysis/README.md).
+`just fact` and `just panel` wrap the same commands; `just panel` already
+regenerates the dictionary and the datapackage. The tables in `data/analysis/` are
+versioned (ADR-0014) together with the manifests that say how to rebuild them, and
+`just check-analysis` fails when a committed table no longer corresponds
+to the code; see [`data/analysis/README.md`](../../data/analysis/README.md).
