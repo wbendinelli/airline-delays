@@ -40,7 +40,7 @@ Brueckner (2002) and Brueckner and Van Dender (2008).
 | $`\lambda = -\partial f_2/\partial f_1`$ | `lam` | how many flights the follower cuts per extra flight of the leader |
 | $`\mathrm{MCD} = F\,c'(F)`$ | `tolls.MCD` in `model.json` | marginal congestion damage: the cost that one more flight imposes on all flights |
 | $`T_1`$, $`T_2`$ | n/a | tolls per flight that take each airline to the optimum |
-| $`F^{*}`$, $`f^{*}`$ | n/a | efficient traffic and the efficient volume per airline, $`F^{*}/2`$ |
+| $`F^{*}`$, $`f^{*}`$ | n/a | efficient traffic, and the volume per airline when it is split equally, $`F^{*}/2`$ |
 | $`D = (p - \tau)\,s - a`$ | `D` in `linear_closed_forms` | net revenue per flight, less the fixed part of the congestion cost, in the linear case $`c(F) = a + b\,F`$ |
 
 ## 1. What a game is
@@ -362,18 +362,22 @@ the flights, counts everything.
 | leader, at the Stackelberg equilibrium | $`f_1\,(1 - \lambda)`$ | $`(1 - \lambda)\,f_1/F`$ | 0.3333 | `stackelberg_leader_at_equilibrium` |
 | atomistic airline | nothing | 0 | 0 | `atomistic` |
 
-Two things in the table deserve a pause. First, the fraction **not**
-internalised is what a toll will have to cover, and it is, as a fraction of the
-MCD, 0.5 for Cournot and 0.6667 for the leader and for the follower at the
-Stackelberg equilibrium. Second, at the Stackelberg point leader and follower
-internalise the **same** fraction, one third, for opposite reasons: the leader
-flies twice as much and discounts half; the follower flies half as much and
-discounts nothing. It is one of the identities of chapter 3.
+Two things in the table deserve a pause. First, the rest of the damage is the
+**share left out**: 0.5 of the MCD for Cournot, and 0.6667 for the leader and
+for the follower at the Stackelberg equilibrium. It says what each airline
+ignores where it is. It is not yet the toll, which has to cover what the airline
+would leave out at the optimum, where the damage is smaller (section 6). Second,
+at the Stackelberg point leader and follower internalise the **same** fraction,
+one third, for opposite reasons: the leader flies twice as much and discounts
+half; the follower flies half as much and discounts nothing. It is one of the
+identities of chapter 3.
 
-**What this means for the article.** The airport share of the largest airline,
-`maxcthhi`, is the empirical counterpart of $`f_i/F`$, the fraction
-internalised by construction of the model; that is why the article expects from
-it a negative sign on delay, and not because concentration is good in itself.
+**What this means for the article.** Concentration at the more concentrated
+endpoint city, `maxcthhi`, is the empirical counterpart of $`f_i/F`$, the
+fraction internalised by construction of the model. The article expects a
+negative sign on delay from the airport literature, not from this model; the
+model shows one reason for that sign, which is not that concentration is good in
+itself.
 
 ## 6. The social planner and the Pigouvian toll as a mechanism
 
@@ -390,8 +394,9 @@ p - \tau - \frac{F\, c'(F) + c(F)}{s} = 0 \tag{6}
 
 equation (6) of chapter 3. Compare with (7): where the airline carries
 $`f_i\,c'`$, the planner carries $`F\,c'`$, the whole MCD. Under linear cost
-efficient traffic is $`F^{*} = D/2b`$: 45 flights, 22.5 per airline, with
-welfare of 202,500. It is the cooperative cell of section 2 and the point
+efficient traffic is $`F^{*} = D/2b`$: 45 flights, with welfare of 202,500.
+Welfare does not say who flies them; the equal split, 22.5 per airline, is the
+one this chapter selects. It is the cooperative cell of section 2 and the point
 (22.5, 22.5) of Figure 6, which is on no one's reaction, and for that reason no
 airline reaches it alone.
 
@@ -401,7 +406,7 @@ the MCD that it does not count, evaluated at the optimum. For the Cournot
 airline, which counts only its own share, what is missing is the flights of the
 **rival** times $`c'`$: half of the MCD at the symmetric optimum, or 2,250 of
 the 4,500 of the linear example. The leader counts less than its share, so its
-toll is larger. Chapter 3, section 7
+toll is larger. These two values belong to the equal split. Chapter 3, section 7
 ([03-the-congestion-game.md](03-the-congestion-game.md)), derives both tolls,
 equations (10) and (11), and gives their values.
 
@@ -432,7 +437,8 @@ article tests.
 
 Put sections 5 and 6 together and internalisation falls into order. The toll
 that each structure needs is the fraction of the MCD that it does not count,
-and that fraction depends on who decides and on how the rival reacts.
+measured at the optimum, and that fraction depends on who decides and on how the
+rival reacts. The values below are those of the equal split.
 
 A monopoly needs no toll and an atomistic airline needs the whole MCD. A
 Cournot airline needs half, and a Stackelberg leader needs more than a Cournot
@@ -452,13 +458,13 @@ of each flight that it cuts. **[here]** The same principle gives the result of
 the low-cost entrant of chapter 1: the one that flies more internalises more,
 and the one that costs less flies more.
 
-**What this means for the article.** The hierarchy is the article's hypothesis
-in one line: more concentration at the airport, more internalisation, less
-delay. It is tempered by leadership, which weakens the effect, and
-redistributed by the entry of a low-cost carrier, which changes everyone's
-shares. The article's two low-cost dummies, `lcc` on the route and `maxalccfu`
-in the cities of the route, carry this second part, and the article expects no
-sign of them (chapter 4).
+**What this means for the article.** The hierarchy points the same way as the
+article's first hypothesis: more concentration at the airport, more
+internalisation, less delay. In the model it is tempered by leadership, which
+weakens the effect, and redistributed by the entry of a low-cost carrier, which
+changes everyone's shares. The article's two low-cost dummies, `lcc` on the
+route and `maxalccfu` in the cities of the route, carry this second part, and
+the article expects no sign of them (chapter 4).
 
 ## 8. Reading map for chapter 3
 
@@ -472,7 +478,7 @@ author's undergraduate monograph (USP, 2013) and of Brueckner and Van Dender
 | best response, dominant strategy, Nash equilibrium (section 2) | the reason why atomistic traffic is twice the efficient one and Cournot lies in the middle: the linear closed forms |
 | reaction function and its slope (section 3) | the follower: equation (7), the slope (8), the bounds $`\tfrac{1}{2} \le \lambda < 1`$ and the ratio $`x = f_2\,c''/c'`$ |
 | backward induction and Stackelberg (section 4) | the leader: equation (9) and the factor $`1 - \lambda`$; $`f_1 = f_2/(1 - \lambda)`$ |
-| internalisation as a fraction of the MCD (section 5) | the tolls (10) and (11); the identity $`T_1 = T_2`$ at the Stackelberg equilibrium |
+| internalisation as a fraction of the MCD (section 5) | the tolls (10) and (11); the equal share left out by leader and follower at the Stackelberg equilibrium |
 | planner and Pigouvian toll (section 6) | the social optimum, equation (6); Proposition 1 |
 | hierarchy by structure (section 7) | the reference cases (Cournot, atomistic, monopoly), Figure 7 and the comparative statics of Figure 8 |
 | everything together | inelastic demand, equation (12), where market power is added to internalisation and "Pressuposição 2" (Assumption 2) is born; and the low-cost entrant of "Pressuposição 3" (Assumption 3) |
@@ -528,9 +534,10 @@ The key of each number in the text, in order. All are in
 | 4 | the Stackelberg equilibrium and its profits | `examples.linear.stackelberg`: `f1`, `f2`, `F`, `profit1`, `profit2` |
 | 4 | the leader flies at least twice the follower's flights, (2.5) | `leader_follower.statement` |
 | 5 | the marginal congestion damage, (2.6) | `tolls.MCD` |
-| 5 | the fraction not internalised: 0.5 and 0.6667 | `examples.linear.cournot.T1_over_MCD`; `examples.linear.stackelberg`: `T1_over_MCD`, `T2_over_MCD` |
+| 5 | the share left out: 0.5 and 0.6667 | `examples.linear.cournot.T1_over_MCD`; `examples.linear.stackelberg`: `T1_over_MCD`, `T2_over_MCD` |
 | 5 | leader and follower internalise the same fraction | identity `T1_equals_T2_at_stackelberg` (chapter 3, section 14) |
 | 6 | the efficient traffic, 45, 22.5 per airline, and its welfare | `linear_closed_forms.F_star`; `examples.linear.social_optimum`: `F_star`, `f_star`, `welfare_star` |
+| 6 | welfare does not fix the split | `split_welfare_total_only` in `supplementary_checks` |
 | 6 | the Cournot toll, 2,250, and the 4,500 it halves | `examples.linear.tolls_at_symmetric_optimum`: `T2_star`, `MCD_star`; `primer.two_by_two.with_toll.toll_per_flight` |
 | 6 | the game with the toll: cells, dominant strategy, Nash cell, revenue | `primer.two_by_two.with_toll`: `cells`, `dominant_strategy` (`low`), `nash` (`low_low`), `cells.low_low.total_profit`, `cells.low_low.toll_revenue` |
 | 6 | the Nash cell changes and the sum does not | `tests/test_theory.py` |

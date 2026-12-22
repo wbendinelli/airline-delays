@@ -37,6 +37,31 @@ left the other's variable out of its equation.
 | What it assumes | routes out of an airport are alike | no effect comes from the airport | neither |
 | Hypothesis | H1 | H2 | H1, H2 and H3 |
 
+The same structure as a diagram:
+
+```mermaid
+flowchart TB
+  subgraph AIR["The airport literature"]
+    A1["Level: the airport<br/>a global effect"] --> A2["Concentration at the airport<br/>maxcthhi"]
+    A2 --> H1["H1: more incentive<br/>to internalise congestion"]
+  end
+  subgraph ROU["The route literature"]
+    R1["Level: the route<br/>a local effect"] --> R2["Concentration on the route<br/>rthhi"]
+    R2 --> H2["H2: less incentive<br/>to be on time"]
+  end
+  LCC["Low-cost entry<br/>H3: no sign imposed"]
+  H1 -->|"less delay"| EQ["One equation<br/>delay of the incumbents, by route and month"]
+  H2 -->|"more delay"| EQ
+  LCC -->|"H3a: through the airport<br/>maxalccfu"| EQ
+  LCC -->|"H3b: through the route<br/>lcc"| EQ
+  OUT["Outside the hypotheses<br/>traffic, weather, incidents"] --> EQ
+```
+
+*After Figure 1 of the article, redrawn from the table above and not copied.
+Each literature works at one level, measures concentration there and gives one
+hypothesis. The two concentrations meet only in the equation, where they pull
+in opposite directions. Low-cost entry reaches it through both levels.*
+
 The next sections take them in turn, and each one ends by saying where the
 game of chapter 3 ([03-the-congestion-game.md](03-the-congestion-game.md))
 stands.
@@ -68,12 +93,15 @@ concentration at the more concentrated endpoint city of the route, `maxcthhi`,
 and H1 expects a negative sign.
 
 **Where the game stands.** H1 is the one hypothesis the game of chapter 3
-delivers in closed form. The marginal congestion damage is the cost that one
+speaks to in closed form. That game is a standard model of this literature and
+not the article's, which cites Daniel (1995) and Brueckner (2002) for the idea
+and writes no model. The marginal congestion damage is the cost that one
 more flight imposes on all the flights at the airport:
 $`\mathrm{MCD} = F\,c'(F)`$. An airline that operates $`f_i`$ of the $`F`$
 flights feels, of that damage, only the slice that falls on its own flights,
 $`f_i\,c'`$. Proposition 1 of chapter 3 gives what remains to be charged to
-take the equilibrium to the optimum: at the symmetric optimum, the leader's
+take the equilibrium to the optimum. Welfare does not fix who flies the
+efficient total, and the proposition selects the equal split; there the leader's
 toll is $`(1 + \lambda)/2`$ of the marginal damage, with
 $`\lambda = -\partial f_2/\partial f_1`$ between 1/2 and 1, and exactly 3/4
 under linear cost (0.75). The reference cases give the scale: Cournot 1/2,
@@ -252,7 +280,7 @@ cooperation outside the game and has no expected sign. The table summarises:
 | H3b: low-cost entry and service quality | route, local | `lcc` | none imposed | the entrant of "Pressuposição 3", on the route |
 | control | route | `dailyflcong` | + | peak volumes, $`f_1 + f_2`$ with $`c' > 0`$ |
 | control | route | `dailyflncong` | + | off-peak volumes; no prediction from the game |
-| control | route | `prwheather`, `princident`, `pr_connc` | + | non-strategic delay, outside the game (ADR-0005) |
+| control | route | `prwheather`, `princident`, `pr_connc` | + | non-strategic delay, outside the game |
 | control | airport | `maxprdel` | + | the state of the airport, everybody's $`c(F)`$ |
 | control | route | `cshare` | none | cooperation outside the game |
 
@@ -397,16 +425,16 @@ The table says where each object lives.
 
 | Object of the model | Variable in the article (layer `article_panel`) | Definition in the registry | In the reconstruction panel (layer `panel`) |
 |---|---|---|---|
-| traffic $`F = f_1 + f_2`$ | `f`, `dailyfl` | scheduled flights in the route-month, realised plus cancelled (ADR-0002); `f` per day of the month | same names and definitions |
-| traffic at the peak and off it | `dailyflcong`, `dailyflncong` | flights per day in the hours classified as congested by declared capacity, and the complement (ADR-0007) | not loaded; the internal p90 proxy has another name (`docs/notes/features.md`) |
-| the incumbents' delay $`t(F)`$ | `fsc_oddsarr`, `fsc_minsarr`, `fsc_minsp15arr` and the three for departures | log-odds of the proportion of FSC arrivals more than 15 minutes late; mean minutes; minutes beyond 15; the article's FSC set (ADR-0013) | same names and definitions |
+| traffic $`F = f_1 + f_2`$ | `f`, `dailyfl` | scheduled flights in the route-month, realised plus cancelled; `f` per day of the month | same names and definitions |
+| traffic at the peak and off it | `dailyflcong`, `dailyflncong` | flights per day in the hours classified as congested by declared capacity, and the complement | not loaded; the internal p90 proxy has another name (`docs/notes/features.md`) |
+| the incumbents' delay $`t(F)`$ | `fsc_oddsarr`, `fsc_minsarr`, `fsc_minsp15arr` and the three for departures | log-odds of the proportion of FSC arrivals more than 15 minutes late; mean minutes; minutes beyond 15; the article's FSC set | same names and definitions |
 | the state of the airport, $`c(F)`$ | `maxprdel` | the larger proportion of delayed flights between the two endpoint cities, all airlines | `maxprdel_proxy`, under another name: the exact definition was not recovered |
-| the own share of the marginal damage | `maxcthhi` (and `gmchhi`) | the larger passenger HHI between the two endpoint cities (statistical data of ANAC, Brazil's civil aviation agency); the geometric mean as an alternative | exists and is null; `maxcthhi_flights` is the version on flights (ADR-0007) |
+| the own share of the marginal damage | `maxcthhi` (and `gmchhi`) | the larger passenger HHI between the two endpoint cities (statistical data of ANAC, Brazil's civil aviation agency); the geometric mean as an alternative | exists and is null; `maxcthhi_flights` is the version on flights |
 | market power on the route, $`d' < 0`$ | `rthhi` | route HHI on paid passengers | exists and is null; `rthhi_flights` is the version on flights |
 | the low-cost entrant | `lcc`, `maxalccfu`; components `pres_glo`, `pres_azu`, `olccfu`, `dlccfu` | Gol or Azul sold tickets on the route (fare microdata); present in an endpoint city | same names, read from the operation in the VRA and not from ticket sales |
-| non-strategic delay | `prwheather`, `princident`, `pr_connc` | shares of flights by justification code of IAC 1504, the regulation that defines the delay and cancellation codes (ADR-0005) | same names and definitions |
+| non-strategic delay | `prwheather`, `princident`, `pr_connc` | shares of flights by justification code of IAC 1504, the regulation that defines the delay and cancellation codes | same names and definitions |
 | the follower's reaction, $`-\lambda`$ | `h1_maxcthhi`, `h2_maxcthhi`, `h3_maxcthhi`, `lnh1_maxcthhi`, `l1h1_maxcthhi`, `l1h2_maxcthhi`, `h2_rthhi` | concentration of other city pairs, by neighbourhood band and lag: the seven instruments | not loaded: they derive from the passenger HHIs |
-| tolls $`T_1`$, $`T_2`$ and slots | no regressor | n/a | `data/external/slots.csv`, `data/external/capacity.csv` (ADR-0007) |
+| tolls $`T_1`$, $`T_2`$ and slots | no regressor | n/a | `data/external/slots.csv`, `data/external/capacity.csv` |
 
 What the reconstruction panel does not carry with a value is listed in chapter
 5 ([05-the-data.md](05-the-data.md)); the reason is the source, except for
@@ -451,14 +479,19 @@ The key of each number in the text, in order. All are in
 | Section | What it supports | Where |
 |---|---|---|
 | 1.1 | the bounds of $`\lambda`$ and the tolls: 3/4, 1/2, 1 and 0 | `reaction_slope`: `lambda_lower`, `lambda_upper_exclusive`; `tolls`: `leader_over_MCD_linear`, `cournot_over_MCD`, `atomistic_over_MCD`, `monopoly_over_MCD` |
+| 1.1 | the efficient total can be split in many ways; the tolls at each split | `efficient_split`; `split_welfare_total_only` and `split_tolls` in `supplementary_checks` |
 | 1.1 | the two duopolies: 0.556 against 0.50, 67.5 against 60 | `duopolies_of_chapter_3` of `reports/theory/unified.json` |
 | 1.4 | the triopoly: 60 to 75 flights, 45 against 15, 0.6 against 0.2 | `extension_lcc.duopoly_cournot.F`; `extension_lcc.triopoly`: `F`, `flights`, `internalised_share` |
 | 1.4, 1.5 | the hypotheses, the expected signs and the objects of the game | `bridge.rows`: `hypothesis`, `expected_sign`, `theory_object` |
+| 1.5, 4 | the three cause shares, by justification code | `DECISIONS.md` ADR-0005 |
 | 2 | Figure 11: coefficients, standard errors and intervals | `figures.fig11.quantities` of `reports/theory/figures.json`, from `src/airline_delays/estimation/published.json` |
 | 2 | the two results columns of the table | `bridge.tables.table3.variables.<var>.columns.2`, `bridge.tables.table6.variables.<var>.columns.2`, in the order of `bridge.rows` |
 | 2 | the statistics of the last row | `table3.columns.2.stats`, `table6.columns.2.stats` of `src/airline_delays/estimation/published.json` |
 | 2, (a) | the signs of the two concentrations in all six columns | `bridge.tables.table3.variables` |
 | 2, (b) | the pattern of `lcc` by column | `bridge.tables.table3.variables.lcc.pattern` |
+| 4 | the flights counted in $`F`$ | `DECISIONS.md` ADR-0002 |
+| 4 | congested hours, the concentration on flights, and the records of slots and capacity | `DECISIONS.md` ADR-0007 |
+| 4 | the full-service set of the regressands | `DECISIONS.md` ADR-0013 |
 | 4 | the publication of the article's estimation panel | `DECISIONS.md` ADR-0020 |
 | 4 | the columns the reconstruction panel does not carry, and the sources they await | `reconstruction.article_columns_missing` of `reports/summary.json`; `docs/data-availability.md`, sources 3 and 6 |
 

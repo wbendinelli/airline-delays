@@ -78,6 +78,10 @@ def build() -> dict[str, Any]:
     failed = [item["id"] for item in identities if not item["holds"]]
     if failed:
         raise RuntimeError(f"identities of theory.model do not hold: {failed}")
+    supplement = model.verify_identities(model.SUPPLEMENT)
+    failed = [str(item["id"]) for item in supplement if not item["holds"]]
+    if failed:
+        raise RuntimeError(f"supplementary checks of theory.model do not hold: {failed}")
     lin = model.linear_closed_forms()
     inel = model.inelastic_linear_closed_forms()
     tolls = model.tolls_symmetric()
@@ -95,6 +99,13 @@ def build() -> dict[str, Any]:
         },
         "assumptions": [asdict(item) for item in model.ASSUMPTIONS],
         "identities": identities,
+        "supplementary_checks": supplement,
+        "efficient_split": {
+            "sigma": "f1/F*, the leader's share of efficient traffic; welfare does not fix it",
+            "tolls_over_MCD": {k: _sym(v) for k, v in model.tolls_at_split().items()},
+            "selected_in_equation_11": 0.5,
+            "single_toll_linear_cost": 2 / 3,
+        },
         "reaction_slope": {
             "expression": _sym(model.reaction_slope()),
             "x": "f2 c''/c'",
@@ -145,6 +156,9 @@ def build() -> dict[str, Any]:
             "slope_bounds_condition": "c''/s >= s^2 d''",
             "slope_linear_demand": _sym(model.reaction_slope_linear_demand()),
             "closed_forms": {name: _sym(expr) for name, expr in inel.items()},
+            "rotated_demand": {
+                name: _sym(expr) for name, expr in model.rotated_linear_demand().items()
+            },
         },
         "examples": {name: equilibrium.example(name) for name in EXAMPLES},
         "comparative_statics": equilibrium.comparative_statics(),
@@ -196,6 +210,16 @@ def write_markdown(payload: dict[str, Any], figs: dict[str, Any]) -> str:
             f"| `{item['id']}` | {item['equation']} | {item['origin']} | {_n(item['holds'])} | {item['statement']} |"
         )
     add("")
+    add(
+        "Statements of this repository on who flies the efficient total and on the demand line of "
+        "section 5, checked the same way and not counted above:"
+    )
+    add("")
+    add("| id | equation | holds | statement |")
+    add("|---|---|---|---|")
+    for item in payload["supplementary_checks"]:
+        add(f"| `{item['id']}` | {item['equation']} | {_n(item['holds'])} | {item['statement']} |")
+    add("")
     add("## 2. The follower's reaction and the leader's advantage")
     add("")
     rs = payload["reaction_slope"]
@@ -225,7 +249,21 @@ def write_markdown(payload: dict[str, Any], figs: dict[str, Any]) -> str:
         f"`MCD = {t['MCD']}`; `T1 = {t['leader_difference_form']} = {t['leader_share_form']}`; `T2 = {t['follower']}`."
     )
     add("")
+    split = payload["efficient_split"]["tolls_over_MCD"]
+    add(
+        "The symmetric optimum is a selection. Welfare fixes F* and not who flies it; where the "
+        f"leader flies `sigma F*` the leader's toll is `{split['leader']}` of MCD* and the "
+        f"follower's `{split['follower']}`. Under linear cost the two are equal at sigma = 2/3, and "
+        "that single toll is 2/3 of MCD*."
+    )
+    add("")
     add("## 4. Numeric examples")
+    add("")
+    add(
+        "`T1/MCD` at the Stackelberg point is the share of the marginal damage that each airline "
+        "leaves out there, before any toll. It is not the toll that restores the optimum: charging "
+        "that amount would cut traffic too far (`X3-two-thirds-base` in `extensions.md`)."
+    )
     add("")
     for name, ex in payload["examples"].items():
         st, opt, tl = ex["stackelberg"], ex["social_optimum"], ex["tolls_at_symmetric_optimum"]
@@ -249,7 +287,7 @@ def write_markdown(payload: dict[str, Any], figs: dict[str, Any]) -> str:
         )
         add(f"| Stackelberg f1, f2, F | {_n(st['f1'])}, {_n(st['f2'])}, {_n(st['F'])} |")
         add(
-            f"| Stackelberg lambda, f1/f2, T1/MCD, T1, T2 | {_n(st['lam'])}, {_n(st['f1'] / st['f2'])}, {_n(st['T1_over_MCD'])}, {_n(st['T1'])}, {_n(st['T2'])} |"
+            f"| Stackelberg lambda, f1/f2, share left out T1/MCD, damage left out T1, T2 | {_n(st['lam'])}, {_n(st['f1'] / st['f2'])}, {_n(st['T1_over_MCD'])}, {_n(st['T1'])}, {_n(st['T2'])} |"
         )
         add(
             f"| Stackelberg profits, welfare, loss share | {_n(st['profit1'])}, {_n(st['profit2'])}, {_n(st['welfare'])}, {_n(st['loss_share'])} |"
@@ -271,24 +309,31 @@ def write_markdown(payload: dict[str, Any], figs: dict[str, Any]) -> str:
     add("")
     add("Cost curvature `q` in `c = 1000 + 50 F + q F^2`, perfectly elastic demand:")
     add("")
-    add("| q | F* | lambda* | T1*/MCD* | Stackelberg lambda | f1/f2 | T1/MCD | loss share |")
+    add(
+        "| q | F* | lambda* | T1*/MCD* | Stackelberg lambda | f1/f2 | share left out T1/MCD | loss share |"
+    )
     add("|---|---|---|---|---|---|---|---|")
     for row in payload["comparative_statics"]["cost_curvature"]:
         add(
             f"| {_n(row['q'])} | {_n(row['F_star'])} | {_n(row['lambda_star'])} | {_n(row['T1_star_over_MCD'])} | {_n(row['stackelberg_lambda'])} | {_n(row['f1_over_f2'])} | {_n(row['T1_over_MCD'])} | {_n(row['loss_share'])} |"
         )
     add("")
+    pivot = payload["comparative_statics"]["demand_slope_pivot"]
     add(
-        "Demand slope `dd` in `d(Q) = 400 - dd Q`, linear cost `1000 + 100 F` (`dd = 0` is the perfectly elastic case):"
+        f"Demand slope `dd` in `d(Q) = d0 - dd Q`, linear cost `1000 + 100 F`. Every line passes "
+        f"through the efficient point of the elastic case, Q = {_n(pivot['Q'])} seats "
+        f"({_n(pivot['F'])} flights) at a price of {_n(pivot['price'])}, so the efficient total is "
+        f"the same in every row; `dd = 0` is the elastic case. Stackelberg traffic equals the "
+        f"optimum at `dd = {_n(pivot['crossing_dd'])}`:"
     )
     add("")
     add(
-        "| dd | f1 | f2 | F | F* | price | market-power term | internalised term | uninternalised term | loss share |"
+        "| dd | d0 | f1 | f2 | F | F* | price | market-power term | internalised term | uninternalised term | loss share |"
     )
-    add("|---|---|---|---|---|---|---|---|---|---|")
+    add("|---|---|---|---|---|---|---|---|---|---|---|")
     for row in payload["comparative_statics"]["demand_slope"]:
         add(
-            f"| {_n(row['dd'])} | {_n(row['f1'])} | {_n(row['f2'])} | {_n(row['F'])} | {_n(row['F_star'])} | {_n(row['price'])} | {_n(row['market_power_term'])} | {_n(row['internalised_term'])} | {_n(row['uninternalised_term'])} | {_n(row['loss_share'])} |"
+            f"| {_n(row['dd'])} | {_n(row['d0'])} | {_n(row['f1'])} | {_n(row['f2'])} | {_n(row['F'])} | {_n(row['F_star'])} | {_n(row['price'])} | {_n(row['market_power_term'])} | {_n(row['internalised_term'])} | {_n(row['uninternalised_term'])} | {_n(row['loss_share'])} |"
         )
     add("")
     add("## 6. Extension of this repository: a low-cost entrant in a Cournot game")

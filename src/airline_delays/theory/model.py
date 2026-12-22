@@ -182,7 +182,11 @@ def toll_follower() -> sp.Expr:
 
 
 def tolls_symmetric() -> dict[str, sp.Expr]:
-    """Equation (11): tolls at the symmetric efficient allocation, as shares of ``MCD*``."""
+    """Equation (11): tolls at the symmetric efficient allocation, as shares of ``MCD*``.
+
+    Symmetry is a selection: any split of ``F*`` is efficient when costs are equal
+    (:func:`tolls_at_split`).
+    """
     return {
         "leader": (1 + lam) / 2,
         "follower": sp.Rational(1, 2),
@@ -301,6 +305,56 @@ def inelastic_linear_closed_forms() -> dict[str, sp.Expr]:
         "expected_f1": Dp / (2 * m),
         "expected_f2": Dp / (4 * m),
         "expected_F_star": Dp / (s**2 * dd + 2 * b),
+    }
+
+
+# --------------------------------------- the split of the optimum, and the rotated demand
+#: The leader's share of total traffic, ``f1 = sigma F``, at some efficient allocation.
+sigma = sp.Symbol("sigma", positive=True)
+#: Seat costs of the two airlines when they differ, for the check on unequal costs.
+tau1, tau2 = sp.symbols("tau1 tau2", positive=True)
+
+
+def tolls_at_split() -> dict[str, sp.Expr]:
+    """``[here]`` The tolls of (10) over ``MCD*`` when the leader flies ``sigma F*``.
+
+    Welfare fixes the total and not the split, so every ``sigma`` is efficient and
+    each has its own pair. Equation (11) is the pair at ``sigma = 1/2``.
+    """
+    split = {f1: sigma * F, f2: (1 - sigma) * F}
+    damage = marginal_congestion_damage().subs(split)
+    leader = toll_leader()["share_form"].subs(split) / damage
+    return {
+        "leader": sp.simplify(leader),
+        "follower": sp.simplify(toll_follower().subs(split) / damage),
+        "leader_linear_cost": sp.simplify(leader.subs(lam, sp.Rational(1, 2))),
+    }
+
+
+def tolled_flights_linear(toll_1: sp.Expr, toll_2: sp.Expr) -> tuple[sp.Expr, sp.Expr]:
+    """``[here]`` The leader and follower equilibrium under ``c = a + b F`` with constant tolls."""
+    net = A - a
+    reaction = sp.solve(sp.diff((net - toll_2 - b * (f1 + f2)) * f2, f2), f2)[0]
+    leader = sp.solve(sp.diff((net - toll_1 - b * (f1 + reaction)) * f1, f1), f1)[0]
+    return sp.simplify(leader), sp.simplify(reaction.subs(f1, leader))
+
+
+def rotated_linear_demand() -> dict[str, sp.Expr]:
+    """``[here]`` Linear cost and linear demand turned around the efficient point of the base case.
+
+    Every line passes through ``(s F*, p)``, where ``F* = D/(2b)`` is the efficient
+    total at the fixed price ``p``, so ``d0 = p + dd s F*``.
+    """
+    pivot = linear_closed_forms()["F_star"]
+    forms = inelastic_linear_closed_forms()
+    intercept = p + dd * s * pivot
+    total = forms["f1_stackelberg"] + forms["f2_stackelberg"]
+    return {
+        "intercept": sp.simplify(intercept),
+        "F_star": sp.simplify(forms["F_star"].subs(d0, intercept)),
+        "F_stackelberg": sp.factor(sp.simplify(total.subs(d0, intercept))),
+        "F_over_F_star": sp.factor(sp.simplify(total / forms["F_star"])),
+        "crossing_dd": 2 * b / s**2,
     }
 
 
@@ -617,7 +671,129 @@ def _identities() -> tuple[Identity, ...]:
 IDENTITIES: tuple[Identity, ...] = _identities()
 
 
-def verify_identities() -> list[dict[str, object]]:
+def _supplement() -> tuple[Identity, ...]:
+    SYM = "symbolic: simplify(lhs - rhs) == 0"
+    half = sp.Rational(1, 2)
+    split = tolls_at_split()
+    rotated = rotated_linear_demand()
+    lin = linear_closed_forms()
+
+    def only_the_total_matters() -> bool:
+        elastic = A * (f1 + f2) - c(f1 + f2) * (f1 + f2)
+        gross = sp.Function("S")  # gross consumer benefit of the seats, any demand
+        sloped = gross(s * (f1 + f2)) - tau * s * (f1 + f2) - c(f1 + f2) * (f1 + f2)
+        return all(_equal(sp.diff(w, f1).doit(), sp.diff(w, f2).doit()) for w in (elastic, sloped))
+
+    def tolls_deliver_their_split() -> bool:
+        damage = b * lin["F_star"]
+        flights = tolled_flights_linear(split["leader_linear_cost"] * damage, sigma * damage)
+        return _equal(flights[0], sigma * lin["F_star"]) and _equal(
+            flights[1], (1 - sigma) * lin["F_star"]
+        )
+
+    def unequal_costs() -> bool:
+        joint = (p - tau1) * s * f1 + (p - tau2) * s * f2 - c(f1 + f2) * (f1 + f2)
+        gap = (sp.diff(joint, f1) - sp.diff(joint, f2)).doit()
+        return _equal(gap, (tau2 - tau1) * s)
+
+    return (
+        Identity(
+            "split_welfare_total_only",
+            "(6)",
+            "With equal costs welfare has the same derivative in f1 and in f2, under a fixed price "
+            "and under sloping demand: it fixes the total F* and not who flies it",
+            SYM,
+            only_the_total_matters,
+            "here",
+        ),
+        Identity(
+            "split_tolls",
+            "(10)",
+            "At an efficient allocation where the leader flies sigma F*, T1/MCD* = "
+            "1 - sigma (1 - lambda) and T2/MCD* = sigma; sigma = 1/2 gives (11)",
+            SYM,
+            lambda: (
+                _equal(split["leader"], 1 - sigma * (1 - lam))
+                and _equal(split["follower"], sigma)
+                and _equal(split["leader"].subs(sigma, half), tolls_symmetric()["leader"])
+                and _equal(split["follower"].subs(sigma, half), tolls_symmetric()["follower"])
+            ),
+            "here",
+        ),
+        Identity(
+            "split_three_quarters_needs_symmetry",
+            "(11)",
+            "Under linear cost the leader's toll is 1 - sigma/2 of MCD*: it is 3/4 at "
+            "sigma = 1/2 and at no other split",
+            SYM,
+            lambda: (
+                sp.solve(split["leader_linear_cost"] - sp.Rational(3, 4), sigma) == [half]
+                and _equal(split["leader_linear_cost"], 1 - sigma / 2)
+            ),
+            "here",
+        ),
+        Identity(
+            "split_tolls_deliver",
+            "(10) linear",
+            "c = a + bF: the pair of tolls of any split makes the leader fly sigma F* and the "
+            "follower (1 - sigma) F*",
+            SYM,
+            tolls_deliver_their_split,
+            "here",
+        ),
+        Identity(
+            "split_single_toll",
+            "(10) linear",
+            "c = a + bF: the two tolls are equal only at sigma = 2/3, and there both are 2/3 of MCD*",
+            SYM,
+            lambda: (
+                sp.solve(split["leader_linear_cost"] - split["follower"], sigma)
+                == [sp.Rational(2, 3)]
+                and split["follower"].subs(sigma, sp.Rational(2, 3)) == sp.Rational(2, 3)
+            ),
+            "here",
+        ),
+        Identity(
+            "split_unequal_costs",
+            "(6)",
+            "With seat costs tau1 and tau2, dW/df1 - dW/df2 = (tau2 - tau1) s at every split: the "
+            "planner gives every flight to the cheaper airline",
+            SYM,
+            unequal_costs,
+            "here",
+        ),
+        Identity(
+            "rotation_keeps_the_optimum",
+            "(12) linear",
+            "Linear demand turned around (s F*, p): the efficient total is D/(2b) at every slope",
+            SYM,
+            lambda: _equal(rotated["F_star"], lin["F_star"]),
+            "here",
+        ),
+        Identity(
+            "rotation_crossing",
+            "(12) linear",
+            "F/F* = 3 (2b + dd s^2)/(4 (b + dd s^2)), whatever d0: Stackelberg traffic is above "
+            "the optimum when dd < 2b/s^2 and below it when dd > 2b/s^2",
+            SYM,
+            lambda: (
+                _equal(rotated["F_over_F_star"], 3 * (2 * b + dd * s**2) / (4 * (b + dd * s**2)))
+                and _equal(
+                    rotated["F_over_F_star"] - 1,
+                    s**2 * (rotated["crossing_dd"] - dd) / (4 * (b + dd * s**2)),
+                )
+            ),
+            "here",
+        ),
+    )
+
+
+#: Statements on the split of the optimum and on the rotated demand. They sit beside the
+#: 29 identities of the monograph's model and are not counted among them.
+SUPPLEMENT: tuple[Identity, ...] = _supplement()
+
+
+def verify_identities(items: tuple[Identity, ...] = IDENTITIES) -> list[dict[str, object]]:
     """Run every identity; ``holds`` is what the checks return, never assumed."""
     return [
         {
@@ -628,7 +804,7 @@ def verify_identities() -> list[dict[str, object]]:
             "origin": item.origin,
             "holds": bool(item.check()),
         }
-        for item in IDENTITIES
+        for item in items
     ]
 
 

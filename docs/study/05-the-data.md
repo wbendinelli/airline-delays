@@ -60,12 +60,12 @@ families; the definition of each one is in the `staged` layer of
 
 There are three things that staging does not do, by decision. It does not impute
 an actual time: the empty field stays null, and so does the delay built on it.
-It does not cut outliers: the cut belongs to the analysis layer (ADR-0008). It
+It does not cut outliers: the cut belongs to the analysis layer. It
 does not discard airports: international flights and aerodromes outside the
 state capitals stay in the base, outside the replication universe and present as
 context.
 
-## 2. The empty actual time (ADR-0012)
+## 2. The empty actual time
 
 In the 2000-2009 files, a realised flight with no occurrence comes with its
 actual departure and arrival empty. The table measures this year by year, over
@@ -90,17 +90,16 @@ the flights of the replication universe.
 
 Scheduled flights rose by 49.4% between 2000 and 2013. The break between 2009
 and 2010 is the change of layout, not of on-time performance. What the empty
-field means is recorded as a decision. ADR-0012 fixes the convention on which
-the article's tables rest: an empty actual time is read as an on-time flight
-(actual time equal to scheduled time, zero delay), and the sign of a measured
-delay follows ADR-0008. In the repository this reading is a named parameter,
-`empty_actual_means_on_time`: `True` in the reconstruction panel, which thus
-follows the article's convention, and `False` everywhere else. The value in
-force travels with the table (the reconstruction panel carries
+field means is recorded as a decision, and it is the convention on which the
+article's tables rest: an empty actual time is read as an on-time flight (actual
+time equal to scheduled time, zero delay). A measured delay keeps its sign,
+negative when the flight is early. In the repository this reading is a named
+parameter, `empty_actual_means_on_time`: `True` in the reconstruction panel,
+which thus follows the article's convention, and `False` everywhere else. The
+value in force travels with the table (the reconstruction panel carries
 `empty_actual_means_on_time = 1` in every row) and with the manifest of the
 tables. The prediction layer reads the same field under another decision,
-ADR-0017, described in
-[appendix-a-delay-prediction.md](appendix-a-delay-prediction.md).
+described in [appendix-a-delay-prediction.md](appendix-a-delay-prediction.md).
 
 The parameter does one thing only. The fact table keeps side by side the
 arrivals with an actual time (`arr_delay_obs`) and the realised ones without a
@@ -111,7 +110,7 @@ under `False` the absence is not data. No count of delayed flights and no sum
 of minutes changes between the two readings (a flight read as zero minutes is
 not "above 15" and adds zero), and a test fixes this.
 
-## 3. The universe and the 27 nodes (ADR-0002, ADR-0001)
+## 3. The universe and the 27 nodes
 
 The replication universe is that of the article's `f`: scheduled flights of line
 types N, R and E, with DI 0, realised and cancelled; `prcanc = fl_can / f` is
@@ -123,7 +122,7 @@ flights (`universe_ml`).
 
 The geographical unit is the node, not the airport. The article's `f` is a
 metropolitan count: São Paulo is Congonhas, Guarulhos and Viracopos together,
-although the fare base labels Viracopos as "Campinas" (ADR-0001). The 27 nodes
+although the fare base labels Viracopos as "Campinas". The 27 nodes
 are the 24 single-airport capitals plus three metropolitan areas, mapped in a
 reference table of 31 rows. Every flight table carries `origin_icao` and
 `dest_icao` beside the nodes, and a design by airport does not require
@@ -142,7 +141,7 @@ the universe; the reconstruction panel keeps the routes between the 27 nodes
 (the parameter `panel_nodes_only`): 310 routes. The article's estimation panel
 has 209, over the same 27 nodes.
 
-## 4. The delay: sign, threshold and outliers (ADR-0008, ADR-0015)
+## 4. The delay: sign, threshold and outliers
 
 The delay of a leg is the difference between the actual and the scheduled time,
 in minutes, with its sign: an early arrival is a negative delay, and the mean of
@@ -162,17 +161,17 @@ is not, and the reconstruction panel publishes both conventions: `fsc_minsarr`
 with sign and `fsc_minsarr_trunc` truncated at zero, and likewise for
 departures.
 
-The outlier threshold is a named parameter with value 313.25 minutes
-(ADR-0008). ADR-0015 applies it to the absolute value of the delay in every
-sum, mean and share of minutes, because the raw files carry month typos in the
-actual times: delays of thousands of negative minutes, which a one-sided cut
-would let through. The `*_outliers` counts sit beside them so that any mean can
-be recomputed with or without them. A second flag, `actual_time_suspect`, marks
-in staging the leg whose departure or arrival delay has an absolute value of
-one calendar day or more (1,440 minutes); the prediction layer excludes it from
-the targets, and the analysis layer never sees it in a sum of minutes, because
-the symmetric cut removes it first. The counts of delayed flights at the
-thresholds of 0, 15, 30 and 60 minutes depend on neither of the two parameters.
+The outlier threshold is a named parameter with value 313.25 minutes. It applies
+to the absolute value of the delay in every sum, mean and share of minutes,
+because the raw files carry month typos in the actual times: delays of thousands
+of negative minutes, which a one-sided cut would let through. The `*_outliers`
+counts sit beside them so that any mean can be recomputed with or without them.
+A second flag, `actual_time_suspect`, marks in staging the leg whose departure
+or arrival delay has an absolute value of one calendar day or more (1,440
+minutes); the prediction layer excludes it from the targets, and the analysis
+layer never sees it in a sum of minutes, because the symmetric cut removes it
+first. The counts of delayed flights at the thresholds of 0, 15, 30 and 60
+minutes depend on neither of the two parameters.
 
 ![Exhibit 1: Late arrivals by year, with the events recorded in the period](../../reports/exhibits/figures/delay_by_year.svg)
 
@@ -187,7 +186,7 @@ the events file dates from October 2006 to December 2007, and were 16.3% in
 on time there, so the rise from 2009 to 2010 coincides with the change of layout
 of section 2 and cannot be read as operations alone.
 
-## 5. Groups, classes and the article's carrier sets (ADR-0003, ADR-0011, ADR-0013)
+## 5. Groups, classes and the article's carrier sets
 
 `data/external/groups.csv` is a table dated to the month
 (`airline, group, start, end, class`) with 50 rows, each with a source, a URL
@@ -210,21 +209,21 @@ encodes the article's grouping.
 | Vasp (VSP) | Vasp, FSC, until 2005-01 | n/a |
 | Avianca Brasil, formerly Oceanair (ONE) | Avianca Brasil, FSC | n/a |
 | Passaredo (PTB) | Passaredo, regional | n/a |
-| all other codes | the code itself as the group, class `other` (ADR-0011) | n/a |
+| all other codes | the code itself as the group, class `other` | n/a |
 
 The article's sets are not the classes. The article's FSC set, the airlines
 whose delay is the regressand, consists of the groups TAM, Varig until 2007-03,
-Transbrasil and Vasp (ADR-0013); the FSC class of ADR-0003 also includes
+Transbrasil and Vasp; the FSC class of the groups table also includes
 Avianca Brasil. The article's "LCC" consists of the groups Gol and Azul; the
 LCC class includes Webjet while independent. The reconstruction panel computes
 and publishes both versions, under distinct names: `fsc_*` and `lccfu_*` by the
 article's set, `fscc_*` and `lccclass_*` by the class. Neither was adjusted to
-the other. An airline with no label in the table is `other`, never null
-(ADR-0011): discarding it would shrink the denominator of every proportion, and
+the other. An airline with no label in the table is `other`, never null:
+discarding it would shrink the denominator of every proportion, and
 calling it regional would be a claim about a business model that nobody has
 checked.
 
-## 6. The causes of delay (ADR-0005)
+## 6. The causes of delay
 
 The justification code of IAC 1504 says why a flight was altered. The article
 uses it in three shares of flights per route-month, and the repository keeps
@@ -243,25 +242,25 @@ categories (weather; airport closed or restricted; aircraft rotation;
 technical; operational and air traffic; authorised; other), with one row per
 code in its reference table.
 
-## 7. The fact table and the reconstruction panel (ADR-0004, ADR-0016)
+## 7. The fact table and the reconstruction panel
 
 There is one canonical grain, and everything else is a projection of it. The
-fact table is `group × route × month` (group x route x month) in the
-replication universe: 165,763 cells x 87 columns, built in 10.97 s by
-`just fact`, in one scan per calendar year of the flight. Behind them are
-201,055 route-months and, for the peak measure, 4,269,847 node-day-hours. It
-carries the keys, the flight counts (`flights` = realised + cancelled = the
-article's `f`), the symmetric families for departure and arrival (observations,
-delays above 0, 15, 30 and 60 minutes, early operations, outliers, sums of
-minutes), the scheduled and the actual block, the seven cause categories and
-the article's three sets, the cancellation reasons and 24 hourly counts. Order
-statistics (median, p90) do not add up and are recomputed from the flights at
-each grain; that is why the convention of ADR-0012 is a parameter of
-`build_fact()` and not an implicit decision.
+fact table is `group × route × month` (group x route x month) in the replication
+universe: 165,763 cells x 87 columns, built in 10.97 s by `just fact`, in one
+scan per calendar year of the flight. Behind them are 201,055 route-months and,
+for the peak measure, 4,269,847 node-day-hours. It carries the keys, the flight
+counts (`flights` = realised + cancelled = the article's `f`), the symmetric
+families for departure and arrival (observations, delays above 0, 15, 30 and 60
+minutes, early operations, outliers, sums of minutes), the scheduled and the
+actual block, the seven cause categories and the article's three sets, the
+cancellation reasons and 24 hourly counts. Order statistics (median, p90) do not
+add up and are recomputed from the flights at each grain; that is why the
+reading of the empty actual time (section 2) is a parameter of `build_fact()`
+and not an implicit decision.
 
 `aggregate()` projects the fact table onto three grains, and an additivity test
 checks that the sum of the projection matches the direct count over the
-flights. The keys are unique by construction and by test (ADR-0016):
+flights. The keys are unique by construction and by test:
 `(group, route, ym)` in the fact table, `(route, ym)` in the panel.
 
 | Table | Grain | Rows x columns | Key in `reports/summary.json` |
@@ -284,7 +283,7 @@ block of new columns is everything the article did not use: market structure on
 flights (`hhi_flights`, `rthhi_flights`, `maxcthhi_flights`, `sh_leader`,
 `n_groups`), the shape of the network, the taxonomy of causes, in-flight
 recovery and block slack, the city aggregates at both endpoints and the
-congestion proxy of ADR-0007: within a node and a year, a day-hour is congested
+congestion proxy: within a node and a year, a day-hour is congested
 if it is at or above the 90th percentile of the node's own distribution of
 movements.
 
@@ -305,7 +304,7 @@ outside it.
 
 Seven layers and 636 columns.
 
-## 8. The article's estimation panel (ADR-0020)
+## 8. The article's estimation panel
 
 Tables 2-7 were estimated on a route x month panel that the authors closed in
 December 2015: a Stata file of 24,589 route-months and 1,829 variables, with a
@@ -314,8 +313,7 @@ repository, holds that base and curated it once, with
 `airline-delays article-panel` on his own machine, into
 `data/analysis/article_panel_route_month.parquet` and the same content in
 `.csv.gz`, under CC BY 4.0, with the three authors credited in every citation
-(ADR-0020;
-[appendix-c-rights-and-licences.md](appendix-c-rights-and-licences.md)). The
+([appendix-c-rights-and-licences.md](appendix-c-rights-and-licences.md)). The
 result is the article's estimation panel: 24,589 route-months x 52 columns, 209
 directional routes, 144 months from 2002-01 to 2013-12. To curate is not to
 transform: no value was rounded, imputed or truncated; the types were tightened
@@ -369,7 +367,7 @@ definition was not recovered.
 | Column | What it is | What would bring it |
 |---|---|---|
 | `cshare` | codeshare agreement on the route | a table of codeshare agreements by route-month |
-| `dailyflcong` | flights per day in the congested hours | ANAC's seasonal capacity declarations (`docs/data-availability.md`, source 6; ADR-0007) |
+| `dailyflcong` | flights per day in the congested hours | ANAC's seasonal capacity declarations (`docs/data-availability.md`, source 6) |
 | `dailyflncong` | flights per day in the non-congested hours | likewise |
 | `h1_maxcthhi` | instrument | the passenger HHIs from which it derives (source 3) |
 | `h2_maxcthhi` | instrument | likewise |
@@ -388,7 +386,7 @@ signature and returns null until source 3 is collected; the versions on flight
 shares sit beside them under their own names, `rthhi_flights` and
 `maxcthhi_flights`. Congestion by declared capacity awaits source 6: the table
 of declared capacity has one row, Congonhas, and one row does not sustain a
-national panel, hence the internal proxy of ADR-0007. Tables 2-7 wait for none
+national panel, hence the internal proxy of section 7. Tables 2-7 wait for none
 of this: `just estimate` runs on the article's estimation panel, which carries
 the thirteen columns.
 
@@ -397,21 +395,20 @@ the thirteen columns.
 | | The reconstruction panel | The article's estimation panel |
 |---|---|---|
 | file | `data/analysis/panel_route_month.parquet` | `data/analysis/article_panel_route_month.parquet` |
-| origin | the 168 VRA files, through the chain of this chapter | the authors' final base, December 2015, curated once (ADR-0020) |
+| origin | the 168 VRA files, through the chain of this chapter | the authors' final base, December 2015, curated once |
 | route-months x columns | 31,313 x 228 | 24,589 x 52 |
 | routes; months | 310; 168, from 2000-01 to 2013-12 | 209; 144, from 2002-01 to 2013-12 |
-| nodes | the 27 of ADR-0001 | the same 27 |
+| nodes | the 27 of section 3 | the same 27 |
 | parquet size | 9,941,210 bytes | 2,202,177 bytes |
 | role | the extended open base and the predictor's input | the single input of `just estimate` |
 | key in `reports/summary.json` | `reconstruction.panel` | `article_panel` |
 
 What links the two is the set of definitions recorded in `DECISIONS.md` and
-restated by the article's first author: the universe of flights (ADR-0002), the
-node map (ADR-0001), the carrier sets (ADR-0003 with ADR-0013), the taxonomy of
-causes (ADR-0005), the sign and the cut of the delay (ADR-0008 with ADR-0015)
-and the reading of the empty actual time (ADR-0012). Where the article states a
-rule, the reconstruction panel follows it; where it does not, the panel
-declares its own and publishes it under its own name (ADR-0007, ADR-0015).
+restated by the article's first author: the universe of flights, the node map,
+the carrier sets, the taxonomy of causes, the sign and the cut of the delay and
+the reading of the empty actual time. Where the article states a rule, the
+reconstruction panel follows it; where it does not, as for congestion and for
+the outliers, the panel declares its own and publishes it under its own name.
 Whoever compares an `fsc_*` column between the two panels compares the same
 definition over two readings of the same raw files, collected on different
 dates: the authors' base in 2015, the VRA on 2026-09-05.
@@ -432,8 +429,8 @@ section 2).
 ## Where to check
 
 The key or file behind each sentence, in order. Keys are of
-`reports/summary.json` unless another file is named; the decisions stay beside
-the choices they explain:
+`reports/summary.json` unless another file is named; a decision is a
+record of `DECISIONS.md`, named by its number:
 
 | Section | What it supports | Where |
 |---|---|---|
@@ -441,22 +438,31 @@ the choices they explain:
 | 1 | 49 justification codes | `external.cause_codes` |
 | 1 | the two layouts | `docs/notes/staging.md`, section 1 |
 | 1 | 32 columns; 13,652,322 legs in 14 partitions | `registry.columns_by_layer.staged`; `reconstruction.staged`: `rows`, `partitions` |
+| 1 | staging does not cut outliers | ADR-0008 |
+| 2 | an empty actual time is an on-time flight; a measured delay keeps its sign | ADR-0012; ADR-0008 |
+| 2 | the prediction layer's own reading of the empty field | ADR-0017 |
 | 2 | the table by year | `reconstruction.flights_by_year`; `missing_actual_by_year` of `data/analysis/manifest.json` |
 | 2 | the rise of 49.4% | `reconstruction.flights_growth_pct` |
 | 2 | the reading in force in each table | `empty_actual_means_on_time` of `data/analysis/manifest.json` |
 | 2 | the denominator, and the test that no count changes | `delay_denominator()` in `src/airline_delays/fact/projections.py`; `tests/test_fact.py` |
+| 3 | the universe of flights; the node map, with Viracopos in São Paulo | ADR-0002; ADR-0001 |
 | 3 | the 27 nodes, in 31 rows | `data/external/nodes.csv`; `external.nodes` |
 | 3 | 310 routes and 209 routes | `reconstruction.panel.routes`, `article_panel.routes`; `panel_nodes_only` in `src/airline_delays/panel/build.py` |
+| 4 | the sign and the threshold; the cut applied to the absolute value | ADR-0008; ADR-0015 |
 | 4 | the outlier threshold of 313.25 minutes | `reconstruction.fact.outlier_threshold_min` |
 | 4 | Exhibit 1: the shares by year and the events | `years` of `reports/exhibits/delay_by_year.json`; `data/external/events.csv`; sources in `reports/exhibits/results.md` |
+| 5 | the dated groups and their classes; no label means `other`; the article's sets | ADR-0003; ADR-0011; ADR-0013 |
 | 5 | 50 rows of groups | `external.groups` |
 | 5 | the article's carrier sets | `ARTICLE_FSC_GROUPS`, `ARTICLE_LCC_GROUPS` in `src/airline_delays/definitions/carriers.py` |
+| 6 | the three shares kept as they are, and the second taxonomy | ADR-0005 |
 | 6 | the article's cause sets; the second taxonomy | `ARTICLE_SETS` in `src/airline_delays/definitions/cause_codes.py`; `data/external/cause_codes.csv`, `docs/dictionary.md` |
+| 7 | the canonical grain; the unique keys; the reading of the empty time as a parameter | ADR-0004; ADR-0016; ADR-0012 |
 | 7 | the size and the build time of the fact table | `reconstruction.fact`: `rows`, `columns`, `seconds`, `route_months`, `node_day_hours` |
 | 7 | the parameter, the projections and the additivity test | `src/airline_delays/fact/build.py`, `src/airline_delays/fact/projections.py`, `tests/test_fact.py` |
 | 7 | the size and the build time of the panel; its three blocks | `reconstruction.panel`: `rows`, `columns`, `routes`, `months`, `ym_range`, `nodes`, `seconds`; `src/airline_delays/panel/build.py` |
-| 7 | the congestion proxy | `docs/notes/features.md`, section 5 |
+| 7, 9 | the congestion proxy, until the capacity declarations are collected | ADR-0007; `docs/notes/features.md`, section 5 |
 | 7 | seven layers, 636 columns | `registry`: `layers`, `columns_total`, `columns_by_layer` |
+| 8, 10 | the panel curated once and published, with its authors credited | ADR-0020 |
 | 8 | the authors' base: rows, variables, timestamp | `article_panel`: `rows_in_source`, `variables_in_source`, `source_header_timestamp` |
 | 8 | the estimation panel | `article_panel`: `rows`, `columns`, `routes`, `months`, `ym_range` |
 | 8 | how it was curated; its hashes and its nulls | `src/airline_delays/estimation/article_panel.py`; `data/analysis/article_panel_manifest.json` (`nulls`) |
@@ -464,6 +470,8 @@ the choices they explain:
 | 9 | presence read from the operation, not from ticket sales | `docs/notes/features.md`, section 6 |
 | 9 | the columns not carried | `reconstruction.article_columns_missing` |
 | 9 | the passenger HHI that awaits source 3; the one row of capacity | `src/airline_delays/definitions/concentration.py`; `data/external/capacity.csv`, `external.capacity` |
+| 10 | the shared definitions: universe, nodes, carrier sets, causes, delay, empty time | ADR-0002; ADR-0001; ADR-0003 with ADR-0013; ADR-0005; ADR-0008 with ADR-0015; ADR-0012 |
+| 10 | the panel's own rules where the article states none | ADR-0007; ADR-0015 |
 | 10 | the date of the VRA files | `data/raw/manifest.json` |
 
 - `reports/summary.json`: `reconstruction.raw`, `staged`, `fact`, `panel`,

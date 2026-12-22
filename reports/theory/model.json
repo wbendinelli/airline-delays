@@ -282,6 +282,82 @@
       "holds": true
     }
   ],
+  "supplementary_checks": [
+    {
+      "id": "split_welfare_total_only",
+      "equation": "(6)",
+      "statement": "With equal costs welfare has the same derivative in f1 and in f2, under a fixed price and under sloping demand: it fixes the total F* and not who flies it",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    },
+    {
+      "id": "split_tolls",
+      "equation": "(10)",
+      "statement": "At an efficient allocation where the leader flies sigma F*, T1/MCD* = 1 - sigma (1 - lambda) and T2/MCD* = sigma; sigma = 1/2 gives (11)",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    },
+    {
+      "id": "split_three_quarters_needs_symmetry",
+      "equation": "(11)",
+      "statement": "Under linear cost the leader's toll is 1 - sigma/2 of MCD*: it is 3/4 at sigma = 1/2 and at no other split",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    },
+    {
+      "id": "split_tolls_deliver",
+      "equation": "(10) linear",
+      "statement": "c = a + bF: the pair of tolls of any split makes the leader fly sigma F* and the follower (1 - sigma) F*",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    },
+    {
+      "id": "split_single_toll",
+      "equation": "(10) linear",
+      "statement": "c = a + bF: the two tolls are equal only at sigma = 2/3, and there both are 2/3 of MCD*",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    },
+    {
+      "id": "split_unequal_costs",
+      "equation": "(6)",
+      "statement": "With seat costs tau1 and tau2, dW/df1 - dW/df2 = (tau2 - tau1) s at every split: the planner gives every flight to the cheaper airline",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    },
+    {
+      "id": "rotation_keeps_the_optimum",
+      "equation": "(12) linear",
+      "statement": "Linear demand turned around (s F*, p): the efficient total is D/(2b) at every slope",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    },
+    {
+      "id": "rotation_crossing",
+      "equation": "(12) linear",
+      "statement": "F/F* = 3 (2b + dd s^2)/(4 (b + dd s^2)), whatever d0: Stackelberg traffic is above the optimum when dd < 2b/s^2 and below it when dd > 2b/s^2",
+      "method": "symbolic: simplify(lhs - rhs) == 0",
+      "origin": "here",
+      "holds": true
+    }
+  ],
+  "efficient_split": {
+    "sigma": "f1/F*, the leader's share of efficient traffic; welfare does not fix it",
+    "tolls_over_MCD": {
+      "leader": "lambda*sigma - sigma + 1",
+      "follower": "sigma",
+      "leader_linear_cost": "1 - sigma/2"
+    },
+    "selected_in_equation_11": 0.5,
+    "single_toll_linear_cost": 0.6666666667
+  },
   "reaction_slope": {
     "expression": "(-c1 - c2*f2)/(2*c1 + c2*f2)",
     "x": "f2 c''/c'",
@@ -352,6 +428,13 @@
       "expected_f1": "(-a + d0*s - s*tau)/(2*b + 2*dd*s**2)",
       "expected_f2": "(-a + d0*s - s*tau)/(4*b + 4*dd*s**2)",
       "expected_F_star": "(-a + d0*s - s*tau)/(2*b + dd*s**2)"
+    },
+    "rotated_demand": {
+      "intercept": "(b*p - dd*s*(a - p*s + s*tau)/2)/b",
+      "F_star": "(-a + p*s - s*tau)/(2*b)",
+      "F_stackelberg": "3*(2*b + dd*s**2)*(-a + p*s - s*tau)/(8*b*(b + dd*s**2))",
+      "F_over_F_star": "3*(2*b + dd*s**2)/(4*(b + dd*s**2))",
+      "crossing_dd": "2*b/s**2"
     }
   },
   "examples": {
@@ -705,6 +788,7 @@
     "demand_slope": [
       {
         "dd": 0.0,
+        "d0": 300.0,
         "f1": 45.0,
         "f2": 22.5,
         "F": 67.5,
@@ -718,44 +802,53 @@
       },
       {
         "dd": 0.005,
-        "f1": 63.33333333,
-        "f2": 31.66666667,
-        "F": 95.0,
-        "F_star": 76.0,
-        "price": 352.5,
+        "d0": 322.5,
+        "f1": 37.5,
+        "f2": 18.75,
+        "F": 56.25,
+        "F_star": 45.0,
+        "price": 294.375,
         "lambda": 0.5,
-        "market_power_term": -15.83333333,
-        "internalised_term": 31.66666667,
-        "uninternalised_term": 63.33333333,
+        "market_power_term": -9.375,
+        "internalised_term": 18.75,
+        "uninternalised_term": 37.5,
         "loss_share": 0.0625
       },
       {
         "dd": 0.015,
-        "f1": 38.0,
-        "f2": 19.0,
-        "F": 57.0,
-        "F_star": 54.28571429,
-        "price": 314.5,
+        "d0": 367.5,
+        "f1": 31.5,
+        "f2": 15.75,
+        "F": 47.25,
+        "F_star": 45.0,
+        "price": 296.625,
         "lambda": 0.5,
-        "market_power_term": -28.5,
-        "internalised_term": 19.0,
-        "uninternalised_term": 38.0,
+        "market_power_term": -23.625,
+        "internalised_term": 15.75,
+        "uninternalised_term": 31.5,
         "loss_share": 0.0025
       },
       {
         "dd": 0.03,
-        "f1": 23.75,
-        "f2": 11.875,
-        "F": 35.625,
-        "F_star": 38.0,
-        "price": 293.125,
+        "d0": 435.0,
+        "f1": 28.125,
+        "f2": 14.0625,
+        "F": 42.1875,
+        "F_star": 45.0,
+        "price": 308.4375,
         "lambda": 0.5,
-        "market_power_term": -35.625,
-        "internalised_term": 11.875,
-        "uninternalised_term": 23.75,
+        "market_power_term": -42.1875,
+        "internalised_term": 14.0625,
+        "uninternalised_term": 28.125,
         "loss_share": 0.00390625
       }
-    ]
+    ],
+    "demand_slope_pivot": {
+      "F": 45.0,
+      "Q": 4500.0,
+      "price": 300.0,
+      "crossing_dd": 0.02
+    }
   },
   "extension_lcc": {
     "label": "extension of this repository, not of the monograph",

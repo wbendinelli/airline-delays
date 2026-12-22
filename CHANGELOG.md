@@ -11,6 +11,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Changed
 
+- **Chapters 4 and 5 keep their decision numbers in "Where to check"**, as
+  ADR-0027 (4) asks: no sentence of either chapter names an ADR any more.
+  Appendix B, section 9, now says that `reports/prediction/results.md` is
+  re-rendered offline from the committed JSON by
+  `uv run airline-delays predict --render`.
 - **The study is edited as ADR-0027 decided.** The overview is a front door of
   859 words, down from 1,543: two literatures, one equation, the three
   hypotheses, the baseline column beside the two columns of Table 4 that leave
@@ -98,6 +103,14 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Eight more symbolic checks and two diagrams.** The checks cover the split of
+  the efficient total between the two airlines and the rotated demand line
+  (`supplementary_checks` in `reports/theory/model.json`); they stand beside the
+  29 identities and are not counted among them. Chapter 4 draws the two
+  literatures, their hypotheses and the one equation, after Figure 1 of the
+  article and redrawn from the chapter's own table. Chapter 6 draws the two
+  instrument lists: the MINS columns have no instrument built from route
+  concentration.
 - **Three extensions of the game, derived and not estimated**
   (`docs/extensions/`, written by `just theory`). *Carriers and a fringe*:
   with small airlines that put back part of every flight a dominant airline
@@ -282,6 +295,36 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **The congestion game is background, not the article's model.** Chapter 3, the
+  docstring of the theory package and the contributing guide said that the
+  article rests on the leader and follower model of Brueckner and Van Dender
+  (2008). The article has no formal model and does not cite that paper: it
+  takes its first hypothesis from the line of Daniel (1995) and Brueckner
+  (2002) (article, Section 2.1). The game is now presented as a standard model
+  of the airport literature, set out as background to that hypothesis and as
+  an extension of it. The notes "What this means for the article" of chapters 2
+  and 3 no longer credit the article's hypotheses to the game. ADR-0019 still
+  carries the older sentence; the amendment is recorded with the next ADR.
+- **Three fractions, three names.** The two thirds at the Stackelberg
+  equilibrium were called a toll. They are the share of the marginal damage
+  that each airline leaves out there, 4,500 of 6,750 in the linear example, and
+  charging that amount would cut traffic to three quarters of the efficient
+  total. The single toll for both airlines is two thirds of the damage at the
+  efficient total, 3,000 of 4,500. Chapter 3, section 7, has a table of the
+  names; chapters 2 and 3 and `reports/theory/results.md` follow it.
+- **The symmetric optimum is a selection.** Welfare fixes the efficient total
+  and not who flies it. Where the leader flies a share s of it, the tolls are
+  1 - s(1 - lambda) and s of the marginal damage: the leader's three quarters
+  hold at the equal split and at no other, and the two tolls are equal at two
+  thirds. With unequal costs every efficient flight belongs to the cheaper
+  airline; chapter 3 had called that optimum "asymmetric".
+- **The table over the slope of demand compares one market.** Its rows used to
+  change the level of demand together with the slope, so traffic rose from
+  67.5 to 95 flights before it fell. The demand line now turns around the
+  efficient point, 45 flights at a price of 300: the Stackelberg totals are
+  67.5, 56.25, 47.25 and 42.1875 against an efficient 45, the losses are the
+  ones the table had, and the sign changes at a slope of 0.02 whatever point
+  is held fixed. Figure 9 is redrawn.
 - **`airline-delays reference` rejects a confidence grade other than A or B**,
   the two that `data/external/README.md` defines. A blank grade was the only
   one it refused before. Every committed row passes.
