@@ -43,7 +43,7 @@ página. Quem publica é o primeiro autor.
 | As estimativas sob outras escolhas de inferência e de especificação | `docs/study/appendix-e-other-inference-choices.md` |
 | O painel reconstruído a partir dos registros da ANAC | `data/analysis/panel_route_month.parquet` |
 | O modelo, com as identidades verificadas e as figuras | `reports/theory/results.md` |
-| O preditor de atraso por voo | `reports/prediction/results.md` |
+| O preditor de atraso por voo (XGBoost) | `reports/prediction/results.md` |
 | A arquitetura do código | `docs/architecture.md` |
 | As decisões e as notas de pesquisa por trás delas | `DECISIONS.md`, `docs/notes/` |
 
