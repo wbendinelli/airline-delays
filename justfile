@@ -30,7 +30,7 @@ reference:
     uv run airline-delays reference
 
 [group('4-fact')]
-[doc('The group x route x month fact table and its city projections (about 12 s on the full series)')]
+[doc('The group x route x month fact table and its city projections (about 11 s on the full series)')]
 fact:
     uv run airline-delays fact
 
@@ -57,11 +57,11 @@ estimate *args:
     uv run airline-delays estimate {{args}}
 
 [group('6-estimation')]
-[doc('Extension: the columns under other inference choices, nearly excluded instruments, weak-instrument sets, the specification curve (about two minutes) -> reports/replication/')]
+[doc('Extension: the columns under other inference choices, nearly excluded instruments, weak-instrument sets, the specification curve (under a minute) -> reports/replication/')]
 robustness *args:
     uv run airline-delays robustness {{args}}
 
-[doc("[Extension] The low-cost carrier's arrival as a staggered event -> reports/extensions/ (about 15 s)")]
+[doc("[Extension] The low-cost carrier's arrival as a staggered event -> reports/extensions/ (about 9 s)")]
 event-study *args:
     uv run airline-delays event-study {{args}}
 
@@ -106,7 +106,7 @@ publish: summary
     @echo "publish: metadata consistent. Next: tag the release (see ROADMAP.md), Zenodo archives it and mints the DOI."
 
 [group('dev')]
-[doc('The smallest end-to-end reproduction on the committed fixture, offline, about a second')]
+[doc('The smallest end-to-end reproduction on the committed fixture, offline, about two seconds')]
 demo:
     uv run python scripts/demo.py
 

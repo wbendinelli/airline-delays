@@ -47,6 +47,13 @@ def test_title_and_keywords_agree(cff: dict, zenodo_json: dict, descriptor: dict
     assert descriptor["keywords"] == list(metadata.KEYWORDS)
 
 
+def test_the_licence_file_asks_for_the_current_title() -> None:
+    """The attribution line of `LICENSE-CC-BY-4.0.md` is the title, as quoted there line by line."""
+    preamble = (ROOT / "LICENSE-CC-BY-4.0.md").read_text(encoding="utf-8").split("```text")[0]
+    quoted = " ".join(line[2:] for line in preamble.splitlines() if line.startswith("> "))
+    assert quoted.startswith(metadata.TITLE + ", ")
+
+
 def test_the_creator_is_the_same_person(cff: dict, zenodo_json: dict, descriptor: dict) -> None:
     creator = metadata.CREATORS[0]
     assert cff["authors"][0]["family-names"] == creator["family_names"]

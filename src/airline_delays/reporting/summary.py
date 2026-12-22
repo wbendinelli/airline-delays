@@ -17,6 +17,7 @@ from typing import Any
 
 from airline_delays import paths
 from airline_delays.definitions import nodes as nodes_mod
+from airline_delays.estimation import specification_curve
 from airline_delays.estimation.specification import REQUIRED_COLUMNS
 from airline_delays.staging import git_commit
 
@@ -424,6 +425,17 @@ def _smallest_delta() -> dict[str, Any]:
 def _curve_counts() -> dict[str, Any]:
     """How many specifications there are, by sign and level, overall and by variance choice."""
     data = _json(paths.REPLICATION_REPORTS / "specification_curve.json")
+
+    def instrumented(name: str) -> dict[str, int]:
+        """The two instrumented estimators together, counted by the article's sign."""
+        own = "positive" if specification_curve.ARTICLE_SIGN[name] > 0 else "negative"
+        cells = [data["tally"][name]["by_choice"]["estimator"][key] for key in ("gmm2s", "liml")]
+        return {
+            "n": sum(cell["n"] for cell in cells),
+            "articles_sign": sum(cell[own] for cell in cells),
+            "articles_sign_5pct": sum(cell[f"{own}_5pct"] for cell in cells),
+        }
+
     return {
         "n_specifications": data["meta"]["n_specifications"],
         **{
@@ -431,6 +443,11 @@ def _curve_counts() -> dict[str, Any]:
                 "all": data["tally"][name]["all"],
                 "by_estimator": data["tally"][name]["by_choice"]["estimator"],
                 "by_variance": data["tally"][name]["by_choice"]["variance"],
+                **(
+                    {"instrumented": instrumented(name)}
+                    if name in specification_curve.ARTICLE_SIGN
+                    else {}
+                ),
             }
             for name in ("rthhi", "maxcthhi", "lcc")
         },

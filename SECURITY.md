@@ -61,3 +61,14 @@ Python packages (`pyproject.toml`) and GitHub Actions (`.github/workflows/`)
 are tracked by Dependabot (`.github/dependabot.yml`): github-actions weekly,
 pip monthly. `uv.lock` pins the resolved set; `uv sync --locked` in CI fails
 rather than silently re-resolving.
+
+### Advisories without a fix
+
+One advisory is open with no patched release (read on 2026-12-22):
+GHSA-rr9w-vmjp-9cg9, a crash in `PIL.ImageMath` on a crafted integer image, in
+every release of Pillow up to 13.0.0, the latest. Pillow is in the lock only
+because matplotlib requires it. No module of this repository imports `PIL`, and
+every figure is written as SVG by one function;
+`tests/test_dependency_surface.py` checks both. On that day no other package of
+the locked environment referred to `ImageMath`. The lock moves to the patched
+release when one exists.

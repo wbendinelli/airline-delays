@@ -16,7 +16,7 @@ time:
   and SBCT-MRSP cut from the 2004, 2009 and 2012 files: 19,910 legs, a few of
   them dated in the following January (the ADR-0016 case, kept on purpose).
   It is what the `src/airline_delays/` unit tests build the analysis layer
-  from and what `just demo` runs end to end in about a second, an explicit
+  from and what `just demo` runs end to end in about two seconds, an explicit
   exception to `data/staged/` being git-ignored, since this copy is small and
   stable by construction.
 

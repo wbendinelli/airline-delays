@@ -1,24 +1,25 @@
-# Content license — CC BY 4.0
+# Content license: CC BY 4.0
 
-The content of this repository — the prose of the README, `CLAUDE.md`,
+The content of this repository (the prose of the README, `CLAUDE.md`,
 `CONTRIBUTING.md`, `ROADMAP.md`, the material under `docs/`, and the prose of
-`reports/` — is licensed under the Creative Commons Attribution 4.0
+`reports/`) is licensed under the Creative Commons Attribution 4.0
 International (CC BY 4.0) licence. In short: you may share and adapt this
 content, provided you give credit. This summary does not replace the legal
 text below.
 
-Code is licensed separately under MIT — see [LICENSE](LICENSE) and the
+Code is licensed separately under MIT: see [LICENSE](LICENSE) and the
 "License" section of the [README](README.md) for exactly where the boundary
 falls. The raw VRA records themselves are ANAC's own data, carried in this
 repository under CC BY with attribution (see `DECISIONS.md`, ADR-0000, and
 the README's "Data availability" section); this licence does not relicense
-ANAC's data — it covers only this repository's own text and the compiled
+ANAC's data: it covers only this repository's own text and the compiled
 reference tables it curates (`data/external/*.csv`).
 
 When reusing this content, use this attribution:
 
-> airline-delays: from ANAC's raw VRA records to replication and delay
-> prediction, William Eduardo Bendinelli,
+> airline-delays: two literatures on airline delays in one equation and one
+> game, with the data, code and theory around Bendinelli, Bettini and Oliveira
+> (2016), William Eduardo Bendinelli,
 > https://github.com/wbendinelli/airline-delays, CC BY 4.0.
 
 Copyright (c) 2026 William Eduardo Bendinelli.

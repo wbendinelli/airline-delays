@@ -1033,7 +1033,7 @@ other and to the committed report:
 The last group is what makes the chapter trustworthy: an edit in
 `src/airline_delays/theory/` without regenerating the report turns the suite
 red. To reproduce everything this chapter cites, two commands. The
-first is offline and deterministic, takes about one second and rewrites
+first is offline and deterministic, takes about twelve seconds and rewrites
 `reports/theory/model.json`, `reports/theory/figures.json`, the figures and
 `reports/theory/results.md` with no date or commit stamp, so that
 a second run changes nothing; the second runs the theory suite:

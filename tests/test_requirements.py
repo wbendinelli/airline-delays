@@ -6,6 +6,7 @@ figure of the prose to the file, so a new measurement that is not carried to the
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 import tomllib
@@ -51,6 +52,17 @@ def test_no_recipe_is_quoted_without_a_measurement() -> None:
         if line.startswith("| `just ")
     }
     assert quoted == set(DOCUMENT["recipes"])
+
+
+def test_the_file_measures_every_recipe_of_the_script() -> None:
+    """A measurement of some recipes only is not the file the section quotes."""
+    source = (ROOT / "scripts" / "measure_requirements.py").read_text(encoding="utf-8")
+    assigned = next(
+        node.value
+        for node in ast.parse(source).body
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "RECIPES"
+    )
+    assert set(ast.literal_eval(assigned)) == set(DOCUMENT["recipes"])
 
 
 def test_machine_storage_and_date() -> None:

@@ -15,22 +15,28 @@ from typing import Any
 from airline_delays import paths
 
 TITLE = (
-    "airline-delays: Brazil's scheduled domestic flights 2000-2013, from ANAC's raw records to "
-    "a published article's tables, its theory, and a flight-level delay predictor"
+    "airline-delays: two literatures on airline delays in one equation and one game, with the "
+    "data, code and theory around Bendinelli, Bettini and Oliveira (2016)"
 )
 TAGLINE = (
-    "Brazil's scheduled domestic flights 2000-2013 -- from ANAC's raw records to a published "
-    "article's tables, its theory, and a flight-level delay predictor."
+    "Two literatures on airline delays, one equation, one game: congestion internalised at the "
+    "airport, competition on the route. Brazil's scheduled domestic flights 2000-2013: open data, "
+    "code, theory."
 )
 DESCRIPTION = (
     "Research compendium of Bendinelli, Bettini & Oliveira (2016, Transportation Research Part A "
-    "85, 39-52). Data: the article's estimation panel (24,589 route-months x 52 columns, curated "
-    "from the authors' final base of December 2015) and the open reconstruction of ANAC's Voo "
-    "Regular Ativo flight-leg records (2000-2013) into a fact table, a route-month panel and two "
-    "city projections, with Frictionless Data Package metadata and a data dictionary. "
-    "Code: ingestion, staging, the fact table and panel, the re-estimation of Tables 2-7, the "
-    "congestion model derived symbolically, and the flight-level delay predictor. Code under MIT; "
-    "curated data and text under CC BY 4.0; VRA-derived tables attributed to ANAC."
+    "85, 39-52), the article that puts two literatures on airline delays in one equation: "
+    "congestion internalisation at the airport, and competition and service quality on the route. "
+    "Data: the article's estimation panel (24,589 route-months x 52 columns, curated from the "
+    "authors' final base of December 2015) and the open reconstruction of ANAC's Voo Regular Ativo "
+    "flight-leg records (2000-2013) into a fact table, a route-month panel and two city "
+    "projections, with Frictionless Data Package metadata and a data dictionary. Code: ingestion, "
+    "staging, the fact table and panel, the re-estimation of Tables 2-7 and the same columns under "
+    "other inference choices, the standard model of airport congestion and the game that writes "
+    "the article's argument formally, both derived symbolically, and a flight-level delay "
+    "predictor. The game is this repository's exposition, written after the article was "
+    "published; it is not part of the article. Code under MIT; curated data and text under "
+    "CC BY 4.0; VRA-derived tables attributed to ANAC."
 )
 HOMEPAGE = "https://github.com/wbendinelli/airline-delays"
 REPOSITORY = HOMEPAGE
@@ -54,6 +60,8 @@ KEYWORDS: tuple[str, ...] = (
     "airline delays",
     "air transport",
     "congestion",
+    "game theory",
+    "industrial organisation",
     "low cost carriers",
     "reproducible research",
     "econometrics",
@@ -132,6 +140,6 @@ RELATED_IDENTIFIERS: tuple[dict[str, str], ...] = (
 
 
 def version() -> str:
-    """The project version, from `pyproject.toml` -- the single place it is typed."""
+    """The project version, from `pyproject.toml`, the single place it is typed."""
     with (paths.REPO_ROOT / "pyproject.toml").open("rb") as handle:
         return tomllib.load(handle)["project"]["version"]

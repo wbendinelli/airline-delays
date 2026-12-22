@@ -169,7 +169,7 @@ force" means that no later record changes the decision.
 | 0016 | Key uniqueness is a tested invariant | in force |
 | 0017 | Empty actual times mean "no alteration reported" | in force; supersedes the prediction half of 0012 |
 | 0018 | Non-operating code-share legs | reserved, not written |
-| 0019 | Theory layer | clause (2) amended by 0022, 0023 and 0024 |
+| 0019 | Theory layer | clause (2) amended by 0022, 0023 and 0024; context amended by 0028 |
 | 0020 | The article's estimation panel is published | in force; strikes the evidence sentences of 0001, 0002, 0005, 0012, 0013 and 0017 |
 | 0021 | One stage-ordered package, one narrative | clause (3) superseded by 0024 |
 | 0022 | The study replaces the tutorial and the theory chapters | clause (4) superseded by 0023; language changed by 0024; layout of clause (1) amended by 0027 |
@@ -177,4 +177,5 @@ force" means that no later record changes the decision.
 | 0024 | English is the language of the repository | in force; supersedes the language clause of 0006 and 0021 (3) |
 | 0025 | Retired material stays in the history | in force |
 | 0026 | The second prediction horizon is named for what it knows | in force; amends the naming in 0009 |
-| 0027 | A synthesis chapter, an inference appendix and an extensions area | in force; amends 0022 (1) |
+| 0027 | A synthesis chapter, an inference appendix and an extensions area | in force; amends 0022 (1); item (2) amended by 0028 |
+| 0028 | The front page is led by the unification, Appendix E widens, the edition is tagged 2.0.0 | in force; amends 0027 (2) and the context of 0019, applies 0024 to the registry |

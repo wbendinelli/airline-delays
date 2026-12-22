@@ -33,95 +33,139 @@
     "xgboost": "3.4.1"
   },
   "storage": {
-    "tracked_files_mb": 49,
-    "environment_mb": 605
+    "tracked_files_mb": 51,
+    "environment_mb": 606
   },
   "recipes": {
     "demo": {
       "command": "just demo",
-      "median_seconds": 1.8,
-      "max_peak_memory_mb": 737,
+      "median_seconds": 1.9,
+      "max_peak_memory_mb": 734,
       "runs": [
         {
-          "seconds": 1.8,
-          "peak_memory_mb": 736,
-          "load_average_before": 2.0
+          "seconds": 2.0,
+          "peak_memory_mb": 721,
+          "load_average_before": 1.7
         },
         {
-          "seconds": 1.8,
-          "peak_memory_mb": 723,
-          "load_average_before": 2.1
+          "seconds": 1.9,
+          "peak_memory_mb": 714,
+          "load_average_before": 1.7
         },
         {
-          "seconds": 1.8,
-          "peak_memory_mb": 737,
-          "load_average_before": 2.1
+          "seconds": 1.9,
+          "peak_memory_mb": 734,
+          "load_average_before": 1.7
         }
       ]
     },
     "estimate": {
       "command": "just estimate",
-      "median_seconds": 54.9,
-      "max_peak_memory_mb": 2568,
+      "median_seconds": 37.2,
+      "max_peak_memory_mb": 2634,
       "runs": [
         {
-          "seconds": 39.9,
-          "peak_memory_mb": 2568,
-          "load_average_before": 2.1
+          "seconds": 37.2,
+          "peak_memory_mb": 2574,
+          "load_average_before": 1.7
         },
         {
-          "seconds": 58.1,
-          "peak_memory_mb": 2310,
-          "load_average_before": 2.0
+          "seconds": 37.2,
+          "peak_memory_mb": 2634,
+          "load_average_before": 1.8
         },
         {
-          "seconds": 54.9,
-          "peak_memory_mb": 2072,
-          "load_average_before": 2.1
+          "seconds": 37.5,
+          "peak_memory_mb": 2597,
+          "load_average_before": 1.7
+        }
+      ]
+    },
+    "robustness": {
+      "command": "just robustness",
+      "median_seconds": 44.0,
+      "max_peak_memory_mb": 1740,
+      "runs": [
+        {
+          "seconds": 43.7,
+          "peak_memory_mb": 1585,
+          "load_average_before": 1.7
+        },
+        {
+          "seconds": 44.0,
+          "peak_memory_mb": 1740,
+          "load_average_before": 1.5
+        },
+        {
+          "seconds": 45.6,
+          "peak_memory_mb": 1609,
+          "load_average_before": 1.4
+        }
+      ]
+    },
+    "event-study": {
+      "command": "just event-study",
+      "median_seconds": 8.8,
+      "max_peak_memory_mb": 1042,
+      "runs": [
+        {
+          "seconds": 8.8,
+          "peak_memory_mb": 1042,
+          "load_average_before": 1.5
+        },
+        {
+          "seconds": 9.1,
+          "peak_memory_mb": 1042,
+          "load_average_before": 1.4
+        },
+        {
+          "seconds": 8.6,
+          "peak_memory_mb": 1041,
+          "load_average_before": 1.5
         }
       ]
     },
     "theory": {
       "command": "just theory",
-      "median_seconds": 3.2,
-      "max_peak_memory_mb": 165,
+      "median_seconds": 11.6,
+      "max_peak_memory_mb": 177,
       "runs": [
         {
-          "seconds": 3.5,
-          "peak_memory_mb": 165,
-          "load_average_before": 3.1
+          "seconds": 11.6,
+          "peak_memory_mb": 175,
+          "load_average_before": 1.5
         },
         {
-          "seconds": 3.1,
-          "peak_memory_mb": 164,
-          "load_average_before": 3.1
+          "seconds": 11.6,
+          "peak_memory_mb": 177,
+          "load_average_before": 1.4
         },
         {
-          "seconds": 3.2,
-          "peak_memory_mb": 165,
-          "load_average_before": 3.0
+          "seconds": 11.6,
+          "peak_memory_mb": 174,
+          "load_average_before": 1.4
         }
       ]
     },
     "test": {
       "command": "just test",
-      "median_seconds": 57.0,
-      "max_peak_memory_mb": 2950,
+      "median_seconds": 126.1,
+      "max_peak_memory_mb": 2746,
       "runs": [
         {
-          "seconds": 56.7,
-          "peak_memory_mb": 2950,
-          "load_average_before": 3.0
+          "seconds": 125.1,
+          "peak_memory_mb": 2746,
+          "load_average_before": 1.3
         },
         {
-          "seconds": 57.0,
-          "peak_memory_mb": 2736,
-          "load_average_before": 2.4
+          "seconds": 126.1,
+          "peak_memory_mb": 2725,
+          "load_average_before": 1.9
         },
         {
-          "seconds": 81.6,
-          "peak_memory_mb": 2400,
-          "load_average_before": 2.3
+          "seconds": 126.7,
+          "peak_memory_mb": 2710,
+          "load_average_before": 1.8
         }
       ]
     }
