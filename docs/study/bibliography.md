@@ -231,7 +231,7 @@ not enter the List until the author completes it.
 ## Where each work is cited
 
 The table says in which chapter each work enters, by chapter number (`01` is
-chapter 1, and so on), and in which research note. "01, supporting reading"
+chapter 1, and so on), and in which research note or page outside the study. "01, supporting reading"
 marks the works that chapter 1 names, in its section 8, as complementary
 reading, without discussing them.
 
@@ -248,18 +248,18 @@ reading, without discussing them.
 | Bilotkach and Lakew (2014) | 04 |
 | Boguslaski, Ito and Lee (2004) | 04 |
 | Borusyak, Jaravel and Spiess (2024) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
-| Brueckner (2002) | 01, 02, 03, 04, 09 |
-| Brueckner (2009) | 01 |
+| Brueckner (2002) | 01, 02, 03, 04, 09; extension `docs/extensions/implications-for-policy.md` |
+| Brueckner (2009) | 01; extension `docs/extensions/implications-for-policy.md` |
 | Brueckner, Lee and Singer (2014) | 04 |
-| Brueckner and Van Dender (2008) | 01, 02, 03, 09 |
+| Brueckner and Van Dender (2008) | 01, 02, 03, 09; extension `docs/extensions/implications-for-policy.md` |
 | Bubalo and Gaggero (2015) | 04, 09 |
 | Button (2012) | 01 |
 | Callaway and Sant'Anna (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
-| Calzada and Fageda (2023) | 08 |
+| Calzada and Fageda (2023) | 08; extension `docs/extensions/implications-for-policy.md` |
 | Cameron, Gelbach and Miller (2011) | appendix E |
 | Castillo-Manzano and Lopez-Valpuesta (2014) | 04 |
 | de Chaisemartin and D'Haultfoeuille (2020) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
-| Chen and Lin (2021) | 08 |
+| Chen and Lin (2021) | 08; extension `docs/extensions/implications-for-policy.md` |
 | Chernozhukov and Hansen (2008) | appendix E |
 | Cohen and Coughlin (2003) | 01 |
 | Cohen, Coughlin and Ott (2009) | 01 |
@@ -267,7 +267,7 @@ reading, without discussing them.
 | Czerny (2010) | 01, supporting reading |
 | Czerny and Zhang (2011) | 01 |
 | Daniel (1995) | 01, 03, 04 |
-| Daniel and Harback (2008) | 01, 02, 03, 04 |
+| Daniel and Harback (2008) | 01, 02, 03, 04; extension `docs/extensions/implications-for-policy.md` |
 | Dresner, Lin and Windle (1996) | 01 |
 | Driscoll and Kraay (1998) | appendix E |
 | Dufour and Taamouti (2005) | appendix E |
@@ -277,7 +277,7 @@ reading, without discussing them.
 | Gil and Kim (2021) | 08 |
 | Goodman-Bacon (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Goolsbee and Syverson (2008) | 08; extension `docs/extensions/low-cost-entry-as-an-event.md` |
-| Greenfield (2014) | 04 |
+| Greenfield (2014) | 04; extension `docs/extensions/implications-for-policy.md` |
 | Gudmundsson, Paleari and Redondi (2014) | 01, 03, 08 |
 | Guo, Jiang and Wan (2018) | 01, 03, 04, 08; appendix D |
 | Hausman (1996) | 04 |
@@ -285,8 +285,8 @@ reading, without discussing them.
 | Kleibergen and Paap (2006) | 06; appendix E; note `docs/notes/replication.md` |
 | MacKinnon and Webb (2018) | appendix E |
 | Mayer and Sinai (2003) | 01, 04 |
-| Mazzeo (2003) | 04 |
-| Miranda and Oliveira (2018) | 08 |
+| Mazzeo (2003) | 04; extension `docs/extensions/implications-for-policy.md` |
+| Miranda and Oliveira (2018) | 08; extension `docs/extensions/implications-for-policy.md` |
 | Molnar (2013) | 04 |
 | Morrison (1987) | 01, supporting reading |
 | Morrison (2001) | 01 |

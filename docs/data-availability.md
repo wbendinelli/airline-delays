@@ -30,7 +30,7 @@ on this page is a value of `reports/summary.json`.
 | 2 | IAC 1504 (delay-cause code taxonomy) | ANAC | Derived code tables, not the instrument's text | Free |
 | 3 | ANAC statistical data (paid passengers by airline-route-month) | ANAC | Not collected here; the article panel carries the authors' concentration terms and instruments built from it | Free; not spent |
 | 4 | ANAC tariff microdata (tickets sold by airline and route) | ANAC | Not collected here; the article panel carries the authors' low-cost presence dummies built from it | Free; not spent |
-| 5 | BNDES/McKinsey (2010) airport-capacity study | BNDES | One transcribed row (Congonhas) | Free; transcription time |
+| 5 | BNDES/McKinsey (2010) airport-capacity study | BNDES | Nothing; the one row of `data/external/capacity.csv` (Congonhas) comes from press coverage | Free; not spent |
 | 6 | ANAC seasonal declared-capacity bulletins | ANAC | Not collected; the article panel carries the authors' congestion counts | Free; not spent |
 | 7 | ANAC slot-coordination acts (Relatórios de Atividades) | ANAC | Two transcribed rows (Guarulhos, Santos Dumont) | Free; PDF-reading time |
 | 8 | CADE/ANAC merger and grouping decisions | CADE / ANAC | Cited per row of `data/external/groups.csv`, not the decisions themselves | Free |
@@ -144,16 +144,22 @@ ship inside the article's estimation panel.
 ## 5. BNDES/McKinsey (2010) airport-capacity study
 
 **Holder.** BNDES (Banco Nacional de Desenvolvimento Econômico e Social).
-*Estudo do Setor de Transporte Aéreo do Brasil*, 25 Jan 2010, public PDF at
-`www.bndes.gov.br`, cited by page number; free, the cost being the manual
-transcription of the declared hourly capacity per airport, which the study
-does not tabulate in one place.
+*Estudo do Setor de Transporte Aéreo do Brasil*, 25 Jan 2010, by McKinsey &
+Company, a public PDF in the BNDES digital library
+(`https://web.bndes.gov.br/bib/jspui/handle/1408/7666`, record read on
+2026-12-22); free.
 
-**Redistributed here.** One row (`data/external/capacity.csv`): Congonhas
-(SBSP), the commercial-aviation movements per hour in force after the
-2007-07-17 accident, at confidence grade B (`docs/notes/references.md`). The
-study gives passengers per year for the large airports, a different unit,
-deliberately not entered into the table's numeric columns.
+**What depends on it.** The article names the study as the source of the
+declared capacity behind its congested-hours variables (source 6 says what the
+published panel carries).
+
+**Redistributed here.** Nothing. The study gives passengers per year for the
+large airports, a different unit from movements per hour, deliberately not
+entered into the numeric columns of `data/external/capacity.csv`. The single
+row of that table, Congonhas (SBSP) with the commercial-aviation movements per
+hour in force after the 2007-07-17 accident, comes from converging press
+retrospectives, at confidence grade B; no regulatory act was opened
+(`docs/notes/references.md`).
 
 ## 6. ANAC seasonal declared-capacity bulletins
 
@@ -333,6 +339,36 @@ the airports that also appear in its Tables 3 and 4), and short quoted
 passages in `docs/notes/monograph-2013.md` and `docs/study/`. Its own
 estimates are quoted there as an outside document, never as a result of
 this repository.
+
+## Data citations
+
+One citation per source, in the form the template README of the Social Science
+Data Editors asks for: holder, year, title with the marker "[dataset]", place of
+access, date of access. The form is checked item by item in Appendix B of the
+study, section 12. Cite the data you use, not only this repository. "Read"
+before a date means that the page was opened to confirm the address, not that
+data were downloaded. All files provided here are CSV, Parquet
+or JSON, which open software reads, and every column is defined in
+`docs/dictionary.md` or `data/external/README.md`.
+
+| # | Provided files | Citation |
+|---|---|---|
+| 1 | derived tables only: `data/analysis/fact_group_route_month.parquet`, `panel_route_month.parquet`, `city_month.parquet`, `airline_city_month.parquet` | Agência Nacional de Aviação Civil (ANAC). 2000-2013. "Voo Regular Ativo (VRA) [dataset]." 168 monthly files. `https://siros.anac.gov.br/siros/registros/diversos/vra/`. Accessed 2026-09-05; one sha256 per file in `data/raw/manifest.json`. |
+| 2 | `data/external/cause_codes.csv`, `di_codes.csv`, `line_types.csv` | Departamento de Aviação Civil (DAC). 2000. "IAC 1504: Procedimentos para o Registro de Alterações em Vôos de Empresas de Transporte Aéreo Regular." Held by ANAC, the successor agency. `https://pergamum.anac.gov.br/pergamum/vinculos/IAC1504.pdf`. Accessed 2026-09-05. |
+| 3 | none; derived terms in source 12 | ANAC. 2002-2013. "Dados Estatísticos do Transporte Aéreo [dataset]." `https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/dados-estatisticos`. Read 2026-12-22; the date of the authors' own access is not recorded. |
+| 4 | none; derived terms in source 12 | ANAC. 2002-2013. "Microdados de Tarifas Aéreas Comercializadas [dataset]." `https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/microdados-de-tarifas-aereas-comercializadas`. Read 2026-12-22; the date of the authors' own access is not recorded. |
+| 5 | none | McKinsey & Company. 2010. "Estudo do Setor de Transporte Aéreo do Brasil: relatório consolidado." Rio de Janeiro, funded by BNDES. `https://web.bndes.gov.br/bib/jspui/handle/1408/7666`. Record read 2026-12-22. |
+| 6 | none | No citation: the bulletins were not located. |
+| 7 | `data/external/slots.csv` | ANAC. 2009, 2010. "Relatório de Atividades." The 2009 report: `https://www.gov.br/anac/pt-br/centrais-de-conteudo/publicacoes/publicacoes-arquivos/relatorio_de_atividades_anac_2009.pdf`. Accessed 2026-09-05. |
+| 8 | `data/external/groups.csv`, `events.csv` | One source, address, date of access and confidence grade per row of the two files; a row whose address is blank has none to give. For the last merger: Conselho Administrativo de Defesa Econômica (CADE). 2013. "Ato de Concentração 08700.004155/2012-81 (Azul and Trip)." |
+| 9 | none | Departamento de Controle do Espaço Aéreo (DECEA). "REDEMET, Rede de Meteorologia do Comando da Aeronáutica [dataset]." `https://redemet.decea.mil.br/`. Not used. |
+| 10 | `data/external/airports_br.csv`, `nodes.csv`, `distances_km.csv` | OurAirports. 2026. "airports.csv [dataset]." `https://davidmegginson.github.io/ourairports-data/airports.csv`. Accessed 2026-09-05. |
+| 11 | `data/external/holidays.csv`, `observances.csv` | Brasil. 1949, 1995, 2002. "Lei 662/1949", "Lei 9.093/1995" and "Lei 10.607/2002." Presidência da República, `https://www.planalto.gov.br/ccivil_03/leis/l0662.htm` for the first, which carries the wording of the third. Accessed 2026-09-05. The dates in `observances.csv` are computed. |
+| 12 | `data/analysis/article_panel_route_month.parquet`, `article_panel_route_month.csv.gz` | Bendinelli, W. E.; Bettini, H. F. A. J.; Oliveira, A. V. M. 2016 data, 2026 release. "Estimation panel of 'Airline delays, congestion internalization and non-price spillover effects of low cost carrier entry' [dataset]." No DOI until the Zenodo deposit. |
+| 13 | none | Infraero. 2002-2013. Monthly airport movement report. Unpublished; cited by the article's Table 1. No address. |
+
+Sources 14 and 15 are documents, not data; their references are in
+`docs/study/bibliography.md`.
 
 ## What is not in git, and why
 

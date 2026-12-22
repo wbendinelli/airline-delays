@@ -1,0 +1,129 @@
+{
+  "measured_on": "2026-12-22",
+  "machine": {
+    "chip": "Apple M5",
+    "architecture": "arm64",
+    "cores": 10,
+    "memory_gb": 16,
+    "system": "macOS 27.4"
+  },
+  "software": {
+    "python": "3.12.13",
+    "uv": "0.11.26",
+    "just": "1.59.0",
+    "duckdb": "1.5.5",
+    "frictionless": "5.19.0",
+    "jsonschema": "4.26.0",
+    "linearmodels": "7.0",
+    "matplotlib": "3.11.1",
+    "mypy": "2.5.0",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "pre-commit": "4.6.2",
+    "pyarrow": "25.0.1",
+    "pyreadstat": "1.3.6",
+    "pytest": "9.1.1",
+    "pytest-cov": "7.1.0",
+    "requests": "2.34.2",
+    "ruff": "0.16.6",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "typer": "0.27.2",
+    "xgboost": "3.4.1"
+  },
+  "storage": {
+    "tracked_files_mb": 49,
+    "environment_mb": 605
+  },
+  "recipes": {
+    "demo": {
+      "command": "just demo",
+      "median_seconds": 1.8,
+      "max_peak_memory_mb": 737,
+      "runs": [
+        {
+          "seconds": 1.8,
+          "peak_memory_mb": 736,
+          "load_average_before": 2.0
+        },
+        {
+          "seconds": 1.8,
+          "peak_memory_mb": 723,
+          "load_average_before": 2.1
+        },
+        {
+          "seconds": 1.8,
+          "peak_memory_mb": 737,
+          "load_average_before": 2.1
+        }
+      ]
+    },
+    "estimate": {
+      "command": "just estimate",
+      "median_seconds": 54.9,
+      "max_peak_memory_mb": 2568,
+      "runs": [
+        {
+          "seconds": 39.9,
+          "peak_memory_mb": 2568,
+          "load_average_before": 2.1
+        },
+        {
+          "seconds": 58.1,
+          "peak_memory_mb": 2310,
+          "load_average_before": 2.0
+        },
+        {
+          "seconds": 54.9,
+          "peak_memory_mb": 2072,
+          "load_average_before": 2.1
+        }
+      ]
+    },
+    "theory": {
+      "command": "just theory",
+      "median_seconds": 3.2,
+      "max_peak_memory_mb": 165,
+      "runs": [
+        {
+          "seconds": 3.5,
+          "peak_memory_mb": 165,
+          "load_average_before": 3.1
+        },
+        {
+          "seconds": 3.1,
+          "peak_memory_mb": 164,
+          "load_average_before": 3.1
+        },
+        {
+          "seconds": 3.2,
+          "peak_memory_mb": 165,
+          "load_average_before": 3.0
+        }
+      ]
+    },
+    "test": {
+      "command": "just test",
+      "median_seconds": 57.0,
+      "max_peak_memory_mb": 2950,
+      "runs": [
+        {
+          "seconds": 56.7,
+          "peak_memory_mb": 2950,
+          "load_average_before": 3.0
+        },
+        {
+          "seconds": 57.0,
+          "peak_memory_mb": 2736,
+          "load_average_before": 2.4
+        },
+        {
+          "seconds": 81.6,
+          "peak_memory_mb": 2400,
+          "load_average_before": 2.3
+        }
+      ]
+    }
+  }
+}

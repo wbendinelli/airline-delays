@@ -17,6 +17,11 @@ tools around it, not stages of it:
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that
   `docs/notes/monograph-2013.md` quotes.
+- `measure_requirements.py` -- wall time and peak memory of `just demo`,
+  `just estimate`, `just robustness`, `just event-study`, `just theory` and
+  `just test`, the machine described
+  generically and the version of every direct dependency, written to
+  `reports/requirements.json`, which Appendix B of the study quotes.
 - `check_docs_paths.py` -- the CI guard: every path and every `just` or
   `airline-delays` command quoted in the READMEs and under `docs/` exists,
   and so does every path a docstring or a comment of `src/` quotes

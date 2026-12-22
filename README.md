@@ -202,7 +202,7 @@ which mints the DOI; until it exists, the badge above is the article's.
 | Tariff microdata and statistical data | ANAC | Upstream of the article panel's concentration and low-cost variables; not redistributed as microdata |
 | Airport geography | OurAirports | `data/external/airports_br.csv`, `nodes.csv` and `distances_km.csv` |
 | Federal holiday laws | Diário Oficial da União | `data/external/holidays.csv` and the computed `observances.csv` |
-| Airport capacity, slot coordination, mergers | BNDES, ANAC, CADE | Transcribed rows in `data/external/capacity.csv`, `slots.csv`, `groups.csv` and `events.csv` |
+| Airport capacity, slot coordination, mergers | ANAC, CADE and press coverage, named in each row | Transcribed rows in `data/external/capacity.csv`, `slots.csv`, `groups.csv` and `events.csv` |
 | METAR weather | DECEA, via REDEMET | Not integrated; the article's weather signal is the VRA's own justification codes |
 | The article | Elsevier | Cited by DOI; its published cells parsed into `src/airline_delays/estimation/published.json` |
 | The author's 2013 undergraduate monograph (USP) | The author | Cited as an outside document; its airport list in `data/external/monograph_airports.csv` |

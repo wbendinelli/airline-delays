@@ -9272,12 +9272,12 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "Dated market events: mergers, entries, exits, the 2006-2007 crisis, the 2008-2009 window. Every row cites its source, url, retrieval date and a confidence grade (data/external/README.md).",
-      "bytes": 7978,
-      "hash": "sha256:1e1ac032feca82001a92b0106ee5fa162e31131f1e77c87fc36e3e44035a5d26",
+      "bytes": 8160,
+      "hash": "sha256:5c2093f030effc0b501632045793dc0d85be8ecc8c686dc0f9b33d92544ee655",
       "x-rows": 29,
       "x-confidence-grades": {
-        "A": 4,
-        "B": 25
+        "A": 5,
+        "B": 24
       },
       "licenses": [
         {

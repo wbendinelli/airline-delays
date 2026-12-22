@@ -1132,6 +1132,18 @@ def _summarise(year: int, frame: pd.DataFrame, universe_rows: int, no_schedule: 
     )
 
 
+def _in_fixed_order(frame: pd.DataFrame) -> pd.DataFrame:
+    """The rows in an order that depends on their values and on nothing else.
+
+    DuckDB returns the joined rows of a year in an order that changes from one run to the
+    next, and the trees sample rows by position: with the same seed, a rebuild would draw
+    different flights. Sorting by every column, in the order the table stores them, makes the
+    file a function of its rows. Two rows that tie on every column are the same row, so the
+    order between them does not matter.
+    """
+    return frame.sort_values(list(frame.columns), kind="stable", ignore_index=True)
+
+
 def _write_year(frame: pd.DataFrame, out_dir: Path, year: int) -> Path:
     """Parquet, zstd 9 (ADR-0004), with ``flight_date`` narrowed to date32.
 
@@ -1145,7 +1157,7 @@ def _write_year(frame: pd.DataFrame, out_dir: Path, year: int) -> Path:
     directory = Path(out_dir) / f"year={year}"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "part-0.parquet"
-    table = pa.Table.from_pandas(frame, preserve_index=False)
+    table = pa.Table.from_pandas(_in_fixed_order(frame), preserve_index=False)
     index = table.schema.get_field_index("flight_date")
     table = table.set_column(
         index, pa.field("flight_date", pa.date32()), table.column(index).cast(pa.date32())
