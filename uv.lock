@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 
 [[package]]
@@ -54,7 +54,7 @@ requires-dist = [
 dev = [
     { name = "frictionless", extras = ["parquet"], specifier = ">=5.18" },
     { name = "jsonschema", specifier = ">=4.20" },
-    { name = "mypy", specifier = ">=2.5.0" },
+    { name = "mypy", specifier = ">=2.5" },
     { name = "pre-commit", specifier = ">=4" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-cov", specifier = ">=5" },
@@ -933,19 +933,20 @@ wheels = [
 
 [[package]]
 name = "pyreadstat"
-version = "1.3.6"
+version = "1.3.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "narwhals" },
     { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7a/46/5da098432b075d5ddadaf3d2f1f9f7abe1477a5be06697528ceb30337301/pyreadstat-1.3.6.tar.gz", hash = "sha256:c7b3bde1d86d5b4bd93b8a783d306a1cc6b9cc64adc4b892754f24caa8270aa5", size = 519810, upload-time = "2026-08-12T13:03:23.231Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b3/3a/ab8bd71668f8b2ea7aa46c3e2956af7f612405ad7d52e1392a961c4f4036/pyreadstat-1.3.8.tar.gz", hash = "sha256:4653c1d0ac10a888af08169d8ae4ececbac8c9d4896f87c5e8336872752f42d7", size = 593761, upload-time = "2026-11-14T08:01:44.594Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7c/5f/ee640e28413703e87989ed2f06c43d56c8021239bc51c88ebce9846a7510/pyreadstat-1.3.6-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:cd3c1b6b948ec8c7ac4cd140f4542a5fd076ef814a1e252d26b218624e975457", size = 772771, upload-time = "2026-08-12T13:02:56.741Z" },
-    { url = "https://files.pythonhosted.org/packages/a4/70/f7d84cea3b4134cab1e2199ac5e0fd961203073c76672b28f8d4c1ed0712/pyreadstat-1.3.6-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:6949c7535dc57115f3d5620b3f381ca76589f0fb079c20c26b7cbcdd5fca54db", size = 736578, upload-time = "2026-08-12T13:02:58.062Z" },
-    { url = "https://files.pythonhosted.org/packages/e9/73/8e8a1ebca7cef372fc3615db6d943a40c6a3a5c444a64d38ac00814b929e/pyreadstat-1.3.6-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a9806877e74e17b65142526799e48e83c6d534423f80c2bca9d76836f9733aab", size = 2600229, upload-time = "2026-08-12T13:02:59.937Z" },
-    { url = "https://files.pythonhosted.org/packages/da/74/8986d34b4a0d99bf2dfdb822d1f1c564be6ad6ea55bac26e73dd44b7864b/pyreadstat-1.3.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:93182fc101e2adf27c36fb935e8144e5bc92a3da8d7577a1dabfcacf29b672e8", size = 2677736, upload-time = "2026-08-12T13:03:01.776Z" },
-    { url = "https://files.pythonhosted.org/packages/25/32/5fb250eb7f0f3eb4eef0f1f2f10571c9705f3ddbe48cb973e5b2f99118c9/pyreadstat-1.3.6-cp312-cp312-win_amd64.whl", hash = "sha256:3d48c59ab77b6e39df1cf846ef343eba274af4a536f54491c78f4f4e8d2bc984", size = 2034889, upload-time = "2026-08-12T13:03:03.589Z" },
+    { url = "https://files.pythonhosted.org/packages/24/5b/1c6b3bfb2c898893f91f75dc32340845bca31eb73b3744d9bcefecc90a55/pyreadstat-1.3.8-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:6828e848232045250cbbb4f1d86f0caa53aa8bc00f82ccd032ebe53d1bf0933f", size = 854068, upload-time = "2026-11-14T08:01:01.256Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/24/3bdd2d1ab221201a73201b394f04c4b979442f4a6aeaaa02e2716ffce6be/pyreadstat-1.3.8-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:79d6c97e467f6a56629868488b7a2701e4bbe5b2b3c662b96cbeb3daeea39ed3", size = 827230, upload-time = "2026-11-14T08:01:02.609Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/21/0c87332f2a4c4cebb1eda6f5ac9db5fd623c68868b2936df148a6beadd7f/pyreadstat-1.3.8-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d11d233b4fa780672be38a5c3befdbe95de5facff8761f24cb34e196469b18a6", size = 2888330, upload-time = "2026-11-14T08:01:04.241Z" },
+    { url = "https://files.pythonhosted.org/packages/de/d3/fcbc425147070e9bdaeace63395532f36eb63d0de771fe64f3ca594576ee/pyreadstat-1.3.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:443ab4587e83147f527df9fa5fd162e919a5c2eaaed09c00b5a1909716062e1e", size = 2957920, upload-time = "2026-11-14T08:01:06.169Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/eb/cc9c173b910b955c05545ab87cef856404186c3c04f72cde7309e0abacec/pyreadstat-1.3.8-cp312-cp312-win_amd64.whl", hash = "sha256:043bc4b60d692e5bcf9c5a8cbf45af2d2ad45ea7d2315806dd229040b81939c2", size = 2042126, upload-time = "2026-11-14T08:01:07.845Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/9f/5d37b7a8bbcea57f7308a914ba20acc804e746efdeba43006547530d1313/pyreadstat-1.3.8-cp312-cp312-win_arm64.whl", hash = "sha256:5ecd53fa8eb94de8fbdeabb83b816c703270fafde067c48a92869c564a9e46d7", size = 2015496, upload-time = "2026-11-14T08:01:09.381Z" },
 ]
 
 [[package]]
