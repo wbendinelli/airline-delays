@@ -70,7 +70,7 @@ checkout.
 | `staging` | Raw files to typed flight legs, one year at a time; the DuckDB connection and the provenance helpers | everything above |
 | `fact` | The fact table at airline group x route x month and every projection of it; the Parquet writer | everything above |
 | `panel` | The reconstruction panel at route x month | everything above |
-| `estimation` | The article's panel, its specifications, the published values and the comparison with them | everything above |
+| `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
 | `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks | everything above |
 | `reporting` | The numbers manifest that the entry pages quote | everything above |

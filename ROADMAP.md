@@ -109,7 +109,7 @@ runs everything from ANAC's servers to the numbers manifest.
 ## The study
 
 `docs/study/` (layout in ADR-0022, amended by ADR-0027; English since ADR-0024)
-is the final work: an opening, nine chapters in four parts and four
+is the final work: an opening, nine chapters in four parts and five
 appendices, plus the bibliography. Part I is the economics of airport congestion (chapter 1). Part
 II is game theory, from the fundamentals an economist needs (chapter 2) to the
 Stackelberg congestion model derived step by step, with every identity checked
@@ -118,8 +118,9 @@ hypotheses (4), the data (5), specification and identification (6), results and
 replication (7), reception (8). Part IV is the synthesis: chapter 9 writes the
 article's argument as one game with two choices, after the fact, as exposition
 and not as a test. The appendices cover the delay predictor, how
-to reproduce every number, rights and licences, and the extensions the code
-already supports. Pages that go beyond the article are under
+to reproduce every number, rights and licences, the extensions the code
+already supports and, beyond the article, the estimates under other inference
+choices (Appendix E, written by `just robustness`). Pages that go beyond the article are under
 `docs/extensions/`. The index is `docs/study/README.md`.
 
 ## One format and one language

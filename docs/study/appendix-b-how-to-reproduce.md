@@ -137,6 +137,7 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | 8. The reception | no number measured here; the works cited are in [`bibliography.md`](bibliography.md) | n/a |
 | Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`) | `just predict-dataset`, `just predict`, `just summary` |
 | Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
+| Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md` and in the tables of the appendix | `just robustness` |
 
 The numbers marked "(article, Table N)" are transcriptions of the published
 tables; those marked "(monograph, outside document)" exist only in the author's

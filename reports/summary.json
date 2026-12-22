@@ -351,6 +351,302 @@
   "bandwidth": 4,
   "seconds": 39.3
  },
+ "robustness": {
+  "table3_col2": {
+   "hac_4": {
+    "rthhi": {
+     "b": 0.9028,
+     "se": 0.3993,
+     "stars": 2
+    },
+    "maxcthhi": {
+     "b": -1.4839,
+     "se": 0.5212,
+     "stars": 3
+    },
+    "maxalccfu": {
+     "b": -0.4417,
+     "se": 0.1869,
+     "stars": 2
+    },
+    "weak_kp_f": 32.88,
+    "kp_p": 0.0,
+    "anderson_rubin_p": 0.0257
+   },
+   "hac_4_within_route": {
+    "rthhi": {
+     "b": 0.904,
+     "se": 0.3934,
+     "stars": 2
+    },
+    "maxcthhi": {
+     "b": -1.4827,
+     "se": 0.5099,
+     "stars": 3
+    },
+    "maxalccfu": {
+     "b": -0.4422,
+     "se": 0.1832,
+     "stars": 2
+    },
+    "weak_kp_f": 33.45,
+    "kp_p": 0.0,
+    "anderson_rubin_p": 0.0206
+   },
+   "hac_13_within_route": {
+    "rthhi": {
+     "b": 0.893,
+     "se": 0.4722,
+     "stars": 1
+    },
+    "maxcthhi": {
+     "b": -1.4871,
+     "se": 0.6293,
+     "stars": 2
+    },
+    "maxalccfu": {
+     "b": -0.4446,
+     "se": 0.2085,
+     "stars": 2
+    },
+    "weak_kp_f": 18.82,
+    "kp_p": 0.0,
+    "anderson_rubin_p": 0.0987
+   },
+   "route": {
+    "rthhi": {
+     "b": 0.8146,
+     "se": 0.5602,
+     "stars": 0
+    },
+    "maxcthhi": {
+     "b": -1.4518,
+     "se": 0.7868,
+     "stars": 1
+    },
+    "maxalccfu": {
+     "b": -0.459,
+     "se": 0.1938,
+     "stars": 2
+    },
+    "weak_kp_f": 9.4,
+    "kp_p": 0.0,
+    "anderson_rubin_p": 0.2768
+   },
+   "city_pair": {
+    "rthhi": {
+     "b": 0.8164,
+     "se": 0.5854,
+     "stars": 0
+    },
+    "maxcthhi": {
+     "b": -1.404,
+     "se": 0.9303,
+     "stars": 0
+    },
+    "maxalccfu": {
+     "b": -0.4545,
+     "se": 0.193,
+     "stars": 2
+    },
+    "weak_kp_f": 4.88,
+    "kp_p": 0.001,
+    "anderson_rubin_p": 0.345
+   },
+   "route_and_month": {
+    "rthhi": {
+     "b": 0.8213,
+     "se": 0.6259,
+     "stars": 0
+    },
+    "maxcthhi": {
+     "b": -1.46,
+     "se": 0.871,
+     "stars": 1
+    },
+    "maxalccfu": {
+     "b": -0.4547,
+     "se": 0.1908,
+     "stars": 2
+    },
+    "weak_kp_f": 7.13,
+    "kp_p": 0.0002,
+    "anderson_rubin_p": 0.3977
+   },
+   "driscoll_kraay": {
+    "rthhi": {
+     "b": 0.9667,
+     "se": 0.5254,
+     "stars": 1
+    },
+    "maxcthhi": {
+     "b": -1.6534,
+     "se": 0.7348,
+     "stars": 2
+    },
+    "maxalccfu": {
+     "b": -0.4195,
+     "se": 0.1497,
+     "stars": 3
+    },
+    "weak_kp_f": 11.63,
+    "kp_p": 0.0015,
+    "anderson_rubin_p": 0.0901
+   }
+  },
+  "table3_col4": {
+   "hac_4": {
+    "rthhi": {
+     "b": 24.7541,
+     "se": 7.3726,
+     "stars": 3
+    },
+    "maxcthhi": {
+     "b": -16.0126,
+     "se": 5.9779,
+     "stars": 3
+    },
+    "maxalccfu": {
+     "b": -0.7101,
+     "se": 1.6798,
+     "stars": 0
+    },
+    "weak_kp_f": 12.38,
+    "kp_p": 0.0,
+    "anderson_rubin_p": 0.0002
+   },
+   "hac_4_within_route": {
+    "rthhi": {
+     "b": 24.7066,
+     "se": 7.2989,
+     "stars": 3
+    },
+    "maxcthhi": {
+     "b": -16.0016,
+     "se": 5.9045,
+     "stars": 3
+    },
+    "maxalccfu": {
+     "b": -0.716,
+     "se": 1.623,
+     "stars": 0
+    },
+    "weak_kp_f": 12.63,
+    "kp_p": 0.0,
+    "anderson_rubin_p": 0.0001
+   },
+   "hac_13_within_route": {
+    "rthhi": {
+     "b": 24.8448,
+     "se": 9.1294,
+     "stars": 3
+    },
+    "maxcthhi": {
+     "b": -16.1633,
+     "se": 7.3086,
+     "stars": 2
+    },
+    "maxalccfu": {
+     "b": -0.7336,
+     "se": 1.778,
+     "stars": 0
+    },
+    "weak_kp_f": 6.49,
+    "kp_p": 0.0001,
+    "anderson_rubin_p": 0.0014
+   },
+   "route": {
+    "rthhi": {
+     "b": 24.8424,
+     "se": 14.2107,
+     "stars": 1
+    },
+    "maxcthhi": {
+     "b": -16.1431,
+     "se": 10.4698,
+     "stars": 0
+    },
+    "maxalccfu": {
+     "b": -0.7997,
+     "se": 1.8746,
+     "stars": 0
+    },
+    "weak_kp_f": 2.21,
+    "kp_p": 0.0569,
+    "anderson_rubin_p": 0.0358
+   },
+   "city_pair": {
+    "rthhi": {
+     "b": 25.2643,
+     "se": 19.0484,
+     "stars": 0
+    },
+    "maxcthhi": {
+     "b": -16.5129,
+     "se": 13.5327,
+     "stars": 0
+    },
+    "maxalccfu": {
+     "b": -0.8552,
+     "se": 2.3779,
+     "stars": 0
+    },
+    "weak_kp_f": 1.12,
+    "kp_p": 0.2342,
+    "anderson_rubin_p": 0.1054
+   },
+   "route_and_month": {
+    "rthhi": {
+     "b": 24.5261,
+     "se": 15.032,
+     "stars": 0
+    },
+    "maxcthhi": {
+     "b": -16.082,
+     "se": 10.8225,
+     "stars": 0
+    },
+    "maxalccfu": {
+     "b": -0.8908,
+     "se": 2.0035,
+     "stars": 0
+    },
+    "weak_kp_f": 1.94,
+    "kp_p": 0.0818,
+    "anderson_rubin_p": 0.0604
+   },
+   "driscoll_kraay": {
+    "rthhi": {
+     "b": 24.6486,
+     "se": 9.9781,
+     "stars": 2
+    },
+    "maxcthhi": {
+     "b": -16.9707,
+     "se": 6.422,
+     "stars": 3
+    },
+    "maxalccfu": {
+     "b": -1.0666,
+     "se": 1.4028,
+     "stars": 0
+    },
+    "weak_kp_f": 8.1,
+    "kp_p": 0.0014,
+    "anderson_rubin_p": 0.0021
+   }
+  },
+  "maxalccfu_zero_rows": {
+   "panel": 35,
+   "table3_col2": 18,
+   "table3_col2_routes": 5
+  },
+  "nested_ruler": {
+   "ruler": 0.2254,
+   "beyond_twice": 63,
+   "beyond_twice_share": 0.2059
+  }
+ },
  "prediction": {
   "rows": 10200560,
   "years": [
@@ -501,7 +797,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "9ac303c",
+  "git_commit": "9554e05",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -510,7 +806,7 @@
    "data/analysis/article_panel_manifest.json",
    "data/analysis/*.parquet",
    "src/airline_delays/estimation/published.json",
-   "reports/replication/{summary,results}.json",
+   "reports/replication/{summary,results,robustness}.json",
    "reports/prediction/{dataset,rolling,fixed,leakage}.json",
    "reports/theory/{model,figures}.json",
    "data/external/*.csv",

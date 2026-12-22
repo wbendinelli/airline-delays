@@ -51,6 +51,7 @@ Two versions of the same statistic, exactly as ``ivreg2`` reports them:
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -181,6 +182,7 @@ def kp_rk(
     panel: tuple[np.ndarray, np.ndarray] | None = None,
     errors: Errors = "hac",
     ranks: list[int] | None = None,
+    moment_cov: Callable[[np.ndarray], np.ndarray] | None = None,
 ) -> dict[int, KPResult]:
     """Kleibergen-Paap rk LM and Wald for every null rank `q`.
 
@@ -203,6 +205,11 @@ def kp_rk(
     ranks
         Null ranks to test; defaults to ``0 .. k2-1``. The published "KP
         statistic" is the underidentification test at ``q = k2 - 1``.
+    moment_cov
+        Covariance of the moments ``z_i v_i'`` to use in place of the Bartlett
+        one, as a function of the ``N x (L k2)`` moment matrix. It overrides
+        `bandwidth` and `panel`; :mod:`airline_delays.estimation.robustness`
+        passes the clustered and the Driscoll-Kraay estimators here.
     """
     controls = np.zeros((endog.shape[0], 0)) if included_exog is None else included_exog
     y_resid = partial_out(np.asarray(endog, dtype=float), controls)
@@ -239,7 +246,10 @@ def kp_rk(
         else:
             # g_i = vec(z_i v_i') = (v_i (x) z_i), stacked column by column.
             moments = np.einsum("ij,ik->ikj", resid, z_resid).reshape(n, n_ins * k2, order="F")
-            omega = hac_moment_cov(moments, bandwidth, *(panel if panel else (None, None)))
+            if moment_cov is None:
+                omega = hac_moment_cov(moments, bandwidth, *(panel if panel else (None, None)))
+            else:
+                omega = moment_cov(moments)
         weight = to_theta @ (from_pi @ omega @ from_pi.T) @ to_theta.T
         a_perp, b_perp = left[:, q:], right_t[q:, :].T
         lam = (a_perp.T @ theta @ b_perp).reshape(-1, order="F")

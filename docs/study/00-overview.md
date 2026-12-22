@@ -3,7 +3,7 @@
 This page opens the study. By the end of it, the reader knows what the
 economic question is, what Bendinelli, Bettini & Oliveira (2016,
 *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001)
-answered, how the four parts and the four appendices fit together, which
+answered, how the four parts and the five appendices fit together, which
 conventions hold in every chapter, and where to enter depending on what they
 are looking for. "The article", from here on, is that one.
 
@@ -117,7 +117,10 @@ commands that reproduce each number;
 [`appendix-c-rights-and-licences.md`](appendix-c-rights-and-licences.md) says
 who holds what and under which licence;
 [`appendix-d-extensions.md`](appendix-d-extensions.md) lists the extensions
-the code already supports; [`bibliography.md`](bibliography.md) is the single
+the code already supports;
+[`appendix-e-other-inference-choices.md`](appendix-e-other-inference-choices.md)
+goes beyond the article, with its estimates under other inference choices;
+[`bibliography.md`](bibliography.md) is the single
 list of the literature cited.
 
 | Part | What it delivers | Headline numbers and their key in `reports/summary.json` |
