@@ -13,7 +13,7 @@ or set ``AIRLINE_DELAYS_SOURCE_TEXT``.
 
 Run::
 
-    uv run python -m replication.published --source-text /path/to/airline.txt
+    uv run python -m airline_delays.estimation.published --source-text /path/to/airline.txt
 
 The parser is positional, not token-order based: a coefficient row may leave
 cells blank (Table 4 omits regressors column by column), so each numeric token
@@ -277,7 +277,7 @@ def load(path: Path = PUBLISHED_JSON) -> dict[str, Any]:
     if not path.exists():
         raise FileNotFoundError(
             f"{path} does not exist -- regenerate it with "
-            f"`uv run python -m replication.published --source-text <airline.txt>`"
+            f"`uv run python -m airline_delays.estimation.published --source-text <airline.txt>`"
         )
     return json.loads(path.read_text(encoding="utf-8"))
 

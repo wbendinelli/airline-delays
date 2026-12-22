@@ -1,5 +1,5 @@
 # Ruff configuration (used by both pre-commit and CI). Sticks close to
-# Ruff's own default rule set for `src/vra/` -- no broad bespoke `select`,
+# Ruff's own default rule set for `src/airline_delays/` -- no broad bespoke `select`,
 # so a new module lints against the same baseline as an existing one.
 target-version = "py312"
 line-length = 100
@@ -16,7 +16,7 @@ extend-exclude = ["tests/fixtures", ".venv"]
 # B008 (function-call-in-default-argument) is a permanent false positive
 # for `typer`: `typer.Option(...)`/`typer.Argument(...)` as a parameter
 # default is the documented, only way to declare a CLI option -- see
-# `src/vra/cli.py`.
+# `src/airline_delays/cli.py`.
 extend-select = ["E402"]
 ignore = ["E501", "B008"]
 

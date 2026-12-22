@@ -38,6 +38,16 @@ def _years(first: int, last: int) -> tuple[int, ...]:
     return tuple(range(first, last + 1))
 
 
+def _year_window(first: int | None, last: int | None) -> tuple[int, ...] | None:
+    """The years `--from`/`--to` select; a missing side is the edge of the sample.
+
+    `None` when neither is given, which leaves the choice to the stage.
+    """
+    if first is None and last is None:
+        return None
+    return _years(YEARS[0] if first is None else first, YEARS[-1] if last is None else last)
+
+
 @app.command()
 def fetch(
     year_from: Annotated[int, typer.Option("--from", help="First year to download.")] = YEARS[0],
@@ -241,12 +251,18 @@ def fact(
     from airline_delays import panel as panel_mod
 
     root = repo_root()
+    years = _year_window(year_from, year_to)
+    if years is not None and years != YEARS and out_dir is None:
+        raise typer.BadParameter(
+            f"{years[0]}-{years[-1]} is part of the sample, and data/analysis/ holds the "
+            "tracked full-sample tables; pass --out-dir to write a partial build elsewhere"
+        )
     analysis = out_dir or root / "data" / "analysis"
     result = fact_mod.build_fact(
         staged_dir or root / "data" / "staged",
         analysis,
         root / "data" / "derived",
-        years=_years(year_from, year_to) if year_from and year_to else None,
+        years=years,
         groups_path=root / "data" / "external" / "groups.csv",
         empty_actual_means_on_time=empty_actual_means_on_time,
     )

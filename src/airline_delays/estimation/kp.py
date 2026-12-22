@@ -9,7 +9,7 @@ exposes a Cragg-Donald rank test and the Kleibergen (2002) LM test *for beta*,
 which is a test of a parameter, not of a rank. Stata's ``ranktest`` and R's
 ``ivreg2r`` are the reference implementations. This module is written from the
 paper and validated two ways: an exact algebraic collapse under i.i.d. errors
-(``tests/test_replication_kp.py``) and a regression test against the published
+(``tests/test_estimation_kp.py``) and a regression test against the published
 values of Bendinelli, Bettini and Oliveira (2016) (same file).
 
 The construction, with ``Y`` the endogenous regressors and ``Z`` the excluded
@@ -34,7 +34,7 @@ underidentification null ``q = k2 - 1``: the Wald form becomes the
 Cragg-Donald Wald statistic ``N lambda / (1 - lambda)`` and the LM form becomes
 Anderson's canonical-correlation LM ``N lambda``, with ``lambda`` the smallest
 squared canonical correlation. Both are asserted to machine precision in
-``tests/test_replication_kp.py`` against an independent implementation
+``tests/test_estimation_kp.py`` against an independent implementation
 (:func:`cragg_donald`, which goes through QR and an SVD of the projections and
 shares no code with :func:`kp_rk`).
 

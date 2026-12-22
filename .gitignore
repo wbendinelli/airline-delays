@@ -14,7 +14,7 @@
 # are 2-12 MB, the pre-commit large-file threshold below is raised to match,
 # and `just check-analysis` fails a commit where they drift from the
 # registry or the fact table. They are still rebuilt from data/staged/ by
-# `just features && just panel` in about 22 seconds, and they still go to
+# `just fact && just panel` in about 22 seconds, and they still go to
 # Zenodo at publication alongside the flight table (ADR-0004) -- tracking
 # them here is so a reviewer can run the public replication without
 # rebuilding, not a replacement for that.

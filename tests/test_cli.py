@@ -69,3 +69,36 @@ def test_the_docs_checker_sees_the_same_commands() -> None:
         assert {"fetch", "stage", "fact", "panel", "estimate", "predict", "theory", "demo"} <= set(
             recipes
         )
+
+
+def test_the_package_version_is_the_one_in_pyproject() -> None:
+    import tomllib
+
+    import airline_delays
+
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert airline_delays.__version__ == project["version"]
+    assert project["name"].replace("-", "_") in (airline_delays.__doc__ or "")
+
+
+class TestTheYearWindow:
+    """`--from` and `--to` each work alone, and a partial build never lands on the tracked tables."""
+
+    def test_neither_side_leaves_the_choice_to_the_stage(self) -> None:
+        from airline_delays.cli import _year_window
+
+        assert _year_window(None, None) is None
+
+    def test_one_side_is_completed_by_the_edge_of_the_sample(self) -> None:
+        from airline_delays.cli import _year_window
+        from airline_delays.ingest import YEARS
+
+        assert _year_window(2010, None) == tuple(range(2010, YEARS[-1] + 1))
+        assert _year_window(None, 2003) == tuple(range(YEARS[0], 2004))
+        assert _year_window(YEARS[0], YEARS[-1]) == YEARS
+
+    @pytest.mark.parametrize("window", [["--from", "2010"], ["--to", "2003"]])
+    def test_a_partial_build_is_refused_on_the_tracked_directory(self, window: list[str]) -> None:
+        result = CliRunner().invoke(app, ["fact", *window])
+        assert result.exit_code != 0
+        assert "--out-dir" in result.output

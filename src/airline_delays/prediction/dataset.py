@@ -275,7 +275,7 @@ DIAGNOSTICS: tuple[str, ...] = (
 
 `on_time_no_bav` in particular is a fact about the *outcome* -- whether an
 alteration was reported -- and handing it to a model would be leakage of the
-plainest kind. `ml.leakage_tests.check_targets_are_not_features` enforces that.
+plainest kind. `prediction.leakage.check_targets_are_not_features` enforces that.
 """
 
 DATASET_COLUMNS: tuple[str, ...] = (
@@ -300,7 +300,7 @@ POST_DEPARTURE_STAGED: tuple[str, ...] = (
 """Staged columns that describe the flight *after* it departed.
 
 ``arr_delay_min`` and ``is_realized`` appear here and in the dataset: as
-**targets and diagnostics**, never as features. `ml.leakage_tests` checks both
+**targets and diagnostics**, never as features. `prediction.leakage` checks both
 sides of that sentence.
 """
 
@@ -724,15 +724,15 @@ def _flight_sql() -> str:
     label = carriers_mod.label_sql("b.airline", "b.ym", alias="g")
     late = LATE_MIN
     late30 = LATE30_MIN
-    classes = ", ".join(f"'{name}'" for name in BAV_CLASSES)
-    # ADR-0017, reading B, written once and applied to the flight and to its
-    # inbound leg alike: a realised pre-2010 flight of an FSC/LCC/regional
-    # carrier with no actual time reported no alteration, so its delay is 0.
-    # Outside that scope the null stays a null.
-    bav = (
-        f"(b.is_realized AND b.year <= {BAV_LAST_LEGACY_YEAR} "
-        f"AND {carriers_mod.resolved_class_sql()} IN ({classes}))"
-    )
+    # ADR-0017, reading B, written once (`bav_scope_sql`, `effective_delay_sql`)
+    # and applied to the flight and to its inbound leg alike: a realised
+    # pre-2010 flight of an FSC/LCC/regional carrier with no actual time
+    # reported no alteration, so its delay is 0. Outside that scope the null
+    # stays a null.
+    cls = carriers_mod.resolved_class_sql()
+    bav = bav_scope_sql("b", cls)
+    eff_arr_delay = effective_delay_sql("b", "arr", cls)
+    eff_dep_delay = effective_delay_sql("b", "dep", cls)
     # A target exists only for a realised flight whose timestamps are usable:
     # ADR-0015 removes the ones written with a month typo, and ADR-0017 leaves
     # `other` and unlabelled carriers without one where the actual time is
@@ -753,10 +753,8 @@ labelled AS (
            {carriers_mod.resolved_group_sql("b.airline")} AS grp,
            {carriers_mod.resolved_class_sql()} AS cls,
            {bav} AND (b.actual_arr IS NULL OR b.actual_dep IS NULL) AS no_bav,
-           CASE WHEN b.arr_delay_min IS NOT NULL THEN b.arr_delay_min
-                WHEN {bav} AND b.actual_arr IS NULL THEN 0.0 END AS eff_arr_delay,
-           CASE WHEN b.dep_delay_min IS NOT NULL THEN b.dep_delay_min
-                WHEN {bav} AND b.actual_dep IS NULL THEN 0.0 END AS eff_dep_delay,
+           {eff_arr_delay} AS eff_arr_delay,
+           {eff_dep_delay} AS eff_dep_delay,
            CASE WHEN b.actual_arr IS NOT NULL THEN b.actual_arr
                 WHEN {bav} THEN b.sched_arr END AS eff_actual_arr
     FROM base b {label}
