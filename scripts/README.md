@@ -18,7 +18,8 @@ tools around it, not stages of it:
   `data/external/nodes.csv` and prints the three counts that
   `docs/notes/monograph-2013.md` quotes.
 - `check_docs_paths.py` -- the CI guard: every path and every `just` or
-  `airline-delays` command quoted in the READMEs and under `docs/` exists
+  `airline-delays` command quoted in the READMEs and under `docs/` exists,
+  and so does every path a docstring or a comment of `src/` quotes
   (`just check`).
 
 The pipeline itself is the `airline-delays` command line (`uv run

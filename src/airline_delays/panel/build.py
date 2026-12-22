@@ -249,7 +249,7 @@ def assemble(
     new["all_minsarr"] = panel["sum_arr_delay_min"] / actf
     new["all_minsdep"] = panel["sum_dep_delay_min"] / actf
     # `prwheather`, `princident` and `pr_connc` are not recomputed here: they
-    # already arrive from `features.aggregate`, over the same denominator, and a
+    # already arrive from `fact.aggregate`, over the same denominator, and a
     # second copy would be a second definition.
     panel = pd.concat([panel, pd.DataFrame(new, index=panel.index)], axis=1)
 

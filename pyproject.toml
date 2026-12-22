@@ -40,6 +40,7 @@ dev = [
   "pre-commit>=4",
   "frictionless[parquet]>=5.18",
   "jsonschema>=4.20",
+  "mypy>=2.5",
 ]
 
 [tool.pytest.ini_options]
@@ -47,6 +48,18 @@ testpaths = ["tests"]
 markers = [
   "analysis: rebuilds the panel from the committed fact table and diffs it against data/analysis/ (ADR-0014) -- skips when those tables or data/derived/ are absent",
 ]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/airline_delays"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+# Libraries that ship neither annotations nor a `py.typed` marker. Named one by
+# one, so a missing import or a new untyped dependency is still an error.
+[[tool.mypy.overrides]]
+module = ["pandas.*", "pyarrow.*", "scipy.*", "sklearn.*", "sympy.*"]
+ignore_missing_imports = true
 
 [build-system]
 requires = ["hatchling"]

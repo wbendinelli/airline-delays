@@ -14,8 +14,8 @@ the identity, so at the underidentification null ``q = k2 - 1``
 
 with ``lambda`` the smallest squared canonical correlation between the
 endogenous regressors and the excluded instruments. Both targets come from
-:func:`replication.kp.cragg_donald`, which shares no code with
-:func:`replication.kp.kp_rk` -- it goes through a QR of each block and an SVD of
+:func:`airline_delays.estimation.kp.cragg_donald`, which shares no code with
+:func:`airline_delays.estimation.kp.kp_rk` -- it goes through a QR of each block and an SVD of
 the projection, while ``kp_rk`` goes through a symmetric square root, a
 Kronecker product and a pseudo-inverse. If the normalisation of ``Theta`` were
 wrong, neither identity would hold; both do, to machine precision.

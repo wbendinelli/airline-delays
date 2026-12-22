@@ -84,7 +84,7 @@ def assert_single_universe(columns: Iterable[str]) -> str | None:
 
     :raises ValueError: when both ``_repl`` and ``_ml`` columns are present.
     """
-    found = {universe_of(name) for name in columns} - {None}
+    found = {name for name in map(universe_of, columns) if name is not None}
     if len(found) > 1:
         raise ValueError(f"columns mix universes {sorted(found)}: {sorted(columns)}")
     return next(iter(found), None)

@@ -27,28 +27,6 @@ from airline_delays.prediction import train as tx
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.fixture(scope="module")
-def ml_dataset(tmp_path_factory, staged_tree: Path, built, groups_csv: Path, external_dir: Path):
-    """The modelling table built from the fixture, plus what the checks compare it to."""
-    import pandas as pd
-
-    out = tmp_path_factory.mktemp("ml")
-    result = ds.build_dataset(
-        staged_tree,
-        out,
-        fact_path=Path(built["analysis"]) / "fact_group_route_month.parquet",
-        external_dir=external_dir,
-        groups_path=groups_csv,
-        verbose=False,
-    )
-    frame = ds.read_dataset(out)
-    staged = pd.concat(
-        [pd.read_parquet(path) for path in sorted(staged_tree.glob("year=*/*.parquet"))],
-        ignore_index=True,
-    )
-    return {"dir": out, "result": result, "frame": frame, "fact": built["fact"], "staged": staged}
-
-
 class TestLeakage:
     """Every check of `prediction.leakage`, one test each, with its own message."""
 
@@ -113,7 +91,7 @@ class TestDatasetShape:
     def test_the_registry_declares_the_same_columns_in_the_same_order(self) -> None:
         """Rule 5 of the build brief, closed in both directions for the `ml` layer.
 
-        `src/airline_delays/schema.py` cannot import `airline_delays.prediction` -- the dependency runs the
+        `airline_delays.schema` cannot import `airline_delays.prediction` -- the dependency runs the
         other way -- so the two lists are written twice and this is what keeps
         them one list.
         """

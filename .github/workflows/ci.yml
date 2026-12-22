@@ -1,4 +1,4 @@
-# Five checks: lint (ruff), test (pytest against the committed fixture and the
+# Five checks: lint (ruff, mypy), test (pytest against the committed fixture and the
 # committed tables, no network), citation (CITATION.cff stays schema-valid),
 # docs-paths (every backticked path and `just`/`airline-delays` command in the
 # READMEs, docs/ and the data guides resolves to something real --
@@ -37,6 +37,8 @@ jobs:
       - run: uv sync --locked --group dev
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - name: Types (the package ships py.typed; configuration in pyproject.toml)
+        run: uv run mypy
 
   test:
     runs-on: ubuntu-latest

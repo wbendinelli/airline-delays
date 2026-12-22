@@ -20,7 +20,7 @@ from typing import Any
 
 from airline_delays import paths
 from airline_delays.schema import metadata
-from airline_delays.schema.columns import ML, STAGED, Column, describe_frame
+from airline_delays.schema.columns import ML, STAGED, Column, Layer, describe_frame
 
 PROFILE = "https://datapackage.org/profiles/2.0/datapackage.json"
 
@@ -417,14 +417,15 @@ def built_layers(root: Path) -> dict[str, list[Column]]:
     import pandas as pd
 
     analysis = root / "data" / "analysis"
-    layers: dict[str, list] = {"staged": list(STAGED)}
-    for layer, filename in (
+    layers: dict[str, list[Column]] = {"staged": list(STAGED)}
+    files: tuple[tuple[Layer, str], ...] = (
         ("fact", "fact_group_route_month.parquet"),
         ("city", "city_month.parquet"),
         ("airline_city", "airline_city_month.parquet"),
         ("panel", "panel_route_month.parquet"),
         ("article_panel", "article_panel_route_month.parquet"),
-    ):
+    )
+    for layer, filename in files:
         path = analysis / filename
         if path.exists():
             frame = pd.read_parquet(path)

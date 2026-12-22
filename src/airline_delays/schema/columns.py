@@ -24,6 +24,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import TYPE_CHECKING, Any, Literal
 
+from airline_delays.definitions import cause_codes
+
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import pandas as pd
 
@@ -626,7 +628,7 @@ def _measure_doc(name: str) -> _Doc:
 
     Deliberately a long, flat if-chain: each branch is one column family and
     reads as its own sentence. Raises for an unknown name, so a column added to
-    `features.py` without a definition here fails loudly instead of shipping
+    the fact table without a definition here fails loudly instead of shipping
     undocumented.
     """
     if name in _KEY_DOCS:
@@ -665,7 +667,7 @@ def _measure_doc(name: str) -> _Doc:
                 f"cause_{category} dividido pelos voos da célula.",
                 "recompute",
             )
-    for set_name, set_codes in _ARTICLE_SETS_FOR_DOCS.items():
+    for set_name, set_codes in cause_codes.ARTICLE_SETS.items():
         if name == set_name:
             joined = ", ".join(set_codes)
             return _Doc(
@@ -710,7 +712,7 @@ def _measure_doc(name: str) -> _Doc:
         )
     if name.startswith("cause_set_"):
         set_name = name[len("cause_set_") :]
-        codes = ", ".join(_ARTICLE_SETS_FOR_DOCS[set_name])
+        codes = ", ".join(cause_codes.ARTICLE_SETS[set_name])
         return _Doc(
             "int32",
             "flights",
@@ -719,7 +721,9 @@ def _measure_doc(name: str) -> _Doc:
             "sum",
         )
     if name in ("cancel_technical", "cancel_weather", "cancel_authorised"):
-        codes = ", ".join(_CANCEL_CODES_FOR_DOCS[name])
+        from airline_delays import fact
+
+        codes = ", ".join(fact.CANCEL_CAUSES[name])
         return _Doc(
             "int32",
             "flights",
@@ -902,35 +906,6 @@ def _side_doc(name: str) -> _Doc | None:
         )
     return None
 
-
-_ARTICLE_SETS_FOR_DOCS: dict[str, tuple[str, ...]] = {
-    "prwheather": (
-        "AI",
-        "AJ",
-        "AM",
-        "AR",
-        "RI",
-        "RM",
-        "WA",
-        "WO",
-        "WR",
-        "WT",
-        "XI",
-        "XJ",
-        "XM",
-        "XO",
-        "XS",
-        "XT",
-    ),
-    "princident": ("DF", "DG", "HB", "MA", "TD"),
-    "pr_connc": ("RA",),
-}
-
-_CANCEL_CODES_FOR_DOCS: dict[str, tuple[str, ...]] = {
-    "cancel_technical": ("XN",),
-    "cancel_weather": ("XO", "XT", "XS", "XI", "XJ", "XM"),
-    "cancel_authorised": ("XA", "XB"),
-}
 
 _PLAIN_DOCS: dict[str, _Doc] = {
     "flights": _Doc(

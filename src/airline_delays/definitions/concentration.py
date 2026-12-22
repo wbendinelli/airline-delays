@@ -10,8 +10,8 @@ exists, is documented, and is honestly empty rather than silently substituted
 by the flight-based one.
 
 An HHI is never averaged when a table is rolled up to a coarser grain — it is
-recomputed from the group shares at that grain (ADR-0004). `registry.py` marks
-every index here ``recompute`` and `features.aggregate` honours it.
+recomputed from the group shares at that grain (ADR-0004). The registry marks
+every index here ``recompute`` and `fact.aggregate` honours it.
 
 Shares are on 0-1, so a monopoly is 1.0 and not 10,000; multiply by 1e4 for the
 antitrust convention if a report needs it.

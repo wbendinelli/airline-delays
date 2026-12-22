@@ -797,8 +797,8 @@ def _accounting_block(manifest: dict[str, Any]) -> list[str]:
             f"{window['realised']:,d} realised flights: {window['realised_in_scope']:,d} in "
             f"scope and {window['realised_out_of_scope']:,d} out of it. The share with no "
             f"actual arrival time is "
-            f"{window['null_arrival_rate_in_scope'] * 100:.1f}% in scope against "
-            f"{window['null_arrival_rate_out_of_scope'] * 100:.1f}% out of it "
+            f"{_percent(window['null_arrival_rate_in_scope'])} in scope against "
+            f"{_percent(window['null_arrival_rate_out_of_scope'])} out of it "
             f"({window['realised_no_arr_actual_in_scope']:,d} and "
             f"{window['realised_no_arr_actual_out_of_scope']:,d} flights) — the asymmetry "
             "ADR-0017 rests on. Reading B reads that empty field as a reported zero on "
@@ -974,6 +974,11 @@ def _num(value: Any, digits: int = 4) -> str:
     if value is None:
         return "--"
     return f"{float(value):.{digits}f}"
+
+
+def _percent(share: float | None) -> str:
+    """A share as a percentage; `n/a` where its population is empty."""
+    return "n/a" if share is None else f"{share * 100:.1f}%"
 
 
 # ------------------------------------------------------------------------ main

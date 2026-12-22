@@ -67,6 +67,16 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **An architecture page and three guards that keep it true**
+  (`docs/architecture.md`, `tests/test_layers.py`, `tests/test_paths.py`,
+  `tests/test_prediction_run.py`). The page draws the pipeline, lists what
+  each stage reads and writes, states which subpackage may import which, and
+  indexes every decision with its status. A test walks the imports of the
+  package and fails when one points against the stack; the single exception,
+  `schema` reading the fact table's column names, is named and is itself
+  tested. `mypy` runs in the lint job over the whole package. The prediction
+  runner is exercised end to end on the committed fixture, where a planted
+  leak stops it before any model is fitted.
 - **Chapter 8 says what later work found, for and against.** A new section 3
   reads seven works by their abstracts (2026-12-22): Miranda and Oliveira
   (2018) and Calzada and Fageda (2023) find internalisation at the airport
@@ -123,6 +133,16 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **What the type checker and the new tests found.** Thirty-one type errors,
+  fixed with real types and no blanket ignore. The prediction report crashed
+  when no legacy flight fell outside the scope; it now prints `n/a`, and the
+  committed page is unchanged. Importing the package outside a checkout
+  stopped with a path error deep in a stage; it now stops at import with a
+  message that says what to do. A figure built without the Inter font warned
+  nobody. Five names that nothing read, two copies of the cause-code sets in
+  the column registry and docstrings pointing at modules that no longer exist
+  are gone. The estimates are identical to the last digit: `estimate` was
+  re-run and compared float by float.
 - Chapter 8, section 1, said that the separation of route and airport
   concentration is "the piece that later works reuse the most", in a chapter
   that counts no citations; it now names the work that builds on it

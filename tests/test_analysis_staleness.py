@@ -2,7 +2,7 @@
 
 `data/analysis/*.parquet` and `*.csv.gz` are tracked so a reviewer can run the
 public replication without rebuilding. The risk of tracking a generated table
-is that it goes stale -- someone edits `schema.py` or `panel.py` (an ADR-0013
+is that it goes stale -- someone edits the `schema` or the `panel` package (an ADR-0013
 rename, say) and forgets to run `just panel` before committing. This module
 rebuilds the panel from the *committed* fact table, in memory, and diffs it
 against the *committed* panel: a stale commit fails it.
