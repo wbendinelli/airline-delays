@@ -42,7 +42,8 @@ Three rules decide whether a flight has a delay target, and all three are record
    remains unknown and the flight **is left without a target**. The review panel that decided this is in
    `docs/notes/review-panel-adr0012.md`; the null rate by carrier and year is in
    `reports/prediction/null_actual_by_carrier.csv`, written by
-   `scripts/null_actual_by_carrier.py`.
+   `scripts/null_actual_by_carrier.py` (`just null-actual-by-carrier`, which
+   needs `data/staged/`).
 2. **ADR-0015.** An actual time one day or more away from the scheduled one
    (|delay| ≥ 1,440 min) is a month-typing error in the files, not operations.
    The flight is still a row of the table (it was scheduled and it occupied the slot)

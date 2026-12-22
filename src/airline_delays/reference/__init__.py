@@ -2,6 +2,16 @@
 
 from __future__ import annotations
 
-from .validate import check_provenance, check_reference_tables, reference_summary
+from .validate import (
+    check_primary_keys,
+    check_provenance,
+    check_reference_tables,
+    reference_summary,
+)
 
-__all__ = ["check_provenance", "check_reference_tables", "reference_summary"]
+__all__ = [
+    "check_primary_keys",
+    "check_provenance",
+    "check_reference_tables",
+    "reference_summary",
+]

@@ -24,7 +24,7 @@ LAYERS = (
 SHARED = {"paths", "__version__"}  # package-level names that belong to no layer
 EXCEPTIONS = {
     # The registry takes the fact table's column names from the code that writes them, so the two
-    # lists cannot drift. No cycle: `fact` does not import `schema`, and the import is deferred.
+    # lists cannot drift. No cycle at load time: `fact` imports the writer of `schema` inside functions.
     ("schema", "fact"),
 }
 

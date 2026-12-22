@@ -9311,7 +9311,6 @@
    "routes": 190,
    "months": 144,
    "singleton_cutoff": 5
-  },
-  "seconds": 39.3
+  }
  }
 }

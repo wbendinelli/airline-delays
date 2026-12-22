@@ -205,6 +205,7 @@ def _published() -> dict[str, Any]:
 def _estimation() -> dict[str, Any]:
     summary = _json(paths.REPLICATION_REPORTS / "summary.json")
     results = _json(paths.REPLICATION_REPORTS / "results.json")
+    requirements = _json(paths.REPORTS / "requirements.json")
     tables = {}
     published_n, replicated_n = [], []
     for name in ("table3", "table4", "table5", "table6", "table7"):
@@ -282,7 +283,7 @@ def _estimation() -> dict[str, Any]:
             ],
         },
         "bandwidth": meta["bandwidth"],
-        "seconds": meta["seconds"],
+        "seconds": requirements["recipes"]["estimate"]["median_seconds"],
     }
 
 
@@ -671,6 +672,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "data/analysis/article_panel_manifest.json",
             "data/analysis/*.parquet",
             "src/airline_delays/estimation/published.json",
+            "reports/requirements.json",
             "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
             "reports/prediction/{dataset,rolling,fixed,leakage}.json",
             "reports/theory/{model,figures,unified,extensions}.json",

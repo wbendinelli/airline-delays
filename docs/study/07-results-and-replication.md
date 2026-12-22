@@ -110,7 +110,7 @@ authors' code and the specification of chapter 6
 ([06-specification-and-identification.md](06-specification-and-identification.md)),
 ported from Stata to Python (`linearmodels`), with the dummies rebuilt by the
 code. `airline-delays estimate` (`just estimate`) estimates the six tables in
-39.3 s and compares each coefficient with the published one.
+under a minute and compares each coefficient with the published one.
 
 There is a single yardstick: the difference between the re-estimated and the
 published coefficient, measured in published standard errors. It is the column
@@ -397,7 +397,7 @@ The key or file behind each sentence, in order. Keys are of
 | 1 | Exhibit 2: the mean share of 23.8%, the sample, the changes | `mean_share_late`, `sample`, `regressors.<name>.effects.<change>.change` of `reports/exhibits/magnitudes.json` |
 | 1 | the interval of 0.03 to 3.58 | `ci95_mapped_pp` in the same file |
 | 2 | the panel, published by decision | `DECISIONS.md` ADR-0020 |
-| 2 | 39.3 s for the six tables | `estimation.seconds` |
+| 2 | under a minute for the six tables | `estimation.seconds`, which reads `recipes.estimate` of `reports/requirements.json` |
 | 2 | the yardstick | `difference_in_se` of `reports/replication/results.json` |
 | 3 | 20,630 route-months of 190 routes | `estimation.sample`: `n_after_singleton_cut`, `routes` |
 | 3 | the minima, maxima, means and standard deviations | `table2.comparison.univariate` of `reports/replication/results.json` |

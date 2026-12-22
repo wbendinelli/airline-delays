@@ -12,7 +12,8 @@ tools around it, not stages of it:
   (`uv run airline-delays fixture`).
 - `null_actual_by_carrier.py` -- the null actual-arrival rate by carrier and
   year behind the scope of ADR-0017, written to
-  `reports/prediction/null_actual_by_carrier.csv`.
+  `reports/prediction/null_actual_by_carrier.csv`; it reads `data/staged/` and
+  `data/external/groups.csv` (`just null-actual-by-carrier`).
 - `monograph_airports.py` -- joins `data/external/monograph_airports.csv`
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that
@@ -24,7 +25,8 @@ tools around it, not stages of it:
   `reports/requirements.json`, which Appendix B of the study quotes.
 - `check_docs_paths.py` -- the CI guard: every path and every `just` or
   `airline-delays` command quoted in the READMEs and under `docs/` exists,
-  and so does every path a docstring or a comment of `src/` quotes
+  and so does every path or bare `.md` or `.py` name a docstring or a comment
+  of `src/` quotes
   (`just check`).
 
 The pipeline itself is the `airline-delays` command line (`uv run

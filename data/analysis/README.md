@@ -30,6 +30,12 @@ the tables without a byte count are described by shape only. Everything stays
 under the pre-commit large-file threshold raised for this directory in
 ADR-0014; flight-level tables stay out of git regardless of size (ADR-0004).
 
+The manifests of the fact table and of the reconstruction panel stamp a commit
+that is not in the public history and carry no hashes. The sha256 of every table
+above is in `datapackage.json`. A manifest written from now on also lists each
+file the run read and wrote with its sha256 and rows, and says whether the tree
+had uncommitted changes.
+
 ## Keeping it in sync: `just check-analysis`
 
 A tracked table that no longer matches the code is a silent error.

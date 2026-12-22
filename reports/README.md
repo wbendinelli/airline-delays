@@ -29,7 +29,8 @@ matplotlib in the SAPIANS figure style
   gaps in published standard errors, the HHI sign-inversion count),
   `sensitivity.json` (the main coefficients across the seasonality cells) and
   `tables.md`, the same tables rendered for reading. Written by
-  `airline-delays estimate` from the article's estimation panel. Beside them,
+  `airline-delays estimate` from the article's estimation panel, without the time
+  or the date of the run. Beside them,
   `robustness.json` and `robustness.md`: the 2SGMM columns under inference
   choices the article did not make, `exclusion.json` (the same columns with nearly
   excluded instruments), `identification.json` (the sets the Anderson-Rubin test
@@ -43,7 +44,8 @@ matplotlib in the SAPIANS figure style
   checks run against the real dataset), the sensitivity files
   `rolling_reading_A.json` and `dataset_reading_A.json`,
   `null_actual_by_carrier.csv` and `results.md`. Written by
-  `airline-delays predict`.
+  `airline-delays predict`, except the CSV, which `just null-actual-by-carrier`
+  writes from `data/staged/`.
 - `theory/` -- `model.json` (every identity of the congestion model with
   whether it holds, the reaction-slope bounds, the tolls, numeric examples,
   comparative statics, the low-cost entrant extension, the primer's discrete

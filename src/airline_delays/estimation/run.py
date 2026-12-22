@@ -16,11 +16,13 @@ Outputs, all under ``reports/replication/``:
 ``tables.md``
     The same content as Markdown, published x re-estimated x difference.
 
-No number in ``tables.md`` is typed by hand: it is rendered from the JSON.
+No number in ``tables.md`` is typed by hand: it is rendered from the JSON. No file carries the
+time or the date of the run, so a second run on an unchanged tree changes nothing; the measured
+time is in ``reports/requirements.json``.
 
 Usage::
 
-    airline-delays estimate                    # everything, about 40 s
+    airline-delays estimate                    # everything, under a minute
     airline-delays estimate --tables table2,table3
     airline-delays estimate --panel other_panel.parquet --outdir /tmp/out
     airline-delays estimate --rescore          # summary.json and tables.md from results.json
@@ -91,7 +93,6 @@ def run(
 ) -> dict[str, Any]:
     """Estimate, compare, and write ``results.json``, ``summary.json``, ``tables.md``."""
     warnings.filterwarnings("ignore", category=FutureWarning)
-    started = time.time()
     panel_path = resolve_panel(panel)
     outdir = Path(outdir) if outdir is not None else REPORT_DIR
     published = load_published()
@@ -152,7 +153,6 @@ def run(
         "with_seasonality": True,
         "published_json": str(PUBLISHED_JSON.relative_to(paths.REPO_ROOT)),
         "sample": dict(arrival_sample.attrs.get("filters", {})),
-        "seconds": round(time.time() - started, 1),
     }
 
     outdir.mkdir(parents=True, exist_ok=True)
@@ -171,8 +171,7 @@ def rescore(outdir: Path) -> dict[str, Any]:
 
     Everything in ``summary.json`` and ``tables.md`` is a pure function of
     ``results.json`` and ``sensitivity.json``, so a new derived statistic can be
-    added to the committed artefacts without re-estimating and without the
-    measured wall time drifting. Nothing is re-estimated here; ``results.json``
+    added to the committed artefacts without re-estimating. ``results.json``
     is read, never written.
     """
     results = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
@@ -214,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     tables = args.tables.split(",") if args.tables else None
     outdir = Path(args.outdir) if args.outdir else REPORT_DIR
+    started = time.perf_counter()
     if args.rescore:
         output = rescore(outdir)
     else:
@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.rescore:
         print(f"rescored {outdir} from results.json (nothing re-estimated)")
     else:
-        print(f"wrote {outdir} in {output['results']['meta']['seconds']} s")
+        print(f"wrote {outdir} in {time.perf_counter() - started:.1f} s")
     return 0
 
 

@@ -3,6 +3,8 @@ with the denominators of ADR-0012, the congestion and hub extensions, and the ci
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from airline_delays.definitions import carriers as carriers_mod
@@ -13,7 +15,7 @@ from airline_delays.definitions import hubs as hubs_mod
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import pandas as pd
-from airline_delays.fact.build import assert_unique
+from airline_delays.fact.build import assert_unique, slim
 from airline_delays.fact.measures import (
     AIRLINE_CITY_MONTH_KEY,
     CANCEL_CAUSES,
@@ -24,6 +26,7 @@ from airline_delays.fact.measures import (
     ROUTE_MONTH_KEY,
     Grain,
 )
+from airline_delays.staging import provenance
 
 
 def delay_denominator(
@@ -199,7 +202,8 @@ def _aggregate_city(
         for name in out.columns
         if name not in keys and not name.startswith(("sh_", "hhi_", "n_groups"))
     ]
-    out[counts] = out[counts].fillna(0)
+    # Float whether or not the join left a gap, so the stored type does not depend on the data.
+    out[counts] = out[counts].fillna(0).astype("float64")
     for name in _BOTH_SIDES:
         out[name] = out[name] + out.pop(f"_arr_{name}")
     out["movements"] = out["dep_flights"] + out["arr_flights"]
@@ -390,3 +394,27 @@ def city_month(
     city = add_congestion(city, day_hour)
     assert_unique(city, CITY_MONTH_KEY, "city_month")
     return city
+
+
+def write_projections(
+    analysis_dir: Path, derived_dir: Path, *, empty_actual_means_on_time: bool = True
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Write the two city projections of the fact table and add them to its manifest."""
+    import pandas as pd
+
+    from airline_delays.schema.writer import write_table
+
+    fact = pd.read_parquet(analysis_dir / "fact_group_route_month.parquet")
+    day_hour = pd.read_parquet(derived_dir / "node_day_hour.parquet")
+    city = city_month(fact, day_hour, empty_actual_means_on_time=empty_actual_means_on_time)
+    airline_city = add_hub(
+        aggregate(fact, "airline_city_month", empty_actual_means_on_time=empty_actual_means_on_time)
+    )
+    outputs = [analysis_dir / "city_month.parquet", analysis_dir / "airline_city_month.parquet"]
+    city = write_table(slim(city), outputs[0], "city")
+    airline_city = write_table(slim(airline_city), outputs[1], "airline_city")
+    manifest = analysis_dir / "manifest.json"
+    document = json.loads(manifest.read_text(encoding="utf-8"))
+    document["outputs"] += provenance.describe_files(outputs, analysis_dir)
+    manifest.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return city, airline_city

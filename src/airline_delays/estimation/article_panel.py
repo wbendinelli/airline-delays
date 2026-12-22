@@ -44,9 +44,9 @@ from airline_delays import paths
 from airline_delays.definitions import nodes as nodes_mod
 from airline_delays.estimation.loader import REGIONS
 from airline_delays.estimation.specification import REQUIRED_COLUMNS
-from airline_delays.fact.build import write_table
 from airline_delays.schema.columns import ARTICLE_PANEL
-from airline_delays.staging import git_commit, tool_versions
+from airline_delays.schema.writer import write_table
+from airline_delays.staging import git_commit, provenance, tool_versions
 
 NAME = "article_panel_route_month"
 PARQUET: Path = paths.ANALYSIS / f"{NAME}.parquet"
@@ -175,7 +175,9 @@ def write(
     """Parquet (zstd 9), csv.gz (deterministic, 9 significant digits) and the manifest."""
     started = time.time()
     out_dir.mkdir(parents=True, exist_ok=True)
-    parquet = write_table(frame, out_dir / PARQUET.name)
+    dirty = provenance.tree_is_dirty(paths.REPO_ROOT)
+    parquet = out_dir / PARQUET.name
+    frame = write_table(frame, parquet, "article_panel")
     csv = out_dir / CSV.name
     with gzip.GzipFile(filename="", mode="wb", fileobj=csv.open("wb"), mtime=0) as handle:
         _csv_text(frame).to_csv(handle, index=False)
@@ -202,6 +204,7 @@ def write(
             "module": "airline_delays.estimation.article_panel",
             "command": "airline-delays article-panel --source <the authors' base>",
             "git_commit": git_commit(paths.REPO_ROOT, short=True),
+            "tree_dirty": dirty,
             "tool_versions": tool_versions(),
         },
         "rows": len(frame),
@@ -211,8 +214,12 @@ def write(
         "ym_range": [int(frame["ym"].min()), int(frame["ym"].max())],
         "nulls": nulls,
         "files": {
-            parquet.name: {"bytes": parquet.stat().st_size, "sha256": _sha256(parquet)},
-            csv.name: {"bytes": csv.stat().st_size, "sha256": _sha256(csv)},
+            path.name: {
+                "bytes": path.stat().st_size,
+                "sha256": _sha256(path),
+                "rows": provenance.count_rows(path),
+            }
+            for path in (parquet, csv)
         },
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
     }

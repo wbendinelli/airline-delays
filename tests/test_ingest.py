@@ -83,8 +83,7 @@ class TestFixtureBytes:
         "{path} arrived with {found} line endings but the layout declares "
         "{declared}: git normalised the fixture. `.gitattributes` must keep "
         "`tests/fixtures/vra_raw_sample_*.csv -text` so these bytes survive "
-        "checkout -- see audit finding B-1 in "
-        "docs/audit/2026-09-05-pre-publication.md."
+        "checkout."
     )
 
     @pytest.mark.parametrize("year", [2002, 2012])
@@ -102,8 +101,7 @@ class TestFixtureBytes:
         assert rule in attributes.read_text(encoding="utf-8").splitlines(), (
             f"`.gitattributes` no longer carries `{rule}`; without it the "
             "`*.csv text eol=lf` rule above rewrites the 2002 sample's CRLF on "
-            "checkout and every fresh clone fails TestMeasuredAgainstDeclared "
-            "-- see audit finding B-1 in docs/audit/2026-09-05-pre-publication.md."
+            "checkout and every fresh clone fails TestMeasuredAgainstDeclared."
         )
 
     @pytest.mark.parametrize("year", [2002, 2012])

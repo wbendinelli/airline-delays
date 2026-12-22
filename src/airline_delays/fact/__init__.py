@@ -10,7 +10,6 @@ from .build import (
     out_of_window_records,
     out_of_window_rows,
     slim,
-    write_table,
     year_source_sql,
 )
 from .measures import (
@@ -34,6 +33,7 @@ from .projections import (
     aggregate,
     city_month,
     delay_denominator,
+    write_projections,
 )
 
 __all__ = [
@@ -61,6 +61,6 @@ __all__ = [
     "out_of_window_records",
     "out_of_window_rows",
     "slim",
-    "write_table",
+    "write_projections",
     "year_source_sql",
 ]

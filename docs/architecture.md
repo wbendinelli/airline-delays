@@ -74,11 +74,11 @@ checkout.
 | Subpackage | What it owns | May import |
 |---|---|---|
 | `definitions` | The scientific rules, free of pipeline code: universe, nodes, carriers, delays, cause codes, congestion, concentration, hubs | nothing |
-| `schema` | The column registry, and what is generated from it: the dictionary, the data package, the Zenodo metadata | `definitions`, and `fact` by exception |
+| `schema` | The column registry, the writer that holds every table to it, and what is generated from it: the dictionary, the data package, the Zenodo metadata | `definitions`, and `fact` by exception |
 | `ingest` | The download from ANAC, the two raw layouts, the fetch manifest | the two above |
-| `staging` | Raw files to typed flight legs, one year at a time; the DuckDB connection and the provenance helpers | everything above |
-| `reference` | The checks on the tables of `data/external/`: provenance on every table, and the ADR sets that `groups.csv` and `cause_codes.csv` encode | everything above |
-| `fact` | The fact table at airline group x route x month and every projection of it; the Parquet writer | everything above |
+| `staging` | Raw files to typed flight legs, one year at a time; the DuckDB connection and the provenance helpers, the manifest check among them | everything above |
+| `reference` | The checks on the tables of `data/external/`: provenance and primary key of every table, and the ADR sets that `groups.csv` and `cause_codes.csv` encode | everything above |
+| `fact` | The fact table at airline group x route x month and every projection of it | everything above |
 | `panel` | The reconstruction panel at route x month | everything above |
 | `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices, with instruments that are only nearly excluded, with confidence sets for weak instruments and across every combination of the choices; the event study of low-cost entry on the reconstruction panel | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
@@ -91,7 +91,8 @@ imports it except the `python -m airline_delays` entry point.
 One import points up, against the order of the table. `schema` imports `fact`,
 inside a function, to take the fact table's column names from the code that
 writes them. The registry and the table therefore cannot list different columns.
-There is no cycle, because `fact` does not import `schema`. The exception is
+No cycle arises when the modules load, because `fact` and `staging` import the
+writer of `schema` inside the functions that write. The exception is
 named in `tests/test_layers.py`, and the test also fails when the exception
 stops being needed.
 
@@ -104,17 +105,28 @@ written in the private modules beside it, one per table family. The
 layers under `data/raw/`, `data/staged/` and `data/derived/` are regenerated and
 never committed, apart from the fetch manifest.
 
-The names are exact and the types are not yet. The city projections and the
-reconstruction panel store part of their columns in a type other than the one
-the registry declares: `slim` in `src/airline_delays/fact/build.py` stores every
-floating-point column in 32 bits, counts included, and no step casts a table to
-its declared types before writing it. A reader who depends on the width of a column should cast it.
+Names, order and types are exact. A stage writes a table of the registry through
+`src/airline_delays/schema/writer.py` and in no other way. The writer puts the
+columns in the registered order and the rows in the order of the primary key,
+compares names and physical types with the registry, and refuses to write on a
+difference, naming the column. The staged and flight-level tables have no
+primary key, so the writer checks their columns and leaves the row order to the
+stage. `tests/test_table_contract.py` holds every committed table to the same
+registry. The city projections and the reconstruction panel store most counts as
+32-bit floats, and the registry says so column by column.
+
+A manifest written by the staging, fact or panel stage gives the sha256 of each
+file the run read and wrote, and says whether the tree had uncommitted changes;
+the fact and panel manifests give the row count of each file as well. The
+committed manifests of the fact table and of the reconstruction panel predate
+this and carry no hashes; `datapackage.json` has the hash of every committed
+table.
 
 | Stage | Reads | Writes |
 |---|---|---|
 | ingest | ANAC's server | `data/raw/`, with `data/raw/manifest.json` |
 | staging | `data/raw/`, `data/external/groups.csv` | `data/staged/`, one Parquet file per year, with a manifest |
-| reference | `data/external/*.csv` | nothing: it validates, and fails on a row without a source |
+| reference | `data/external/*.csv` | nothing: it validates, and fails on a row without a source or a repeated primary key |
 | fact | `data/staged/`, `data/external/groups.csv` | `data/analysis/fact_group_route_month.parquet`, `data/analysis/city_month.parquet`, `data/analysis/airline_city_month.parquet`, `data/analysis/manifest.json`; the context tables of `data/derived/` |
 | panel | the fact table, the context tables, `data/external/distances_km.csv` | `data/analysis/panel_route_month.parquet`, `data/analysis/panel_route_month.csv.gz`, `data/analysis/panel_manifest.json` |
 | curation | the authors' base, on the owner's machine | `data/analysis/article_panel_route_month.parquet`, `data/analysis/article_panel_route_month.csv.gz`, `data/analysis/article_panel_manifest.json` |

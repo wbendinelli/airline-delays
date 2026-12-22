@@ -56,6 +56,7 @@ from airline_delays import staging as staging_mod
 from airline_delays.definitions import carriers as carriers_mod
 from airline_delays.definitions import delays as delays_mod
 from airline_delays.definitions import universe as universe_mod
+from airline_delays.staging import provenance
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import pandas as pd
@@ -245,11 +246,15 @@ def build_fact(
     """
     import pandas as pd
 
+    from airline_delays.schema.writer import write_intermediate, write_table
+
     started = time.time()
+    dirty = provenance.tree_is_dirty(paths.REPO_ROOT)
     staged_dir, out_dir, derived_dir = Path(staged_dir), Path(out_dir), Path(derived_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     derived_dir.mkdir(parents=True, exist_ok=True)
     years = years or _staged_years(staged_dir)
+    groups_path = Path(groups_path or paths.EXTERNAL / "groups.csv")
     owns_con = con is None
     con = con or staging_mod.connect()
     fact_parts: list[pd.DataFrame] = []
@@ -257,7 +262,7 @@ def build_fact(
     day_hour_parts: list[pd.DataFrame] = []
     missing_rows: list[dict[str, Any]] = []
     try:
-        table = carriers_mod.GroupTable.load(groups_path or paths.EXTERNAL / "groups.csv")
+        table = carriers_mod.GroupTable.load(groups_path)
         table.register(con)
         for year in years:
             source = year_source_sql(staged_dir, year)
@@ -286,9 +291,14 @@ def build_fact(
     assert_unique(fact_all, FACT_UNIQUE_KEY, "fact_group_route_month")
     assert_unique(context_all, ROUTE_MONTH_KEY, "route_month_context")
     assert_unique(day_hour_all, ("node", "day", "hour"), "node_day_hour")
-    write_table(fact_all, out_dir / "fact_group_route_month.parquet")
-    write_table(context_all, derived_dir / "route_month_context.parquet")
-    write_table(day_hour_all, derived_dir / "node_day_hour.parquet")
+    outputs = [
+        out_dir / "fact_group_route_month.parquet",
+        derived_dir / "route_month_context.parquet",
+        derived_dir / "node_day_hour.parquet",
+    ]
+    write_table(fact_all, outputs[0], "fact")
+    write_intermediate(context_all, outputs[1])
+    write_intermediate(day_hour_all, outputs[2])
     missing = pd.DataFrame(missing_rows)
     result = BuildResult(
         fact_rows=len(fact_all),
@@ -300,7 +310,18 @@ def build_fact(
         missing_actual_by_year=missing,
         out_of_window=outside,
     )
-    _write_manifest(out_dir, result, outlier_threshold_min)
+    files = {
+        "tree_dirty": dirty,
+        "inputs": [
+            *provenance.describe_files(sorted(staged_dir.glob("year=*/*.parquet")), staged_dir),
+            *provenance.describe_files([groups_path], groups_path.parent),
+        ],
+        "outputs": [
+            *provenance.describe_files(outputs[:1], out_dir),
+            *provenance.describe_files(outputs[1:], derived_dir),
+        ],
+    }
+    _write_manifest(out_dir, result, outlier_threshold_min, files)
     return result
 
 
@@ -404,22 +425,9 @@ def slim(frame: pd.DataFrame, *, drop_hours: bool = True, round_floats: int = 3)
     return out
 
 
-def write_table(frame: pd.DataFrame, path: Path) -> Path:
-    """Parquet, zstd 9, tight types — the storage rule of ADR-0004."""
-    import pyarrow as pa
-    import pyarrow.parquet as pq
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-    pq.write_table(
-        pa.Table.from_pandas(frame, preserve_index=False),
-        path,
-        compression="zstd",
-        compression_level=9,
-    )
-    return path
-
-
-def _write_manifest(out_dir: Path, result: BuildResult, threshold: float) -> Path:
+def _write_manifest(
+    out_dir: Path, result: BuildResult, threshold: float, files: dict[str, Any]
+) -> Path:
     path = out_dir / "manifest.json"
     repo_root = paths.REPO_ROOT
     document = {
@@ -427,6 +435,7 @@ def _write_manifest(out_dir: Path, result: BuildResult, threshold: float) -> Pat
         "grain": "one row per group x route x month, replication universe",
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": staging_mod.git_commit(repo_root, short=True),
+        "tree_dirty": files["tree_dirty"],
         "tool_versions": staging_mod.tool_versions(),
         "outlier_threshold_min": threshold,
         "empty_actual_means_on_time": result.empty_actual_means_on_time,
@@ -437,6 +446,8 @@ def _write_manifest(out_dir: Path, result: BuildResult, threshold: float) -> Pat
         "seconds": round(result.seconds, 2),
         "missing_actual_by_year": result.missing_actual_by_year.to_dict("records"),
         "rows_outside_years": out_of_window_records(result.out_of_window),
+        "inputs": files["inputs"],
+        "outputs": files["outputs"],
     }
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path

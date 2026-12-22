@@ -77,6 +77,12 @@ def test_the_tabular_resources_carry_the_registry_schema(committed: dict) -> Non
     }
 
 
+def test_every_reference_table_carries_its_declared_key(committed: dict) -> None:
+    by_name = {resource["name"]: resource for resource in committed["resources"]}
+    for stem, (_, key, _) in dp.EXTERNAL_TABLES.items():
+        assert by_name[f"external_{stem}"]["schema"].get("primaryKey") == key, stem
+
+
 def test_no_placeholder_identifier(committed: dict) -> None:
     text = json.dumps(committed)
     assert "PENDING" not in text and "XXXX" not in text
