@@ -1,11 +1,9 @@
 # The README outline
 
-`README.md` (English, the main page) and `README.pt-BR.md` (Portuguese) share
-this skeleton: the same H2s in the same order, the same tables, the same
-numbers -- each number a value of `reports/summary.json`, named below by its
-key. The Portuguese page is written natively, not translated sentence by
-sentence. `scripts/check_readme_parity.py` fails when the two pages quote
-different numbers, paths or recipes.
+`README.md`, the main page, follows this skeleton: these H2s in this order,
+these tables, these numbers -- each number a value of `reports/summary.json`,
+named below by its key. `README.pt-BR.md` does not follow it: it is a short
+Portuguese summary that points to the English pages (ADR-0024).
 
 ## Header
 
@@ -19,7 +17,7 @@ different numbers, paths or recipes.
   ANAC's raw records to a published article's tables, its theory, and a
   flight-level delay predictor.*
 
-## Overview  (`## Overview` / `## Visão geral`)
+## Overview
 
 Thesis paragraph (see the plan): the boom, the two low-cost entrants (Gol
 2001, Azul 2008 -- years from `data/external/events.csv`), the policy question
@@ -53,13 +51,13 @@ article's estimation panel and the replication of Tables 2-7
 `prediction.features_d1`). One sentence: the two panels share one set of
 definitions recorded in `DECISIONS.md`.
 
-## Quickstart  (`## Quickstart` / `## Início rápido`)
+## Quickstart
 
 `git clone`, `uv sync`, `just demo` (offline, the fixture of `fixture.legs`
 legs, seconds); `just estimate` re-estimates Tables 2-7 on the committed
 article panel (`estimation.seconds`); Python 3.12 via `uv`.
 
-## Reproducing  (`## Reproducing` / `## Reprodução`)
+## Reproducing
 
 The pipeline table: stage · `just` recipe · reads -> writes · wall time
 (`reconstruction.raw.fetch_minutes`, `reconstruction.fact.seconds`,
@@ -68,7 +66,7 @@ The pipeline table: stage · `just` recipe · reads -> writes · wall time
 article-panel, estimate, predict-dataset / predict, theory, summary / report.
 Machine line (16 GB, 10 cores, year by year). `uv run airline-delays --help`.
 
-## Results at a glance  (`## Results at a glance` / `## Resultados em resumo`)
+## Results at a glance
 
 (a) Replication scorecard, five rows (`estimation.tables.table3..table7.*`) and
 the totals sentence (`estimation.totals.*`, `estimation.hhi.*`). (b) Prediction:
@@ -80,7 +78,7 @@ inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
 (`theory.n_identities`, `theory.leader_toll_share_linear`, the leader flies at
 least twice the follower's flights).
 
-## Data availability  (`## Data availability` / `## Disponibilidade dos dados`)
+## Data availability
 
 ### Data guide: what is in git (both panels, the fact table, the two
 projections, the 13 curated external tables, the manifests --
@@ -93,30 +91,28 @@ BNDES / slots / CADE reference tables; METAR; the article by DOI; the
 monograph). Licence per layer with the ANAC attribution string; TIER Protocol
 in four lines.
 
-## Learn more  (`## Learn more` / `## Para saber mais`)
+## Learn more
 
 `docs/study/` (the study: three parts, four appendices), `docs/notes/`,
-`reports/` (the generated results of each stage) -- "written in Portuguese; the index page carries an English
-summary". The sibling repositories `citation-audit` and
+`reports/` (the generated results of each stage). The sibling repositories `citation-audit` and
 `sapians-research`.
 
-## Citation  (`## Citation` / `## Citação`)
+## Citation
 
-The fenced BibTeX block with the article and the software entries (kept
-identical in both pages); one line on `CITATION.cff`; the dataset citation of
+The fenced BibTeX block with the article and the software entries; one line on `CITATION.cff`; the dataset citation of
 the estimation panel: Bendinelli, W. E.; Bettini, H. F. A. J.; Oliveira,
 A. V. M. (2016 data; 2026 release). *Estimation panel of "Airline delays,
 congestion internalization and non-price spillover effects of low cost carrier
 entry"*, route x month, 2002-2013. Curated and published by W. E. Bendinelli.
 CC BY 4.0. DOI to follow the Zenodo deposit.
 
-## License  (`## License` / `## Licença`)
+## License
 
 MIT for code; CC BY 4.0 for text and curated data (both panels, the external
 tables); the raw VRA records are ANAC's, redistributed as "ANAC, Voo Regular
 Ativo (VRA), via dados.gov.br".
 
-## Use and limits  (`## Use and limits` / `## Uso e limites`)
+## Use and limits
 
 Scope, not confession: a research dataset for 2000-2013; not a live predictor;
 the IAC 1504 taxonomy retired around 2020; the reconstruction panel does not

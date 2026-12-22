@@ -41,14 +41,14 @@ runs everything from ANAC's servers to the numbers manifest.
    holds the files together. Then tag a patch release.
 3. **The monograph's own Zenodo deposit** (the author's action). Its DOI
    replaces `[DOI-MONOGRAFIA]` wherever the placeholder stands (`docs/study/`,
-   `docs/notes/monografia-2013.md`, `docs/data-availability.md`), fills the `url` column of
+   `docs/notes/monograph-2013.md`, `docs/data-availability.md`), fills the `url` column of
    `data/external/monograph_airports.csv` and enters `CITATION.cff` under
    `references` -- a `fix` commit, because it corrects an identifier already
    in prose.
 
 ## Open items
 
-- **e-SIC reply** -- `docs/notes/esic-licenca-vra.md` has the request text; it
+- **e-SIC reply** -- `docs/notes/esic-vra-licence.md` has the request text; it
   has not been sent, so there is no protocol number or reply to record. The
   CC BY reading of ADR-0000 does not block on it.
 - **Capacity declarations** -- `data/external/capacity.csv` holds one row
@@ -69,7 +69,7 @@ runs everything from ANAC's servers to the numbers manifest.
   IAC 1504 §6.6 says only the operating carrier reports a code-share leg.
   ADR-0017 keeps those legs in the universes but out of the delay targets;
   whether they should leave the universes altogether is an audit not yet done
-  (`docs/notes/colegiado-adr0012.md`).
+  (`docs/notes/review-panel-adr0012.md`).
 - **`prev_arr_known_h1` is low before 2010** -- the H-1 horizon is the
   ADR-0009 definition, not a clock: the inbound leg may land after the
   one-hour cut. The share is measured per year in `data/derived/ml/manifest.json`
@@ -90,9 +90,9 @@ runs everything from ANAC's servers to the numbers manifest.
   construction the commit before the one that ships them. No stamp is
   `UNCOMMITTED`; mapping an artefact onto its shipping commit needs a
   two-phase commit, not yet worth the machinery.
-- **The monograph's residual cross-check** (`docs/notes/monografia-2013.md`):
+- **The monograph's residual cross-check** (`docs/notes/monograph-2013.md`):
   the CR2 measure, the airport-pair grain for the Viracopos dummy
-  (`docs/study/apendice-d-extensoes.md`), the 30-or-more against
+  (`docs/study/appendix-d-extensions.md`), the 30-or-more against
   more-than-30 boundary, departure against arrival, and the airport count of
   its text against its tables.
 - **`o_icao`/`d_icao` wording** -- ADR-0001 says every table carries `o_icao`
@@ -107,7 +107,7 @@ runs everything from ANAC's servers to the numbers manifest.
 
 ## The study
 
-`docs/study/` (layout in ADR-0022; Portuguese until migrated under ADR-0024) is the final work:
+`docs/study/` (layout in ADR-0022; English since ADR-0024) is the final work:
 an opening, eight chapters in three parts and four appendices, plus the
 bibliography. Part I is the economics of airport congestion (chapter 1). Part
 II is game theory, from the fundamentals an economist needs (chapter 2) to the
@@ -118,13 +118,17 @@ replication (7), reception (8). The appendices cover the delay predictor, how
 to reproduce every number, rights and licences, and the extensions the code
 already supports. The index is `docs/study/README.md`.
 
-## The migration to one format and one language
+## One format and one language
 
-ADR-0023 is carried out: Markdown is the only format. Two steps of ADR-0024
-remain, each one pull request, in this order.
+ADR-0023 and ADR-0024 are carried out. Markdown is the only format: the Typst
+reports and the tracked PDFs are gone. English is the only language: the
+study, the notes and the figures are English, the chapter files and the
+figure files have English names, and `README.pt-BR.md` is a short Portuguese
+summary, not a mirror. The English study is a faithful edition of the
+Portuguese one; what its translation found to check is the next step.
 
-1. **The study in English**, chapter files renamed, with the chapter that
-   leads from the model to the hypotheses rewritten from Section 2 of the
-   article; the figures follow, in English.
-2. **The notes in English**, and the three `.pt-BR` mirrors replaced by one
-   short `README.pt-BR.md`.
+1. **The chapter that leads from the model to the hypotheses**, rewritten from
+   Section 2 of the article: the two literatures it joins, its hypotheses as
+   it states them, and the references the repository does not yet carry.
+2. **The statements the translation flagged**, each measured against the
+   artefact it quotes and corrected as a `fix` where the artefact disagrees.

@@ -29,11 +29,8 @@ ENTRY_PAGES = [
     "README.md",
     "README.pt-BR.md",
     "docs/README.md",
-    "docs/README.pt-BR.md",
     "data/README.md",
-    "data/README.pt-BR.md",
     "CONTRIBUTING.md",
-    "CONTRIBUTING.pt-BR.md",
 ]
 
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)

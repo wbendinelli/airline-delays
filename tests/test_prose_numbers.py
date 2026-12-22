@@ -26,22 +26,3 @@ def test_every_number_in_the_entry_pages_is_printed_by_the_summary() -> None:
         for problem in module.check_file(ROOT / name, accepted, allowed)
     ]
     assert problems == [], "\n".join(problems[:40])
-
-
-def test_the_two_readmes_quote_the_same_facts() -> None:
-    module = _load("check_readme_parity")
-    problems = []
-    for left, right in module.PAIRS:
-        a, b = ROOT / left, ROOT / right
-        if not (a.exists() and b.exists()):
-            problems.append(f"{left} / {right}: both pages must exist")
-            continue
-        fa, fb = module.facts(a), module.facts(b)
-        if fa["h2"] != fb["h2"]:
-            problems.append(f"{left}: {fa['h2']} H2 vs {right}: {fb['h2']}")
-        for key in ("numbers", "paths", "recipes"):
-            if fa[key] != fb[key]:
-                problems.append(
-                    f"{key}: only in {left} {sorted(fa[key] - fb[key])[:10]}; only in {right} {sorted(fb[key] - fa[key])[:10]}"
-                )
-    assert problems == [], "\n".join(problems)

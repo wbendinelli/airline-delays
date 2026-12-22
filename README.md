@@ -206,8 +206,7 @@ files, and `docs/dictionary.md` the data appendix.
 
 The study -- the final work that joins the economics of airport congestion,
 the game-theory model derived step by step, and the article's hypotheses, data,
-specification, results and replication -- is `docs/study/`, written in
-Portuguese with an English summary on its index page. The research notes
+specification, results and replication -- is `docs/study/`. The research notes
 behind the decisions are in `docs/notes/`, and the generated results of each
 stage in `reports/`. Sibling repositories:
 [citation-audit](https://github.com/wbendinelli/citation-audit) and

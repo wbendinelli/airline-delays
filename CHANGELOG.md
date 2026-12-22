@@ -47,6 +47,12 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
   the change.
 - `DECISIONS.md`: three file paths inside ADR-0017 and ADR-0019 follow the
   renames, so the links stay live. No clause changes.
+- **`README.pt-BR.md` is a short Portuguese summary, not a mirror**
+  (ADR-0024 (4)): what the repository is, what the article joins, where each
+  product lives and how to run it. It is the one Portuguese page, and
+  `scripts/check_prose_numbers.py` keeps reading it. `CLAUDE.md`,
+  `CONTRIBUTING.md`, `docs/README.md`, the style guide and the README outline
+  say one language and one README skeleton.
 
 ### Added
 
@@ -155,6 +161,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 - `theory_object_pt` from the rows of `bridge` in
   `reports/theory/model.json`: a Portuguese label next to the English one,
   and nothing read it.
+- `CONTRIBUTING.pt-BR.md`, `docs/README.pt-BR.md` and `data/README.pt-BR.md`,
+  the Portuguese mirrors of three entry pages, and with them
+  `scripts/check_readme_parity.py` and its test: with one language there is
+  no second page to keep in step (ADR-0024 (4)). `d5c0da9` holds them. The
+  retired names join `RETIRED_PATHS`.
 - `lightgbm` and the `learner="lightgbm"` path of
   `src/airline_delays/prediction/train.py`. Its advisory has no patched
   release, and no committed result was produced with it. XGBoost stays the

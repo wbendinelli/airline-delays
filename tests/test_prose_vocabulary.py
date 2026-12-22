@@ -47,6 +47,10 @@ RETIRED_PATHS = [
     r"\b(?:study|replication|prediction)\.typ\b",
     r"reports/pdf\b",
     r"reports/sapians\b",
+    # ADR-0024: one Portuguese page, a summary, and no mirror to keep in step.
+    r"CONTRIBUTING\.pt-BR",
+    r"(?:docs|data)/README\.pt-BR",
+    r"check_readme_parity",
 ]
 #: `benchmark` is allowed only in the economics sense of the study's theory chapters.
 BENCHMARK_ALLOWED_DIRS = (
