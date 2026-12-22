@@ -10,8 +10,8 @@ default:
 # Stages 3-9 from data/staged/: reference, fact, panel, estimate, theory, summary, check.
 pipeline: reference fact panel estimate theory summary check-analysis
 
-# Everything, from ANAC's servers to the compiled reports (about 45 minutes).
-pipeline-full: fetch stage reference fact panel estimate predict theory summary report
+# Everything, from ANAC's servers to the numbers manifest (about 45 minutes).
+pipeline-full: fetch stage reference fact panel estimate predict theory summary
 
 [group('1-ingest')]
 [doc('Download the monthly ANAC VRA CSVs into data/raw/ and write manifest.json (about 17 min, 2.2 GB)')]
@@ -76,13 +76,8 @@ summary:
     uv run airline-delays summary
 
 [group('9-reporting')]
-[doc('Compile the three Typst reports (study, replication, prediction) into reports/pdf/, tracked')]
-report:
-    uv run airline-delays report
-
-[group('9-reporting')]
 [doc('Check the publication metadata (datapackage, dictionary, CITATION) and print the release checklist')]
-publish: summary report
+publish: summary
     uv run airline-delays datapackage --check
     uv run airline-delays dictionary --check
     uv run airline-delays summary --check

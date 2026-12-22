@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PATTERN = re.compile(r"(/Users/|/Volumes/|file:///|C:\\\\Users\\\\)")
 EXTENSIONS = {
     ".md",
-    ".typ",
     ".cff",
     ".yml",
     ".yaml",

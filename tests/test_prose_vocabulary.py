@@ -43,16 +43,19 @@ RETIRED_PATHS = [
     r"docs/theory\b",
     r"\btheory\.typ\b",
     r"reports/build",
+    # ADR-0023: Markdown is the only format.
+    r"\b(?:study|replication|prediction)\.typ\b",
+    r"reports/pdf\b",
+    r"reports/sapians\b",
 ]
 #: `benchmark` is allowed only in the economics sense of the study's theory chapters.
 BENCHMARK_ALLOWED_DIRS = (
     "docs/study/",
     "reports/theory",
-    "reports/study.typ",
     "src/airline_delays/theory/",
     "tests/test_theory.py",
 )
-EXTENSIONS = {".md", ".typ", ".cff", ".yml", ".yaml", ".toml", ".py", ".json", ".sql", ".txt"}
+EXTENSIONS = {".md", ".cff", ".yml", ".yaml", ".toml", ".py", ".json", ".sql", ".txt"}
 EXEMPT = {
     "tests/test_prose_vocabulary.py",
     "docs/editorial/style-guide.md",

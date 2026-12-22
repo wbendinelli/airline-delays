@@ -228,8 +228,8 @@ def write_markdown(results: dict[str, Any], summary: dict[str, Any], grid: dict[
 def finite(payload: Any) -> Any:
     """Replace NaN and infinities with ``null``: strict JSON has no literal for them.
 
-    `reports/replication.typ` parses these files with Typst's ``json()``, which
-    rejects the ``NaN`` token Python's ``json`` is happy to emit.
+    A strict parser rejects the ``NaN`` token Python's ``json`` is happy to
+    emit, so the files stay readable outside Python.
     """
     if isinstance(payload, dict):
         return {key: finite(value) for key, value in payload.items()}

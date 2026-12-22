@@ -6,8 +6,8 @@ faz, por que faz assim, e o que os números querem e não querem dizer. Todos os
 valores foram medidos por `uv run airline-delays predict` sobre a série completa; os arquivos de origem estão em
 `reports/prediction/` e nenhum número aqui foi digitado à mão.
 
-O relatório é `reports/prediction.typ`, compilado em `reports/pdf/prediction.pdf`;
-esta nota é o registro de decisões e evidências por trás dele.
+A página gerada é `reports/prediction/results.md`; esta nota é o registro de
+decisões e evidências por trás dela.
 
 ## 1. A unidade, os alvos e o que sai do universo
 
@@ -450,7 +450,7 @@ fica em 1,8 GB porque `src/airline_delays/prediction/split.py` lê e filtra um a
 just predict-dataset   # a tabela de voos, uma varredura por ano de data/staged
 just predict           # reconstrói a tabela e roda a avaliação completa
 uv run pytest -q       # inclui as nove checagens de vazamento sobre o fixture
-typst compile --root . reports/prediction.typ reports/pdf/prediction.pdf   # ou `just report`, que compila os três
+uv run airline-delays predict --render   # reescreve results.md a partir dos JSON versionados
 ```
 
 `data/derived/ml/` é git-ignorado (ADR-0004): 320 MB de tabela de voos não entram

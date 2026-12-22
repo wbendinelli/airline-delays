@@ -12,10 +12,7 @@ printed by `just theory` (`airline-delays theory`) into
 about the article comes from `src/airline_delays/estimation/published.json` or
 from the replication's own outputs under `reports/replication/`; every headline
 number is a value of `reports/summary.json`; everything else is marked as an
-outside document. The study is also compiled as one PDF, `reports/pdf/study.pdf`,
-by `just report` from `reports/study.typ`: the three parts plus two appendices
-(the verified identities; how to reproduce), while the appendices on the delay
-predictor, rights and extensions exist in this Markdown edition only.
+outside document.
 
 Português (ADR-0006). O estudo lê-se na ordem abaixo. Cada capítulo abre
 dizendo o que o leitor sai sabendo e fecha com "Onde conferir", os arquivos de

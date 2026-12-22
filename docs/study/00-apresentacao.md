@@ -165,18 +165,6 @@ literatura citada.
 | replicador | capítulos 5 a 7 e o Apêndice B: os dados, a especificação, a replicação e os comandos que a refazem |
 | quem quer estender | Apêndice D, depois o Apêndice A: o que o código já sustenta e o que já foi além do artigo |
 
-## O estudo em PDF
-
-O mesmo estudo compila num único PDF, `reports/pdf/study.pdf`, a partir de
-`reports/study.typ` com `just report` (`airline-delays report`), que precisa
-do `typst` no PATH. O PDF traz as três partes e dois apêndices — as
-identidades verificadas e como reproduzir; os apêndices sobre o preditor, os
-direitos e as extensões existem só nesta edição em Markdown. A fonte Typst lê `reports/theory/model.json`,
-`reports/theory/figures.json`, `reports/replication/summary.json`,
-`reports/replication/results.json` e `reports/summary.json` com `json()`, e
-embute as figuras de `reports/theory/figures/`: nenhum número do PDF é
-digitado à mão, e o PDF é versionado (ADR-0022).
-
 ## Onde conferir
 
 - `reports/summary.json` — `reconstruction.flights_scheduled_first_year`,

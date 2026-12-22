@@ -81,8 +81,8 @@ uv run python scripts/check_prose_numbers.py
 uv run python scripts/check_readme_parity.py
 ```
 
-Os relatórios Typst, o estudo (`docs/study/`) e as notas são escritos em
-português por decisão (`DECISIONS.md`, ADR-0006); tudo o mais é em inglês. A
+O estudo (`docs/study/`) e as notas estão em português até serem migrados
+para o inglês (`DECISIONS.md`, ADR-0024); tudo o mais é em inglês. A
 matemática em Markdown é escrita para o renderizador do GitHub -- inline como
 $`...`$, em display dentro de uma cerca ```math -- e
 `scripts/check_markdown_math.py` rejeita qualquer outra forma.

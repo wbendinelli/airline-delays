@@ -12,8 +12,8 @@ o artigo estima um painel agregado; o preditor usa as mesmas etapas de voo, o
 mesmo universo (ADR-0002) e as mesmas definições, e responde a outra pergunta
 — este voo vai atrasar? Todo número vem de `reports/summary.json` (bloco
 `prediction`) ou de `reports/prediction/*.json`, escritos por
-`airline-delays predict`; a nota de pesquisa é `docs/notes/prediction.md` e o
-relatório compilado, `reports/pdf/prediction.pdf`.
+`airline-delays predict`; a nota de pesquisa é `docs/notes/prediction.md` e a
+página gerada, `reports/prediction/results.md`.
 
 ## 1. A unidade e os alvos
 

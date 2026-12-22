@@ -16,8 +16,7 @@ Outputs, all under ``reports/replication/``:
 ``tables.md``
     The same content as Markdown, published x re-estimated x difference.
 
-``reports/replication.typ`` reads these files; no number in the report is typed
-by hand.
+No number in ``tables.md`` is typed by hand: it is rendered from the JSON.
 
 Usage::
 

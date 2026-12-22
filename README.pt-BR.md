@@ -123,7 +123,7 @@ leitura dos arquivos brutos e a previsão.
 | Estimação | `just estimate` | painel do artigo -> `reports/replication/` | menos de um minuto |
 | Previsão | `just predict-dataset`, `just predict` | etapas *staged* -> `data/derived/ml/` -> `reports/prediction/` | 25 s, depois 2.344 s |
 | Teoria | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | cerca de um segundo |
-| Relatórios | `just summary`, `just report` | os artefatos -> `reports/summary.json`; as fontes Typst -> `reports/pdf/` | segundos |
+| Relatórios | `just summary` | os artefatos -> `reports/summary.json` | segundos |
 
 ## Resultados em resumo
 
@@ -225,9 +225,8 @@ O estudo -- o trabalho final que junta a economia do congestionamento
 aeroportuário, o modelo de teoria dos jogos derivado passo a passo e as
 hipóteses, os dados, a especificação, os resultados e a replicação do artigo --
 está em `docs/study/`, escrito em português com resumo em inglês na página de
-índice, e compila para `reports/pdf/study.pdf`. As notas de pesquisa por trás
-das decisões estão em `docs/notes/`, e os três relatórios Typst (estudo,
-replicação, previsão) com seus PDFs em `reports/`. Repositórios irmãos:
+índice. As notas de pesquisa por trás das decisões estão em `docs/notes/`, e
+os resultados gerados de cada etapa em `reports/`. Repositórios irmãos:
 [citation-audit](https://github.com/wbendinelli/citation-audit) e
 [sapians-research](https://github.com/wbendinelli/sapians-research).
 

@@ -530,20 +530,6 @@ def summary(
     typer.echo(f"summary -> {target}")
 
 
-@app.command()
-def report(
-    only: Annotated[
-        list[str] | None,
-        typer.Option(help="Compile only these reports (study, replication, prediction)."),
-    ] = None,
-) -> None:
-    """Compile the Typst reports into reports/pdf/, tracked (needs typst on the PATH)."""
-    from airline_delays import reporting
-
-    for pdf in reporting.compile_all(tuple(only) if only else None):
-        typer.echo(f"report -> {pdf}")
-
-
 def main() -> None:
     app()
 

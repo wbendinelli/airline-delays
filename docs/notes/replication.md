@@ -9,9 +9,7 @@ montada aqui, **o que bate** e **o que fica registrado ao lado**.
 Nenhum número desta nota é digitado à mão: todos vêm de
 `reports/replication/{results,summary,sensitivity}.json` e de
 `reports/replication/tables.md`, escritos por `airline-delays estimate`, ou de
-`reports/summary.json`. O relatório em PDF é
-[`reports/replication.typ`](../../reports/replication.typ), compilado em
-`reports/pdf/replication.pdf`.
+`reports/summary.json`.
 
 ## 1. Uma fonte, um caminho de código
 
@@ -264,8 +262,6 @@ uv run airline-delays estimate --panel /caminho/para/outro_painel.parquet --outd
 # refazer summary.json e tables.md a partir de results.json, sem reestimar
 uv run airline-delays estimate --rescore
 
-# relatório em PDF (`just report` compila os três: study, replication, prediction)
-typst compile --root . reports/replication.typ reports/pdf/replication.pdf
 ```
 
 `just estimate` é a mesma coisa que o primeiro comando. Os números publicados
