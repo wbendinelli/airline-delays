@@ -185,8 +185,13 @@ AD = P_S - P_P is what the monograph's text says; the Pigouvian toll t* = SMC(Q_
 | Q_T_under_the_toll | 62 |
 | triangle_ABC_area_quantity_regulation | 45 |
 | triangle_CEF_area_price_regulation | 20 |
+| slope_marginal_external_cost | 1 |
+| slope_net_private_marginal_benefit | 1.5000 |
+| counter_example_SMC_slope | 3 |
+| counter_example_loss_quota | 28.1250 |
+| counter_example_loss_toll | 78.1250 |
 
-With these slopes (|SMC'| = 1.5 > |MB'| = 1) the price instrument loses less: CEF < ABC, the case the monograph's text concludes with.
+The price instrument loses less, CEF < ABC, the case the monograph's text concludes with, because the marginal external cost (SMC - PMC) is flatter than the net private marginal benefit (MB - PMC). The slope of SMC against that of MB does not decide: the counter-example keeps |SMC'| > |MB'| and the quota wins.
 
 ### Figure 3. Social and private marginal cost before and after an expansion
 
@@ -288,7 +293,7 @@ From model.json comparative_statics.cost_curvature.
 | internalised_term | [22.5, 31.6667, 19.0, 11.875] |
 | uninternalised_term | [45.0, 63.3333, 38.0, 23.75] |
 
-From model.json comparative_statics.demand_slope.
+From model.json comparative_statics.demand_slope. The point at dd = 0 is the basic case, with the price fixed; the points with dd > 0 use the linear demand of the example, so the first step changes the level of demand as well as its slope.
 
 ### Figure 10. The low-cost entrant and the internalised share
 

@@ -29,7 +29,7 @@ import numpy as np
 
 from airline_delays.theory import bridge as bridge_module
 from airline_delays.theory import equilibrium
-from airline_delays.theory.families import LinearCost, Primitives, QuadraticCost
+from airline_delays.theory.families import LinearCost, LinearDemand, Primitives, QuadraticCost
 from airline_delays.theory.sapians_style import (
     COLORS,
     footnote,
@@ -209,10 +209,31 @@ def fig1() -> tuple[Any, dict[str, Any]]:
     return fig, payload
 
 
+def _instrument_losses(smc_slope: float, qc: float = 40.0) -> tuple[float, float]:
+    """Loss of the quota and of the toll, both set on MB = 100 - Q, when MB comes out at 115 - Q."""
+    P, S = cmgp(qc), cmgs(qc, slope=smc_slope)
+    E, R = bmg(100.0), bmg(115.0)
+    q_q = intersect(S, E, qc, 100.0)
+    t_e = S(q_q) - P(q_q)
+    q_s = intersect(S, R, qc, 100.0)
+    q_t = intersect(lambda q: P(q) + t_e, R, qc, 100.0)
+    C = (q_s, S(q_s))
+    quota = _tri_area((q_q, R(q_q)), (q_q, S(q_q)), C)
+    toll = _tri_area(C, (q_t, S(q_t)), (q_t, R(q_t)))
+    return quota, toll
+
+
 def fig2() -> tuple[Any, dict[str, Any]]:
     qc = 40.0
     P, S = cmgp(qc), cmgs(qc)
     E, R = bmg(100.0), bmg(115.0)
+    # What decides between the instruments is not SMC against MB. It is the
+    # marginal external cost, SMC - PMC, against the net private marginal
+    # benefit, MB - PMC: the toll loses less while the first is the flatter.
+    slope_external = (S(qc + 1.0) - P(qc + 1.0)) - (S(qc) - P(qc))
+    slope_net_private = (E(qc) - P(qc)) - (E(qc + 1.0) - P(qc + 1.0))
+    counter_slope = 3.0
+    counter_quota, counter_toll = _instrument_losses(counter_slope)
     q_q = intersect(S, E, qc, 100.0)
     t_e = S(q_q) - P(q_q)
     Pt: Curve = lambda q: P(q) + t_e
@@ -267,11 +288,11 @@ def fig2() -> tuple[Any, dict[str, Any]]:
     insight_title(
         ax,
         f"When the benefit surprises, the toll loses less than the quota ({num(area_cef, 0)}\u00a0against\u00a0{num(area_abc, 0)})",
-        f"The regulator sets the toll t = {num(t_e, 0)} or the quota $Q_Q$ = {num(q_q, 0)} on the expected marginal benefit (MB, 100\u00a0−\u00a0Q); the realised one is 115 − Q. Slopes: SMC 1.5, MB 1.",
+        f"The regulator sets the toll t = {num(t_e, 0)} or the quota $Q_Q$ = {num(q_q, 0)} on the expected marginal benefit (MB, 100\u00a0−\u00a0Q); the realised one is 115 − Q. Slopes: external cost {short_num(slope_external)}, net private benefit {short_num(slope_net_private)}.",
     )
     footnote(
         fig,
-        f"C = optimum under the realised benefit ({num(q_s, 0)}, {num(C[1], 0)}). The toll takes the market to Q_T = {num(q_t, 0)}; the quota holds it at Q_Q\u00a0=\u00a0{num(q_q, 0)}. The steeper the marginal cost relative to the benefit, the more the price instrument wins.",
+        f"C = optimum under the realised benefit ({num(q_s, 0)}, {num(C[1], 0)}). Toll: Q_T = {num(q_t, 0)}; quota: Q_Q\u00a0=\u00a0{num(q_q, 0)}. The toll wins while the external cost (SMC − PMC) is flatter than the net private benefit (MB − PMC).",
     )
     payload = {
         "file": "figures/fig2_uncertainty.svg",
@@ -293,8 +314,13 @@ def fig2() -> tuple[Any, dict[str, Any]]:
             "Q_T_under_the_toll": q_t,
             "triangle_ABC_area_quantity_regulation": area_abc,
             "triangle_CEF_area_price_regulation": area_cef,
+            "slope_marginal_external_cost": slope_external,
+            "slope_net_private_marginal_benefit": slope_net_private,
+            "counter_example_SMC_slope": counter_slope,
+            "counter_example_loss_quota": counter_quota,
+            "counter_example_loss_toll": counter_toll,
         },
-        "note": "With these slopes (|SMC'| = 1.5 > |MB'| = 1) the price instrument loses less: CEF < ABC, the case the monograph's text concludes with.",
+        "note": "The price instrument loses less, CEF < ABC, the case the monograph's text concludes with, because the marginal external cost (SMC - PMC) is flatter than the net private marginal benefit (MB - PMC). The slope of SMC against that of MB does not decide: the counter-example keeps |SMC'| > |MB'| and the quota wins.",
     }
     return fig, payload
 
@@ -724,11 +750,13 @@ def fig9() -> tuple[Any, dict[str, Any]]:
     )
     ax.set_xlim(-0.002, 0.036)
     ax.set_xticks(dd, labels=[short_num(x) for x in dd])
-    ax.set_xlabel("Demand slope dd in d(Q) = 400 − dd·Q (0 = perfectly elastic)")
+    ax.set_xlabel(
+        f"Demand slope dd in d(Q) = {num(LinearDemand().d0, 0)} − dd·Q (dd = 0: price fixed at {num(Primitives().p, 0)})"
+    )
     ax.set_ylabel("Total flights, F")
     insight_title(
         ax,
-        "With sloping demand, Stackelberg traffic falls below the optimum",
+        "As demand steepens, Stackelberg traffic goes from above the optimum to below it",
         f"Linear cost c = 1,000 + 100F. Terms of (12) at the Stackelberg point: market power {num(mp[2], 1)} and uninternalised {num(un[2], 0)} at dd = 0.015; {num(mp[3], 1)} and {num(un[3], 1)} at dd = 0.03.",
     )
     footnote(
@@ -738,7 +766,7 @@ def fig9() -> tuple[Any, dict[str, Any]]:
     payload = {
         "file": "figures/fig9_inelastic_demand.svg",
         "title": "Figure 9. Inelastic demand: the Stackelberg total against the optimum",
-        "insight": "With sloping demand, Stackelberg traffic falls below the optimum",
+        "insight": "As demand steepens, Stackelberg traffic goes from above the optimum to below it",
         "quantities": {
             "dd": dd,
             "F_stackelberg": F,
@@ -747,7 +775,7 @@ def fig9() -> tuple[Any, dict[str, Any]]:
             "internalised_term": [r["internalised_term"] for r in rows],
             "uninternalised_term": un,
         },
-        "note": "From model.json comparative_statics.demand_slope.",
+        "note": "From model.json comparative_statics.demand_slope. The point at dd = 0 is the basic case, with the price fixed; the points with dd > 0 use the linear demand of the example, so the first step changes the level of demand as well as its slope.",
     }
     return fig, payload
 

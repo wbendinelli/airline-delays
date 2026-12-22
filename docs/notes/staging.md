@@ -250,7 +250,7 @@ of CSV. The last two columns measure date dirt at the source: 3,723 rows in
 total (0.03%) have a derived year different from the file year, and 2,100 of
 them have no date at all. No row is dropped because of this.
 
-Most of these 3,723 are calendar boundary (a December file that carries legs
+Most of the other 1,623 are calendar boundary (a December file that carries legs
 scheduled for 1 January, and vice versa), and the rest are year typos: 136 rows
 dated 2099, 88 dated 2020, 7 dated 2088 and nine more scattered between 2018 and
 2071. **None of the rows with a typographical year is in the replication

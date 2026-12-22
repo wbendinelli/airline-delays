@@ -121,10 +121,12 @@ to identify each one (article, Table 2; `reports/replication/results.json`,
 The triangle of correlations closes: 91 cells compared, with a median absolute
 difference of 0.0023 and a maximum of 0.0123 (`estimation.table2.n_correlations`,
 `median_abs_correlation_difference`, `max_abs_correlation_difference`). The
-means and the standard deviations differ in the second decimal place in some
-variables (`dailyflncong` 7.87 against 7.7359, for example; article, Table 2;
-`table2.comparison.univariate.mean`), for the same reason that the N differ
-(section 9).
+means and the standard deviations differ by less than 0.01 except in three
+variables, `dailyflcong`, `dailyflncong` and `fsc_minsarr`; the largest
+differences are those of `dailyflncong`, mean 7.87 against 7.7359 and standard
+deviation 11.29 against 11.0434 (article, Table 2;
+`table2.comparison.univariate`, `mean` and `sd`), for the same reason that the N
+differ (section 9).
 
 ## 4. The scorecard
 
@@ -218,10 +220,10 @@ article says it does, and nowhere else.
 ## 7. The four cells with a different sign
 
 Of the 306 coefficients, 4 come out with a sign different from the published one
-(`estimation.totals.sign_agreement` = 302). All four are coefficients much
-smaller than their own published standard error, with no star in the article, and
-the difference lies between 0.09 and 0.52 standard error
-(`reports/replication/tables.md`).
+(`estimation.totals.sign_agreement` = 302). All four are coefficients of at most
+0.38 of their own published standard error (`lcc` in column (2) of Table 5),
+with no star in the article, and the difference lies between 0.09 and 0.52
+standard error (`reports/replication/tables.md`).
 
 | Table, column | Regressor | Published [s.e.] | Re-estimated | Difference in s.e. |
 |---|---|---|---|---|
@@ -230,7 +232,7 @@ the difference lies between 0.09 and 0.52 standard error
 | 6, (6) | `dailyflcong` | +0.0010 [0.032] | -0.0018 | 0.09 |
 | 7, (1) | `cshare` | -0.0053 [0.065] | +0.0092 | 0.22 |
 
-A coefficient worth a small fraction of its standard error has no sign in the
+A coefficient worth less than half its standard error has no sign in the
 statistical sense; what these four cells record is that the re-estimation puts
 it on the other side of zero, a fraction of the standard error away. None of the
 four is a market-structure regressor with a star.
@@ -291,10 +293,11 @@ taken and measured both ways, in columns (1) and (2) of Table 3
 | (2) | no | 20,450 | 343 | +0.8876 [0.3905] | -1.4371 [0.5133] | 0.6708 | 2.1977 |
 
 No sign changes, and the differences are in the second decimal place; including
-them brings the coefficients closer to the published ones. The delay outlier
-threshold (ADR-0008) does not vary here: it acts at the flight level, before
-aggregation, and the article's estimation panel arrives aggregated; that
-parameter belongs to the reconstruction chain of chapter 5.
+them brings `maxcthhi` closer to the published coefficients and takes `rthhi`
+further from them. The delay outlier threshold (ADR-0008) does not vary here: it
+acts at the flight level, before aggregation, and the article's estimation panel
+arrives aggregated; that parameter belongs to the reconstruction chain of
+chapter 5.
 
 ## 11. What 2013 estimated and what 2016 estimated
 

@@ -81,9 +81,14 @@
         "P_S": 57.0,
         "Q_T_under_the_toll": 62.0,
         "triangle_ABC_area_quantity_regulation": 45.0,
-        "triangle_CEF_area_price_regulation": 20.0
+        "triangle_CEF_area_price_regulation": 20.0,
+        "slope_marginal_external_cost": 1.0,
+        "slope_net_private_marginal_benefit": 1.5,
+        "counter_example_SMC_slope": 3.0,
+        "counter_example_loss_quota": 28.125,
+        "counter_example_loss_toll": 78.125
       },
-      "note": "With these slopes (|SMC'| = 1.5 > |MB'| = 1) the price instrument loses less: CEF < ABC, the case the monograph's text concludes with."
+      "note": "The price instrument loses less, CEF < ABC, the case the monograph's text concludes with, because the marginal external cost (SMC - PMC) is flatter than the net private marginal benefit (MB - PMC). The slope of SMC against that of MB does not decide: the counter-example keeps |SMC'| > |MB'| and the quota wins."
     },
     "fig3": {
       "file": "figures/fig3_expansion.svg",
@@ -274,7 +279,7 @@
     "fig9": {
       "file": "figures/fig9_inelastic_demand.svg",
       "title": "Figure 9. Inelastic demand: the Stackelberg total against the optimum",
-      "insight": "With sloping demand, Stackelberg traffic falls below the optimum",
+      "insight": "As demand steepens, Stackelberg traffic goes from above the optimum to below it",
       "quantities": {
         "dd": [
           0.0,
@@ -313,7 +318,7 @@
           23.75
         ]
       },
-      "note": "From model.json comparative_statics.demand_slope."
+      "note": "From model.json comparative_statics.demand_slope. The point at dd = 0 is the basic case, with the price fixed; the points with dd > 0 use the linear demand of the example, so the first step changes the level of demand as well as its slope."
     },
     "fig10": {
       "file": "figures/fig10_low_cost_entrant.svg",

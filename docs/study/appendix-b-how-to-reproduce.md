@@ -98,10 +98,11 @@ A machine with 16 GB and 10 cores redoes everything from the ANAC files, one
 year at a time, never two full scans of `data/raw/` at once, because a single
 scan of the fourteen partitions with a wide `GROUP BY` is what makes the
 machine swap. `just pipeline` runs, from `data/staged/`, stages 3, 4, 5, 7 and
-9 and the `just summary` of stage 10 (reference, fact table, panel, estimation,
-theory and the numbers manifest), with no network and without refitting
-anything; `just pipeline-full` adds the download, the parse and the prediction
-(stages 1, 2 and 8). Stage 6 runs only once, on the first author's machine.
+9, the `just summary` of stage 10 (reference, fact table, panel, estimation,
+theory and the numbers manifest) and, last, `just check-analysis`, with no
+network and without refitting anything; `just pipeline-full` adds the download,
+the parse and the prediction (stages 1, 2 and 8). Stage 6 runs only once, on the
+first author's machine.
 
 | # | Stage | Recipe | Reads → writes | Measured time | Key in `reports/summary.json` |
 |---|---|---|---|---|---|

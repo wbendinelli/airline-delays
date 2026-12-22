@@ -78,7 +78,7 @@ L 0 3
      </g>
     </g>
     <g id="text_5">
-     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Demand slope dd in d(Q) = 400 − dd·Q (0 = perfectly elastic)</text>
+     <text style="font-weight: 500; font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.832" y="257.329082" transform="rotate(-0 248.832 257.329082)">Demand slope dd in d(Q) = 400 − dd·Q (dd = 0: price fixed at 300)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -282,7 +282,8 @@ L 446.976 227.52
     <text style="font-size: 8px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(50.688 52.564186)">uninternalised 38 at dd = 0.015; -35.6 and 23.8 at dd = 0.03.</text>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161311" x="50.688" y="27.36" transform="rotate(-0 50.688 27.36)">With sloping demand, Stackelberg traffic falls below the optimum</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 14.05043)">As demand steepens, Stackelberg traffic goes from above the optimum to</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #161311" transform="translate(50.688 27.36)">below it</text>
    </g>
   </g>
   <g id="text_19">

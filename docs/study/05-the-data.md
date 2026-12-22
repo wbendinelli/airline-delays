@@ -352,7 +352,7 @@ Six columns have nulls, and each null has a definitional reason
 | `fsc_prdelarr`, `fsc_prdeldep` | 3,043 and 3,043 | the proportion does not exist without an arrival or departure of a full-service carrier in the route-month |
 | `fsc_oddsarr` | 3,934 | the log-odds do not exist when the proportion is 0 or 1 |
 | `fsc_oddsdep` | 3,937 | likewise, for departures |
-| `l1h1_maxcthhi`, `l1h2_maxcthhi` | 308 and 308 | the first lag does not exist in the first month of each route in the panel |
+| `l1h1_maxcthhi`, `l1h2_maxcthhi` | 308 and 308 | the route has no previous month in the panel to lag from: 159 of these rows are the first month of a route and 149 follow a gap in its months |
 
 What was not published is also a list. The generated dummies (the route and time
 fixed effects and the region x month seasonal dummies) are rebuilt by the code
@@ -373,8 +373,8 @@ from the operation recorded in the VRA, and not from ticket sales, which is
 another measure under the same name (`docs/notes/features.md`, section 6). The
 columns of the article's model that it does not carry with a value are the list
 `reconstruction.article_columns_missing` of `reports/summary.json`, rendered
-below in the order in which the file prints it. The reason is always the source,
-never the definition.
+below in the order in which the file prints it. The reason is the source, except
+for `maxprdel`, whose exact definition was not recovered.
 
 | Column | What it is | What would bring it |
 |---|---|---|

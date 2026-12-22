@@ -153,9 +153,9 @@ read says so.
 **Not comparable.** `ahhi` is computed over **planned flights**; `gmchhi`,
 `maxcthhi` and `rthhi` are, in the 2016 article and in this repository, HHIs
 over **revenue passengers**, and for that reason they are null throughout the
-base until ANAC's statistical data are collected (`docs/notes/features.md`
-section 5, `docs/data-availability.md` source 3). Comparing the two numbers
-would be comparing different units.
+reconstruction panel until ANAC's statistical data are collected
+(`docs/notes/features.md` section 5, `docs/data-availability.md` source 3).
+Comparing the two numbers would be comparing different units.
 
 **The near-identity that can be documented.** What *is* the same construction
 is the monograph's route `hhi` (the sum of the squares of each airline's shares

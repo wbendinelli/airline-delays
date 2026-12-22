@@ -52,7 +52,8 @@ Three rules decide whether a flight has a delay target, and all three are record
 
 The second rule removes 5,248 flights out of 10,200,560 (0.05%), with peaks in 2003 (1,032) and
 2013 (990). The first **includes** 3,720,757 flights that the previous reading left
-without a target, and leaves out 260,605 realised flights of carriers out of scope.
+without a target, and leaves out 260,605 realised flights without a readable arrival:
+260,188 of carriers out of scope from 2000 to 2009, and 417 from 2010 to 2013.
 What remains is **8,686,697** flights with an arrival target, against 4,965,966 under reading A;
 the sum closes exactly with the 8,952,550 realised flights (8,686,697 + 260,605 +
 5,248).
@@ -176,7 +177,7 @@ flag, which is what the check `first_year_has_no_p90` verifies.
 
 ## 4. Main result: rolling origin
 
-Train up to *y-2*, choose the number of trees on *y-1* by early stopping, and
+Train from 2002 up to *y-2*, choose the number of trees on *y-1* by early stopping, and
 test on *y*, for each test year from 2006 to 2013 (ADR-0009). XGBoost `hist`,
 native categoricals, identical hyperparameters in all folds and in both
 horizons: the result of this phase is the evaluation design, not a tuned
@@ -247,6 +248,25 @@ falls from 0.138 to 0.086 over the same 177,265 rows. Across the whole series th
 gain in the linked subset lies between 0.16 and 0.19 points, in favour of the gate
 against the day before, measured on the same population.
 
+### 4.2. Fixed split (illustrative)
+
+Training 2002-2010, validation 2011, test 2012-2013: the design that the literature
+uses. Reported because it is comparable, not because it answers better.
+
+| target | n test | base rate | D-1 AUC | D-1 PR-AUC | D-1 Brier | H-1 AUC | H-1 PR-AUC | H-1 Brier |
+|---|---|---|---|---|---|---|---|---|
+| `late15_arr` | 1,835,772 | 0.189 | 0.720 | 0.396 | 0.137 | 0.762 | 0.506 | 0.126 |
+| `late30_arr` | 1,835,772 | 0.090 | 0.704 | 0.207 | 0.078 | 0.765 | 0.373 | 0.069 |
+| `late15_dep` | 1,835,772 | 0.164 | 0.676 | 0.297 | 0.129 | 0.744 | 0.463 | 0.114 |
+| `cancelled` | 2,008,933 | 0.085 | 0.723 | 0.233 | 0.073 | 0.791 | 0.392 | 0.065 |
+
+The target `cancelled` is the only one defined over the whole schedule, without the exclusions of
+ADR-0015 or ADR-0017; H-1 on it must be read with care, because at the gate
+the cancellation has often already been decided. The fixed split returns, for
+`late15_arr`, an AUC of 0.720 on the day before against 0.715 to 0.741 for the eight folds of the
+rolling origin: a single number, without the information on how performance moves
+along the series, which is the reason why the rolling origin is the main result.
+
 ### 4.3. Sensitivity: reading A beside reading B
 
 Reading A, superseded by ADR-0017, treated an empty actual time as
@@ -281,25 +301,6 @@ show why: the test base rate goes from 0.911 to 0.302 in 2006, because the
 test population is a different one. An AUC of 0.810 over 154,073 flights that had
 an occurrence and one of 0.728 over 465,175 scheduled flights do not measure the same
 problem, and the first is not "better".
-
-### 4.2. Fixed split (illustrative)
-
-Training 2002-2010, validation 2011, test 2012-2013: the design that the literature
-uses. Reported because it is comparable, not because it answers better.
-
-| target | n test | base rate | D-1 AUC | D-1 PR-AUC | D-1 Brier | H-1 AUC | H-1 PR-AUC | H-1 Brier |
-|---|---|---|---|---|---|---|---|---|
-| `late15_arr` | 1,835,772 | 0.189 | 0.720 | 0.396 | 0.137 | 0.762 | 0.506 | 0.126 |
-| `late30_arr` | 1,835,772 | 0.090 | 0.704 | 0.207 | 0.078 | 0.765 | 0.373 | 0.069 |
-| `late15_dep` | 1,835,772 | 0.164 | 0.676 | 0.297 | 0.129 | 0.744 | 0.463 | 0.114 |
-| `cancelled` | 2,008,933 | 0.085 | 0.723 | 0.233 | 0.073 | 0.791 | 0.392 | 0.065 |
-
-The target `cancelled` is the only one defined over the whole schedule, without the exclusions of
-ADR-0015 or ADR-0017; H-1 on it must be read with care, because at the gate
-the cancellation has often already been decided. The fixed split returns, for
-`late15_arr`, an AUC of 0.720 on the day before against 0.715 to 0.741 for the eight folds of the
-rolling origin: a single number, without the information on how performance moves
-along the series, which is the reason why the rolling origin is the main result.
 
 ## 5. What the model uses
 
@@ -344,12 +345,14 @@ correlated features measures what is irreplaceable, not what matters**; for
 the value of the horizon, the comparison between the table in section 4 and the one in 4.1 is the
 right measure.
 
-The fourth is negative and worth recording: scheduled congestion, the slot flag and
+The fourth is negative and worth recording: the peak-hour flag, the slot flag and
 the metropolitan area contribute almost nothing after conditioning on the airport and
 the hour (`origin_p90_hour` drops 0.0001, `origin_slot_coordinated`, `origin_metro`
 and `dest_p90_hour` about zero or negative). This is consistent with ADR-0007 (the
 p90 proxy is internal to the VRA and does not replace declared capacity) and with the fact that
-the origin ICAO already carries what is structural about that airport.
+the origin ICAO already carries what is structural about that airport. Scheduled
+congestion does contribute, through `origin_movements_hour`: 5th at D-1 (0.0119) and
+6th at H-1 (0.0155).
 
 ### 5.1. Calibration
 
@@ -437,7 +440,7 @@ stays at 1.8 GB because `src/airline_delays/prediction/split.py` reads and filte
 7. **A single set of hyperparameters.** Nothing was tuned by fold or by
    horizon, on purpose: the result is the design, and a model tuned by fold
    would bring the temptation to choose the fold.
-8. **Carriers of class `other` are left without a target before 2010.** They are 260,605 realised
+8. **Carriers of class `other` are left without a target before 2010.** They are 260,188 realised
    flights from 2000 to 2009 (foreign carriers, the non-operating side of a code-share,
    operators without a public profile). Reading B does not cover them, by recorded
    decision and not by omission (IAC 1504 art. 6.6); whether those segments should

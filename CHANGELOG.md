@@ -87,6 +87,58 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **Prices against quantities under uncertainty: the page gave the wrong
+  rule.** Chapter 1 and the footnote of Figure 2 said that the toll loses less
+  because social marginal cost is steeper than marginal benefit, and that the
+  steeper the cost, the more the price instrument wins. The losses of the
+  figure stand (20 for the toll, 45 for the quota); the reason was wrong. What
+  decides is the slope of the marginal external cost (SMC less PMC, 1 here)
+  against the slope of the net private marginal benefit (MB less PMC, 1.5):
+  the toll wins while the first is the flatter. With an SMC slope of 3, still
+  steeper than the benefit, the quota loses 28.125 and the toll 78.125.
+  `figures.json` now carries the two slopes and the counter-example
+  (`fig2.quantities`), the figure prints the right rule, and the chapter
+  quotes them. The remark that a sentence of the monograph states the rule
+  with the sign reversed is removed: it rested on the wrong rule, and the
+  monograph is not in the repository to settle it.
+- Figure 9 was titled "With sloping demand, Stackelberg traffic falls below
+  the optimum". It is above the optimum at three of the four points and below
+  it only at the steepest demand (35.625 against 38). The title and the
+  chapter now say that, and both say that the point at zero slope is the
+  basic case with the price fixed at 300, while the others use the linear
+  demand with intercept 400: the first step changes the level of demand as
+  well as its slope.
+- Statements that a committed artefact contradicted, each measured before it
+  was changed. Chapter 1: uncertainty in cost makes price and quantity
+  equivalent only when it lies in the external cost. Chapter 2: the efficient
+  volume is a best response to neither volume of the two-strategy game, not
+  "to nothing" (it answers 45 in the continuous game). Chapter 3: the ratio of
+  flights equals 1/(1 - lambda) at every Stackelberg point, it does not move
+  towards it. Chapter 4: the reading of the controls holds for column (2);
+  in Table 6 the off-peak volume is negative with stars in columns (3) to
+  (6). Chapter 5: of the 308 missing first lags, 159 are the first month of a
+  route and 149 follow a gap; `maxprdel` is missing because its definition
+  was not recovered, not because of a source. Chapter 7: the means and
+  standard deviations of Table 2 differ by less than 0.01 except in three
+  variables, not "in the second decimal"; the four coefficients that change
+  sign are at most 0.38 of their standard error; the seasonal dummies bring
+  `maxcthhi` closer to the published value and take `rthhi` further from it.
+  Appendix B: `just pipeline` ends with `check-analysis`. Appendix C: no
+  release is archived at Zenodo yet.
+- The same, in the research notes. `prediction.md`: 260,188 realised flights
+  without a target from 2000 to 2009, not 260,605, which is the count to
+  2013; `origin_movements_hour` ranks 5th and 6th in importance, so scheduled
+  congestion does contribute; training starts in 2002; section 4.2 comes
+  before 4.3. `replication.md`: OLS reverses the sign of the two
+  concentrations in the two ODDS columns, 4 of 12 comparisons, not "without
+  exception". `staging.md` and the docstring of `staging/build.py`: of the
+  3,723 rows that do not match their file, 2,100 have no date, and the
+  calendar boundary explains most of the other 1,623. `features.md`: the list
+  of missing columns is that of the estimation contract. `monograph-2013.md`:
+  the passenger concentrations are null in the reconstruction panel, not in
+  every table. `references.md`: one sentence said two things about when three
+  laws were read; a rule was attributed to `CLAUDE.md`, which does not state
+  it; and the translation had added an item to a list.
 - **The hypotheses are the article's, with the article's signs.** Chapter 4
   gave route concentration an ambiguous expected sign and both low-cost
   variables a negative one, and derived the three hypotheses from the game of
