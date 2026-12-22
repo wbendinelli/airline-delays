@@ -9,6 +9,24 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ## [Unreleased]
 
+### Added
+
+- `reports/prediction/results.md` prints what only the Typst report printed:
+  the calibration of the last rolling fold, both horizons side by side
+  (`calibration.json`); every leakage check with its result on the real
+  flight table (`leakage.json`); the learner's hyperparameters
+  (`rolling.json`, `meta.params`); and the sample the permutation importance
+  is computed on, with one sentence on why gain and permutation rank
+  differently.
+- Four statements that only a Typst report made are now in Markdown:
+  the naive baselines fall back to the training years' base rate, and the
+  H-1 gain follows the share of linked flights (`docs/notes/prediction.md`);
+  the fact table is built from 201,055 route-months and 4,269,847
+  node-day-hours (chapter 5 of the study).
+- `airline-delays predict --render` rebuilds `results.md` from the JSON
+  committed next to it, without the flight table, and
+  `tests/test_prediction_report.py` fails when the committed page is stale.
+
 ### Security
 
 - `uv.lock`: Pillow 13.0.0, filelock 4.7.0, virtualenv 21.19.0, urllib3 2.8.1
@@ -19,6 +37,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- `docs/notes/replication.md` said the minima and maxima of Table 2 agree
+  with the published ones to the fourth decimal. The article prints two
+  decimals, and `reports/replication/results.json` gives 13 of 13 minima and
+  11 of 13 maxima equal at two: the maximum of `dailyflncong` is 115.8108
+  against 115.80 and that of `princident` 0.2667 against 0.30.
 - `airline-delays fact`: `--from` or `--to` alone now selects a window; before,
   either one alone was ignored without a message. A partial window is refused
   when the destination is `data/analysis/`, so a slice can no longer replace
