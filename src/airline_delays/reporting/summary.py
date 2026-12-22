@@ -280,6 +280,16 @@ def _prediction() -> dict[str, Any]:
         aucs = [fold["baselines"][name]["auc"] for fold in rolling["folds"]]
         baselines[name] = {"auc_min": min(aucs), "auc_max": max(aucs)}
     linked_share = [fold["linked_share_test"] for fold in rolling["folds"]]
+    # How often the at-gate feature was really observable: the share of linked
+    # flights, with a recorded inbound arrival, whose inbound leg had landed at
+    # least one hour before the scheduled departure (``prev_arr_known_h1``).
+    known_h1 = {
+        int(row["year"]): row["prev_arr_known_h1_share"]
+        for row in dataset["by_year"]
+        if row.get("prev_arr_known_h1_share") is not None
+    }
+    test_years = [int(fold["test_years"][0]) for fold in rolling["folds"]]
+    known_h1_test = [known_h1[year] for year in test_years if year in known_h1]
     fixed_folds = {
         fold["target"]: {h: fold["models"][h]["auc"] for h in fold["models"]}
         for fold in fixed["folds"]
@@ -300,9 +310,16 @@ def _prediction() -> dict[str, Any]:
             "baselines": baselines,
             "linked_share_min": min(linked_share),
             "linked_share_max": max(linked_share),
+            "inbound_landed_one_hour_before_share_min": min(known_h1_test),
+            "inbound_landed_one_hour_before_share_max": max(known_h1_test),
             "learner": rolling["meta"]["learner"],
         },
         "fixed": fixed_folds,
+        "inbound_landed_one_hour_before": {
+            "years": [min(known_h1), max(known_h1)],
+            "share_min": min(known_h1.values()),
+            "share_max": max(known_h1.values()),
+        },
         "legacy_window": {
             key: window[key]
             for key in (

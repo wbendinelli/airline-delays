@@ -70,10 +70,11 @@ runs everything from ANAC's servers to the numbers manifest.
   ADR-0017 keeps those legs in the universes but out of the delay targets;
   whether they should leave the universes altogether is an audit not yet done
   (`docs/notes/review-panel-adr0012.md`).
-- **`prev_arr_known_h1` is low before 2010** -- the H-1 horizon is the
-  ADR-0009 definition, not a clock: the inbound leg may land after the
-  one-hour cut. The share is measured per year in `data/derived/ml/manifest.json`
-  and reported, not repaired.
+- **`prev_arr_known_h1` is low in every year** -- the H-1 horizon is the
+  ADR-0009 definition, not a clock: the inbound leg had landed one hour before
+  departure in 2.0% to 5.6% of the links with a readable arrival, 2000-2013
+  (`reports/prediction/results.md`, by year). H-1 is reported as an upper
+  bound, and the feature is not repaired.
 - **A KP fixture with known statistics** -- `tests/test_estimation_kp.py`
   checks the algebra on synthetic data and the identification statistics of
   Table 3 against the published values on the committed article panel, with
@@ -129,5 +130,10 @@ Portuguese one. The chapter that leads from the model to the hypotheses is
 since rewritten from Section 2 of the article: the two literatures it joins,
 its hypotheses as it states them, and its 26 references in the bibliography.
 
-Next: **the statements the translation flagged**, each measured against the
-artefact it quotes and corrected as a `fix` where the artefact disagrees.
+The statements the translation flagged are measured against the artefacts
+they quote and corrected where the artefact disagrees, the rule on prices and
+quantities under uncertainty among them. The at-the-gate horizon is reported
+as an upper bound, with the measured share beside it.
+
+Next: **potential competition in the article's words**, with the counts beside
+the coefficient, and **the scoreboard read at the 5% verdict**.

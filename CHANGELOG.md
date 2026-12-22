@@ -87,6 +87,19 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **The at-the-gate horizon is an upper bound, and the pages now say so with
+  the number.** H-1 adds the inbound leg's realised delay whether or not that
+  leg had landed one hour before departure: ADR-0009 defines the horizon by
+  its information. It had landed in 2.0% to 5.6% of the links with a readable
+  arrival over 2000-2013, and in 2.8% to 5.6% in the eight test years.
+  `README.md` gave the 0.757-0.824 row as "at the gate" with no qualifier, and
+  `ROADMAP.md` said the share was low "before 2010"; it is 3.0% to 5.5% in
+  2010-2013. The share is now a column of the by-year table of
+  `reports/prediction/results.md` and two entries of `reports/summary.json`
+  (`prediction.inbound_landed_one_hour_before` and
+  `prediction.rolling.inbound_landed_one_hour_before_share_min` and `_max`),
+  and the README, appendix A, the prediction note and the roadmap quote it.
+  Nothing is refitted, and the horizon keeps its name and its definition.
 - **Prices against quantities under uncertainty: the page gave the wrong
   rule.** Chapter 1 and the footnote of Figure 2 said that the toll loses less
   because social marginal cost is steeper than marginal benefit, and that the
