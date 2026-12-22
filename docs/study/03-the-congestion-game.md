@@ -788,10 +788,11 @@ costs it nothing. A dominant airline at a saturated airport may therefore be
 closer to the optimum than either of the two errors in isolation would
 suggest.*
 
-**What this means for the article.** That is why the sign of route
-concentration (`rthhi`) is ambiguous in theory: $`d' < 0`$ reduces
-flights, and the uninternalised damage increases them. Chapter 4 shows how the
-article reads that regressor.
+**What this means for the article.** That is why this game leaves the sign of
+route concentration (`rthhi`) open: $`d' < 0`$ reduces flights, and the
+uninternalised damage increases them. The article does not leave it open. Its
+second hypothesis expects a positive sign, and takes it from the literature on
+competition and quality, not from this game (chapter 4).
 
 ## 12. The entry of a low-cost carrier and "Pressuposição 3"
 

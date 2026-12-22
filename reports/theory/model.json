@@ -822,67 +822,78 @@
         "variable": "dailyflcong",
         "theory_object": "flight volumes in the congested (peak) period: f1 + f2 with c' > 0",
         "expected_sign": "+",
-        "rationale": "more flights in congested hours raise c(F) and delays"
+        "rationale": "more flights in congested hours raise c(F) and delays",
+        "hypothesis": null
       },
       {
         "variable": "dailyflncong",
         "theory_object": "flight volumes off peak: the period where the model puts no congestion",
         "expected_sign": "+",
-        "rationale": "the model predicts nothing here; the article finds the same positive sign as on peak"
+        "rationale": "the model predicts nothing here; the article finds the same positive sign as on peak",
+        "hypothesis": null
       },
       {
         "variable": "prwheather",
         "theory_object": "non-strategic delay: weather and airport restrictions",
         "expected_sign": "+",
-        "rationale": "a control outside the game"
+        "rationale": "a control outside the game",
+        "hypothesis": null
       },
       {
         "variable": "princident",
         "theory_object": "non-strategic delay: incidents",
         "expected_sign": "+",
-        "rationale": "a control outside the game"
+        "rationale": "a control outside the game",
+        "hypothesis": null
       },
       {
         "variable": "pr_connc",
         "theory_object": "non-strategic delay: aircraft rotation (code RA)",
         "expected_sign": "+",
-        "rationale": "a control outside the game"
+        "rationale": "a control outside the game",
+        "hypothesis": null
       },
       {
         "variable": "maxprdel",
-        "theory_object": "the airport's congestion state: delays of all carriers at the busier endpoint",
+        "theory_object": "the airport's congestion state: the larger share of delayed flights of the two endpoint cities, all carriers",
         "expected_sign": "+",
-        "rationale": "c(F) is a function of everybody's traffic"
+        "rationale": "c(F) is a function of everybody's traffic",
+        "hypothesis": null
       },
       {
         "variable": "cshare",
         "theory_object": "cooperation outside the model",
         "expected_sign": null,
-        "rationale": "no prediction"
+        "rationale": "no prediction",
+        "hypothesis": null
       },
       {
         "variable": "rthhi",
         "theory_object": "market power on the route: d' < 0 in equation (12)",
-        "expected_sign": null,
-        "rationale": "ambiguous: the monograph's Table 1 expected '-, +'; the 2016 article reads it as the competition-quality channel"
+        "expected_sign": "+",
+        "rationale": "the article states the direction: a concentrated route gives less reason to keep the schedule. The game has only the opposite channel, fewer flights, and the monograph's Table 1 expected '-, +'",
+        "hypothesis": "H2"
       },
       {
         "variable": "maxcthhi",
         "theory_object": "internalisation at the airport: the dominant carrier's own share of MCD, Proposition 1",
         "expected_sign": "-",
-        "rationale": "a carrier that faces its own congestion restrains flights; the toll it needs is smaller"
+        "rationale": "a carrier that faces its own congestion restrains flights; the toll it needs is smaller",
+        "hypothesis": "H1"
       },
       {
         "variable": "lcc",
         "theory_object": "a low-cost carrier on the route: 'Pressuposição 3' (Assumption 3)",
-        "expected_sign": "-",
-        "rationale": "the monograph's Table 1 expects both LCC dummies to reduce delays"
+        "expected_sign": null,
+        "rationale": "the article imposes no sign on the incumbents' response: the evidence it cites conflicts. The monograph's Table 1 expected both LCC dummies to reduce delays",
+        "hypothesis": "H3b"
       },
       {
         "variable": "maxalccfu",
         "theory_object": "a low-cost carrier at either endpoint city: the non-price spillover",
-        "expected_sign": "-",
-        "rationale": "same expectation, at the city rather than the route"
+        "expected_sign": null,
+        "rationale": "no sign imposed either; here entry acts through internalisation at the airport, not through the route",
+        "hypothesis": "H3a"
       }
     ],
     "tables": {
@@ -1254,49 +1265,49 @@
             }
           },
           "rthhi": {
-            "expected_sign": null,
+            "expected_sign": "+",
             "columns": {
               "1": {
                 "b": 0.805,
                 "se": 0.373,
                 "stars": "**",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "2": {
                 "b": 0.8192,
                 "se": 0.41,
                 "stars": "**",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "3": {
                 "b": 30.629,
                 "se": 8.617,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "4": {
                 "b": 30.0753,
                 "se": 8.853,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "5": {
                 "b": 31.9607,
                 "se": 8.778,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "6": {
                 "b": 31.5567,
                 "se": 9.041,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               }
             },
             "pattern": {
@@ -1358,7 +1369,7 @@
             }
           },
           "lcc": {
-            "expected_sign": "-",
+            "expected_sign": null,
             "columns": {
               "1": {
                 "b": null,
@@ -1372,7 +1383,7 @@
                 "se": 0.072,
                 "stars": "",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               },
               "3": {
                 "b": null,
@@ -1386,7 +1397,7 @@
                 "se": 1.464,
                 "stars": "*",
                 "sign": "+",
-                "agrees": false
+                "agrees": null
               },
               "5": {
                 "b": null,
@@ -1400,7 +1411,7 @@
                 "se": 1.497,
                 "stars": "*",
                 "sign": "+",
-                "agrees": false
+                "agrees": null
               }
             },
             "pattern": {
@@ -1410,7 +1421,7 @@
             }
           },
           "maxalccfu": {
-            "expected_sign": "-",
+            "expected_sign": null,
             "columns": {
               "1": {
                 "b": null,
@@ -1424,7 +1435,7 @@
                 "se": 0.179,
                 "stars": "**",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               },
               "3": {
                 "b": null,
@@ -1438,7 +1449,7 @@
                 "se": 1.683,
                 "stars": "",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               },
               "5": {
                 "b": null,
@@ -1452,7 +1463,7 @@
                 "se": 1.706,
                 "stars": "",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               }
             },
             "pattern": {
@@ -1831,49 +1842,49 @@
             }
           },
           "rthhi": {
-            "expected_sign": null,
+            "expected_sign": "+",
             "columns": {
               "1": {
                 "b": -0.2086,
                 "se": 0.064,
                 "stars": "***",
                 "sign": "-",
-                "agrees": null
+                "agrees": false
               },
               "2": {
                 "b": -0.3126,
                 "se": 0.068,
                 "stars": "***",
                 "sign": "-",
-                "agrees": null
+                "agrees": false
               },
               "3": {
                 "b": 3.3899,
                 "se": 0.627,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "4": {
                 "b": 2.4833,
                 "se": 0.696,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "5": {
                 "b": 3.2958,
                 "se": 0.63,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               },
               "6": {
                 "b": 2.3998,
                 "se": 0.698,
                 "stars": "***",
                 "sign": "+",
-                "agrees": null
+                "agrees": true
               }
             },
             "pattern": {
@@ -1935,7 +1946,7 @@
             }
           },
           "lcc": {
-            "expected_sign": "-",
+            "expected_sign": null,
             "columns": {
               "1": {
                 "b": null,
@@ -1949,7 +1960,7 @@
                 "se": 0.033,
                 "stars": "***",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               },
               "3": {
                 "b": null,
@@ -1963,7 +1974,7 @@
                 "se": 0.351,
                 "stars": "***",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               },
               "5": {
                 "b": null,
@@ -1977,7 +1988,7 @@
                 "se": 0.35,
                 "stars": "***",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               }
             },
             "pattern": {
@@ -1987,7 +1998,7 @@
             }
           },
           "maxalccfu": {
-            "expected_sign": "-",
+            "expected_sign": null,
             "columns": {
               "1": {
                 "b": null,
@@ -2001,7 +2012,7 @@
                 "se": 0.137,
                 "stars": "",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               },
               "3": {
                 "b": null,
@@ -2015,7 +2026,7 @@
                 "se": 1.34,
                 "stars": "",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               },
               "5": {
                 "b": null,
@@ -2029,7 +2040,7 @@
                 "se": 1.343,
                 "stars": "",
                 "sign": "-",
-                "agrees": true
+                "agrees": null
               }
             },
             "pattern": {

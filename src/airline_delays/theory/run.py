@@ -314,18 +314,25 @@ def write_markdown(payload: dict[str, Any], figs: dict[str, Any]) -> str:
     add("## 7. Bridge to the 2016 article (published signs, Table 3 column 2 and Table 6 column 2)")
     add("")
     add(
-        "| variable | theory object | expected | Table 3 (2): b, stars | Table 6 (2): b, stars | pattern over the six columns of Table 3 |"
+        "| variable | theory object | hypothesis | expected sign | Table 3 (2): b, stars | Table 6 (2): b, stars | pattern over the six columns of Table 3 |"
     )
-    add("|---|---|---|---|---|---|")
+    add("|---|---|---|---|---|---|---|")
     br = payload["bridge"]
     labels = {row["variable"]: row["theory_object"] for row in br["rows"]}
+    hypotheses = {row["variable"]: row["hypothesis"] for row in br["rows"]}
     for var, info in br["tables"]["table3"]["variables"].items():
         c3 = info["columns"]["2"]
         c6 = br["tables"]["table6"]["variables"][var]["columns"]["2"]
         pat = info["pattern"]
         add(
-            f"| `{var}` | {labels[var]} | {info['expected_sign'] or 'none'} | {_n(c3['b'])} {c3['stars'] or ''} | {_n(c6['b'])} {c6['stars'] or ''} | +{pat['positive']} / -{pat['negative']} / absent {pat['absent']} |"
+            f"| `{var}` | {labels[var]} | {hypotheses[var] or 'control'} | {info['expected_sign'] or 'none'} | {_n(c3['b'])} {c3['stars'] or ''} | {_n(c6['b'])} {c6['stars'] or ''} | +{pat['positive']} / -{pat['negative']} / absent {pat['absent']} |"
         )
+    add("")
+    add(
+        "The hypotheses and their signs are the article's (Section 2): H1 and H2 have a direction, "
+        "and H3, with H3a through the airport and H3b through the route, has none. "
+        "The theory object is this repository's reading of the game."
+    )
     add("")
     add("## 8. The figures")
     add("")

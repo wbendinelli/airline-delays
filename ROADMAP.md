@@ -125,10 +125,9 @@ reports and the tracked PDFs are gone. English is the only language: the
 study, the notes and the figures are English, the chapter files and the
 figure files have English names, and `README.pt-BR.md` is a short Portuguese
 summary, not a mirror. The English study is a faithful edition of the
-Portuguese one; what its translation found to check is the next step.
+Portuguese one. The chapter that leads from the model to the hypotheses is
+since rewritten from Section 2 of the article: the two literatures it joins,
+its hypotheses as it states them, and its 26 references in the bibliography.
 
-1. **The chapter that leads from the model to the hypotheses**, rewritten from
-   Section 2 of the article: the two literatures it joins, its hypotheses as
-   it states them, and the references the repository does not yet carry.
-2. **The statements the translation flagged**, each measured against the
-   artefact it quotes and corrected as a `fix` where the artefact disagrees.
+Next: **the statements the translation flagged**, each measured against the
+artefact it quotes and corrected as a `fix` where the artefact disagrees.

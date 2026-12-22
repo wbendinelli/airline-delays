@@ -1,14 +1,27 @@
 """Theory object -> article variable -> published sign, joined with ``src/airline_delays/estimation/published.json``.
 
-The monograph's model has a handful of objects -- flight volumes and the
+The monograph's model has a handful of objects (flight volumes and the
 congestion cost, market power, the follower's reaction, the leader's toll,
-the low-cost entrant -- and the 2016 article has eleven regressors. Which
-object each regressor stands for, and what sign the theory expects, is a
-judgment recorded once here (:data:`ROWS`); the published coefficients, signs
-and stars are read from ``src/airline_delays/estimation/published.json`` (written by
-``src/airline_delays/estimation/published.py`` out of the article's text) and joined, never
-typed. ``docs/study/04-from-the-model-to-the-hypotheses.md`` quotes the result out of
-``reports/theory/model.json``.
+the low-cost entrant) and the 2016 article has eleven regressors. Two things
+are recorded once here (:data:`ROWS`), and they have different owners.
+
+``hypothesis`` and ``expected_sign`` are the article's: Section 2 of the
+article states H1 (airport concentration, more internalisation, fewer
+delays), H2 (route concentration, less incentive to keep the schedule, more
+delays) and H3 with its two parts, H3a through the airport and H3b through
+the route, for which the article imposes no sign. A control carries the sign
+the specification expects of it. Nothing here may give a regressor a sign
+the article does not give it.
+
+``theory_object`` is this repository's reading: which object of the game of
+chapter 3 each regressor stands for. Where the game says something the
+article does not (the route, the entrant), ``rationale`` names both.
+
+The published coefficients, signs and stars are read from
+``src/airline_delays/estimation/published.json`` (written by
+``src/airline_delays/estimation/published.py`` out of the article's text) and
+joined, never typed. ``docs/study/04-from-the-model-to-the-hypotheses.md``
+quotes the result out of ``reports/theory/model.json``.
 """
 
 from __future__ import annotations
@@ -27,6 +40,7 @@ class BridgeRow:
     theory_object: str
     expected_sign: str | None
     rationale: str
+    hypothesis: str | None = None
 
 
 ROWS: tuple[BridgeRow, ...] = (
@@ -62,7 +76,7 @@ ROWS: tuple[BridgeRow, ...] = (
     ),
     BridgeRow(
         "maxprdel",
-        "the airport's congestion state: delays of all carriers at the busier endpoint",
+        "the airport's congestion state: the larger share of delayed flights of the two endpoint cities, all carriers",
         "+",
         "c(F) is a function of everybody's traffic",
     ),
@@ -75,26 +89,32 @@ ROWS: tuple[BridgeRow, ...] = (
     BridgeRow(
         "rthhi",
         "market power on the route: d' < 0 in equation (12)",
-        None,
-        "ambiguous: the monograph's Table 1 expected '-, +'; the 2016 article reads it as the competition-quality channel",
+        "+",
+        "the article states the direction: a concentrated route gives less reason to keep the schedule. "
+        "The game has only the opposite channel, fewer flights, and the monograph's Table 1 expected '-, +'",
+        "H2",
     ),
     BridgeRow(
         "maxcthhi",
         "internalisation at the airport: the dominant carrier's own share of MCD, Proposition 1",
         "-",
         "a carrier that faces its own congestion restrains flights; the toll it needs is smaller",
+        "H1",
     ),
     BridgeRow(
         "lcc",
         "a low-cost carrier on the route: 'Pressuposição 3' (Assumption 3)",
-        "-",
-        "the monograph's Table 1 expects both LCC dummies to reduce delays",
+        None,
+        "the article imposes no sign on the incumbents' response: the evidence it cites conflicts. "
+        "The monograph's Table 1 expected both LCC dummies to reduce delays",
+        "H3b",
     ),
     BridgeRow(
         "maxalccfu",
         "a low-cost carrier at either endpoint city: the non-price spillover",
-        "-",
-        "same expectation, at the city rather than the route",
+        None,
+        "no sign imposed either; here entry acts through internalisation at the airport, not through the route",
+        "H3a",
     ),
 )
 

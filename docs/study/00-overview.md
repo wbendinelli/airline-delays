@@ -88,9 +88,10 @@ Figures 6 to 10. The model's 29 identities hold under `sympy`
 
 **Part III: the article.** Chapter 4,
 [`04-from-the-model-to-the-hypotheses.md`](04-from-the-model-to-the-hypotheses.md),
-links each object of the model to a regressor of the article and to its
-expected sign, and explains why concentration has to be instrumented (Figure
-11). Chapter 5, [`05-the-data.md`](05-the-data.md), goes from ANAC's flight
+states the article's three hypotheses as the article states them, the two
+literatures they come from and the regressor that carries each, places the
+game of chapter 3 next to them, and explains why concentration has to be
+instrumented (Figure 11). Chapter 5, [`05-the-data.md`](05-the-data.md), goes from ANAC's flight
 record to the route x month panel: the 13,652,322 flight legs
 (`reconstruction.staged.rows`), the fact table and the two panels. Chapter 6,
 [`06-specification-and-identification.md`](06-specification-and-identification.md),
