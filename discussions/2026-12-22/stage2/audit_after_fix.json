@@ -1,0 +1,128 @@
+{
+  "summary": {
+    "findings that count": 17,
+    "rows": 17,
+    "words in the sentence": 17,
+    "points outside the sentence": 17,
+    "checks": 16,
+    "assumptions added": [
+      "X1.3",
+      "X2.4"
+    ],
+    "fares in X3.1": true,
+    "module checks": {
+      "unified": [
+        28,
+        28
+      ],
+      "extensions": [
+        46,
+        46
+      ]
+    }
+  },
+  "rows": [
+    {
+      "check": "X-reference-station",
+      "words": "2 B k > v^2",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "H3b-free-sign",
+      "words": "the route term of delay",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X1-pinned",
+      "words": "z < M/(m + 1)",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X1-unequal",
+      "words": "while all of them fly",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X1-merger",
+      "words": "up to a saving of M (1 - r)",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X2-direction",
+      "words": "k > v^2/2",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X2-direction",
+      "words": "(1 - g^2)) in prices",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X2-entry",
+      "words": "effort costly enough (X2-direction)",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X2-equal-rival",
+      "words": "effort costly enough (X2-direction)",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X2-entry-prices",
+      "words": "With psi = 0",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X2-order",
+      "words": "With psi = 0",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X2-equal-threat",
+      "words": "With psi = 0",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X3-two-thirds",
+      "words": "given fares",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X3-two-thirds-base",
+      "words": "at given fares",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X3-together",
+      "words": "At given fares",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X3-order-of-moves",
+      "words": "At given fares",
+      "in the sentence": true,
+      "point outside the sentence": true
+    },
+    {
+      "check": "X3-two-tolls",
+      "words": "At given fares",
+      "in the sentence": true,
+      "point outside the sentence": true
+    }
+  ]
+}

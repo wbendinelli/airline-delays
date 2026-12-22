@@ -1,7 +1,7 @@
-# Three discussions of the game: the protocol and the record
+# Five discussions of the game: the protocol and the record
 
 Research note. **[Extension]** It records the sessions of 2026-12-22 behind
-[Appendix G of the study](../study/appendix-g-three-discussions.md): the
+[Appendix G of the study](../study/appendix-g-discussions-of-the-game.md): the
 protocol as it was fixed before any model ran, every statement the models
 wrote with the label algebra gave it, what departed from the protocol, and
 which statement became which check of
@@ -14,7 +14,7 @@ Every statement is about the game of
 [chapter 9](../study/09-one-game-for-two-literatures.md) with the primitives a
 session adds. A claim listed in sections 4 and 5 is a model's claim, kept as a
 record with the label its session gave it. The repository states only what the
-twelve checks of section 6 prove.
+twenty checks of section 6 prove.
 
 ## 1. What ran
 
@@ -279,7 +279,10 @@ closing run had written something algebra rejects. That is a fault of the
 criterion as the orchestrator fixed it.
 
 **(c).** On 2026-12-22 the first author asked for the statements of sessions
-1, 4 and 5 to be written as checks and for the appendix to be opened.
+1, 4 and 5 to be written as checks and for the appendix to be opened. Later
+the same day he asked for all of the work to be in the repository. The
+statements of sessions 2 and 3 were then written as checks too, and the
+sessions were archived whole (`DECISIONS.md`, ADR-0030).
 
 **What measure 3 shows.** Eleven of the nineteen go beyond the claims of the
 opening sheet, and eight restate a claim the first run had made. This split
@@ -359,14 +362,18 @@ number, inequality and mean value at once (S1). It needs a cost of its own
 (S2). It lowers both concentrations, with opposite effects (S4). The entrant
 may not be symmetric or join an agreement (S5).
 
-## 5. The claims of the three discussions
+## 5. The claims of the five discussions
 
-The object and the claim of each statement of sessions 1, 4 and 5, as the
+The object and the claim of each statement of the five sessions, as the
 sheets give them. Expressions are in Python syntax, with the names of the
-briefs: `G2` is the sum of the squared `g_i`, `b` the buffer, `kappa` its
-cost and `lam` what a passenger gives up for a longer published trip. The
-sentences the models wrote around each claim, and the sheets of sessions 2
-and 3, are with the working files.
+briefs: `G2` is the sum of the squared `g_i`; `mu_m` and `mu_m1` are the
+margin with `m` and with `m + 1` carriers, `g` the substitution between
+carriers and `S` the fare at no sales less the unit cost; `L_A` and `x_A` are
+the other flights at endpoint A and the share of them a carrier of the route
+flies, and `s_A` its share of the traffic there; `b` is the buffer, `kappa`
+its cost and `lam` what a passenger gives up for a longer published trip. The
+sentences the models wrote around each claim are in the sheets, in the archive
+(section 11).
 
 ### Session 1: airlines that are not alike
 
@@ -405,6 +412,78 @@ and 3, are with the working files.
   Claim: `delta*(3*g - M + sqrt((3*g - M)**2))/(12*(beta + theta))`.
   Added assumption: The session's condition that all carriers fly is dropped:
   g may exceed M/3, and flights satisfy f\_i \>= 0.
+
+### Session 2: what a retained passenger is worth
+
+- **S2 P1**, opening. Object: The critical value of the ratio mu\_m1/mu\_m
+  above which going from m to m + 1 carriers raises effort (lowers route
+  delay), with H\_r = 1/m measured before entry.
+  Claim: `1 - H_r**2`.
+- **S2 P2**, opening. Object: The critical degree of substitution g below
+  which going from m to m + 1 carriers raises effort (lowers route delay).
+  Claim: `2/(m*(m - 1))`.
+- **S2 P3**, opening. Object: The critical degree of substitution g below
+  which going from m to m + 1 carriers raises effort (lowers route delay) when
+  carriers choose fares.
+  Claim: `2/(m*(m - 1) + 2)`.
+- **S2 C1**, review. Object: Effort with m carriers minus effort on a monopoly
+  route.
+  Claim: `phi*sigma*mu_m*(1 - H_r)/k`.
+- **S2 C2**, review. Object: Route delay under prices minus route delay under
+  quantities.
+  Claim: `phi*sigma*S*g**2*(m - 1)**2/(k*m*(2 + g*(m - 1))*(2 + g*(m - 3)))`.
+- **S2 F1**, final. Object: The critical value of the ratio mu\_m1/mu\_m above
+  which going from m to m + 1 carriers raises effort (lowers route delay),
+  with H\_r = 1/m measured before entry.
+  Claim: `1 - H_r**2`.
+- **S2 F2**, final. Object: The value that must replace g in the quantity
+  margin S/(2 + g\*(m - 1)) for it to equal the price margin at substitution g
+  for every m.
+  Claim: `g/(1 - g)`.
+- **S2 F3**, final. Object: Under quantity competition, the critical number of
+  carriers m before entry below which going from m to m + 1 raises effort
+  (lowers route delay) and above which it lowers effort.
+  Claim: `(1 + sqrt(1 + 8/g))/2`.
+- **S2 F4**, final. Object: Under quantity competition, the critical degree of
+  substitution g below which effort with m carriers exceeds effort with two
+  carriers (route delay is lower with m than with two).
+  Claim: `2/(m - 1)`.
+
+### Session 3: a route has two endpoints
+
+- **S3 P1**, opening. Object: Ratio of the derivative of route delay d with
+  respect to H\_A to its derivative with respect to H\_B, effort held fixed.
+  Claim: `delta_A*M_A*(1 + H_B)**2/(delta_B*M_B*(1 + H_A)**2)`.
+- **S3 P2**, opening. Object: Ratio of the derivative of equilibrium route
+  delay d with respect to x\_A to its derivative with respect to x\_B, with
+  L\_A, L\_B and m fixed.
+  Claim: `theta_A*L_A/(theta_B*L_B)`.
+- **S3 P3**, opening. Object: Value of Cov(H\_max, H\_min) at which the
+  population slope of d on H\_max alone is zero.
+  Claim: `-a_1*V_max/a_2`.
+- **S3 C1**, review. Object: Difference s\_A - s\_B between the route
+  carrier's concentration at the two endpoints in equilibrium.
+  Claim: `F_R*(1/m - x_A)*(L_B - L_A)/(F_A*F_B)`.
+  Added assumption: X\_A == x\_B.
+- **S3 C2**, review. Object: Derivative of s\_B with respect to x\_A in
+  equilibrium.
+  Claim: `-theta_A*L_A*L_B*(1 - m*x_B)/((beta + theta_A + theta_B)*(m + 1)*F_B**2)`.
+  Added assumption: m\*x\_B \< 1.
+- **S3 F1**, final. Object: Ratio of the derivative of route delay d with
+  respect to H\_A to its derivative with respect to H\_B, effort held fixed.
+  Claim: `delta_A*M_A*(1 + H_B)**2/(delta_B*M_B*(1 + H_A)**2)`.
+- **S3 F2**, final. Object: Value of x\_A - x\_B at which s\_A = s\_B in
+  equilibrium, with F\_R and F\_B taken at their equilibrium values at that
+  point.
+  Claim: `F_R*(L_A - L_B)*(1/m - x_B)/(L_A*F_B)`.
+  Added assumption: m\*x\_B \< 1.
+- **S3 F3**, final. Object: Value of Cov(H\_max, H\_min) at which the
+  population slope of d on H\_max alone is zero.
+  Claim: `-a_1*V_max/a_2`.
+- **S3 F4**, final. Object: Derivative of equilibrium route delay d with
+  respect to L\_A.
+  Claim: `delta_A - (delta_A + delta_B)*theta_A*m*(1 + x_A)/((beta + theta_A + theta_B)*(m + 1))`.
+  Added assumption: m\*x\_A \< 1 and m\*x\_B \< 1.
 
 ### Session 4: a schedule can be padded
 
@@ -489,7 +568,7 @@ and 3, are with the working files.
 
 ## 6. From the claims to the checks
 
-The final statements of sessions 1, 4 and 5 were written again as checks of
+The final statements of the five sessions were written again as checks of
 `src/airline_delays/theory/discussions.py`. A check starts from a profit
 function, derives its first-order conditions and carries a control, in the
 form of chapter 9's module.
@@ -501,6 +580,14 @@ form of chapter 9's module.
 | `D1-carrier` | S1 F2 | Any number of airlines; an example with three shares is added |
 | `D1-inequality` | S1 F3, first part | Any number of airlines. The second part, on fewer airlines, is a check chapter 9 already has and is not restated |
 | `D1-exit` | S1 F4 | The corner is proved from what a first flight is worth to each airline |
+| `D2-ratio` | S2 F1 | The check also proves that chapter 9's effort returns when the margin is `omega` |
+| `D2-forms` | S2 F2 | The demand in margins is found again by inverting the fares of two, three and four named airlines |
+| `D2-peak` | S2 F3 | The sign is proved through one factor that falls with the number of airlines; the session read the signs at whole numbers. The case of chapter 9's `V-erosion` is added |
+| `D2-duopoly` | S2 F4 | None |
+| `D3-margin` | S3 F1 | None |
+| `D3-switch` | S3 F2 | The reading of the two sides of the switch against H1 is not carried. The ratio of the two levers is proved for any congestion costs; the session stated it for equal ones |
+| `D3-short` | S3 F3 | None |
+| `D3-mix` | S3 F4 | None |
 | `D4-measure` | S4 F1 | None |
 | `D4-airport` | S4 F2 | The three regions are proved through the signs of the multipliers; the session checked them at random points |
 | `D4-cutoff` | S4 F3 | The check also proves where the level leaves the interval from 0 to 1 |
@@ -513,12 +600,21 @@ form of chapter 9's module.
 Its test found the pooled optimum by search on a grid, and it needs the weight
 of a route in an airline's profit, which the game does not name.
 
+**The reading in S3 F2.** The sheet reads the two sides of the switch against
+H1, as a slope with the sign of the hypothesis or against it. The check keeps
+the algebra: which share is the larger, and how it moves with delay. H1 is the
+article's hypothesis about concentration as the article measures it, by city
+and with an index, and a route airline's share of traffic in this game is a
+stand-in for it.
+
 **The added assumption of S4 F4.** It brings a primitive the brief does not
 have, a random shock, and turns the session's limit into a floor on each
 flight's delay. That is wider than the one added assumption the form allows.
 Without it the criterion counts 18 final statements and a gap of 4.
 
-**Names.** The module writes `p` for the buffer and `kappa_p` for its cost,
+**Names.** For session 2 the module writes `gamma` where the briefs write `g`
+and `S_0` where they write `S`, because `g` and `S` already name other
+quantities in it. It writes `p` for the buffer and `kappa_p` for its cost,
 because `kappa` already names another quantity in chapter 9's module, and `lambda` and
 `G_2` where the briefs write `lam` and `G2`.
 
@@ -601,16 +697,26 @@ statement is new to the literature.
 | S5 | 5 | 5 | 0 |
 | **All five** | 25 | 13 | 12 |
 
-The works that Appendix G cites are in the
+After the sessions, on the same day, the abstract of Brueckner (2005) was read
+at the RePEc record of the journal article, which carries the abstract of the
+working-paper version (CESifo Working Paper 756). Appendix G says of that work
+only what the abstract states. The works that Appendix G cites are in the
 [bibliography](../study/bibliography.md).
 
 ## 11. Where the working files are
 
-The briefs, the task texts, the sheets as the models returned them, the tests
-of the sessions and the script of the tables are in a working folder that the
-first author keeps outside the repository, under version control, with the
-protocol committed before the first run. The annex copies from it, unchanged,
-what a reader needs to hold a session again.
+The sessions are in the repository, under `discussions/2026-12-22/`: the
+protocols as they were committed before each stage ran, the briefs and the
+task texts, every input file, every answer as the model returned it, the
+sheets, the tests with their ledgers, the scripts of the tables and the corpus
+of works. `discussions/README.md` says how to read them, and
+`just discussions` runs again every step that needs no model and no network.
+
+Three things are not there (`DECISIONS.md`, ADR-0030): the abstracts of the
+works read, which belong to their publishers and are replaced by an index of
+which were read; the transcripts and the identifiers of the runs; and the
+draft of Appendix G. The annex copies from the archive, unchanged, what a
+reader needs to hold a session again.
 
 ## Annex. The texts given to the models
 
@@ -721,7 +827,121 @@ sigma, omega, H_a, H_r, HHI_a, HHI_r, G2, g, g_i, s_i, w_j, w_1, w_2`, the
 operators `+ - * / **`, parentheses and `sqrt()`.
 ```
 
-### A.3 Session 4
+### A.3 Session 2
+
+```text
+## Session 2: what a retained passenger is worth
+
+**What the game leaves out, in the study's words.** "The value of a passenger
+is fixed. If omega fell as rivals enter, the route effect could lose its single
+direction. The game holds omega constant because H2 has one direction. This is
+an assumption made to match the hypothesis, not a result."
+
+**What this session adds.** The value of a retained passenger is the margin the
+carrier earns on a passenger, and the margin comes out of competition on the
+route. Write `mu_m` for the margin when the route has `m` carriers, and `mu_m1`
+for the margin with `m + 1`. The margin replaces `omega`: the retention term is
+`phi*sigma*mu_m*((m - 1)/m)*q*(e - e_bar)`. A carrier takes the margin as given
+when it chooses effort, and the rest of the route stage is as in the game.
+
+Three cases, from the general to the particular.
+
+*Any margin.* `mu_1 > mu_2 > mu_3 > ...`, all positive.
+
+*Quantities.* Each of the `m` carriers sells `q_j` at the fare
+`p_j = a - q_j - g*Q_j`, where `Q_j` is the sum of the other carriers'
+quantities and `g`, in `(0, 1]`, says how close substitutes the carriers are.
+The unit cost is `c`, and `S = a - c > 0`. The carriers choose quantities at
+the same time, and `mu_m` is the equilibrium fare less `c`.
+
+*Prices.* The same demands, with `g` in `(0, 1)`, and the carriers choose fares
+at the same time. `mu_m` is again the equilibrium fare less `c`.
+
+*Switching it off.* `mu_m = omega` for every `m` gives the game as it stands.
+
+**The question.** For which numbers of carriers does delay still rise with
+route concentration? What does one more carrier do to effort? How does the
+answer depend on how close substitutes the carriers are, and on whether they
+compete in quantities or in prices?
+
+**Already checked in the repository. Do not restate these.**
+
+- If the value of a retained passenger fell with rivals at the rate
+  `1/(m + 1)`, the route factor would be `H_r*(1 - H_r)/(1 + H_r)`, which peaks
+  at `H_r = sqrt(2) - 1`.
+- If entry moves `v` and `omega`, route delay moves by
+  `-(Delta_v + phi*sigma*(1 - H_r)*Delta_omega)/k`, with no sign unless those
+  two changes have one.
+- Without the retention term and with effort paid per station, effort falls
+  with the number of carriers.
+
+**Names you may use in expressions.** `m, H_r, v, k, phi, sigma, omega, g, S,
+a, c, mu_m, mu_m1`, the operators `+ - * / **`, parentheses and `sqrt()`.
+```
+
+### A.4 Session 3
+
+```text
+## Session 3: a route has two endpoints
+
+**What the game leaves out, in the study's words.** "The levels do not coincide
+exactly. The game has one airport. The article measures concentration by city
+and takes the more concentrated of the two endpoints (Section 3.3, p. 45)."
+
+**What this session adds.** A route joins airports `A` and `B`, and a flight is
+delayed at both: `d = delta_A*F_A + delta_B*F_B - e`. Effort is as in the game.
+Two settings.
+
+*Setting 1, a small route.* The route's own flights are a negligible part of
+the traffic of either airport. Each airport is the airport stage of the game
+with its own carriers and its own value: `F_A = M_A/((beta + theta)*(1 + H_A))`
+and `F_B = M_B/((beta + theta)*(1 + H_B))`.
+
+*Setting 2, a route that weighs on its airports.* `m` symmetric carriers fly
+the route. Carrier `i` chooses its flights `f_i` on it, and `F_R` is their sum.
+Each airport also has other flights, `L_A` and `L_B`, given, so that
+`F_A = L_A + F_R` and `F_B = L_B + F_R`. Each carrier of the route also
+operates the share `x_A` of the other flights at `A` and the share `x_B` of
+those at `B`, with `m*x_A <= 1` and `m*x_B <= 1`. The fares of those other
+flights are given, and each of them bears the congestion cost of its airport.
+Carrier `i` earns
+
+    f_i*(M - beta*F_R - theta_A*F_A - theta_B*F_B) - theta_A*F_A*x_A*L_A - theta_B*F_B*x_B*L_B
+
+One period, Nash in flights. The carrier's share of the traffic of airport `A`
+is `s_A = (f_i + x_A*L_A)/F_A`, and of airport `B`,
+`s_B = (f_i + x_B*L_B)/F_B`.
+
+*A convention to examine.* The article summarises the two endpoints by the
+larger of the two concentrations. Write `H_max` and `H_min` for the larger and
+the smaller of `H_A` and `H_B`. Where a statement is about a regression across
+routes, take `d = a_1*H_max + a_2*H_min + u`, with `u` uncorrelated with both
+regressors, `Var(H_max) = V_max` and `Cov(H_max, H_min) = C_mm`.
+
+*Switching it off.* `delta_B = 0` gives the game as it stands. In setting 2
+also set `theta_B = 0` and `L_A = 0`: the route's carriers are then the
+airport's.
+
+**The question.** Which endpoint's concentration governs the delay of the
+route? Under what conditions is the larger of the two the right summary, and
+what does a regression on the larger one alone recover?
+
+**Already checked in the repository. Do not restate these.**
+
+- With one airport, traffic is `M/((beta + theta)*(1 + H_a))` and delay falls
+  as `H_a` rises.
+- With `d = a*H_a + b*H_r + u`, `a < 0`, `b > 0` and positively correlated
+  concentrations, the slope on either one alone moves against its own sign, and
+  the two short slopes cannot both be reversed.
+- The airport effect is larger in size where each flight adds more delay.
+
+**Names you may use in expressions.** `M, M_A, M_B, beta, theta, theta_A,
+theta_B, delta_A, delta_B, H_A, H_B, H_max, H_min, H_r, m, L_A, L_B, x_A, x_B,
+s_A, s_B, F_A, F_B, F_R, a_1, a_2, V_max, C_mm, v, k, phi, sigma, omega`, the
+operators `+ - * / **`, parentheses and `sqrt()`.
+```
+
+### A.5 Session 4
 
 ```text
 ## Session 4: a schedule can be padded
@@ -774,7 +994,7 @@ m, e, b, l, v, lam, kappa, k, phi, sigma, omega`, the operators `+ - * / **`,
 parentheses and `sqrt()`.
 ```
 
-### A.4 Session 5
+### A.6 Session 5
 
 ```text
 ## Session 5: the game is played again and again
@@ -820,7 +1040,7 @@ phi, sigma, omega, H_a, H_r`, the operators `+ - * / **`, parentheses and
 `sqrt()`.
 ```
 
-### A.5 The task of the opening run
+### A.7 The task of the opening run
 
 ```text
 ## Your task: open the session
@@ -867,7 +1087,7 @@ Write every expression in Python syntax, with the names listed in the session
 and no others.
 ```
 
-### A.6 The task of the review
+### A.8 The task of the review
 
 ```text
 ## Your task: review the opening sheet
@@ -917,7 +1137,7 @@ and no others.
 ## The opening sheet
 ```
 
-### A.7 The task of the closing run
+### A.9 The task of the closing run
 
 ```text
 ## Your task: close the session
@@ -965,7 +1185,7 @@ Write every expression in Python syntax, with the names listed in the session
 and no others.
 ```
 
-### A.8 The task of the audit of wording
+### A.10 The task of the audit of wording
 
 The input of an audit is this task, the primitives of the games and the list
 of statements as the module prints them.

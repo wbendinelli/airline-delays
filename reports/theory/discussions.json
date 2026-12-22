@@ -2,7 +2,7 @@
   "meta": {
     "generated_by": "airline-delays theory",
     "sympy": "1.14.0",
-    "n_checks": 12,
+    "n_checks": 20,
     "status": "Extension: beyond the article. Derived, not estimated, and not a test of it. The statements were first written by a language model and are kept because the checks prove them. The numbers of the illustrations are round and not calibrated."
   },
   "assumptions": [
@@ -19,6 +19,41 @@
     {
       "id": "D1.3",
       "statement": "D1-inequality takes the same carriers at both levels, with the same shares. No stage of the game chooses passenger shares.",
+      "source": "this extension"
+    },
+    {
+      "id": "D2.1",
+      "statement": "A retained passenger is worth the margin the carrier earns on a passenger, mu_m with m carriers, in the place of omega. A carrier takes the margin as given when it chooses effort, and the rest of the route stage is that of chapter 9. Airport traffic is held fixed.",
+      "source": "this extension; chapter 9 holds omega fixed and says so (its section 9)"
+    },
+    {
+      "id": "D2.2",
+      "statement": "For D2-forms, D2-peak and D2-duopoly the margin comes from linear symmetric demands p_j = c + S_0 - q_j - gamma Q_j with a common unit cost c. Carriers choose quantities, gamma in (0, 1], or fares, gamma in (0, 1), at the same time.",
+      "source": "this extension; the demand system of Singh and Vives (1984), with m carriers"
+    },
+    {
+      "id": "D2.3",
+      "statement": "The number of carriers is whole where a statement is about entry, and is treated as continuous only to locate where a sign turns.",
+      "source": "this extension"
+    },
+    {
+      "id": "D3.1",
+      "statement": "A flight on a route between airports A and B is delayed at both: d = delta_A F_A + delta_B F_B - e. Effort is that of chapter 9 and does not depend on the airports.",
+      "source": "this extension; the article takes the more concentrated endpoint (Section 3.3, p. 45)"
+    },
+    {
+      "id": "D3.2",
+      "statement": "D3-margin: each endpoint is the airport stage of chapter 9 with its own value and concentration and common beta and theta, and the route is a negligible part of both. Concentrations are treated as continuous and the changes are small.",
+      "source": "this extension"
+    },
+    {
+      "id": "D3.3",
+      "statement": "D3-switch and D3-mix: m symmetric carriers choose the flights of the route. Each also flies the share x_A of the other flights L_A at A and x_B of L_B at B, with m x_A <= 1 and m x_B <= 1. The other flights and their fares are given, each bears the congestion cost of its airport, and the route is flown (F_R > 0). A carrier's share of an endpoint's traffic stands for concentration there.",
+      "source": "this extension; Brueckner (2005) was read in abstract only, and nothing is compared with it"
+    },
+    {
+      "id": "D3.4",
+      "statement": "D3-short takes the linear form as given, with u uncorrelated with both concentrations. D3-mix is the reason the form is not assumed where the route weighs on its airports.",
       "source": "this extension"
     },
     {
@@ -59,6 +94,17 @@
     "D1.effort_of_a_carrier": "(-omega*phi*sigma*w_j + omega*phi*sigma + v)/k",
     "D1.mean_effort": "(-HHI_r*omega*phi*sigma + omega*phi*sigma + v)/k",
     "D1.traffic_past_the_exit": "(M + g)/(2*(beta + theta))",
+    "D2.margin_quantities": "S_0/(gamma*m - gamma + 2)",
+    "D2.margin_prices": "S_0*(1 - gamma)/(gamma*m - 3*gamma + 2)",
+    "D2.effort_at_a_margin": "(m*(mu_m*phi*sigma + v) - mu_m*phi*sigma)/(k*m)",
+    "D2.critical_number_quantities": "sqrt(1 + 8/gamma)/2 + 1/2",
+    "D2.critical_number_prices": "sqrt(-7 + 8/gamma)/2 + 1/2",
+    "D2.ahead_of_two_carriers": "-S_0*phi*sigma*(m - 2)*(gamma*m - gamma - 2)/(2*k*m*(gamma + 2)*(gamma*m - gamma + 2))",
+    "D3.relative_effect": "M_A*delta_A*(H_B**2 + 2*H_B + 1)/(M_B*delta_B*(H_A**2 + 2*H_A + 1))",
+    "D3.route_traffic": "m*(-L_A*theta_A*x_A - L_A*theta_A - L_B*theta_B*x_B - L_B*theta_B + M)/(beta*m + beta + m*theta_A + m*theta_B + theta_A + theta_B)",
+    "D3.switch": "F_R*(L_A - L_B)*(-x_B + 1/m)/(L_A*(F_R + L_B))",
+    "D3.delay_by_other_flights": "(-delta_A*(-beta*m - beta + m*theta_A*(x_A + 1) - m*theta_A - m*theta_B - theta_A - theta_B) - delta_B*m*theta_A*(x_A + 1))/(beta*m + beta + m*theta_A + m*theta_B + theta_A + theta_B)",
+    "D3.slope_on_the_larger_alone": "C_mm*a_2/V_max + a_1",
     "D4.effort": "(-H_r*omega*phi*sigma + omega*phi*sigma + v)/k",
     "D4.buffer": "(-H_r*omega*phi*sigma - lambda + omega*phi*sigma + v)/kappa_p",
     "D4.effort_on_time_only": "(D*kappa_p + lambda)/(k + kappa_p)",
@@ -120,6 +166,86 @@
       "article": "not in the article",
       "holds": true,
       "control": "once the weaker carrier has left, congestion is lower than with two equal carriers",
+      "control_rejected": true
+    },
+    {
+      "id": "D2-ratio",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "If a retained passenger is worth the margin mu_m that competition among the m carriers of a route leaves, one more carrier raises effort, and lowers delay, exactly when the margin after its entry is more than 1 - H_r^2 of the margin before it, H_r = 1/m: the gain in effort is phi sigma m (mu_{m+1} - (1 - 1/m^2) mu_m)/(k (m + 1)). Whatever the margins, a route with two carriers or more makes more effort than a single carrier, by phi sigma mu_m (1 - H_r)/k; with mu_m = omega the game of chapter 9 returns",
+      "article": "not in the article",
+      "holds": true,
+      "control": "entry can absorb a loss of margin of 1/m: the critical ratio is 1 - H_r",
+      "control_rejected": true
+    },
+    {
+      "id": "D2-forms",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With linear demands p_j = c + S_0 - q_j - gamma Q_j and m carriers, the margin is S_0/(2 + gamma (m - 1)) when carriers choose quantities and S_0 (1 - gamma)/(2 + gamma (m - 3)) when they choose fares: the second is the first with gamma/(1 - gamma) in the place of gamma, so every threshold in quantities becomes one in prices by that replacement. At the same gamma below one and with two carriers or more the price margin is the lower one, by S_0 gamma^2 (m - 1)/((2 + gamma (m - 1))(2 + gamma (m - 3))); with one carrier the two are equal",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the form of competition does not move the margin: at the same gamma the two are equal",
+      "control_rejected": true
+    },
+    {
+      "id": "D2-peak",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Under quantities the gain in effort from one more carrier has the sign of 2 - gamma m (m - 1), which falls from 2 at m = 1 and crosses zero once, at m = (1 + sqrt(1 + 8/gamma))/2: entry lowers delay below that number of carriers and raises it above, so delay is lowest at the first whole number at or above it. Under prices the number is (1 + sqrt(8/gamma - 7))/2, a lower one. With gamma = 2/5 the third carrier lowers delay and the fourth raises it, although effort read as a smooth function of m peaks past three, at 1 + sqrt(2/gamma). At gamma = 1 the route factor is H_r (1 - H_r)/(1 + H_r), the case of V-erosion",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the critical number of carriers is the peak of effort with m read as continuous, 1 + sqrt(2/gamma)",
+      "control_rejected": true
+    },
+    {
+      "id": "D2-duopoly",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "Under quantities a route with m carriers makes more effort than a route with two exactly when gamma < 2/(m - 1): the difference is phi sigma S_0 (m - 2)(2 - gamma (m - 1))/(2 k m (2 + gamma)(2 + gamma (m - 1))). Under prices the condition is gamma < 2/(m + 1). Three carriers under quantities are never behind two, and level with them only at gamma = 1. A carrier whose own entry raises delay can therefore leave the route with less delay than two carriers have: gamma = 2/5 and four carriers",
+      "article": "not in the article",
+      "holds": true,
+      "control": "a route is ahead of two carriers only while one more carrier would still lower delay: the critical gamma is 2/(m (m - 1))",
+      "control_rejected": true
+    },
+    {
+      "id": "D3-margin",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "On a route between airports A and B, each the airport of chapter 9 with its own value and concentration and the route a negligible part of both, delay is delta_A F_A + delta_B F_B - e and falls with either concentration. A small change in H_A moves it delta_A M_A (1 + H_B)^2/(delta_B M_B (1 + H_A)^2) times what the same change in H_B does. With delta M equal at the two endpoints that is ((1 + H_B)/(1 + H_A))^2: the less concentrated endpoint moves delay more at the margin. With delta_B = 0 the delay equation of chapter 9 returns",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the two effects stand in the ratio of the congestion delay each endpoint adds, delta_A F_A/(delta_B F_B)",
+      "control_rejected": true
+    },
+    {
+      "id": "D3-switch",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "When the m carriers of a route also fly the shares x_A and x_B of the other flights L_A > L_B of its two airports, route traffic is F_R = m (M - theta_A L_A (1 + x_A) - theta_B L_B (1 + x_B))/((m + 1)(beta + theta_A + theta_B)). A carrier's share of traffic is larger at B while x_A - x_B is below F_R (L_A - L_B)(1/m - x_B)/(L_A F_B), and larger at A above it; there is one such switch as x_A rises from x_B to 1/m. Delay falls as x_A rises, throughout. Before the switch the larger of the two shares is B's, and it falls together with delay; after it the larger is A's, and it rises as delay falls. The share flown at A moves delay theta_A L_A/(theta_B L_B) times as much as the share flown at B",
+      "article": "not in the article",
+      "holds": true,
+      "control": "the endpoint where the route's carriers fly the larger share of the other flights is the one where their share of traffic is larger, so the switch is at x_A = x_B",
+      "control_rejected": true
+    },
+    {
+      "id": "D3-short",
+      "mark": "Extension",
+      "kind": "corollary",
+      "statement": "Where delay is linear in the two endpoints' concentrations, d = a_1 H_max + a_2 H_min + u with both slopes negative, the slope on the larger one alone is a_1 + a_2 C/V_max. It is larger in size than a_1 when the two are positively correlated, and it changes sign only below C = -a_1 V_max/a_2, a negative covariance that no pair of concentrations has unless a_1/a_2 is below sd(H_min)/sd(H_max). A corollary of S5-short",
+      "article": "not in the article",
+      "holds": true,
+      "control": "any negative covariance reverses the sign of the short slope: the threshold is zero",
+      "control_rejected": true
+    },
+    {
+      "id": "D3-mix",
+      "mark": "Extension",
+      "kind": "proposition",
+      "statement": "With the shares x_A and x_B held, more other flights at A lower a route carrier's share of traffic at both endpoints and move delay by delta_A - (delta_A + delta_B) theta_A m (1 + x_A)/((m + 1)(beta + theta_A + theta_B)): what the flights add at A, less the route flights they displace at both. Delay rises whenever delta_A/delta_B = theta_A/theta_B and m x_A < 1. Routes that differ only in L_A then show delay falling as the larger share rises, although no carrier's share of the other flights differs",
+      "article": "not in the article",
+      "holds": true,
+      "control": "other flights at A add to the route's delay only what they add at A: the derivative is delta_A",
       "control_rejected": true
     },
     {
@@ -303,6 +429,296 @@
     ],
     "gap_at_which_the_weaker_stops": 4.0,
     "traffic_of_the_game_with_one_carrier": 3.0
+  },
+  "D2": {
+    "parameters": {
+      "M": 12.0,
+      "beta": 1.0,
+      "theta": 1.0,
+      "delta": 0.5,
+      "v": 0.5,
+      "k": 2.0,
+      "phi": 1.0,
+      "sigma": 1.0,
+      "omega": 2.5,
+      "S_0": 5.0,
+      "gamma": 0.4
+    },
+    "substitution": 0.4,
+    "one_more_carrier": [
+      {
+        "carriers": 1,
+        "margin_quantities": 2.5,
+        "effort_quantities": 0.25,
+        "margin_prices": 2.5,
+        "effort_prices": 0.25,
+        "effort_with_the_value_fixed": 0.25
+      },
+      {
+        "carriers": 2,
+        "margin_quantities": 2.08333,
+        "effort_quantities": 0.770833,
+        "margin_prices": 1.875,
+        "effort_prices": 0.71875,
+        "effort_with_the_value_fixed": 0.875
+      },
+      {
+        "carriers": 3,
+        "margin_quantities": 1.78571,
+        "effort_quantities": 0.845238,
+        "margin_prices": 1.5,
+        "effort_prices": 0.75,
+        "effort_with_the_value_fixed": 1.08333
+      },
+      {
+        "carriers": 4,
+        "margin_quantities": 1.5625,
+        "effort_quantities": 0.835938,
+        "margin_prices": 1.25,
+        "effort_prices": 0.71875,
+        "effort_with_the_value_fixed": 1.1875
+      },
+      {
+        "carriers": 5,
+        "margin_quantities": 1.38889,
+        "effort_quantities": 0.805556,
+        "margin_prices": 1.07143,
+        "effort_prices": 0.678571,
+        "effort_with_the_value_fixed": 1.25
+      },
+      {
+        "carriers": 6,
+        "margin_quantities": 1.25,
+        "effort_quantities": 0.770833,
+        "margin_prices": 0.9375,
+        "effort_prices": 0.640625,
+        "effort_with_the_value_fixed": 1.29167
+      }
+    ],
+    "where_entry_turns": [
+      {
+        "substitution": 0.1,
+        "turning_number_quantities": 5.0,
+        "least_delay_at_quantities": 5,
+        "turning_number_prices": 4.772,
+        "least_delay_at_prices": 5,
+        "smooth_peak": 5.47214
+      },
+      {
+        "substitution": 0.25,
+        "turning_number_quantities": 3.37228,
+        "least_delay_at_quantities": 4,
+        "turning_number_prices": 3.0,
+        "least_delay_at_prices": 3,
+        "smooth_peak": 3.82843
+      },
+      {
+        "substitution": 0.4,
+        "turning_number_quantities": 2.79129,
+        "least_delay_at_quantities": 3,
+        "turning_number_prices": 2.30278,
+        "least_delay_at_prices": 3,
+        "smooth_peak": 3.23607
+      },
+      {
+        "substitution": 0.75,
+        "turning_number_quantities": 2.20783,
+        "least_delay_at_quantities": 3,
+        "turning_number_prices": 1.45743,
+        "least_delay_at_prices": 2,
+        "smooth_peak": 2.63299
+      }
+    ],
+    "against_two_carriers": [
+      {
+        "carriers": 3,
+        "effort_less_two_carriers_quantities": 0.0744048,
+        "ahead_while_substitution_below_quantities": 1.0,
+        "effort_less_two_carriers_prices": 0.03125,
+        "ahead_while_substitution_below_prices": 0.5
+      },
+      {
+        "carriers": 4,
+        "effort_less_two_carriers_quantities": 0.0651042,
+        "ahead_while_substitution_below_quantities": 0.666667,
+        "effort_less_two_carriers_prices": 0.0,
+        "ahead_while_substitution_below_prices": 0.4
+      },
+      {
+        "carriers": 5,
+        "effort_less_two_carriers_quantities": 0.0347222,
+        "ahead_while_substitution_below_quantities": 0.5,
+        "effort_less_two_carriers_prices": -0.0401786,
+        "ahead_while_substitution_below_prices": 0.333333
+      },
+      {
+        "carriers": 6,
+        "effort_less_two_carriers_quantities": 0.0,
+        "ahead_while_substitution_below_quantities": 0.4,
+        "effort_less_two_carriers_prices": -0.078125,
+        "ahead_while_substitution_below_prices": 0.285714
+      },
+      {
+        "carriers": 7,
+        "effort_less_two_carriers_quantities": -0.0338203,
+        "ahead_while_substitution_below_quantities": 0.333333,
+        "effort_less_two_carriers_prices": -0.111607,
+        "ahead_while_substitution_below_prices": 0.25
+      }
+    ],
+    "turning_number_with_gamma_one": 2.0
+  },
+  "D3": {
+    "parameters": {
+      "M": 12.0,
+      "beta": 1.0,
+      "theta": 1.0,
+      "delta": 0.5,
+      "v": 0.5,
+      "k": 2.0,
+      "phi": 1.0,
+      "sigma": 1.0,
+      "omega": 2.5,
+      "theta_A": 1.0,
+      "theta_B": 1.0,
+      "delta_A": 0.5,
+      "delta_B": 0.5,
+      "m": 2.0,
+      "L_B": 1.0,
+      "x_B": 0.25
+    },
+    "a_small_route": [
+      {
+        "H_A": 0.5,
+        "H_B": 0.25,
+        "delta_M_at_A_over_B": 1,
+        "effect_of_H_A_over_effect_of_H_B": 0.694444,
+        "moves_delay_more": "the less concentrated"
+      },
+      {
+        "H_A": 0.75,
+        "H_B": 0.25,
+        "delta_M_at_A_over_B": 1,
+        "effect_of_H_A_over_effect_of_H_B": 0.510204,
+        "moves_delay_more": "the less concentrated"
+      },
+      {
+        "H_A": 1.0,
+        "H_B": 0.25,
+        "delta_M_at_A_over_B": 1,
+        "effect_of_H_A_over_effect_of_H_B": 0.390625,
+        "moves_delay_more": "the less concentrated"
+      },
+      {
+        "H_A": 0.5,
+        "H_B": 0.25,
+        "delta_M_at_A_over_B": 2,
+        "effect_of_H_A_over_effect_of_H_B": 1.38889,
+        "moves_delay_more": "the more concentrated"
+      },
+      {
+        "H_A": 1.0,
+        "H_B": 0.25,
+        "delta_M_at_A_over_B": 2,
+        "effect_of_H_A_over_effect_of_H_B": 0.78125,
+        "moves_delay_more": "the less concentrated"
+      }
+    ],
+    "the_share_flown_at_A": [
+      {
+        "share_at_A": 0.25,
+        "other_flights_at_A": 4.0,
+        "route_traffic": 1.27778,
+        "s_A": 0.310526,
+        "s_B": 0.390244,
+        "larger": "B",
+        "larger_share": 0.390244,
+        "congestion_delay": 3.77778
+      },
+      {
+        "share_at_A": 0.3125,
+        "other_flights_at_A": 4.0,
+        "route_traffic": 1.22222,
+        "s_A": 0.356383,
+        "s_B": 0.3875,
+        "larger": "B",
+        "larger_share": 0.3875,
+        "congestion_delay": 3.72222
+      },
+      {
+        "share_at_A": 0.375,
+        "other_flights_at_A": 4.0,
+        "route_traffic": 1.16667,
+        "s_A": 0.403226,
+        "s_B": 0.384615,
+        "larger": "A",
+        "larger_share": 0.403226,
+        "congestion_delay": 3.66667
+      },
+      {
+        "share_at_A": 0.4375,
+        "other_flights_at_A": 4.0,
+        "route_traffic": 1.11111,
+        "s_A": 0.451087,
+        "s_B": 0.381579,
+        "larger": "A",
+        "larger_share": 0.451087,
+        "congestion_delay": 3.61111
+      },
+      {
+        "share_at_A": 0.5,
+        "other_flights_at_A": 4.0,
+        "route_traffic": 1.05556,
+        "s_A": 0.5,
+        "s_B": 0.378378,
+        "larger": "A",
+        "larger_share": 0.5,
+        "congestion_delay": 3.55556
+      }
+    ],
+    "share_at_A_where_the_larger_changes": 0.351778,
+    "other_flights_at_A": [
+      {
+        "share_at_A": 0.25,
+        "other_flights_at_A": 2.0,
+        "route_traffic": 1.83333,
+        "s_A": 0.369565,
+        "s_B": 0.411765,
+        "larger": "B",
+        "larger_share": 0.411765,
+        "congestion_delay": 3.33333
+      },
+      {
+        "share_at_A": 0.25,
+        "other_flights_at_A": 3.0,
+        "route_traffic": 1.55556,
+        "s_A": 0.335366,
+        "s_B": 0.402174,
+        "larger": "B",
+        "larger_share": 0.402174,
+        "congestion_delay": 3.55556
+      },
+      {
+        "share_at_A": 0.25,
+        "other_flights_at_A": 4.0,
+        "route_traffic": 1.27778,
+        "s_A": 0.310526,
+        "s_B": 0.390244,
+        "larger": "B",
+        "larger_share": 0.390244,
+        "congestion_delay": 3.77778
+      },
+      {
+        "share_at_A": 0.25,
+        "other_flights_at_A": 5.0,
+        "route_traffic": 1.0,
+        "s_A": 0.291667,
+        "s_B": 0.375,
+        "larger": "B",
+        "larger_share": 0.375,
+        "congestion_delay": 4.0
+      }
+    ]
   },
   "D4": {
     "parameters": {

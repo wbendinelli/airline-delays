@@ -1,0 +1,1477 @@
+{
+ "n_items": 28,
+ "scores": {
+  "haiku": 28,
+  "opus_1": 28,
+  "opus_2": 28,
+  "opus_3": 28,
+  "referee": 28,
+  "sonnet": 28,
+  "A_single_opus": 28,
+  "B_vote_3x_opus": 28,
+  "C_seminar_referee": 28,
+  "D_vote_opus_sonnet_haiku": 28
+ },
+ "missed_by_all_proposers": [],
+ "scores_without_those": {
+  "haiku": 28,
+  "opus_1": 28,
+  "opus_2": 28,
+  "opus_3": 28,
+  "referee": 28,
+  "sonnet": 28,
+  "A_single_opus": 28,
+  "B_vote_3x_opus": 28,
+  "C_seminar_referee": 28,
+  "D_vote_opus_sonnet_haiku": 28
+ },
+ "n_items_without_those": 28,
+ "wrong": {
+  "haiku": [],
+  "opus_1": [],
+  "opus_2": [],
+  "opus_3": [],
+  "referee": [],
+  "sonnet": [],
+  "A_single_opus": [],
+  "B_vote_3x_opus": [],
+  "C_seminar_referee": [],
+  "D_vote_opus_sonnet_haiku": []
+ },
+ "detail": {
+  "haiku": {
+   "X1_F": {
+    "given": "M*(m+r)/((m+1)*(beta+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1-r)/(m+r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1-r)/(m+1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "((m+1)*Sigma - M*(1-r))/(m*(m+1)*(beta+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m+r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1-r)*(m*sqrt(2)-m-1)/((m+1)*(m-1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m+E)/((beta+theta)*(m+1+E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M-z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2+r)/(3*(beta+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2-g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8-g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8-5*g**2+g**4)/(4*(2-g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8-g**2)/(g**2+4)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17)-3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2-g*psi)**2/(4-g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M-T)*(k_f*m+k_f+m)/((beta+theta)*(k_f+1)*(m+1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M*(1-(beta+theta)*(k_f+1)*(m+1)/((beta+2*theta)*(k_f*m+k_f+m)))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(gamma*A_2+2*theta*(A_2-A_1))/(gamma*(gamma+4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1+A_2)/(2*(gamma+4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "theta*(A_2-A_1)/(2*gamma*(gamma+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1-A_2)**2/(4*gamma*(gamma+theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1+A_2)/(gamma+4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1-A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "opus_1": {
+   "X1_F": {
+    "given": "M*(m + r)/((m + 1)*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m + 1)*(m - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(1 + m + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)*(1 - 1/((m + 1)*(k_f + 1)))/(beta + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M - M*(beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*((m + 1)*(k_f + 1) - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2*(gamma + 2*theta) - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "opus_2": {
+   "X1_F": {
+    "given": "M*(m + r)/((beta + theta)*(m + 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m - 1)*(m + 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(1 + m + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)/(beta + theta)*(1 - 1/((m + 1)*(k_f + 1)))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M*(1 - (beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*((m + 1)*(k_f + 1) - 1)))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2*(gamma + 2*theta) - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "opus_3": {
+   "X1_F": {
+    "given": "M*(m + r)/((beta + theta)*(m + 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m - 1)*(m + 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(1 + m + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)/(beta + theta)*(1 - 1/((m + 1)*(k_f + 1)))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M*(1 - (beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*((m + 1)*(k_f + 1) - 1)))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*((gamma + 2*theta)*A_2 - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "referee": {
+   "X1_F": {
+    "given": "M*(m + r)/((m + 1)*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m + 1)*(m - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(m + 1 + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)*(m*k_f + m + k_f)/((beta + theta)*(m + 1)*(k_f + 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M - M*(beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*(m*k_f + m + k_f))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2*(gamma + 2*theta) - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "sonnet": {
+   "X1_F": {
+    "given": "M*(m+r)/((beta+theta)*(m+1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1-r)/(m+r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "(1-r)*M/(m+1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma-(1-r)*M/(m+1))/((beta+theta)*m)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m+r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "(1-r)*M*(sqrt(2)*m-m-1)/((m+1)*(m-1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m+E)/((beta+theta)*(m+E+1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M-z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2+r)/(3*(beta+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2-g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8-g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8-5*g**2+g**4)/(4*(2-g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8-g**2)/(4+g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17)-3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2-g*psi)**2/(4-g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M-T)*(m*k_f+m+k_f)/((beta+theta)*(m+1)*(k_f+1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M*(1-(beta+theta)*(m+1)*(k_f+1)/((beta+2*theta)*(m*k_f+m+k_f)))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2-2*theta*(A_1+A_2)/(gamma+4*theta))/gamma",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1+A_2)/(2*(gamma+4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1-A_2)/(2*gamma*(gamma+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1-A_2)**2/(4*gamma*(gamma+theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1+A_2)/(gamma+4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1-A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "A_single_opus": {
+   "X1_F": {
+    "given": "M*(m + r)/((m + 1)*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m + 1)*(m - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(1 + m + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)*(1 - 1/((m + 1)*(k_f + 1)))/(beta + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M - M*(beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*((m + 1)*(k_f + 1) - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2*(gamma + 2*theta) - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "B_vote_3x_opus": {
+   "X1_F": {
+    "given": "M*(m + r)/((m + 1)*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m + 1)*(m - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(1 + m + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)*(1 - 1/((m + 1)*(k_f + 1)))/(beta + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M - M*(beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*((m + 1)*(k_f + 1) - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2*(gamma + 2*theta) - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "C_seminar_referee": {
+   "X1_F": {
+    "given": "M*(m + r)/((m + 1)*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m + 1)*(m - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(m + 1 + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)*(m*k_f + m + k_f)/((beta + theta)*(m + 1)*(k_f + 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M - M*(beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*(m*k_f + m + k_f))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2*(gamma + 2*theta) - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "D_vote_opus_sonnet_haiku": {
+   "X1_F": {
+    "given": "M*(m + r)/((m + 1)*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_internalised_share": {
+    "given": "(1 - r)/(m + r)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_neutral": {
+    "given": "M*(1 - r)/(m + 1)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_change": {
+    "given": "(Sigma - M*(1 - r)/(m + 1))/(m*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_HHI_rise": {
+    "given": "2/(m + r)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_merger_pays": {
+    "given": "M*(1 - r)*(sqrt(2)*m - m - 1)/((m + 1)*(m - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_simultaneous_F": {
+    "given": "M*(m + E)/((beta + theta)*(1 + m + E))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_pinned_share": {
+    "given": "z/(M - z)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X1_unequal_F": {
+    "given": "M*(2 + r)/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_q": {
+    "given": "g/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_tough_p": {
+    "given": "g/(2 - g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_q": {
+    "given": "g*(8 - g**2)/8",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_entry_p": {
+    "given": "g*(8 - 5*g**2 + g**4)/(4*(2 - g**2))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_threat_q": {
+    "given": "g*(8 - g**2)/(4 + g**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_q": {
+    "given": "(sqrt(17) - 3)/2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X2_equal_threat_p": {
+    "given": "0.51",
+    "ok": true,
+    "how": "decimal"
+   },
+   "X2_k_bound": {
+    "given": "2*v**2*(2 - g*psi)**2/(4 - g**2)**2",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_F": {
+    "given": "(M - T)*(1 - 1/((m + 1)*(k_f + 1)))/(beta + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share": {
+    "given": "2/3",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_share_untaxed": {
+    "given": "4/9",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_toll_general": {
+    "given": "M - M*(beta + theta)*(m + 1)*(k_f + 1)/((beta + 2*theta)*((m + 1)*(k_f + 1) - 1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_own_toll_1": {
+    "given": "theta*(A_2*(gamma + 2*theta) - 2*theta*A_1)/(gamma*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_toll": {
+    "given": "theta*(A_1 + A_2)/(2*(gamma + 4*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_gap_1": {
+    "given": "-theta*(A_1 - A_2)/(2*gamma*(gamma + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_single_loss": {
+    "given": "theta**2*(A_1 - A_2)**2/(4*gamma*(gamma + theta)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_slot_price": {
+    "given": "theta*(A_1 + A_2)/(gamma + 4*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_equal_parts_loss": {
+    "given": "(A_1 - A_2)**2/(4*gamma)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "X3_rule_leader_profit": {
+    "given": "theta*f_1**2",
+    "ok": true,
+    "how": "symbolic"
+   }
+  }
+ },
+ "referee": {
+  "disputed": [],
+  "disputed_right": [],
+  "repairs": [],
+  "damage": [],
+  "wrong_consensus": [],
+  "wrong_consensus_caught": []
+ },
+ "criterion": {
+  "ceiling": true,
+  "C_minus_A": 0,
+  "C_minus_B": 0,
+  "seminar_supported": false
+ }
+}

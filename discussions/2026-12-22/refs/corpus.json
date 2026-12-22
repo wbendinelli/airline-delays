@@ -1,0 +1,996 @@
+{
+ "corpus": [
+  {
+   "authors": "Salant, S. W.; Switzer, S.; Reynolds, R. J.",
+   "year": 1983,
+   "title": "Losses from Horizontal Merger: The Effects of an Exogenous Change in Industry Structure on Cournot-Nash Equilibrium",
+   "journal": "The Quarterly Journal of Economics",
+   "doi": "10.2307/1885620",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Singh, N.; Vives, X.",
+   "year": 1984,
+   "title": "Price and Quantity Competition in a Differentiated Duopoly",
+   "journal": "The RAND Journal of Economics",
+   "doi": "10.2307/2555525",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "best quartile Q1; the 2024 label by category was not read"
+  },
+  {
+   "authors": "Morrison, S. A.",
+   "year": 1987,
+   "title": "The equity and efficiency of runway pricing",
+   "journal": "Journal of Public Economics",
+   "doi": "10.1016/0047-2727(87)90044-2",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Newey, W. K.; West, K. D.",
+   "year": 1987,
+   "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+   "journal": "Econometrica",
+   "doi": "10.2307/1913610",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Hansen",
+   "year": 1990,
+   "title": "Airline competition in a hub-dominated environment: An application of noncooperative game theory",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/0191-2615(90)90030-3",
+   "source": "verified 2026-12-22 (frequency game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Evans et al.",
+   "year": 1994,
+   "title": "Living by the \"Golden Rule\": Multimarket Contact in the U. S. Airline Industry",
+   "journal": "The Quarterly Journal of Economics",
+   "doi": "10.2307/2118466",
+   "source": "verified 2026-12-22 (tacit)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Daniel, J. I.",
+   "year": 1995,
+   "title": "Congestion Pricing and Capacity of Large Hub Airports: A Bottleneck Model with Stochastic Queues",
+   "journal": "Econometrica",
+   "doi": "10.2307/2951629",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Suzuki, Y.",
+   "year": 2000,
+   "title": "The relationship between on-time performance and airline market share: a new approach",
+   "journal": "Transportation Research Part E: Logistics and Transportation Review",
+   "doi": "10.1016/S1366-5545(99)00026-5",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Brueckner, J. K.",
+   "year": 2002,
+   "title": "Airport Congestion When Carriers Have Market Power",
+   "journal": "American Economic Review",
+   "doi": "10.1257/000282802762024548",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Francis, G.; Fidato, A.; Humphreys, I.",
+   "year": 2003,
+   "title": "Airport-airline interaction: the impact of low-cost carriers on two European airports",
+   "journal": "Journal of Air Transport Management",
+   "doi": "10.1016/s0969-6997(03)00004-8",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Strategy and Management, Q2 in Transportation"
+  },
+  {
+   "authors": "Mayer, C.; Sinai, T.",
+   "year": 2003,
+   "title": "Network Effects, Congestion Externalities, and Air Traffic Delays: Or Why Not All Delays Are Evil",
+   "journal": "American Economic Review",
+   "doi": "10.1257/000282803769206269",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Mazzeo, M. J.",
+   "year": 2003,
+   "title": "Competition and Service Quality in the U.S. Airline Industry",
+   "journal": "Review of Industrial Organization",
+   "doi": "10.1023/A:1025565122721",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in 2024, best quartile Q2 in 2025"
+  },
+  {
+   "authors": "Boguslaski, C.; Ito, H.; Lee, D.",
+   "year": 2004,
+   "title": "Entry Patterns in the Southwest Airlines Route System",
+   "journal": "Review of Industrial Organization",
+   "doi": "10.1007/s11151-004-1970-5",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in 2024, best quartile Q2 in 2025"
+  },
+  {
+   "authors": "Pels, E.; Verhoef, E. T.",
+   "year": 2004,
+   "title": "The economics of airport congestion pricing",
+   "journal": "Journal of Urban Economics",
+   "doi": "10.1016/j.jue.2003.10.003",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Brueckner",
+   "year": 2005,
+   "title": "Internalization of airport congestion: A network analysis",
+   "journal": "International Journal of Industrial Organization",
+   "doi": "10.1016/j.ijindorg.2005.03.007",
+   "source": "verified 2026-12-22 (targeted query)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics, Econometrics and Finance (misc.), Q2 in Economics and Econometrics"
+  },
+  {
+   "authors": "Dufour, J.-M.; Taamouti, M.",
+   "year": 2005,
+   "title": "Projection-Based Statistical Inference in Linear Structural Models with Possibly Weak Instruments",
+   "journal": "Econometrica",
+   "doi": "10.1111/j.1468-0262.2005.00618.x",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Schank, J. L.",
+   "year": 2005,
+   "title": "Solving airside airport congestion: Why peak runway pricing is not working",
+   "journal": "Journal of Air Transport Management",
+   "doi": "10.1016/j.jairtraman.2005.05.007",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Strategy and Management, Q2 in Transportation"
+  },
+  {
+   "authors": "Zhang, A.; Zhang, Y.",
+   "year": 2006,
+   "title": "Airport capacity and congestion when carriers have market power",
+   "journal": "Journal of Urban Economics",
+   "doi": "10.1016/j.jue.2006.02.003",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Morrison, S. A.; Winston, C.",
+   "year": 2007,
+   "title": "Another Look at Airport Congestion Pricing",
+   "journal": "American Economic Review",
+   "doi": "10.1257/aer.97.5.1970",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Wei et al.",
+   "year": 2007,
+   "title": "Airlines’ competition in aircraft size and service frequency in duopoly markets",
+   "journal": "Transportation Research Part E: Logistics and Transportation Review",
+   "doi": "10.1016/j.tre.2006.01.002",
+   "source": "verified 2026-12-22 (frequency game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Brueckner, J. K.; Van Dender, K.",
+   "year": 2008,
+   "title": "Atomistic congestion tolls at concentrated airports? Seeking a unified view in the internalization debate",
+   "journal": "Journal of Urban Economics",
+   "doi": "10.1016/j.jue.2008.02.002",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Forbes, S. J.",
+   "year": 2008,
+   "title": "The effect of air traffic delays on airline prices",
+   "journal": "International Journal of Industrial Organization",
+   "doi": "10.1016/j.ijindorg.2007.12.004",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics, Econometrics and Finance (misc.), Q2 in Economics and Econometrics"
+  },
+  {
+   "authors": "Goolsbee, A.; Syverson, C.",
+   "year": 2008,
+   "title": "How do Incumbents Respond to the Threat of Entry? Evidence from the Major Airlines",
+   "journal": "Quarterly Journal of Economics",
+   "doi": "10.1162/qjec.2008.123.4.1611",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Pitfield, D. E.",
+   "year": 2008,
+   "title": "The Southwest effect: A time-series analysis on passengers carried by selected routes and a market share comparison",
+   "journal": "Journal of Air Transport Management",
+   "doi": "10.1016/j.jairtraman.2008.02.006",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Strategy and Management, Q2 in Transportation"
+  },
+  {
+   "authors": "Brueckner, J. K.",
+   "year": 2009,
+   "title": "Price vs. Quantity-Based Approaches to Airport Congestion",
+   "journal": "Journal of Public Economics",
+   "doi": "10.1016/j.jpubeco.2009.02.009",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Prince et al.",
+   "year": 2009,
+   "title": "Multimarket Contact and Service Quality: Evidence From On-Time Performance In the U.S. Airline Industry",
+   "journal": "Academy of Management Journal",
+   "doi": "10.5465/amj.2009.37308251",
+   "source": "verified 2026-12-22 (tacit)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Rupp, N. G.",
+   "year": 2009,
+   "title": "Do carriers internalize congestion costs? Empirical evidence on the internalization question",
+   "journal": "Journal of Urban Economics",
+   "doi": "10.1016/j.jue.2008.07.003",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Basso et al.",
+   "year": 2010,
+   "title": "Pricing vs. slot policies when airport profits matter",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/j.trb.2009.09.005",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Czerny, A. I.",
+   "year": 2010,
+   "title": "Airport congestion management under uncertainty",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/j.trb.2009.05.005",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Flores-Fillol",
+   "year": 2010,
+   "title": "Congested hubs",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/j.trb.2009.10.004",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Santos, G.; Robin, M.",
+   "year": 2010,
+   "title": "Determinants of delays at European airports",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/j.trb.2009.10.007",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Verhoef",
+   "year": 2010,
+   "title": "Congestion pricing, slot sales and slot trading in aviation",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/j.trb.2009.07.002",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Czerny, A. I.; Zhang, A.",
+   "year": 2011,
+   "title": "Airport congestion pricing and passenger types",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/j.trb.2010.10.003",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Ater, I.",
+   "year": 2012,
+   "title": "Internalization of congestion at US hub airports",
+   "journal": "Journal of Urban Economics",
+   "doi": "10.1016/j.jue.2012.05.004",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Vaze et al.",
+   "year": 2012,
+   "title": "Modeling Airline Frequency Competition for Airport Congestion Mitigation",
+   "journal": "Transportation Science",
+   "doi": "10.1287/trsc.1120.0412",
+   "source": "verified 2026-12-22 (frequency game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Schummer et al.",
+   "year": 2013,
+   "title": "Assignment of Arrival Slots",
+   "journal": "American Economic Journal: Microeconomics",
+   "doi": "10.1257/mic.5.2.164",
+   "source": "verified 2026-12-22 (mechanism)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Silva et al.",
+   "year": 2013,
+   "title": "Optimal pricing of flights and passengers at congested airports and the efficiency of atomistic charges",
+   "journal": "Journal of Public Economics",
+   "doi": "10.1016/j.jpubeco.2013.06.007",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Brueckner, J. K.; Lee, D.; Singer, E.",
+   "year": 2014,
+   "title": "City-Pairs Versus Airport-Pairs: A Market-Definition Methodology for the Airline Industry",
+   "journal": "Review of Industrial Organization",
+   "doi": "10.1007/s11151-012-9371-7",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in 2024, best quartile Q2 in 2025"
+  },
+  {
+   "authors": "Ciliberto et al.",
+   "year": 2014,
+   "title": "Does multimarket contact facilitate tacit collusion? Inference on conduct parameters in the airline industry",
+   "journal": "The RAND Journal of Economics",
+   "doi": "10.1111/1756-2171.12070",
+   "source": "verified 2026-12-22 (tacit)",
+   "quartile_2024": "Q1",
+   "note": "best quartile Q1; the 2024 label by category was not read"
+  },
+  {
+   "authors": "Czerny et al.",
+   "year": 2014,
+   "title": "Airport congestion pricing when airlines price discriminate",
+   "journal": "Transportation Research Part B: Methodological",
+   "doi": "10.1016/j.trb.2014.04.004",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Daniel",
+   "year": 2014,
+   "title": "The untolled problems with airport slot constraints",
+   "journal": "Economics of Transportation",
+   "doi": "10.1016/j.ecotra.2014.01.003",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics (misc.), Q2 in Transportation"
+  },
+  {
+   "authors": "Evans et al.",
+   "year": 2014,
+   "title": "Simulating airline operational responses to airport capacity constraints",
+   "journal": "Transport Policy",
+   "doi": "10.1016/j.tranpol.2014.02.013",
+   "source": "verified 2026-12-22 (frequency game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Greenfield, D.",
+   "year": 2014,
+   "title": "Competition and service quality: New evidence from the airline industry",
+   "journal": "Economics of Transportation",
+   "doi": "10.1016/j.ecotra.2013.12.005",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics (misc.), Q2 in Transportation"
+  },
+  {
+   "authors": "Mumbower, S.; Garrow, L. A.; Higgins, M. J.",
+   "year": 2014,
+   "title": "Estimating flight-level price elasticities using online airline data: A first step toward integrating pricing, demand, and revenue optimization",
+   "journal": "Transportation Research Part A: Policy and Practice",
+   "doi": "10.1016/j.tra.2014.05.003",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Silva et al.",
+   "year": 2014,
+   "title": "Airlines’ strategic interactions and airport pricing in a dynamic bottleneck model of congestion",
+   "journal": "Journal of Urban Economics",
+   "doi": "10.1016/j.jue.2013.08.002",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Zou et al.",
+   "year": 2014,
+   "title": "Flight delay impact on airfare and flight frequency: A comprehensive assessment",
+   "journal": "Transportation Research Part E: Logistics and Transportation Review",
+   "doi": "10.1016/j.tre.2014.05.016",
+   "source": "verified 2026-12-22 (network)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Bubalo, B.; Gaggero, A. A.",
+   "year": 2015,
+   "title": "Low-cost carrier competition and airline service quality in Europe",
+   "journal": "Transport Policy",
+   "doi": "10.1016/j.tranpol.2015.05.015",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Forbes et al.",
+   "year": 2015,
+   "title": "Quality Disclosure Programs and Internal Organizational Practices: Evidence from Airline Flight Delays",
+   "journal": "American Economic Journal: Microeconomics",
+   "doi": "10.1257/mic.20130164",
+   "source": "verified 2026-12-22 (schedule)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Prince, J. T.; Simon, D. H.",
+   "year": 2015,
+   "title": "Do Incumbents Improve Service Quality in Response to Entry? Evidence from Airlines' On-Time Performance",
+   "journal": "Management Science",
+   "doi": "10.1287/mnsc.2014.1918",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Bendinelli, W. E.; Bettini, H. F. A. J.; Oliveira, A. V. M.",
+   "year": 2016,
+   "title": "Airline delays, congestion internalization and non-price spillover effects of low cost carrier entry",
+   "journal": "Transportation Research Part A: Policy and Practice",
+   "doi": "10.1016/j.tra.2016.01.001",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Brueckner et al.",
+   "year": 2016,
+   "title": "Convenient flight connections vs. airport congestion: Modeling the ‘rolling hub’",
+   "journal": "International Journal of Industrial Organization",
+   "doi": "10.1016/j.ijindorg.2016.06.004",
+   "source": "verified 2026-12-22 (targeted query)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics, Econometrics and Finance (misc.), Q2 in Economics and Econometrics"
+  },
+  {
+   "authors": "Fageda et al.",
+   "year": 2016,
+   "title": "How do airlines react to airport congestion? The role of networks",
+   "journal": "Regional Science and Urban Economics",
+   "doi": "10.1016/j.regsciurbeco.2015.11.002",
+   "source": "verified 2026-12-22 (network)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Lin et al.",
+   "year": 2016,
+   "title": "Hub congestion pricing: Discriminatory passenger charges",
+   "journal": "Economics of Transportation",
+   "doi": "10.1016/j.ecotra.2016.02.001",
+   "source": "verified 2026-12-22 (airport game)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics (misc.), Q2 in Transportation"
+  },
+  {
+   "authors": "Forbes et al.",
+   "year": 2018,
+   "title": "Do Airlines Pad Their Schedules?",
+   "journal": "Review of Industrial Organization",
+   "doi": "10.1007/s11151-018-9632-1",
+   "source": "verified 2026-12-22 (schedule)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in 2024, best quartile Q2 in 2025"
+  },
+  {
+   "authors": "Guo, H.; Jiang, C.; Wan, Y.",
+   "year": 2018,
+   "title": "Can airfares tell? An alternative empirical strategy for airport congestion internalization",
+   "journal": "Transportation Research Part A: Policy and Practice",
+   "doi": "10.1016/j.tra.2018.10.012",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Miranda, V. A. P.; Oliveira, A. V. M.",
+   "year": 2018,
+   "title": "Airport slots and the internalization of congestion by airlines: An empirical model of integrated flight disruption management in Brazil",
+   "journal": "Transportation Research Part A: Policy and Practice",
+   "doi": "10.1016/j.tra.2018.06.008",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Aravena et al.",
+   "year": 2019,
+   "title": "Effects of asymmetric information on airport congestion management mechanisms",
+   "journal": "International Journal of Industrial Organization",
+   "doi": "10.1016/j.ijindorg.2018.07.007",
+   "source": "verified 2026-12-22 (targeted query)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics, Econometrics and Finance (misc.), Q2 in Economics and Econometrics"
+  },
+  {
+   "authors": "Lin",
+   "year": 2019,
+   "title": "Airport congestion and capacity when carriers are asymmetric",
+   "journal": "International Journal of Industrial Organization",
+   "doi": "10.1016/j.ijindorg.2018.07.006",
+   "source": "verified 2026-12-22 (targeted query)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics, Econometrics and Finance (misc.), Q2 in Economics and Econometrics"
+  },
+  {
+   "authors": "Calvano et al.",
+   "year": 2020,
+   "title": "Artificial Intelligence, Algorithmic Pricing, and Collusion",
+   "journal": "American Economic Review",
+   "doi": "10.1257/aer.20190623",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Roucolle, C.; Seregina, T.; Urdanoz, M.",
+   "year": 2020,
+   "title": "Network development and excess travel time",
+   "journal": "Transport Policy",
+   "doi": "10.1016/j.tranpol.2020.04.013",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Simonsohn, U.; Simmons, J. P.; Nelson, L. D.",
+   "year": 2020,
+   "title": "Specification curve analysis",
+   "journal": "Nature Human Behaviour",
+   "doi": "10.1038/s41562-020-0912-z",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "de Chaisemartin, C.; D'Haultfoeuille, X.",
+   "year": 2020,
+   "title": "Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects",
+   "journal": "American Economic Review",
+   "doi": "10.1257/aer.20181169",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Brueckner et al.",
+   "year": 2021,
+   "title": "Airline mitigation of propagated delays via schedule buffers: Theory and empirics",
+   "journal": "Transportation Research Part E: Logistics and Transportation Review",
+   "doi": "10.1016/j.tre.2021.102333",
+   "source": "verified 2026-12-22 (schedule)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Brueckner et al.",
+   "year": 2021,
+   "title": "Airline schedule buffers and flight delays: A discrete model",
+   "journal": "Economics of Transportation",
+   "doi": "10.1016/j.ecotra.2021.100218",
+   "source": "verified 2026-12-22 (schedule)",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics (misc.), Q2 in Transportation"
+  },
+  {
+   "authors": "Chen, Y.-H.; Lin, J.-J.",
+   "year": 2021,
+   "title": "Determinants of flight delays at East Asian airports from an airport, route and network perspective",
+   "journal": "Journal of Air Transport Management",
+   "doi": "10.1016/j.jairtraman.2021.102064",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Strategy and Management, Q2 in Transportation"
+  },
+  {
+   "authors": "Eufrásio, A. B. R.; Eller, R. A. G.; Oliveira, A. V. M.",
+   "year": 2021,
+   "title": "Are on-time performance statistics worthless? An empirical study of the flight scheduling strategies of Brazilian airlines",
+   "journal": "Transportation Research Part E: Logistics and Transportation Review",
+   "doi": "10.1016/j.tre.2020.102186",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Gil, R.; Kim, M.",
+   "year": 2021,
+   "title": "Does competition increase quality? Evidence from the US airline industry",
+   "journal": "International Journal of Industrial Organization",
+   "doi": "10.1016/j.ijindorg.2021.102742",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": "mixed: Q1 in Economics, Econometrics and Finance (misc.), Q2 in Economics and Econometrics"
+  },
+  {
+   "authors": "Boiko et al.",
+   "year": 2023,
+   "title": "Autonomous chemical research with large language models",
+   "journal": "Nature",
+   "doi": "10.1038/s41586-023-06792-0",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Calzada, J.; Fageda, X.",
+   "year": 2023,
+   "title": "Airport dominance, route network design and flight delays",
+   "journal": "Transportation Research Part E: Logistics and Transportation Review",
+   "doi": "10.1016/j.tre.2022.103000",
+   "source": "repository bibliography",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Korinek",
+   "year": 2023,
+   "title": "Generative AI for Economic Research: Use Cases and Implications for Economists",
+   "journal": "Journal of Economic Literature",
+   "doi": "10.1257/jel.20231736",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Romera-Paredes et al.",
+   "year": 2023,
+   "title": "Mathematical discoveries from program search with large language models",
+   "journal": "Nature",
+   "doi": "10.1038/s41586-023-06924-6",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Ludwig et al.",
+   "year": 2024,
+   "title": "Machine Learning as a Tool for Hypothesis Generation",
+   "journal": "The Quarterly Journal of Economics",
+   "doi": "10.1093/qje/qjad055",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Trinh et al.",
+   "year": 2024,
+   "title": "Solving olympiad geometry without human demonstrations",
+   "journal": "Nature",
+   "doi": "10.1038/s41586-023-06747-5",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Akata et al.",
+   "year": 2025,
+   "title": "Playing repeated games with large language models",
+   "journal": "Nature Human Behaviour",
+   "doi": "10.1038/s41562-025-02172-y",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Swanson et al.",
+   "year": 2025,
+   "title": "The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies",
+   "journal": "Nature",
+   "doi": "10.1038/s41586-025-09442-9",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  },
+  {
+   "authors": "Gottweis et al.",
+   "year": 2026,
+   "title": "Accelerating scientific discovery with Co-Scientist",
+   "journal": "Nature",
+   "doi": "10.1038/s41586-026-10644-y",
+   "source": "verified 2026-12-22 (method)",
+   "quartile_2024": "Q1",
+   "note": ""
+  }
+ ],
+ "left_out": [
+  {
+   "authors": "Basso, L.; Zhang, A.",
+   "year": 2008,
+   "title": "Sequential peak-load pricing: the case of airports and airlines",
+   "journal": "Canadian Journal of Economics",
+   "doi": "10.1111/j.1540-5982.2008.00497.x",
+   "source": "repository bibliography",
+   "quartile_2024": "Q2",
+   "note": ""
+  },
+  {
+   "authors": "Dresner, M.; Lin, J.-S. C.; Windle, R.",
+   "year": 1996,
+   "title": "The Impact of Low-Cost Carriers on Airport and Route Competition",
+   "journal": "Journal of Transport Economics and Policy",
+   "doi": "10.3828/jtep.1996.30.3.309",
+   "source": "repository bibliography",
+   "quartile_2024": "Q3",
+   "note": ""
+  },
+  {
+   "authors": "Morrison, S. A.",
+   "year": 2001,
+   "title": "Actual, Adjacent, and Potential Competition: Estimating the Full Effect of Southwest Airlines",
+   "journal": "Journal of Transport Economics and Policy",
+   "doi": "10.3828/jtep.2001.35.2.239",
+   "source": "repository bibliography",
+   "quartile_2024": "Q3",
+   "note": ""
+  },
+  {
+   "authors": "Huse, C.; Oliveira, A. V. M.",
+   "year": 2012,
+   "title": "Does Product Differentiation Soften Price Reactions to Entry? Evidence from the Airline Industry",
+   "journal": "Journal of Transport Economics and Policy",
+   "doi": "10.3828/jtep.2012.46.2.189",
+   "source": "repository bibliography",
+   "quartile_2024": "Q3",
+   "note": ""
+  },
+  {
+   "authors": "Anderson, T. W.; Rubin, H.",
+   "year": 1949,
+   "title": "Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations",
+   "journal": "The Annals of Mathematical Statistics",
+   "doi": "10.1214/aoms/1177730090",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Weitzman, M. L.",
+   "year": 1974,
+   "title": "Prices vs. Quantities",
+   "journal": "The Review of Economic Studies",
+   "doi": "10.2307/2296698",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Driscoll, J. C.; Kraay, A. C.",
+   "year": 1998,
+   "title": "Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data",
+   "journal": "Review of Economics and Statistics",
+   "doi": "10.1162/003465398557825",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Cohen, J. P.; Coughlin, C. C.",
+   "year": 2003,
+   "title": "Congestion at Airports: The Economics of Airport Expansions",
+   "journal": "Federal Reserve Bank of St. Louis Review",
+   "doi": "10.20955/r.85.9-26",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Kleibergen, F.; Paap, R.",
+   "year": 2006,
+   "title": "Generalized reduced rank tests using the singular value decomposition",
+   "journal": "Journal of Econometrics",
+   "doi": "10.1016/j.jeconom.2005.02.011",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Baum, C. F.; Schaffer, M. E.; Stillman, S.",
+   "year": 2007,
+   "title": "Enhanced Routines for Instrumental Variables/Generalized Method of Moments Estimation and Testing",
+   "journal": "The Stata Journal",
+   "doi": "10.1177/1536867X0700700402",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Chernozhukov, V.; Hansen, C.",
+   "year": 2008,
+   "title": "The reduced form: A simple approach to inference with weak instruments",
+   "journal": "Economics Letters",
+   "doi": "10.1016/j.econlet.2007.11.012",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Cohen, J. P.; Coughlin, C. C.; Ott, L. O.",
+   "year": 2009,
+   "title": "Auctions as a Vehicle to Reduce Airport Delays and Achieve Value Capture",
+   "journal": "Federal Reserve Bank of St. Louis Review",
+   "doi": "10.20955/r.91.569-588",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Cameron, A. C.; Gelbach, J. B.; Miller, D. L.",
+   "year": 2011,
+   "title": "Robust Inference With Multiway Clustering",
+   "journal": "Journal of Business & Economic Statistics",
+   "doi": "10.1198/jbes.2010.07136",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Conley, T. G.; Hansen, C. B.; Rossi, P. E.",
+   "year": 2012,
+   "title": "Plausibly Exogenous",
+   "journal": "Review of Economics and Statistics",
+   "doi": "10.1162/REST_a_00139",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Castillo-Manzano, J. I.; Lopez-Valpuesta, L.",
+   "year": 2014,
+   "title": "Can LCCs' economic efficiency create negative externalities for air transport? An analysis of passenger waiting time",
+   "journal": "Applied Economics Letters",
+   "doi": "10.1080/13504851.2014.896972",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Gudmundsson, S. V.; Paleari, S.; Redondi, R.",
+   "year": 2014,
+   "title": "Spillover effects of the development constraints in London Heathrow Airport",
+   "journal": "Journal of Transport Geography",
+   "doi": "10.1016/j.jtrangeo.2014.01.011",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Aronow, P. M.; Samii, C.; Assenova, V. A.",
+   "year": 2015,
+   "title": "Cluster-Robust Variance Estimation for Dyadic Data",
+   "journal": "Political Analysis",
+   "doi": "10.1093/pan/mpv018",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "MacKinnon, J. G.; Webb, M. D.",
+   "year": 2018,
+   "title": "The wild bootstrap for few (treated) clusters",
+   "journal": "The Econometrics Journal",
+   "doi": "10.1111/ectj.12107",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Callaway, B.; Sant'Anna, P. H. C.",
+   "year": 2021,
+   "title": "Difference-in-Differences with multiple time periods",
+   "journal": "Journal of Econometrics",
+   "doi": "10.1016/j.jeconom.2020.12.001",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Goodman-Bacon, A.",
+   "year": 2021,
+   "title": "Difference-in-differences with variation in treatment timing",
+   "journal": "Journal of Econometrics",
+   "doi": "10.1016/j.jeconom.2021.03.014",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Sun, L.; Abraham, S.",
+   "year": 2021,
+   "title": "Estimating dynamic treatment effects in event studies with heterogeneous treatment effects",
+   "journal": "Journal of Econometrics",
+   "doi": "10.1016/j.jeconom.2020.09.006",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Roth, J.",
+   "year": 2022,
+   "title": "Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends",
+   "journal": "American Economic Review: Insights",
+   "doi": "10.1257/aeri.20210236",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  },
+  {
+   "authors": "Borusyak, K.; Jaravel, X.; Spiess, J.",
+   "year": 2024,
+   "title": "Revisiting Event-Study Designs: Robust and Efficient Estimation",
+   "journal": "Review of Economic Studies",
+   "doi": "10.1093/restud/rdae007",
+   "source": "repository bibliography",
+   "quartile_2024": "not read",
+   "note": ""
+  }
+ ]
+}

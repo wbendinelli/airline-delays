@@ -1,0 +1,47 @@
+{
+ "statements": [
+  {
+   "id": "P1",
+   "statement": "One more carrier on the route raises effort and lowers delay if and only if the margin it leaves, as a fraction of the margin before entry, exceeds one minus the square of route concentration; so delay always falls when a monopoly route gets a second carrier, and the margin loss that entry can absorb shrinks with the square of 1/m after that.",
+   "setting": "Any margin; m >= 1 carriers before entry, airport traffic F held fixed",
+   "object": "The critical value of the ratio mu_m1/mu_m above which going from m to m + 1 carriers raises effort (lowers route delay), with H_r = 1/m measured before entry",
+   "claim": "1 - H_r**2",
+   "assumptions": "Symmetric carriers, one period, Nash in effort, margin taken as given when effort is chosen, even redistribution of delayed passengers, phi*sigma > 0, k > 0, positive margins, F given.",
+   "added_assumption": null,
+   "switch_off": "With mu_m = mu_m1 = omega the ratio is 1, which exceeds 1 - H_r**2 for every m, and the effort gain is phi*sigma*omega/(k*m*(m + 1)) > 0: entry always lowers delay, which is H2.",
+   "neighbouring_false_statement": "Entry lowers delay if and only if the margin ratio exceeds one minus route concentration, that is, entry can absorb a margin loss of a share 1/m.",
+   "false_claim": "1 - H_r",
+   "touches": "H2",
+   "derivation": "1. The first-order condition in e gives e_m = (v + phi*sigma*mu_m*(m - 1)/m)/k.\n2. With m + 1 carriers, e_m1 = (v + phi*sigma*mu_m1*m/(m + 1))/k.\n3. e_m1 - e_m = phi*sigma*(mu_m1*m/(m + 1) - mu_m*(m - 1)/m)/k.\n4. This is positive iff mu_m1/mu_m > (m - 1)*(m + 1)/m**2 = 1 - 1/m**2 = 1 - H_r**2.\n5. At m = 1 the threshold is 0 and any positive margin passes.\n6. With F fixed, d = delta*F - e, so delay moves by the opposite of effort.\n7. The false threshold fails, for example, at m = 2 with ratio 0.6: 0.6 > 1/2 but 0.6 < 3/4, so effort falls."
+  },
+  {
+   "id": "P2",
+   "statement": "When carriers compete in quantities, one more carrier on a route that already has at least two lowers delay only if the carriers are distant enough substitutes, g below 2/(m*(m - 1)); at that value entry leaves delay unchanged, and above it entry raises delay, so for perfect substitutes the third carrier changes nothing and every later one raises delay.",
+   "setting": "Quantities; m >= 2 carriers before entry, g in (0, 1], airport traffic F held fixed",
+   "object": "The critical degree of substitution g below which going from m to m + 1 carriers raises effort (lowers route delay)",
+   "claim": "2/(m*(m - 1))",
+   "assumptions": "Linear symmetric demands, common unit cost, S > 0, simultaneous quantities, margin equal to the equilibrium fare less c and taken as given in the effort choice, phi*sigma > 0, k > 0, F given.",
+   "added_assumption": null,
+   "switch_off": "With mu_m = omega for every m the effort gain is phi*sigma*omega/(k*m*(m + 1)) > 0 whatever g is, so there is no threshold and H2 returns. The limit g = 0 gives the same, with omega = S/2.",
+   "neighbouring_false_statement": "The critical degree of substitution is the one computed with the number of carriers after entry, 2/(m*(m + 1)), so with close substitutes the third carrier already raises delay.",
+   "false_claim": "2/(m*(m + 1))",
+   "touches": "H2",
+   "derivation": "1. Maximise (S - q_j - g*Q_j)*q_j: S - 2*q_j - g*Q_j = 0.\n2. By symmetry q = S/(2 + g*(m - 1)), and the fare less c equals q, so mu_m = S/(2 + g*(m - 1)) and mu_m1 = S/(2 + g*m).\n3. Effort rises iff m/((m + 1)*(2 + g*m)) > (m - 1)/(m*(2 + g*(m - 1))).\n4. Cross-multiply: m**2*(2 + g*(m - 1)) - (m**2 - 1)*(2 + g*m) = 2 - g*m*(m - 1).\n5. So effort rises iff g < 2/(m*(m - 1)); at m = 1 the difference is 2 > 0 and effort always rises.\n6. At g = 1: m = 2 gives 0 (retention term phi*sigma*S/6 with two and with three carriers); m >= 3 gives a negative number.\n7. The false threshold at m = 2 is 1/3, but at g = 1/2 the difference is 2 - 1 = 1 > 0, so effort still rises."
+  },
+  {
+   "id": "P3",
+   "statement": "When carriers compete in prices, the critical degree of substitution is lower than under quantities, 2/(m*(m - 1) + 2) against 2/(m*(m - 1)), so for g between the two, entry on the same route raises delay under price competition and lowers it under quantity competition; from two carriers to three this happens for every g between 1/2 and 1.",
+   "setting": "Prices; m >= 2 carriers before entry, g in (0, 1), airport traffic F held fixed",
+   "object": "The critical degree of substitution g below which going from m to m + 1 carriers raises effort (lowers route delay) when carriers choose fares",
+   "claim": "2/(m*(m - 1) + 2)",
+   "assumptions": "The same linear symmetric demands and unit cost, S > 0, simultaneous fares, margin equal to the equilibrium fare less c and taken as given in the effort choice, phi*sigma > 0, k > 0, F given.",
+   "added_assumption": null,
+   "switch_off": "With mu_m = omega for every m the effort gain is phi*sigma*omega/(k*m*(m + 1)) > 0 whatever g is, so there is no threshold and H2 returns. The limit g = 0 gives the same, with omega = S/2.",
+   "neighbouring_false_statement": "The way carriers compete changes the level of the margin but not the point where entry starts to raise delay, so the critical degree of substitution under prices is the same as under quantities.",
+   "false_claim": "2/(m*(m - 1))",
+   "touches": "H2",
+   "derivation": "1. Inverting the demands, dq_j/dp_j = -(1 + g*(m - 2))/((1 - g)*(1 + g*(m - 1))) with rival fares fixed.\n2. At equal fares q = (S - mu_m)/(1 + g*(m - 1)).\n3. The condition q + mu_m*dq_j/dp_j = 0 gives (S - mu_m)*(1 - g) = mu_m*(1 + g*(m - 2)).\n4. So mu_m = S*(1 - g)/(2 + g*(m - 3)), which is S/2 at m = 1, and mu_m1 = S*(1 - g)/(2 + g*(m - 2)).\n5. Effort rises iff m**2*(2 + g*(m - 3)) - (m**2 - 1)*(2 + g*(m - 2)) > 0.\n6. The left side equals 2*(1 - g) - g*m*(m - 1).\n7. So effort rises iff g < 2/(m*(m - 1) + 2); at m = 1 the condition is g < 1, which always holds.\n8. At m = 2 the threshold is 1/2 under prices and 1 under quantities."
+  }
+ ],
+ "notes": "All three statements hold airport traffic F fixed: they concern the route term only. If the entrant also changes n, the airport term moves as well and the total effect on delay (H3) is not signed here. The route stage takes q as given, while the quantity and price cases determine q; the statements use only the margin from those cases, and effort does not depend on q. Effort does not feed back into demand or fares. The thresholds in P2 and P3 are for m >= 2; from one carrier to two, effort always rises. P2 at g = 1 has the 1/(m + 1) margin already checked in the repository, whose peak at H_r = sqrt(2) - 1 lies between m = 2 and m = 3, consistent with the tie found here; the new content is the dependence on g, the integer comparison and the contrast with prices."
+}

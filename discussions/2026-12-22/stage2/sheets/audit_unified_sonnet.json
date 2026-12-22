@@ -1,0 +1,50 @@
+{
+ "findings": [
+  {
+   "check": "X-reference-station",
+   "kind": "domain",
+   "holds_if": "S_0 > 0 and 2*B*k > v**2",
+   "fails_at": "B = 1, k = 1, v = 2, S_0 = 1, m = 1 (effort = -1; at m = 4 it is +2)",
+   "what_fails": "The effort formula leaves its domain (negative effort and passengers), and 'falls with the number of carriers' is false across this range. The formula is also not a maximum when v**2 > 2*B*k.",
+   "reason": "FOCs give e = v*S_0/(B*k*(m+1) - v**2) and q = k*e/v. The second-order condition for (q, e) needs 2*B*k > v**2.\nNeither this nor S_0 > 0 is declared. With S_0 < 0, e and q are negative.\nAt the point given, e goes from -1 (m = 1) to 2 (m = 4)."
+  },
+  {
+   "check": "H3b-free-sign",
+   "kind": "scope",
+   "holds_if": "H_0 == H_1 and H_r is unchanged (the formula is only the route-effort part of the change)",
+   "fails_at": "delta = 1, M = 12, beta = 1, theta = 1, H_0 = 1/2, H_1 = 1/3, Delta_v = 0, Delta_omega = 0, on a route the entrant does not fly (formula gives 0, delay rises by 0.5)",
+   "what_fails": "'route delay moves by -(Delta_v + phi*sigma*(1 - H_r)*Delta_omega)/k' omits the airport term of entry, and the change in H_r on a route the entrant flies.",
+   "reason": "Entry lowers H_a, so delta*F rises from delta*M/((beta+theta)*(1+H_0)) to delta*M/((beta+theta)*(1+H_1)).\nHere F goes from 4 to 4.5 with v and omega unchanged.\nThe expression is -Delta_e at fixed H_r, not the change in route delay."
+  }
+ ],
+ "examined_and_sound": [
+  "H1-share",
+  "H1-traffic",
+  "H1-sign",
+  "H2-effort",
+  "H2-sign",
+  "H2-monopoly",
+  "S23-symmetry",
+  "S23-either-sign",
+  "S5-short",
+  "S5-one-reversal",
+  "H3a-spillover",
+  "H3a-moderation",
+  "H3a-free-sign",
+  "X-cut",
+  "X-decomposition",
+  "X-unequal",
+  "X-reference-passenger",
+  "E1-n-star",
+  "E1-H-star",
+  "E1-toll",
+  "E1-toll-sign",
+  "E1-toll-slope",
+  "E2-congestion",
+  "V-erosion"
+ ],
+ "not_examined": [
+  "S23-parallel",
+  "X-deterrence"
+ ]
+}

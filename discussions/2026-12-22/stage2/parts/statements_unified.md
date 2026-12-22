@@ -1,0 +1,28 @@
+- `H1-share`: A carrier takes into account its own share of the congestion a flight causes: with symmetric carriers the internalised share is 1/n = H_a
+- `H1-traffic`: Equilibrium traffic is M / ((beta + theta)(1 + H_a))
+- `H1-sign`: Delay falls as airport concentration rises: dd/dH_a < 0
+- `H2-effort`: On-time effort is (v + phi sigma omega (1 - H_r)) / k
+- `H2-sign`: Delay rises with route concentration, at the constant rate phi sigma omega / k
+- `H2-monopoly`: On a monopoly route the retention term is zero: effort is v/k
+- `S23-parallel`: The two signs hold together, also when flights and effort come out of one profit function and the value of effort enters the flights choice (airport sign: wherever traffic is positive)
+- `S23-symmetry`: Under route symmetry (H_r = H_a = H) one slope carries both effects: phi sigma omega / k - delta M / ((beta + theta)(1 + H)^2)
+- `S23-either-sign`: That slope is negative below H = sqrt(delta M k / ((beta + theta) phi sigma omega)) - 1 and positive above it, and the change of sign can fall inside (0, 1)
+- `S5-short`: With a < 0, b > 0 and positively correlated concentrations, the slope on either one alone moves against its own sign: a + b C/V_a > a and b + a C/V_r < b
+- `S5-one-reversal`: A short slope can pass zero, but never both at once: that would need C^2 > V_a V_r
+- `H3a-spillover`: A response in the airport term lowers the delay of every route of the city by delta x F(H_a), whatever the route's own concentration
+- `H3a-moderation`: On a route the entrant does not fly, entry alone raises delay because H_a falls; a response x > 0 moderates the rise and offsets it in full at (H_0 - H_1)/(1 + H_0)
+- `H3a-free-sign`: A response chosen in anticipation of entry changes the schedule by P (b_D - b_M)/k_s: positive if the schedule is worth more against the entrant, negative if worth less
+- `H3b-free-sign`: If entry moves v and omega, route delay moves by -(Delta_v + phi sigma (1 - H_r) Delta_omega)/k: no sign without a sign on those two
+- `X-cut`: Internalisation lowers traffic below what market power alone gives: F_0 > F_C
+- `X-decomposition`: The part of the traffic cut that is internalisation depends on the order of the count: n theta/(n theta + (n + 1) beta) if it is added last, (n + 1) theta/((n + 1) theta + n beta) if it is added first, and the second is larger
+- `X-unequal`: With two unequal carriers, HHI rises with the inequality and total traffic does not move: the traffic result is about the number of carriers, not about any rise in HHI
+- `X-reference-passenger`: Without the market-share channel and with effort paid per passenger, effort is v/k for any number of carriers
+- `X-reference-station`: Without the channel and with effort paid per station, effort is v S_0/(B k (m + 1) - v^2) and falls with the number of carriers
+- `E1-n-star`: Cournot traffic is efficient at n* = 1 + beta/theta
+- `E1-H-star`: The efficient airport concentration is theta/(beta + theta)
+- `E1-toll`: The first-best toll is theta F*(1 - 1/n) - beta F*/n: the congestion a carrier leaves out, less its market power
+- `E1-toll-sign`: The toll is theta F*(n - n*)/n: a charge above n*, zero at n*, a subsidy below it
+- `E1-toll-slope`: The toll rises with the number of carriers: (beta + theta) F*/n^2 > 0
+- `E2-congestion`: The airport effect is larger in size where each flight adds more delay: d|dD/dH_a|/d delta > 0
+- `X-deterrence`: If the schedule also makes entry less likely, the marginal value of an extra response is (eta/K_e)(Pi_M - Pi_D) + P (b_D - b_M) at the schedule without the entrant; its sign is open, and it is the sign of the response when the problem is concave
+- `V-erosion`: If omega fell with rivals at the rate 1/(m + 1), the route factor would be H_r (1 - H_r)/(1 + H_r), which peaks at sqrt(2) - 1. H2 has one direction, so omega is held constant in the number of carriers

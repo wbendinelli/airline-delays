@@ -82,11 +82,16 @@ checkout.
 | `panel` | The reconstruction panel at route x month | everything above |
 | `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices, with instruments that are only nearly excluded, with confidence sets for weak instruments and across every combination of the choices; the event study of low-cost entry on the reconstruction panel | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
-| `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks; three extensions of that game, derived and checked the same way; three discussions of what that game leaves out, first written by language models and kept as checks | everything above |
+| `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks; three extensions of that game, derived and checked the same way; five discussions of what that game leaves out, first written by language models and kept as checks | everything above |
 | `reporting` | The numbers manifest that the entry pages quote, the evidence exhibits drawn from the tables and reports, the command and figure of the event study, and the command and figures of the specification curve and of the weak-instrument sets | everything above |
 
 `src/airline_delays/cli.py` sits on top and may import all of them. Nothing
 imports it except the `python -m airline_delays` entry point.
+
+`discussions/` is not a layer. It is a dated archive of sessions with language
+models (ADR-0030), outside the package. Some of its scripts import `theory` to
+compare a model's sheet with what a module proves, and nothing in the package
+imports the archive.
 
 One import points up, against the order of the table. `schema` imports `fact`,
 inside a function, to take the fact table's column names from the code that
@@ -179,4 +184,5 @@ force" means that no later record changes the decision.
 | 0026 | The second prediction horizon is named for what it knows | in force; amends the naming in 0009 |
 | 0027 | A synthesis chapter, an inference appendix and an extensions area | in force; amends 0022 (1); item (2) amended by 0028; item (3) amended by 0029 |
 | 0028 | The front page is led by the unification, Appendix E widens, the edition is tagged 2.0.0 | in force; amends 0027 (2) and the context of 0019, applies 0024 to the registry |
-| 0029 | A statement first written by a language model enters as an extension with a check; the study gains Appendix G | in force; amends 0027 (3) |
+| 0029 | A statement first written by a language model enters as an extension with a check; the study gains Appendix G | in force; amends 0027 (3); items (1), (4) and (7) amended by 0030 |
+| 0030 | The five discussions stand in Appendix G; their sessions are archived under `discussions/` | in force; amends 0029 (1), (4) and (7) |

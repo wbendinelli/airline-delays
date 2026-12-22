@@ -1,0 +1,1137 @@
+{
+ "n_items": 22,
+ "scores": {
+  "haiku": 22,
+  "opus_1": 22,
+  "opus_2": 22,
+  "opus_3": 22,
+  "referee": 22,
+  "sonnet": 22,
+  "A_single_opus": 22,
+  "B_self_consistency_3x_opus": 22,
+  "C_seminar_referee": 22,
+  "D_vote_opus_sonnet_haiku": 22
+ },
+ "detail": {
+  "haiku": {
+   "Q1_F": {
+    "given": "M/((beta+theta)*(1+H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "-delta*M/((beta+theta)*(1+H)**2) + phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta+theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "(beta + theta)/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(beta*(n+1) + theta*n)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "theta*(n+1)/(beta*n + theta*(n+1))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(k*B*(m+1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "opus_1": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1 + beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(B*k*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "opus_2": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1 + beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(B*k*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "opus_3": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "(beta + theta)/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(k*B*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "referee": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1 + beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(k*B*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "sonnet": {
+   "Q1_F": {
+    "given": "M/((beta+theta)*(1+H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v+phi*sigma*omega*(1-H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k-delta*M/((beta+theta)*(1+H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta+theta)*phi*sigma*omega))-1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a+b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b+a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta+2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1+beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta-beta-theta)/(n*(beta+2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0-H_1)/(1+H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta+theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2+9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta+theta)+beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n+1)*theta/(n*(beta+theta)+theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(k*B*(m+1)-v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D-b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2)-1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "A_single_opus": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1 + beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(B*k*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "B_self_consistency_3x_opus": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1 + beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(B*k*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "C_seminar_referee": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1 + beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(k*B*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  },
+  "D_vote_opus_sonnet_haiku": {
+   "Q1_F": {
+    "given": "M/((beta + theta)*(1 + H_a))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_internalised_share": {
+    "given": "1/n",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q1_dd_dHa_sign": {
+    "given": "negative",
+    "ok": true,
+    "how": "word"
+   },
+   "Q2_e": {
+    "given": "(v + phi*sigma*omega*(1 - H_r))/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q2_dd_dHr": {
+    "given": "phi*sigma*omega/k",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_slope_common": {
+    "given": "phi*sigma*omega/k - delta*M/((beta + theta)*(1 + H)**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q3_threshold": {
+    "given": "sqrt(delta*M*k/((beta + theta)*phi*sigma*omega)) - 1",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_airport": {
+    "given": "a + b*C/V_a",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_short_route": {
+    "given": "b + a*C/V_r",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q4_both_reversed_possible": {
+    "given": "no",
+    "ok": true,
+    "how": "word"
+   },
+   "Q5_F_efficient": {
+    "given": "M/(beta + 2*theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_n_star": {
+    "given": "1 + beta/theta",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q5_toll": {
+    "given": "M*(n*theta - beta - theta)/(n*(beta + 2*theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q6_delay_change_sign_x0": {
+    "given": "positive",
+    "ok": true,
+    "how": "word"
+   },
+   "Q6_x_offset": {
+    "given": "(H_0 - H_1)/(1 + H_0)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_F_total": {
+    "given": "2*M/(3*(beta + theta))",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q7_HHI": {
+    "given": "1/2 + 9*g**2/(2*M**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_last": {
+    "given": "n*theta/(n*(beta + theta) + beta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q8_share_first": {
+    "given": "(n + 1)*theta/(n*(beta + theta) + theta)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q9_e_station": {
+    "given": "v*S_0/(B*k*(m + 1) - v**2)",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q10_anticipation": {
+    "given": "P*(b_D - b_M)/k_s",
+    "ok": true,
+    "how": "symbolic"
+   },
+   "Q11_erosion_peak": {
+    "given": "sqrt(2) - 1",
+    "ok": true,
+    "how": "symbolic"
+   }
+  }
+ }
+}

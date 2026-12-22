@@ -1,0 +1,59 @@
+{
+ "review": [
+  {
+   "id": "P1",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "phi*sigma*omega*(1 - 2*rho)/k",
+   "reason": "With g = phi*sigma*omega*(1 - H_r) and y the effort below Nash: the departure gain is k*y**2/2 and the Nash-reversion loss is y*(g - k*y/2).\nSo y <= 2*rho*g/k, the joint optimum needs y = g/k, and e = v/k + (1 - 2*rho)*g/k.\nAt m = 1, g = 0 and e = v/k, so the limit case agrees. The threshold 1/2 is the same for every m >= 2.\nIt rests on separate agreements and symmetry, both stated."
+  },
+  {
+   "id": "P2",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "-delta*M*(1 + 3*rho)/((beta + theta)*(1 - rho))",
+   "reason": "With f = M*(1 - x)/((beta + theta)*(n + 1)), the departure gain is x**2/4 and the loss is x*(n - 1 - n*x)/(n + 1)**2, in units of M**2/(beta + theta).\nThe bound on x, the threshold (n + 1)**2/(n**2 + 6*n + 1) and the expansion near H_a = 0 all check.\nThe threshold falls as H_a rises, so the flat region is an upper interval of H_a. Flights stay positive.\nAt n = 1 the optimum holds for any rho, which does not contradict the sufficient condition as worded."
+  },
+  {
+   "id": "P3",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "positive",
+   "reason": "For rho >= 1/2 effort is v/k at every m. Below the post-entry threshold, post-entry traffic exceeds M/(2*(beta + theta)).\nIf both n are constrained, the derivative sign S is concave in rho, positive at rho = 0 and at the threshold, so traffic rises with n.\nS < 0 only well above the threshold (at rho = 1 traffic falls in n), where the constraint does not bind.\nThe claim needs the upper bound on rho in the setting as well as rho >= 1/2."
+  }
+ ],
+ "additions": [
+  {
+   "id": "C1",
+   "statement": "At an airport less concentrated than the efficient level, one degree of patience makes coordinated traffic exactly efficient, so patience can stand in for the missing concentration. The degree falls from 1 in the unconcentrated limit to 0 at H_a = theta/(beta + theta).",
+   "setting": "Airport stage, separate agreement, H_a = 1/n with 0 < H_a < theta/(beta + theta)",
+   "object": "Value of rho at which coordinated traffic equals the efficient traffic M/(beta + 2*theta)",
+   "claim": "(1 + H_a)**2*(theta/(beta + theta) - H_a)/((1 - H_a)*((theta/(beta + theta))*(1 + 3*H_a) + 3*H_a + H_a**2))",
+   "assumptions": "Session primitives, symmetric carriers, Nash reversion, best sustainable common flights; efficient traffic is that of one-period Cournot at n = 1 + beta/theta.",
+   "added_assumption": "H_a < theta/(beta + theta)",
+   "switch_off": "At rho = 0 traffic is efficient only at H_a = theta/(beta + theta), where the expression is zero.",
+   "neighbouring_false_statement": "The patience needed is just the proportional shortfall of concentration from its efficient level.",
+   "false_claim": "1 - H_a*(beta + theta)/theta",
+   "touches": "H1",
+   "derivation": "1. s = theta/(beta + theta), so efficient traffic is M/((beta + theta)*(1 + s)).\n2. Constrained traffic times (beta + theta)/M is ((1+H)**2 - rho*(1-H)*(1+3*H))/((1+H)*((1+H)**2 - rho*(1-H)**2)).\n3. Set it equal to 1/(1 + s).\n4. Then (1+H)**2*(s - H) = rho*(1-H)*(s*(1+3*H) + 3*H + H**2).\n5. Efficient traffic is at least M/(2*(beta + theta)), so the constrained branch applies.\n6. At beta = 0, s = 1 and the value equals the full-coordination threshold, as it should."
+  },
+  {
+   "id": "C2",
+   "statement": "Patience does not change the total delay that concentration removes between an unconcentrated airport and a monopoly airport. It only moves where on the range of H_a that fall happens.",
+   "setting": "Airport stage, separate agreement, any fixed rho with 0 <= rho < 1, effort held fixed",
+   "object": "Delay in the limit H_a going to zero minus delay at H_a = 1",
+   "claim": "delta*M/(2*(beta + theta))",
+   "assumptions": "Session primitives, symmetric carriers, Nash reversion, best sustainable common flights; the limit in H_a is taken at fixed rho.",
+   "added_assumption": null,
+   "switch_off": "At rho = 0 the difference is the same, delta*M/(beta + theta) - delta*M/(2*(beta + theta)).",
+   "neighbouring_false_statement": "Patience substitutes for concentration, so the total delay removed by going to monopoly shrinks in proportion to 1 - rho.",
+   "false_claim": "delta*M*(1 - rho)/(2*(beta + theta))",
+   "touches": "H1",
+   "derivation": "1. As H_a goes to 0 with rho < 1, the departure from Nash x = 4*rho*H_a/(1 - rho) goes to 0.\n2. So traffic tends to M/(beta + theta).\n3. At H_a = 1 the single carrier chooses M/(2*(beta + theta)) for any rho.\n4. Multiply the difference in traffic by delta.\n5. So a steeper slope near H_a = 0 (P2) must be offset by a flatter slope elsewhere."
+  }
+ ],
+ "next_question": "What happens when the carriers pool the two agreements (same carriers at the airport and on the route, with passengers per carrier entering the weights)? For rho above 1/2 the route constraint is slack, and that slack could support fewer flights below the airport threshold. This would change both the thresholds and the sign of what concentration on one side does to delay on the other, and the opening sheet leaves it untreated."
+}

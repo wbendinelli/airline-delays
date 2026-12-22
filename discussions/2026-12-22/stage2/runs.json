@@ -1,0 +1,21 @@
+{
+ "s1_proposer": null,
+ "s2_proposer": null,
+ "s3_proposer": null,
+ "s4_proposer": null,
+ "s5_proposer": null,
+ "audit_unified_opus": null,
+ "audit_unified_sonnet": null,
+ "audit_extensions_opus": null,
+ "audit_extensions_sonnet": null,
+ "s1_critic": null,
+ "s2_critic": null,
+ "s4_critic": null,
+ "s3_critic": null,
+ "s5_critic": null,
+ "s1_reviser": null,
+ "s2_reviser": null,
+ "s3_reviser": null,
+ "s4_reviser": null,
+ "s5_reviser": null
+}

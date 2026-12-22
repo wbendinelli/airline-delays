@@ -1,0 +1,59 @@
+{
+ "review": [
+  {
+   "id": "P1",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "1 - H_r**2",
+   "reason": "The first-order condition gives e = (v + phi*sigma*mu_m*(m - 1)/m)/k. So e rises iff mu_m1*m/(m + 1) > mu_m*(m - 1)/m, i.e. mu_m1/mu_m > 1 - 1/m**2.\nThe threshold is 0 at m = 1, and positive margins suffice. Delay moves opposite to effort because F is held fixed, as the setting declares."
+  },
+  {
+   "id": "P2",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "2/(m*(m - 1))",
+   "reason": "mu_m = S/(2 + g*(m - 1)) and mu_m1 = S/(2 + g*m). The sign of the effort change is that of 2 - g*m*(m - 1).\nAt g = 1 it is zero for m = 2 and negative for m >= 3. At m = 2 the threshold is the edge of the domain, so no admissible g raises delay there, consistent with the statement."
+  },
+  {
+   "id": "P3",
+   "verdict": "holds",
+   "condition": null,
+   "counterexample": null,
+   "rederived_claim": "2/(m*(m - 1) + 2)",
+   "reason": "Inverting demand gives mu_m = S*(1 - g)/(2 + g*(m - 3)), positive for g in (0, 1). The sign of the effort change is that of 2 - g*(m*(m - 1) + 2).\nThis lies below the quantity threshold for every m >= 2. At m = 2 the two are 1/2 and 1, so effort moves in opposite directions for g strictly between them."
+  }
+ ],
+ "additions": [
+  {
+   "id": "C1",
+   "statement": "A falling margin can reverse the local effect of entry but never the comparison with monopoly: a route with any m >= 2 carriers has more effort and less delay than a monopoly route.",
+   "setting": "Any positive margin sequence, hence also quantities and prices with g < 1; m >= 2; F held fixed",
+   "object": "Effort with m carriers minus effort on a monopoly route",
+   "claim": "phi*sigma*mu_m*(1 - H_r)/k",
+   "assumptions": "Symmetric carriers, Nash in effort, margin taken as given, mu_m > 0, phi*sigma > 0, k > 0, F given.",
+   "added_assumption": null,
+   "switch_off": "phi*sigma*omega*(1 - H_r)/k",
+   "neighbouring_false_statement": "Once the margin falls fast enough, a route with many carriers has more delay than a monopoly route.",
+   "false_claim": "negative",
+   "touches": "H2",
+   "derivation": "1. e_m = (v + phi*sigma*mu_m*(1 - H_r))/k.\n2. At m = 1, 1 - H_r = 0, so e_1 = v/k whatever mu_1 is.\n3. e_m - e_1 = phi*sigma*mu_m*(1 - H_r)/k > 0 for m >= 2.\n4. With F fixed, delay differs by the negative of this."
+  },
+  {
+   "id": "C2",
+   "statement": "With the same demands and the same number m >= 2 of carriers, route delay is higher under price competition than under quantity competition, because the retained passenger is worth less; on a monopoly route the two coincide.",
+   "setting": "Quantities against prices; g in (0, 1); m >= 1; F held fixed",
+   "object": "Route delay under prices minus route delay under quantities",
+   "claim": "phi*sigma*S*g**2*(m - 1)**2/(k*m*(2 + g*(m - 1))*(2 + g*(m - 3)))",
+   "assumptions": "Linear symmetric demands, common unit cost, S > 0, simultaneous choices, margin taken as given in effort, phi*sigma > 0, k > 0, F given.",
+   "added_assumption": null,
+   "switch_off": "zero",
+   "neighbouring_false_statement": "The delay gap between the two forms of competition is the margin gap times phi*sigma/k, with no dilution by the share of passengers that stays with the same carrier.",
+   "false_claim": "phi*sigma*S*g**2*(m - 1)/(k*(2 + g*(m - 1))*(2 + g*(m - 3)))",
+   "touches": "H2",
+   "derivation": "1. Quantity margin: S/(2 + g*(m - 1)). Price margin: S*(1 - g)/(2 + g*(m - 3)).\n2. Their difference is S*g**2*(m - 1)/((2 + g*(m - 1))*(2 + g*(m - 3))).\n3. Delay is D - e, so the delay gap is phi*sigma*((m - 1)/m)/k times the margin difference.\n4. Both denominators are positive for g < 1 and m >= 1; the gap is zero at m = 1."
+  }
+ ],
+ "next_question": "What happens to route delay when the entrant has a lower unit cost than the incumbents, so that margins, quantities and efforts differ across carriers? H3 concerns a low-cost entrant, while every result so far assumes symmetry and therefore cannot say whose effort falls or how passenger-weighted delay on the route moves."
+}

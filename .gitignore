@@ -33,3 +33,7 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .DS_Store
+
+# Publishers' abstracts read for the discussions: the index beside them is committed, the text is not.
+discussions/*/refs/abstracts.json
+discussions/*/refs/abstracts_stage2.json

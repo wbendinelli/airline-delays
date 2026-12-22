@@ -38,7 +38,7 @@ chapter 5 keeps each decision beside the data choice it explains.
 | [`appendix-d-extensions.md`](appendix-d-extensions.md) | appendix | Appendix D. Extensions the repository already supports |
 | [`appendix-e-other-inference-choices.md`](appendix-e-other-inference-choices.md) | appendix | Appendix E. Beyond the article: the estimates under other inference choices |
 | [`appendix-f-supporting-figures.md`](appendix-f-supporting-figures.md) | appendix | Appendix F. Supporting figures |
-| [`appendix-g-three-discussions.md`](appendix-g-three-discussions.md) | appendix | Appendix G. Beyond the article: three discussions of what the game leaves out |
+| [`appendix-g-discussions-of-the-game.md`](appendix-g-discussions-of-the-game.md) | appendix | Appendix G. Beyond the article: five discussions of what the game leaves out |
 | [`bibliography.md`](bibliography.md) | appendix | Bibliography |
 
 Three labels run through Parts II and III. **[BVD]** marks a result of

@@ -1,0 +1,110 @@
+{
+ "opus_1": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0b/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T12:45:38.610Z",
+  "last": "2026-12-22T12:46:38.892Z",
+  "output_tokens_reported": 8569
+ },
+ "opus_2": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0b/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T12:45:38.614Z",
+  "last": "2026-12-22T12:46:36.011Z",
+  "output_tokens_reported": 8167
+ },
+ "opus_3": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0b/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T12:45:39.404Z",
+  "last": "2026-12-22T12:46:35.642Z",
+  "output_tokens_reported": 8004
+ },
+ "sonnet": {
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0b/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T12:45:37.748Z",
+  "last": "2026-12-22T12:46:36.976Z",
+  "output_tokens_reported": 10606
+ },
+ "haiku": {
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0b/brief.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T12:45:37.814Z",
+  "last": "2026-12-22T12:48:02.181Z",
+  "output_tokens_reported": 38464
+ },
+ "referee": {
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "input": {
+     "file_path": "stage0b/referee_input.md"
+    }
+   }
+  ],
+  "rule_kept": true,
+  "sheet_is_json": true,
+  "first": "2026-12-22T12:48:18.478Z",
+  "last": "2026-12-22T12:48:58.300Z",
+  "output_tokens_reported": 5538
+ }
+}

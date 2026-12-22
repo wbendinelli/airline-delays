@@ -1,0 +1,266 @@
+{
+ "queried_on": "2026-12-22",
+ "source": "api.openalex.org",
+ "sessions": {
+  "s1": [
+   {
+    "doi": "10.2307/1885620",
+    "title": "Losses from Horizontal Merger: The Effects of an Exogenous Change in Industry Structure on Cournot-Nash Equilibrium",
+    "year": 1983,
+    "venue": "The Quarterly Journal of Economics",
+    "type": "article",
+    "cited_by": 1526,
+    "has_abstract": true,
+    "abstract_words": 109
+   },
+   {
+    "doi": "10.1257/000282802762024548",
+    "title": "Airport Congestion When Carriers Have Market Power",
+    "year": 2002,
+    "venue": "American Economic Review",
+    "type": "article",
+    "cited_by": 509,
+    "has_abstract": true,
+    "abstract_words": 95
+   },
+   {
+    "doi": "10.1016/j.jue.2008.02.002",
+    "title": "Atomistic congestion tolls at concentrated airports? Seeking a unified view in the internalization debate",
+    "year": 2008,
+    "venue": "Journal of Urban Economics",
+    "type": "article",
+    "cited_by": 137,
+    "has_abstract": true,
+    "abstract_words": 146
+   },
+   {
+    "doi": "10.1016/j.ijindorg.2018.07.006",
+    "title": "Airport congestion and capacity when carriers are asymmetric",
+    "year": 2018,
+    "venue": "International Journal of Industrial Organization",
+    "type": "article",
+    "cited_by": 14,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.jue.2006.02.003",
+    "title": "Airport capacity and congestion when carriers have market power",
+    "year": 2006,
+    "venue": "Journal of Urban Economics",
+    "type": "article",
+    "cited_by": 234,
+    "has_abstract": false,
+    "abstract_words": 0
+   }
+  ],
+  "s2": [
+   {
+    "doi": "10.2307/2555525",
+    "title": "Price and Quantity Competition in a Differentiated Duopoly",
+    "year": 1984,
+    "venue": "The RAND Journal of Economics",
+    "type": "article",
+    "cited_by": 3329,
+    "has_abstract": true,
+    "abstract_words": 56
+   },
+   {
+    "doi": "10.1016/S1366-5545(99)00026-5",
+    "title": "The relationship between on-time performance and airline market share: a new approach",
+    "year": 2000,
+    "venue": "Transportation Research Part E: Logistics and Transportation Review",
+    "type": "article",
+    "cited_by": 167,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1023/A:1025565122721",
+    "title": "Competition and Service Quality in the U.S. Airline Industry",
+    "year": 2003,
+    "venue": "Review of Industrial Organization",
+    "type": "article",
+    "cited_by": 367,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.ecotra.2013.12.005",
+    "title": "Competition and service quality: New evidence from the airline industry",
+    "year": 2014,
+    "venue": "Economics of Transportation",
+    "type": "article",
+    "cited_by": 95,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.ijindorg.2021.102742",
+    "title": "Does competition increase quality? Evidence from the US airline industry",
+    "year": 2021,
+    "venue": "International Journal of Industrial Organization",
+    "type": "article",
+    "cited_by": 45,
+    "has_abstract": false,
+    "abstract_words": 0
+   }
+  ],
+  "s3": [
+   {
+    "doi": "10.1257/000282803769206269",
+    "title": "Network Effects, Congestion Externalities, and Air Traffic Delays: Or Why Not All Delays Are Evil",
+    "year": 2003,
+    "venue": "American Economic Review",
+    "type": "article",
+    "cited_by": 360,
+    "has_abstract": true,
+    "abstract_words": 99
+   },
+   {
+    "doi": "10.1016/j.ijindorg.2005.03.007",
+    "title": "Internalization of airport congestion: A network analysis",
+    "year": 2005,
+    "venue": "International Journal of Industrial Organization",
+    "type": "article",
+    "cited_by": 162,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.trb.2009.10.004",
+    "title": "Congested hubs",
+    "year": 2009,
+    "venue": "Transportation Research Part B: Methodological",
+    "type": "article",
+    "cited_by": 94,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.regsciurbeco.2015.11.002",
+    "title": "How do airlines react to airport congestion? The role of networks",
+    "year": 2015,
+    "venue": "Regional Science and Urban Economics",
+    "type": "article",
+    "cited_by": 28,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.tre.2022.103000",
+    "title": "Airport dominance, route network design and flight delays",
+    "year": 2023,
+    "venue": "Transportation Research Part E: Logistics and Transportation Review",
+    "type": "article",
+    "cited_by": 28,
+    "has_abstract": true,
+    "abstract_words": 161
+   }
+  ],
+  "s4": [
+   {
+    "doi": "10.1007/s11151-018-9632-1",
+    "title": "Do Airlines Pad Their Schedules?",
+    "year": 2018,
+    "venue": "Review of Industrial Organization",
+    "type": "article",
+    "cited_by": 44,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.tre.2021.102333",
+    "title": "Airline mitigation of propagated delays via schedule buffers: Theory and empirics",
+    "year": 2021,
+    "venue": "Transportation Research Part E: Logistics and Transportation Review",
+    "type": "article",
+    "cited_by": 69,
+    "has_abstract": true,
+    "abstract_words": 150
+   },
+   {
+    "doi": "10.1016/j.ecotra.2021.100218",
+    "title": "Airline schedule buffers and flight delays: A discrete model",
+    "year": 2021,
+    "venue": "Economics of Transportation",
+    "type": "article",
+    "cited_by": 19,
+    "has_abstract": true,
+    "abstract_words": 73
+   },
+   {
+    "doi": "10.1016/j.tre.2020.102186",
+    "title": "Are on-time performance statistics worthless? An empirical study of the flight scheduling strategies of Brazilian airlines",
+    "year": 2020,
+    "venue": "Transportation Research Part E: Logistics and Transportation Review",
+    "type": "article",
+    "cited_by": 26,
+    "has_abstract": false,
+    "abstract_words": 0
+   },
+   {
+    "doi": "10.1016/j.trb.2009.05.005",
+    "title": "Airport congestion management under uncertainty",
+    "year": 2009,
+    "venue": "Transportation Research Part B: Methodological",
+    "type": "article",
+    "cited_by": 101,
+    "has_abstract": false,
+    "abstract_words": 0
+   }
+  ],
+  "s5": [
+   {
+    "doi": "10.2307/2118466",
+    "title": "Living by the \"Golden Rule\": Multimarket Contact in the U. S. Airline Industry",
+    "year": 1994,
+    "venue": "The Quarterly Journal of Economics",
+    "type": "article",
+    "cited_by": 519,
+    "has_abstract": true,
+    "abstract_words": 226
+   },
+   {
+    "doi": "10.5465/amj.2009.37308251",
+    "title": "Multimarket Contact and Service Quality: Evidence From On-Time Performance In the U.S. Airline Industry",
+    "year": 2009,
+    "venue": "Academy of Management Journal",
+    "type": "article",
+    "cited_by": 174,
+    "has_abstract": true,
+    "abstract_words": 99
+   },
+   {
+    "doi": "10.1111/1756-2171.12070",
+    "title": "Does multimarket contact facilitate tacit collusion? Inference on conduct parameters in the airline industry",
+    "year": 2014,
+    "venue": "The RAND Journal of Economics",
+    "type": "article",
+    "cited_by": 235,
+    "has_abstract": true,
+    "abstract_words": 99
+   },
+   {
+    "doi": "10.1162/qjec.2008.123.4.1611",
+    "title": "How do Incumbents Respond to the Threat of Entry? Evidence from the Major Airlines",
+    "year": 2008,
+    "venue": "The Quarterly Journal of Economics",
+    "type": "article",
+    "cited_by": 573,
+    "has_abstract": true,
+    "abstract_words": 249
+   },
+   {
+    "doi": "10.1287/mnsc.2014.1918",
+    "title": "Do Incumbents Improve Service Quality in Response to Entry? Evidence from Airlines' On-Time Performance",
+    "year": 2014,
+    "venue": "Management Science",
+    "type": "article",
+    "cited_by": 151,
+    "has_abstract": true,
+    "abstract_words": 160
+   }
+  ]
+ }
+}

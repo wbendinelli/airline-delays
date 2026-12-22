@@ -1914,8 +1914,8 @@
    "n_holding": 46
   },
   "discussions": {
-   "n_checks": 12,
-   "n_holding": 12
+   "n_checks": 20,
+   "n_holding": 20
   },
   "n_identities": 29,
   "n_holding": 29,
@@ -2103,11 +2103,11 @@
   ]
  },
  "decisions": {
-  "n_adrs": 29
+  "n_adrs": 30
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "e8a13b3",
+  "git_commit": "225cd4d",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
