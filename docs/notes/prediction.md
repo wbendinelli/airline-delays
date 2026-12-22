@@ -131,26 +131,42 @@ The scheduled turnaround (`prev_turnaround_min`) and the flag for the existence 
 (`prev_leg`) belong to the **day before**: they are already in the published schedule. Only the outcome of the
 previous leg belongs to the second horizon.
 
-## 3. The leakage rule, and the nine checks that enforce it
+## 3. The leakage rule, and the checks around it
 
 The rule was written before the first feature (ADR-0009). In
-`src/airline_delays/prediction/leakage.py` it is executable: the nine checks run on the versioned sample in
-`tests/fixtures/` at every `pytest` (2 to 4 seconds) and on the real dataset at every
+`src/airline_delays/prediction/leakage.py` it is executable: the checks run on the versioned sample in
+`tests/fixtures/` at every `pytest` and on the real dataset at every
 `just predict`, with the result written to `reports/prediction/leakage.json`.
+They are of two kinds. A leakage check reads the values of a feature and asks whether they use only
+information available when the forecast is made. An integrity check reads names, keys, targets or the
+calendar, and passing it does not rule out a leak.
 
-| check | result |
+The stored run holds 3 leakage checks:
+
+| leakage check | result |
+|---|---|
+| `lag_windows_closed` | ok: over 1,535,464 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3) |
+| `movements_from_schedule` | ok: 1.0000 of 1,644,255 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not) |
+| `first_year_has_no_p90` | ok: 2000: 0 rows carry a p90 flag (must be 0); later years: 983,970 of 984,956 |
+
+and 6 integrity checks:
+
+| integrity check | result |
 |---|---|
 | `features_exclude_post_departure` | ok: 49 features checked against 13 forbidden names and 3 prefixes |
 | `targets_are_not_features` | ok: 5 targets and 6 diagnostics kept out of both horizons |
 | `horizons_are_nested` | ok: H-1 adds ['prev_arr_delay_min', 'prev_late15', 'prev_cancelled'] to D-1's 46 features |
-| `lag_windows_closed` | ok: over 1,535,464 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3) |
-| `movements_from_schedule` | ok: 1.0000 of 1,644,255 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not) |
 | `previous_leg_precedes_departure` | ok: 453,524 linked legs, 0 with a negative turnaround, 0 with none, 0 turnarounds on unlinked flights |
 | `targets_null_without_actual` | ok: 33,250 realised flights out of scope for reading B keep no arrival target (ADR-0017), 437,035 are read as no alteration reported, and 1,232 suspect timestamps are excluded (ADR-0015); 0 rows disagreeing |
-| `first_year_has_no_p90` | ok: 2000: 0 rows carry a p90 flag (must be 0); later years: 983,970 of 984,956 |
 | `calendar_matches_the_table` | ok: 92 dated holidays, 27,404 flagged flights, 0 wrong |
 
-Two deserve an explanation.
+Two leakage checks were added after that run and have passed on the fixture only.
+`lagged_features_use_earlier_months` rebuilds each of the 14 features read from earlier months,
+`flight_no_late15_l3` included, with the flight's own month and everything later removed.
+`inbound_delay_ignores_the_clock` compares the feature of the second horizon with the inbound leg's own
+arrival delay, landed or not one hour before departure (ADR-0026). The next full run stores both.
+
+Two of the stored checks deserve an explanation.
 
 **`movements_from_schedule`.** The staged layer has `dep_hour` and `arr_hour`, and it is
 tempting to reuse them. They will not do: `src/airline_delays/staging/build.py` computes them over
@@ -167,7 +183,7 @@ an R² from 0.58 to 0.82. The check compares each `route_late15_l1` with the rat
 route in *t-1* **and** in *t*, in the cells where the two differ, and requires it to match
 the first and not the second. A companion test
 (`test_a_planted_leak_is_caught`) plants the leakage on purpose and requires the
-check to fail. Without it, all the others could be passing because they do not look.
+check to fail. Without it, the check could be passing because it does not look.
 
 The peak-hour flag (`origin_p90_hour`, `dest_p90_hour`) is also a closed
 window: it compares the scheduled movements of the hour with the p90 of the **previous calendar
@@ -356,6 +372,10 @@ congestion does contribute, through `origin_movements_hour`: 5th on the day ahea
 
 ### 5.1. Calibration
 
+The table below is the 2013 fold, one of the better ones. The eight folds are in
+`reports/prediction/results.md` and are read in Appendix A of the study, section 6: in 2006 the
+day-ahead model predicted 0.221 on average and observed 0.302.
+
 | bin | n | share | mean predicted | observed |
 |---|---|---|---|---|
 | 0.0-0.1 | 273,927 | 30.7% | 0.068 | 0.063 |
@@ -374,9 +394,9 @@ rows) the calibration is good: the difference between predicted and observed lie
 to 0.023. Above that the model becomes overconfident, and increasingly so: it predicts 0.740
 where it observes 0.679 (2,369 flights), 0.840 where it observes 0.696 (757) and 0.936 where
 it observes 0.543 (230). It is not a practical problem at this volume (the three bins together
-are 0.4% of the rows), but it is the direction of the error that should be expected from a model
-trained in a period with a higher base rate, and it is the kind of thing that the AUC
-alone does not show. The bins of the second horizon are in
+are 0.4% of the rows), and it is the kind of thing that the AUC alone does not show. The base rate
+of the training years does not explain the direction of the error across folds: it was below the test
+year's in 2008, when the model predicted too much, and above it in 2010, when it predicted too little. The bins of the second horizon are in
 `reports/prediction/calibration.json`.
 
 ## 6. Cost
@@ -455,7 +475,7 @@ stays at 1.8 GB because `src/airline_delays/prediction/split.py` reads and filte
 ```bash
 just predict-dataset   # the flight table, one scan per year of data/staged
 just predict           # rebuilds the table and runs the full evaluation
-uv run pytest -q       # includes the nine leakage checks on the fixture
+uv run pytest -q       # includes the leakage and integrity checks on the fixture
 uv run airline-delays predict --render   # rewrites results.md from the versioned JSON files
 ```
 

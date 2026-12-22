@@ -218,10 +218,10 @@ report, give another directory:
 | `reports/theory/figures.json` and `reports/theory/figures/*.svg`, Figures 1 to 11 of this study | `src/airline_delays/theory/figures.py`, functions `fig1` to `fig11` | `just theory` | yes |
 | `reports/theory/unified.json`, `unified.md` and `figures/unified_two_concentrations.svg`, the game of chapter 9 | `src/airline_delays/theory/unified.py`, written by `unified_report.py` | `just theory` | yes |
 | `reports/theory/extensions.json`, `extensions.md` and `figures/extension_fringe.svg`, `extension_entry.svg` and `extension_instruments.svg`, the three extensions of the game (`docs/extensions/`) | `src/airline_delays/theory/extensions.py`, written by `extensions_report.py` | `just theory` | yes |
-| `reports/exhibits/*.json`, `results.md` and `figures/*.svg`, the three evidence exhibits | `src/airline_delays/reporting/exhibits.py` | `just exhibits` | yes |
+| `reports/exhibits/*.json`, `results.md` and `figures/*.svg`, the four evidence exhibits | `src/airline_delays/reporting/exhibits.py` | `just exhibits` | yes |
 | `reports/extensions/entry_event_study.json`, `entry_event_study.md` and its figure, an extension | `src/airline_delays/estimation/event_study.py`, written by `src/airline_delays/reporting/event_study_report.py` | `just event-study` | yes |
 | `reports/prediction/dataset.json`, the accounting of the modelling table | `src/airline_delays/prediction/dataset.py`, written by `run.py` | `just predict` | no: `data/staged/` |
-| `reports/prediction/leakage.json`, the leakage checks | `src/airline_delays/prediction/leakage.py` | `just predict` | no: `data/staged/` |
+| `reports/prediction/leakage.json`, the leakage and integrity checks | `src/airline_delays/prediction/leakage.py` | `just predict` | no: `data/staged/` |
 | `reports/prediction/rolling.json`, `fixed.json`, `calibration.json`, `importance.json` | `src/airline_delays/prediction/run.py`, with `train.py`, `split.py` and `evaluate.py` | `just predict` | no: `data/staged/` |
 | `reports/prediction/results.md` | `src/airline_delays/prediction/run.py` | `uv run airline-delays predict --render` | yes: re-rendered from the committed JSON; `just predict` also rebuilds that JSON |
 | `reports/prediction/null_actual_by_carrier.csv` | `scripts/null_actual_by_carrier.py` | `uv run python scripts/null_actual_by_carrier.py` | no: `data/staged/` |

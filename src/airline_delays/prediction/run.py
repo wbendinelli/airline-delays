@@ -22,7 +22,8 @@ Outputs, all under ``reports/prediction/``:
     The same headline run under the superseded reading A, kept so the
     sensitivity block in ``results.md`` can print both. Not regenerated.
 ``leakage.json``
-    `prediction.leakage` run against the real dataset, not only the fixture.
+    The leakage and integrity checks of `prediction.leakage`, run against the real
+    dataset, not only the fixture.
 ``results.md``
     The same content as Markdown: every number in it is read from the JSON
     above, so none is typed by hand, and `--render` rebuilds it from the
@@ -561,12 +562,13 @@ def runtime(
 
 
 def _leakage(dataset_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
-    """Run the leakage checks against the real dataset, not only the fixture.
+    """Run the leakage and integrity checks against the real dataset, not only the fixture.
 
     Two years, the build's first and its last: the first because the busy-hour
     check asks that a window which has not opened yet be empty, the last because
     it is the year the headline fold predicts. Everything in between is the same
-    code path over the same joins.
+    code path over the same joins. The flight-number window of a January reaches
+    into the year before, so the monthly counts cover that year too.
     """
     import pandas as pd
 
@@ -592,9 +594,12 @@ def _leakage(dataset_dir: Path, manifest: dict[str, Any]) -> dict[str, Any]:
             ],
             ignore_index=True,
         )
+        built = {int(entry["year"]) for entry in manifest["by_year"]}
+        wanted = tuple(sorted(built & {year - back for year in years for back in (0, 1)}))
+        flight_months = ds.flight_number_months(con, ds.STAGED_DIR, wanted)
     finally:
         con.close()
-    checks = lk.run_all(frame, fact, staged)
+    checks = lk.run_all(frame, fact, staged, flight_months)
     lk.assert_all(checks)
     return {"years": list(years), "rows": len(frame), "checks": lk.as_records(checks)}
 
@@ -720,7 +725,7 @@ def write_markdown(
             )
     lines += _calibration_block(rolling, out_dir)
     lines += _reading_sensitivity(rolling, out_dir)
-    lines += _leakage_block(out_dir)
+    lines += _leakage_block(rolling, out_dir)
     lines += _model_block(rolling)
     lines += _accounting_block(manifest)
     lines += [
@@ -905,50 +910,101 @@ def _model_block(rolling: dict[str, Any]) -> list[str]:
 
 
 def _calibration_block(rolling: dict[str, Any], out_dir: Path) -> list[str]:
-    """Predicted probability against observed frequency on the last rolling fold.
+    """Predicted probability against observed frequency, in every rolling fold.
 
-    Read from `calibration.json`, which carries every fold; the page prints the
-    fold the importance tables use, both horizons side by side.
+    Read from `calibration.json`: one line per fold and horizon first, then the ten
+    bins of each fold, so no year stands for the others.
     """
     path = Path(out_dir) / CALIBRATION_NAME
     if not path.exists():
         return []
-    name = rolling["folds"][-1]["name"]
-    fold = json.loads(path.read_text(encoding="utf-8")).get(name, {})
-    d1, h1 = fold.get("D-1", []), fold.get("H-1", [])
-    if not d1:
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    folds = [entry for entry in rolling["folds"] if stored.get(entry["name"], {}).get("D-1")]
+    if not folds:
         return []
-    by_bin = {round(row["bin_low"], 1): row for row in h1}
     lines = [
         "",
-        f"## Calibration, {name}",
+        "## Calibration, every fold",
         "",
-        "Predicted probability against observed frequency, in ten bins of the",
-        "predicted probability. A calibrated model has `mean predicted` equal to",
-        "`observed`; `share` is the bin's share of the test rows. The other folds are",
-        f"in `reports/prediction/{CALIBRATION_NAME}`.",
+        "Mean predicted probability against the observed share of late flights, by test",
+        "year. `gap` is observed minus predicted, in percentage points: positive where the",
+        "model expected fewer late flights than there were. `bin gap` is the mean absolute",
+        "gap over the ten bins of the predicted probability, weighted by their flights.",
+        "`late in training` is the share of late flights in the years the trees were fitted on.",
         "",
         (
-            f"| predicted | {DAY} n | {DAY} share | {DAY} mean predicted | {DAY} observed |"
-            f" {KNOWN} n | {KNOWN} share | {KNOWN} mean predicted | {KNOWN} observed |"
+            f"| test year | late in training | observed | {DAY} predicted | {DAY} gap |"
+            f" {DAY} bin gap | {KNOWN} predicted | {KNOWN} gap | {KNOWN} bin gap |"
         ),
         "|---|---|---|---|---|---|---|---|---|",
     ]
-    for row in d1:
-        low = round(row["bin_low"], 1)
-        other = by_bin.get(low, {})
+    day_ahead: dict[int, dict[str, Any]] = {}
+    for entry in folds:
+        year = entry["test_years"][0]
+        cells = []
+        for horizon in HORIZON_NAMES:
+            rows = stored[entry["name"]].get(horizon)
+            if not rows:
+                cells.append("n/a | n/a | n/a")
+                continue
+            whole = ev.calibration_summary(rows)
+            if horizon == "D-1":
+                day_ahead[year] = whole
+            cells.append(
+                f"{_num(whole['mean_predicted'], 3)} | {100 * whole['gap']:+.1f} | "
+                f"{100 * whole['mean_absolute_bin_gap']:.1f}"
+            )
         lines.append(
-            f"| {low:.1f}-{round(row['bin_high'], 1):.1f} | {row['n']:,d} | "
-            f"{_num(row['share'], 3)} | {_num(row['mean_predicted'], 3)} | "
-            f"{_num(row['observed'], 3)} | {other.get('n', 0):,d} | "
-            f"{_num(other.get('share'), 3)} | {_num(other.get('mean_predicted'), 3)} | "
-            f"{_num(other.get('observed'), 3)} |"
+            f"| {year} | {_num(entry['base_rate_train'], 3)} | "
+            f"{_num(day_ahead[year]['observed'], 3)} | {' | '.join(cells)} |"
         )
+    widest = max(day_ahead, key=lambda year: abs(day_ahead[year]["gap"]))
+    closest = min(day_ahead, key=lambda year: abs(day_ahead[year]["gap"]))
+    under = [str(year) for year, whole in day_ahead.items() if whole["gap"] > 0]
+    over = [str(year) for year, whole in day_ahead.items() if whole["gap"] <= 0]
+    lines += [
+        "",
+        (
+            f"The {DAY} model expected too few late flights in {', '.join(under) or 'no year'} "
+            f"and too many in {', '.join(over) or 'no year'}. The widest gap is in {widest}: "
+            f"{_num(day_ahead[widest]['mean_predicted'], 3)} predicted, "
+            f"{_num(day_ahead[widest]['observed'], 3)} observed. The narrowest is in {closest}: "
+            f"{_num(day_ahead[closest]['mean_predicted'], 3)} predicted, "
+            f"{_num(day_ahead[closest]['observed'], 3)} observed. The same bins are drawn in "
+            "`reports/exhibits/figures/prediction_calibration.svg`."
+        ),
+        "",
+        "In the tables below a calibrated model has `mean predicted` equal to `observed`;",
+        "`share` is the bin's share of the test rows. Read `n` before reading a high bin.",
+    ]
+    for entry in folds:
+        lines += _calibration_bins(entry["name"], stored[entry["name"]])
     return lines
 
 
-def _leakage_block(out_dir: Path) -> list[str]:
-    """The leakage rule and the result of every check on the real flight table."""
+def _calibration_bins(name: str, fold: dict[str, Any]) -> list[str]:
+    """The bins of one fold, both horizons side by side; a bin with no flight prints `--`."""
+    by_bin = {
+        horizon: {round(row["bin_low"], 1): row for row in fold.get(horizon, [])}
+        for horizon in HORIZON_NAMES
+    }
+    columns = ("n", "share", "mean predicted", "observed")
+    heads = " | ".join(f"{label} {column}" for label in (DAY, KNOWN) for column in columns)
+    lines = ["", f"### {name}", "", f"| predicted | {heads} |", "|---|" + "---|" * 8]
+    for low in sorted(set().union(*by_bin.values())):
+        cells = []
+        for horizon in HORIZON_NAMES:
+            row = by_bin[horizon].get(low, {})
+            cells.append(
+                f"{row.get('n', 0):,d} | {_num(row.get('share'), 3)} | "
+                f"{_num(row.get('mean_predicted'), 3)} | {_num(row.get('observed'), 3)}"
+            )
+        lines.append(f"| {low:.1f}-{low + 0.1:.1f} | {' | '.join(cells)} |")
+    return lines
+
+
+def _leakage_block(rolling: dict[str, Any], out_dir: Path) -> list[str]:
+    """The stored checks under two names, and the checks the stored run did not have yet."""
     path = Path(out_dir) / LEAKAGE_NAME
     if not path.exists():
         return []
@@ -957,25 +1013,58 @@ def _leakage_block(out_dir: Path) -> list[str]:
     if not checks:
         return []
     years = " and ".join(str(year) for year in doc.get("years", []))
+    groups = {
+        family: [check for check in checks if lk.FAMILY[check["name"]] == family]
+        for family in ("leakage", "integrity")
+    }
     lines = [
         "",
-        "## Leakage checks (ADR-0009)",
+        "## Leakage and integrity checks (ADR-0009)",
         "",
         "The rule was written before the first feature: nothing of the flight itself",
         "after departure, no aggregate of the same month that contains the flight, and",
-        "historical windows closed before the flight date. The checks of",
+        "historical windows closed before the month of the flight. The checks of",
         "`src/airline_delays/prediction/leakage.py` below ran on the real flight table",
-        f"(years {years}, {doc.get('rows', 0):,d} rows); `tests/test_prediction_leakage.py`",
-        "runs the same checks on the committed fixture.",
-        "",
-        "| check | result | what was measured |",
-        "|---|---|---|",
+        (
+            f"(years {years}, {doc.get('rows', 0):,d} rows): {len(groups['leakage'])} leakage "
+            f"checks and {len(groups['integrity'])} integrity checks."
+        ),
+        "`tests/test_prediction_leakage.py` runs the same checks on the committed fixture.",
     ]
-    for check in checks:
-        detail = str(check["detail"]).replace("|", "\\|")
-        lines.append(
-            f"| `{check['name']}` | {'passed' if check['passed'] else 'FAILED'} | {detail} |"
-        )
+    missing = [name for name in lk.FAMILY if name not in {check["name"] for check in checks}]
+    if missing:
+        names = " and ".join(f"`{name}` ({lk.FAMILY[name]})" for name in missing)
+        lines += [
+            "",
+            f"The stored run ({rolling['meta']['generated_at'][:10]}) predates {names}. Until the",
+            "next full run stores a result, they have run on the fixture only.",
+        ]
+    lines += [
+        "",
+        "The monthly windows close by scheduled date. For a flight on the first day of a month",
+        "they include the evening before, which a forecast issued the day before had not seen",
+        "in full. No check here measures that case.",
+    ]
+    openings = {
+        "leakage": "What a feature's values may use: only information available when the "
+        "forecast is made.",
+        "integrity": "Names, keys, targets and calendar: the table is what it says it is. "
+        "Passing these does not rule out a leak.",
+    }
+    for family, members in groups.items():
+        lines += [
+            "",
+            f"### {family.capitalize()} checks: {len(members)}",
+            "",
+            openings[family],
+            "",
+            "| check | result | what was measured |",
+            "|---|---|---|",
+        ]
+        for check in members:
+            detail = str(check["detail"]).replace("|", "\\|")
+            result = "passed" if check["passed"] else "FAILED"
+            lines.append(f"| `{check['name']}` | {result} | {detail} |")
     return lines
 
 

@@ -163,6 +163,7 @@ def ml_dataset(tmp_path_factory, staged_tree: Path, built, groups_csv: Path, ext
     import pandas as pd
 
     from airline_delays.prediction import dataset as ds
+    from airline_delays.staging import connect
 
     out = tmp_path_factory.mktemp("ml")
     result = ds.build_dataset(
@@ -178,4 +179,14 @@ def ml_dataset(tmp_path_factory, staged_tree: Path, built, groups_csv: Path, ext
         [pd.read_parquet(path) for path in sorted(staged_tree.glob("year=*/*.parquet"))],
         ignore_index=True,
     )
-    return {"dir": out, "result": result, "frame": frame, "fact": built["fact"], "staged": staged}
+    con = connect(memory_limit="2GB", threads=2)
+    flight_months = ds.flight_number_months(con, staged_tree, result.years, groups_csv)
+    con.close()
+    return {
+        "dir": out,
+        "result": result,
+        "frame": frame,
+        "fact": built["fact"],
+        "staged": staged,
+        "flight_months": flight_months,
+    }

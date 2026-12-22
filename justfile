@@ -81,7 +81,7 @@ theory:
     uv run airline-delays theory
 
 [group('9-reporting')]
-[doc('The three evidence exhibits, figures and numbers -> reports/exhibits/ (a few seconds)')]
+[doc('The four evidence exhibits, figures and numbers -> reports/exhibits/ (a few seconds)')]
 exhibits:
     uv run airline-delays exhibits
 

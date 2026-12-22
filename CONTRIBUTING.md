@@ -51,7 +51,9 @@ A red job is fixed at its cause, never by weakening the check.
 2. **No number on the entry pages that is not a value of `reports/summary.json`**
    (`airline-delays summary`) or marked as a transcription from an outside
    document. `scripts/check_prose_numbers.py` enforces it; a number without a
-   script behind it is removed, not defended.
+   script behind it is removed, not defended. In the sections listed in
+   `docs/editorial/number-keys.toml` the number must also come from the keys
+   declared for that section.
 3. **Never commit anything under `data/raw/`, `data/staged/` or `data/derived/`**
    beyond their `README.md` and `data/raw/manifest.json`. They are regenerated
    from ANAC's files. The tracked data live in `data/analysis/` and

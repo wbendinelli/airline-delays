@@ -142,12 +142,12 @@ leg has no effect on the indices.
 """
 
 H1_LEAD_MIN = 60.0
-"""The at-gate horizon: one hour before the scheduled departure.
+"""One hour before the scheduled departure, the clock of the ``prev_arr_known_h1`` diagnostic.
 
-Used only for the ``prev_arr_known_h1`` diagnostic. ADR-0009 defines H-1 as
-"with the previous leg's actual delay"; where the inbound leg actually lands
-*later* than this lead time the feature is optimistic, and the share of links
-in that position is measured per year rather than silently repaired.
+It does not define the second horizon. H-1 is "inbound delay known" (ADR-0026): the
+feature carries the previous leg's actual delay wherever that leg landed, before this
+clock or after it. The share of links that had landed by it is measured per year, and
+`prediction.leakage.check_inbound_delay_ignores_the_clock` tests that reading.
 """
 
 # ---------------------------------------------------------------------- columns
@@ -238,7 +238,7 @@ FEATURES_H1_ONLY: tuple[str, ...] = (
     "prev_late15",
     "prev_cancelled",
 )
-"""What the gate adds at H-1: the *inbound* leg's outcome, never this flight's."""
+"""What "inbound delay known" (H-1) adds: the *inbound* leg's outcome, never this flight's."""
 
 FEATURES_H1: tuple[str, ...] = (*FEATURES_D1, *FEATURES_H1_ONLY)
 
@@ -1073,6 +1073,29 @@ def _register_flight_number_lags(con: Any, carry: pd.DataFrame | None) -> pd.Dat
     return pd.DataFrame(store[store["ym"].isin(keep)])
 
 
+def flight_number_months(
+    con: Any, staged_dir: Path, years: tuple[int, ...], groups_path: Path | None = None
+) -> pd.DataFrame:
+    """Late and observed arrivals per flight number and month, before any window is applied.
+
+    What `prediction.leakage` rebuilds the three-month window from. The build does not
+    call it: it reads the same query year by year and carries the tail forward.
+    """
+    import pandas as pd
+
+    carriers_mod.GroupTable.load(groups_path or EXTERNAL_DIR / "groups.csv").register(con)
+    parts = []
+    for year in years:
+        con.execute(
+            f"CREATE OR REPLACE TEMP TABLE ml_year AS SELECT {_YEAR_COLUMNS} "
+            f"FROM {fact_mod.year_source_sql(staged_dir, year)}"
+        )
+        parts.append(con.execute(flight_number_sql()).df())
+    months = pd.concat(parts, ignore_index=True)
+    keys = ["airline", "flight_number", "ym"]
+    return pd.DataFrame(months.groupby(keys, as_index=False, observed=True).sum())
+
+
 def _finalise(frame: pd.DataFrame) -> pd.DataFrame:
     """Tight dtypes and the declared column order."""
     for name, dtype in DTYPES.items():
@@ -1275,6 +1298,7 @@ __all__ = [
     "build_dataset",
     "calendar_frame",
     "collapse_fact",
+    "flight_number_months",
     "monthly_lags",
     "read_dataset",
 ]

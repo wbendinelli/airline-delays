@@ -111,12 +111,136 @@ depends on, so the two rankings can differ.
 | `airline` | 0.0019 | 0.0001 | 235,256 |
 | `is_high_season` | 0.0017 | 0.0001 | 59,259 |
 
-## Calibration, rolling_2013
+## Calibration, every fold
 
-Predicted probability against observed frequency, in ten bins of the
-predicted probability. A calibrated model has `mean predicted` equal to
-`observed`; `share` is the bin's share of the test rows. The other folds are
-in `reports/prediction/calibration.json`.
+Mean predicted probability against the observed share of late flights, by test
+year. `gap` is observed minus predicted, in percentage points: positive where the
+model expected fewer late flights than there were. `bin gap` is the mean absolute
+gap over the ten bins of the predicted probability, weighted by their flights.
+`late in training` is the share of late flights in the years the trees were fitted on.
+
+| test year | late in training | observed | day ahead predicted | day ahead gap | day ahead bin gap | inbound delay known predicted | inbound delay known gap | inbound delay known bin gap |
+|---|---|---|---|---|---|---|---|---|
+| 2006 | 0.199 | 0.302 | 0.221 | +8.0 | 8.1 | 0.252 | +5.0 | 5.0 |
+| 2007 | 0.213 | 0.411 | 0.350 | +6.1 | 6.1 | 0.367 | +4.3 | 4.3 |
+| 2008 | 0.231 | 0.286 | 0.321 | -3.5 | 3.7 | 0.306 | -1.9 | 2.5 |
+| 2009 | 0.262 | 0.202 | 0.219 | -1.6 | 1.8 | 0.212 | -1.0 | 1.3 |
+| 2010 | 0.266 | 0.243 | 0.222 | +2.2 | 2.4 | 0.216 | +2.7 | 2.8 |
+| 2011 | 0.256 | 0.245 | 0.245 | +0.1 | 0.5 | 0.241 | +0.4 | 1.0 |
+| 2012 | 0.254 | 0.215 | 0.231 | -1.7 | 1.7 | 0.225 | -1.0 | 1.4 |
+| 2013 | 0.252 | 0.163 | 0.173 | -1.0 | 1.0 | 0.169 | -0.6 | 0.6 |
+
+The day ahead model expected too few late flights in 2006, 2007, 2010, 2011 and too many in 2008, 2009, 2012, 2013. The widest gap is in 2006: 0.221 predicted, 0.302 observed. The narrowest is in 2011: 0.245 predicted, 0.245 observed. The same bins are drawn in `reports/exhibits/figures/prediction_calibration.svg`.
+
+In the tables below a calibrated model has `mean predicted` equal to `observed`;
+`share` is the bin's share of the test rows. Read `n` before reading a high bin.
+
+### rolling_2006
+
+| predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 89,700 | 0.193 | 0.067 | 0.096 | 140,581 | 0.302 | 0.059 | 0.075 |
+| 0.1-0.2 | 150,705 | 0.324 | 0.148 | 0.204 | 119,606 | 0.257 | 0.147 | 0.183 |
+| 0.2-0.3 | 111,293 | 0.239 | 0.247 | 0.358 | 81,322 | 0.175 | 0.246 | 0.319 |
+| 0.3-0.4 | 65,377 | 0.141 | 0.344 | 0.485 | 44,500 | 0.096 | 0.344 | 0.463 |
+| 0.4-0.5 | 27,917 | 0.060 | 0.443 | 0.565 | 24,229 | 0.052 | 0.445 | 0.578 |
+| 0.5-0.6 | 12,614 | 0.027 | 0.542 | 0.658 | 10,226 | 0.022 | 0.544 | 0.625 |
+| 0.6-0.7 | 4,725 | 0.010 | 0.644 | 0.692 | 5,744 | 0.012 | 0.647 | 0.712 |
+| 0.7-0.8 | 1,698 | 0.004 | 0.741 | 0.684 | 3,989 | 0.009 | 0.750 | 0.779 |
+| 0.8-0.9 | 716 | 0.002 | 0.842 | 0.763 | 5,802 | 0.012 | 0.858 | 0.877 |
+| 0.9-1.0 | 430 | 0.001 | 0.939 | 0.853 | 29,176 | 0.063 | 0.959 | 0.982 |
+
+### rolling_2007
+
+| predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 34,359 | 0.072 | 0.064 | 0.063 | 77,759 | 0.163 | 0.057 | 0.065 |
+| 0.1-0.2 | 71,213 | 0.149 | 0.154 | 0.172 | 82,285 | 0.172 | 0.147 | 0.178 |
+| 0.2-0.3 | 90,190 | 0.189 | 0.250 | 0.293 | 67,675 | 0.142 | 0.250 | 0.295 |
+| 0.3-0.4 | 91,696 | 0.192 | 0.350 | 0.412 | 64,499 | 0.135 | 0.350 | 0.401 |
+| 0.4-0.5 | 93,259 | 0.195 | 0.450 | 0.540 | 60,202 | 0.126 | 0.449 | 0.525 |
+| 0.5-0.6 | 60,506 | 0.127 | 0.545 | 0.653 | 43,357 | 0.091 | 0.545 | 0.626 |
+| 0.6-0.7 | 27,849 | 0.058 | 0.641 | 0.749 | 22,926 | 0.048 | 0.643 | 0.721 |
+| 0.7-0.8 | 6,693 | 0.014 | 0.735 | 0.792 | 9,059 | 0.019 | 0.742 | 0.794 |
+| 0.8-0.9 | 1,433 | 0.003 | 0.840 | 0.886 | 6,745 | 0.014 | 0.854 | 0.904 |
+| 0.9-1.0 | 132 | 0.000 | 0.929 | 0.886 | 42,823 | 0.090 | 0.965 | 0.978 |
+
+### rolling_2008
+
+| predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 77,593 | 0.135 | 0.058 | 0.066 | 131,277 | 0.228 | 0.053 | 0.062 |
+| 0.1-0.2 | 98,956 | 0.172 | 0.151 | 0.144 | 111,518 | 0.194 | 0.147 | 0.150 |
+| 0.2-0.3 | 108,572 | 0.189 | 0.250 | 0.219 | 88,118 | 0.153 | 0.248 | 0.229 |
+| 0.3-0.4 | 98,835 | 0.172 | 0.348 | 0.300 | 72,398 | 0.126 | 0.349 | 0.312 |
+| 0.4-0.5 | 78,092 | 0.136 | 0.448 | 0.383 | 58,812 | 0.102 | 0.448 | 0.386 |
+| 0.5-0.6 | 60,589 | 0.105 | 0.547 | 0.477 | 44,847 | 0.078 | 0.547 | 0.474 |
+| 0.6-0.7 | 34,550 | 0.060 | 0.644 | 0.584 | 25,293 | 0.044 | 0.645 | 0.602 |
+| 0.7-0.8 | 13,850 | 0.024 | 0.740 | 0.701 | 10,902 | 0.019 | 0.741 | 0.736 |
+| 0.8-0.9 | 2,378 | 0.004 | 0.835 | 0.810 | 5,821 | 0.010 | 0.851 | 0.868 |
+| 0.9-1.0 | 1,119 | 0.002 | 0.952 | 0.889 | 25,548 | 0.044 | 0.970 | 0.959 |
+
+### rolling_2009
+
+| predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 155,521 | 0.234 | 0.066 | 0.068 | 229,067 | 0.344 | 0.054 | 0.059 |
+| 0.1-0.2 | 214,123 | 0.322 | 0.148 | 0.137 | 185,859 | 0.279 | 0.146 | 0.141 |
+| 0.2-0.3 | 142,567 | 0.214 | 0.245 | 0.222 | 106,723 | 0.160 | 0.245 | 0.225 |
+| 0.3-0.4 | 73,721 | 0.111 | 0.344 | 0.306 | 54,724 | 0.082 | 0.344 | 0.312 |
+| 0.4-0.5 | 37,689 | 0.057 | 0.444 | 0.396 | 31,005 | 0.047 | 0.446 | 0.402 |
+| 0.5-0.6 | 20,650 | 0.031 | 0.545 | 0.504 | 18,554 | 0.028 | 0.546 | 0.501 |
+| 0.6-0.7 | 11,133 | 0.017 | 0.645 | 0.625 | 11,064 | 0.017 | 0.644 | 0.622 |
+| 0.7-0.8 | 5,107 | 0.008 | 0.743 | 0.750 | 6,555 | 0.010 | 0.746 | 0.765 |
+| 0.8-0.9 | 2,666 | 0.004 | 0.850 | 0.881 | 4,774 | 0.007 | 0.850 | 0.863 |
+| 0.9-1.0 | 2,230 | 0.003 | 0.930 | 0.941 | 17,082 | 0.026 | 0.965 | 0.944 |
+
+### rolling_2010
+
+| predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 161,062 | 0.202 | 0.068 | 0.081 | 279,525 | 0.351 | 0.056 | 0.072 |
+| 0.1-0.2 | 269,674 | 0.339 | 0.147 | 0.164 | 213,627 | 0.268 | 0.145 | 0.177 |
+| 0.2-0.3 | 175,006 | 0.220 | 0.246 | 0.272 | 120,281 | 0.151 | 0.245 | 0.280 |
+| 0.3-0.4 | 97,279 | 0.122 | 0.344 | 0.382 | 69,981 | 0.088 | 0.346 | 0.382 |
+| 0.4-0.5 | 47,565 | 0.060 | 0.444 | 0.487 | 39,613 | 0.050 | 0.445 | 0.487 |
+| 0.5-0.6 | 24,949 | 0.031 | 0.545 | 0.585 | 22,195 | 0.028 | 0.546 | 0.593 |
+| 0.6-0.7 | 12,544 | 0.016 | 0.644 | 0.668 | 13,378 | 0.017 | 0.646 | 0.700 |
+| 0.7-0.8 | 5,946 | 0.007 | 0.741 | 0.711 | 9,100 | 0.011 | 0.748 | 0.756 |
+| 0.8-0.9 | 1,508 | 0.002 | 0.847 | 0.601 | 6,762 | 0.008 | 0.849 | 0.825 |
+| 0.9-1.0 | 826 | 0.001 | 0.933 | 0.522 | 21,897 | 0.027 | 0.965 | 0.950 |
+
+### rolling_2011
+
+| predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 136,441 | 0.152 | 0.071 | 0.079 | 235,831 | 0.263 | 0.059 | 0.068 |
+| 0.1-0.2 | 282,307 | 0.314 | 0.150 | 0.152 | 250,660 | 0.279 | 0.147 | 0.155 |
+| 0.2-0.3 | 215,494 | 0.240 | 0.246 | 0.239 | 161,526 | 0.180 | 0.246 | 0.238 |
+| 0.3-0.4 | 125,675 | 0.140 | 0.345 | 0.341 | 95,111 | 0.106 | 0.346 | 0.338 |
+| 0.4-0.5 | 72,268 | 0.080 | 0.446 | 0.446 | 59,945 | 0.067 | 0.446 | 0.437 |
+| 0.5-0.6 | 41,126 | 0.046 | 0.544 | 0.562 | 35,573 | 0.040 | 0.546 | 0.560 |
+| 0.6-0.7 | 17,831 | 0.020 | 0.643 | 0.662 | 20,638 | 0.023 | 0.645 | 0.676 |
+| 0.7-0.8 | 6,244 | 0.007 | 0.736 | 0.735 | 10,844 | 0.012 | 0.745 | 0.782 |
+| 0.8-0.9 | 647 | 0.001 | 0.838 | 0.790 | 7,359 | 0.008 | 0.852 | 0.877 |
+| 0.9-1.0 | 83 | 0.000 | 0.923 | 0.819 | 20,629 | 0.023 | 0.959 | 0.965 |
+
+### rolling_2012
+
+| predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
+|---|---|---|---|---|---|---|---|---|
+| 0.0-0.1 | 155,585 | 0.165 | 0.073 | 0.067 | 263,037 | 0.279 | 0.058 | 0.064 |
+| 0.1-0.2 | 319,716 | 0.339 | 0.148 | 0.133 | 277,461 | 0.295 | 0.147 | 0.141 |
+| 0.2-0.3 | 220,170 | 0.234 | 0.246 | 0.224 | 171,812 | 0.182 | 0.245 | 0.228 |
+| 0.3-0.4 | 124,689 | 0.132 | 0.345 | 0.320 | 95,549 | 0.101 | 0.345 | 0.320 |
+| 0.4-0.5 | 67,432 | 0.072 | 0.444 | 0.424 | 52,811 | 0.056 | 0.445 | 0.411 |
+| 0.5-0.6 | 34,045 | 0.036 | 0.543 | 0.529 | 30,143 | 0.032 | 0.545 | 0.508 |
+| 0.6-0.7 | 15,136 | 0.016 | 0.642 | 0.633 | 16,987 | 0.018 | 0.645 | 0.602 |
+| 0.7-0.8 | 4,888 | 0.005 | 0.738 | 0.732 | 9,568 | 0.010 | 0.745 | 0.703 |
+| 0.8-0.9 | 441 | 0.000 | 0.823 | 0.794 | 6,838 | 0.007 | 0.850 | 0.814 |
+| 0.9-1.0 | 0 | -- | -- | -- | 17,896 | 0.019 | 0.966 | 0.957 |
+
+### rolling_2013
 
 | predicted | day ahead n | day ahead share | day ahead mean predicted | day ahead observed | inbound delay known n | inbound delay known share | inbound delay known mean predicted | inbound delay known observed |
 |---|---|---|---|---|---|---|---|---|
@@ -154,25 +278,43 @@ differs, and the base rate says so.
 | 2012 | 942,104 | 942,102 | 0.215 | 0.215 | 0.6985 | 0.7191 | 0.7538 | 0.7652 | 0.1534 | 0.1498 |
 | 2013 | 893,657 | 893,670 | 0.163 | 0.163 | 0.7113 | 0.7149 | 0.7488 | 0.7568 | 0.1236 | 0.1236 |
 
-## Leakage checks (ADR-0009)
+## Leakage and integrity checks (ADR-0009)
 
 The rule was written before the first feature: nothing of the flight itself
 after departure, no aggregate of the same month that contains the flight, and
-historical windows closed before the flight date. The checks of
+historical windows closed before the month of the flight. The checks of
 `src/airline_delays/prediction/leakage.py` below ran on the real flight table
-(years 2000 and 2013, 1,644,255 rows); `tests/test_prediction_leakage.py`
-runs the same checks on the committed fixture.
+(years 2000 and 2013, 1,644,255 rows): 3 leakage checks and 6 integrity checks.
+`tests/test_prediction_leakage.py` runs the same checks on the committed fixture.
+
+The stored run (2026-09-05) predates `lagged_features_use_earlier_months` (leakage) and `inbound_delay_ignores_the_clock` (leakage). Until the
+next full run stores a result, they have run on the fixture only.
+
+The monthly windows close by scheduled date. For a flight on the first day of a month
+they include the evening before, which a forecast issued the day before had not seen
+in full. No check here measures that case.
+
+### Leakage checks: 3
+
+What a feature's values may use: only information available when the forecast is made.
+
+| check | result | what was measured |
+|---|---|---|
+| `lag_windows_closed` | passed | over 1,535,464 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3) |
+| `movements_from_schedule` | passed | 1.0000 of 1,644,255 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not) |
+| `first_year_has_no_p90` | passed | 2000: 0 rows carry a p90 flag (must be 0); later years: 983,970 of 984,956 |
+
+### Integrity checks: 6
+
+Names, keys, targets and calendar: the table is what it says it is. Passing these does not rule out a leak.
 
 | check | result | what was measured |
 |---|---|---|
 | `features_exclude_post_departure` | passed | 49 features checked against 13 forbidden names and 3 prefixes |
 | `targets_are_not_features` | passed | 5 targets and 6 diagnostics kept out of both horizons |
 | `horizons_are_nested` | passed | H-1 adds ['prev_arr_delay_min', 'prev_late15', 'prev_cancelled'] to D-1's 46 features |
-| `lag_windows_closed` | passed | over 1,535,464 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3) |
-| `movements_from_schedule` | passed | 1.0000 of 1,644,255 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not) |
 | `previous_leg_precedes_departure` | passed | 453,524 linked legs, 0 with a negative turnaround, 0 with none, 0 turnarounds on unlinked flights |
 | `targets_null_without_actual` | passed | 33,250 realised flights out of scope for reading B keep no arrival target (ADR-0017), 437,035 are read as no alteration reported, and 1,232 suspect timestamps are excluded (ADR-0015); 0 rows disagreeing |
-| `first_year_has_no_p90` | passed | 2000: 0 rows carry a p90 flag (must be 0); later years: 983,970 of 984,956 |
 | `calendar_matches_the_table` | passed | 92 dated holidays, 27,404 flagged flights, 0 wrong |
 
 ## Learner and hyperparameters

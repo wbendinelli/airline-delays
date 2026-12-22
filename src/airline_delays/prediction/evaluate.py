@@ -114,6 +114,25 @@ def calibration_table(
     return rows
 
 
+def calibration_summary(rows: list[dict[str, Any]]) -> dict[str, float]:
+    """One fold's calibration table in four numbers, each bin weighted by its flights.
+
+    The weighted means are the overall mean prediction and the overall late share, because
+    the bins cover every row. ``gap`` is observed minus predicted; gaps of opposite sign
+    cancel in it and do not in ``mean_absolute_bin_gap``.
+    """
+    total = sum(row["n"] for row in rows)
+    predicted = sum(row["n"] * row["mean_predicted"] for row in rows) / total
+    observed = sum(row["n"] * row["observed"] for row in rows) / total
+    bin_gap = sum(row["n"] * abs(row["observed"] - row["mean_predicted"]) for row in rows) / total
+    return {
+        "mean_predicted": predicted,
+        "observed": observed,
+        "gap": observed - predicted,
+        "mean_absolute_bin_gap": bin_gap,
+    }
+
+
 def naive_predictions(
     frame: pd.DataFrame, fallback: float, baselines: dict[str, str] = BASELINES
 ) -> dict[str, np.ndarray]:
@@ -199,6 +218,7 @@ __all__ = [
     "PERMUTATION_REPEATS",
     "PERMUTATION_SAMPLE",
     "binary_metrics",
+    "calibration_summary",
     "calibration_table",
     "evaluate_predictions",
     "naive_predictions",

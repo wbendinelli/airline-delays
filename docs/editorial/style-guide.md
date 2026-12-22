@@ -24,7 +24,13 @@ review a change.
    manifest rounds it, or a transcription from a cited outside document marked
    as such: "(article, Table 1)", "(monograph, outside document)". Years,
    DOIs, versions, ADR and table numbers are not measurements. Never recompute
-   in prose.
+   in prose. `docs/editorial/number-keys.toml` ties a number to its key: it maps
+   a page and a heading to the keys of the summary that section may quote, and
+   there a value of any other key fails. A new section of a mapped page needs an
+   entry, `[]` when it quotes no value. A section without an entry accepts any
+   value of the file, and `scripts/check_prose_numbers.py` prints how many
+   remain. When it fails, it names the section and the keys that do hold the
+   number: correct the number, or add the key if the section really quotes it.
 5. **Lists the code can print are rendered, never typed:** the columns the
    reconstruction panel does not carry, the resources of the data package.
 6. **No exaggeration.** "Published in *Transportation Research Part A*" is the

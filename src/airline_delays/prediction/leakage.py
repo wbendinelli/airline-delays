@@ -1,38 +1,53 @@
-"""The leakage rule of ADR-0009, executable.
+"""The checks of the flight-level table: what is leakage, and what is integrity.
 
-Every check here answers a question that can only be answered by looking, and
-each one exists because the corresponding mistake has been made in print:
+A **leakage** check looks at the values of a feature and asks whether they use only
+information available when the forecast is made. An **integrity** check looks at names,
+keys, targets or the calendar: the table is what it says it is, and a leak could still sit
+inside a column that passes. `FAMILY` holds the classification; the pages print the two
+under their own names.
 
-`check_features_exclude_post_departure`
-    The BTS-style failure: ``CarrierDelay``/``WeatherDelay`` as features, or
-    ANAC's own ``cause_code``, which does not exist until after the delay.
-`check_targets_are_not_features`
-    The same column on both sides. Trivial, and it has happened.
-`check_horizons_are_nested`
-    D-1 must be a strict subset of H-1, and everything H-1 adds must be about
-    the *inbound* leg. A single column of this flight's own outcome leaking into
-    the H-1 list would make the whole horizon comparison a tautology.
+Leakage:
+
 `check_lag_windows_closed`
     The failure this repository has measured on itself: the same month's
     ``fsc_prdeldep`` lifted a panel R-squared from 0.58 to 0.82. The check
-    compares the feature against the fact table at ``t-1`` **and** at ``t`` and
+    compares ``route_late15_l1`` against the fact table at ``t-1`` **and** at ``t`` and
     demands it match the first and not the second.
+`check_lagged_features_use_earlier_months`
+    The same question for every lagged feature, ``flight_no_late15_l3`` included: each is
+    rebuilt for month ``t`` from the months before ``t`` alone and must equal the stored
+    one. A feature that had read month ``t`` or later could not.
 `check_movements_from_schedule`
     Recounts the airport day-hour movements from the staged schedule. It is the
     one check that would catch the subtle version: the staged ``dep_hour`` falls
     back to the *actual* departure when the schedule is missing
     (``airline_delays.staging``), so a dataset that reused it would carry a post-departure
     hour for those rows and the recount would not match.
-`check_previous_leg_precedes_departure`
-    The rotation link must be to a leg scheduled to land before this one leaves.
-`check_targets_null_without_actual`
-    ADR-0012 and ADR-0015: a realised flight with no actual timestamp, or with
-    one a whole day out, has no target, and those rows must be absent from the
-    target rather than imputed as on time.
 `check_first_year_has_no_p90`
     The congestion threshold reads the previous calendar year, so the first year
     of any build must have none. A build whose first year *does* have one is
     reading the year it is predicting.
+`check_inbound_delay_ignores_the_clock`
+    What the second horizon knows (ADR-0026): the inbound leg's actual delay, present
+    whether or not that leg had landed one hour before departure. It does not say the
+    feature is available at a clock. It says the pages describe it correctly.
+
+Integrity:
+
+`check_features_exclude_post_departure`
+    No feature *name* is ``cause_code``, an actual time or a status. It reads the
+    declared list, so an outcome stored under another name would pass.
+`check_targets_are_not_features`
+    The same column on both sides. Trivial, and it has happened.
+`check_horizons_are_nested`
+    D-1 must be a strict subset of H-1, and everything H-1 adds must be named as
+    the *inbound* leg's.
+`check_previous_leg_precedes_departure`
+    The rotation link must be to a leg *scheduled* to land before this one leaves.
+`check_targets_null_without_actual`
+    ADR-0012 and ADR-0015: a realised flight with no actual timestamp, or with
+    one a whole day out, has no target, and those rows must be absent from the
+    target rather than imputed as on time.
 `check_calendar_matches_the_table`
     Holidays come from `data/external/holidays.csv` by date, not from a rule.
 
@@ -64,9 +79,34 @@ LAG_MATCH_MIN = 0.999
 """Share of comparable rows whose lag feature must equal the ``t-1`` rate."""
 
 
+LAGGED_FEATURES: tuple[str, ...] = (
+    *ds.FEATURES_LAGGED,
+    "airline_route_share_l1",
+    "airline_origin_share_l1",
+    "months_on_route",
+    "is_new_on_route",
+)
+"""Every feature read from earlier months: the delay history and the airline's presence."""
+
+FAMILY: dict[str, str] = {
+    "features_exclude_post_departure": "integrity",
+    "targets_are_not_features": "integrity",
+    "horizons_are_nested": "integrity",
+    "lag_windows_closed": "leakage",
+    "lagged_features_use_earlier_months": "leakage",
+    "movements_from_schedule": "leakage",
+    "previous_leg_precedes_departure": "integrity",
+    "inbound_delay_ignores_the_clock": "leakage",
+    "targets_null_without_actual": "integrity",
+    "first_year_has_no_p90": "leakage",
+    "calendar_matches_the_table": "integrity",
+}
+"""What each check tests, by what its code reads (the module docstring gives the rule)."""
+
+
 @dataclass(frozen=True)
 class Check:
-    """One leakage check and what it found."""
+    """One check and what it found."""
 
     name: str
     passed: bool
@@ -165,6 +205,122 @@ def check_lag_windows_closed(frame: pd.DataFrame, fact: pd.DataFrame) -> Check:
         f"over {len(subset):,d} rows where t-1 and t differ: "
         f"{matches_t1:.4f} match t-1, {matches_t:.4f} match t "
         f"(pandas {pd.__version__})",
+    )
+
+
+def _from_earlier_months(
+    rows: pd.DataFrame, month: int, fact: pd.DataFrame, flight_months: pd.DataFrame
+) -> pd.DataFrame:
+    """`LAGGED_FEATURES` for flights of one month, from the months before it and no other."""
+    keys = ["route", "group", "origin_node", "dest_node", "airline", "flight_number"]
+    out = rows[keys].astype({key: "object" for key in keys if key != "flight_number"})
+    earlier = fact[fact["ym"] < month]
+    if earlier.empty:
+        out = out.assign(**dict.fromkeys(LAGGED_FEATURES))
+    else:
+        lags = ds.monthly_lags(earlier)
+        origin = lags.node.rename(
+            columns={
+                "node": "origin_node",
+                "node_dep_late15_l1": "origin_late15_l1",
+                "node_weather_dep_l1": "origin_weather_l1",
+            }
+        )[["origin_node", "ym", "origin_late15_l1", "origin_weather_l1"]]
+        dest = lags.node.rename(
+            columns={
+                "node": "dest_node",
+                "node_arr_late15_l1": "dest_late15_l1",
+                "node_weather_arr_l1": "dest_weather_l1",
+            }
+        )[["dest_node", "ym", "dest_late15_l1", "dest_weather_l1"]]
+        for table, on in (
+            (lags.route, ["route"]),
+            (lags.group, ["group"]),
+            (origin, ["origin_node"]),
+            (dest, ["dest_node"]),
+            (lags.group_route, ["group", "route"]),
+            (lags.group_node.rename(columns={"node": "origin_node"}), ["group", "origin_node"]),
+        ):
+            side = table[table["ym"] == month].drop(columns="ym")
+            out = out.merge(side.astype(dict.fromkeys(on, "object")), on=on, how="left")
+    window = [ds._shift_ym(month, -lag) for lag in (1, 2, 3)]
+    counts = flight_months[flight_months["ym"].isin(window)]
+    counts = counts.groupby(["airline", "flight_number"], observed=True)[["late", "obs"]].sum()
+    out = out.drop(columns=["flight_no_late15_l3", "flight_no_obs_l3"], errors="ignore")
+    out = out.merge(counts.reset_index(), on=["airline", "flight_number"], how="left")
+    out["flight_no_late15_l3"] = out["late"] / out["obs"].where(out["obs"] > 0)
+    out["flight_no_obs_l3"] = out["obs"].fillna(0)
+    out["route_obs_l1"] = out["route_obs_l1"].astype("float64").fillna(0)
+    out["is_new_on_route"] = out["months_on_route"].isna()
+    return out[list(LAGGED_FEATURES)].astype("float64")
+
+
+def check_lagged_features_use_earlier_months(
+    frame: pd.DataFrame, fact: pd.DataFrame, flight_months: pd.DataFrame
+) -> Check:
+    """Each lagged feature of month t can be rebuilt with month t and later removed."""
+    import numpy as np
+
+    equal = dict.fromkeys(LAGGED_FEATURES, 0)
+    months = sorted(int(month) for month in frame["ym"].unique())
+    for month in months:
+        rows = frame[frame["ym"] == month]
+        rebuilt = _from_earlier_months(rows, month, fact, flight_months)
+        for name in LAGGED_FEATURES:
+            stored = rows[name].to_numpy(dtype="float64")
+            same = np.isclose(
+                stored, rebuilt[name].to_numpy(), atol=MATCH_TOLERANCE, equal_nan=True
+            )
+            equal[name] += int(same.sum())
+    shares = {name: count / len(frame) for name, count in equal.items()}
+    offenders = sorted(name for name, share in shares.items() if share < LAG_MATCH_MIN)
+    return Check(
+        "lagged_features_use_earlier_months",
+        not offenders,
+        f"{len(LAGGED_FEATURES)} lagged features of {len(frame):,d} rows in {len(months)} months, "
+        f"rebuilt from earlier months only: at least {min(shares.values()):.4f} of the rows "
+        f"match, {shares['flight_no_late15_l3']:.4f} for flight_no_late15_l3"
+        + (f"; offenders: {offenders}" if offenders else ""),
+    )
+
+
+def check_inbound_delay_ignores_the_clock(frame: pd.DataFrame) -> Check:
+    """``prev_arr_delay_min`` is the inbound leg's own arrival delay, landed in time or not.
+
+    The inbound leg is a row of the same table, so its delay is read there: a leg of the same
+    airline, number and day that arrives at this flight's origin. Where the schedule offers more
+    than one, the feature must equal one of them. A flight whose candidate has no readable
+    target (cancelled, or a suspect timestamp) is not comparable and is left out.
+    """
+    import numpy as np
+
+    keys = ["airline", "flight_number", "flight_date"]
+    legs = frame[[*keys, "dest_icao", "arr_delay_min"]].rename(
+        columns={"dest_icao": "icao", "arr_delay_min": "own_delay"}
+    )
+    linked = frame.loc[
+        frame["prev_leg"] == 1, [*keys, "origin_icao", "prev_arr_delay_min", "prev_arr_known_h1"]
+    ].rename(columns={"origin_icao": "icao"})
+    for side in (legs, linked):
+        side["airline"] = side["airline"].astype(str)
+        side["icao"] = side["icao"].astype(str)
+    landed = linked["prev_arr_known_h1"]
+    dropped = int((landed.notna() & linked["prev_arr_delay_min"].isna()).sum())
+    pairs = linked.reset_index().merge(legs, on=[*keys, "icao"], how="left")
+    pairs["equal"] = np.isclose(
+        pairs["prev_arr_delay_min"], pairs["own_delay"], atol=MATCH_TOLERANCE
+    )
+    pairs["readable"] = pairs["own_delay"].notna()
+    by_flight = pairs.groupby("index").agg(equal=("equal", "any"), readable=("readable", "all"))
+    comparable = by_flight["readable"] & linked["prev_arr_delay_min"].notna()
+    wrong = int((comparable & ~by_flight["equal"]).sum())
+    late_landing = int((comparable & (landed == 0)).sum())
+    return Check(
+        "inbound_delay_ignores_the_clock",
+        wrong == 0 and dropped == 0 and late_landing > 0,
+        f"{int(comparable.sum()):,d} inbound delays compared with the leg's own arrival, {wrong} "
+        f"differ; {late_landing:,d} of them are of legs that had not landed one hour before "
+        f"departure, and {dropped} readable delays are withheld",
     )
 
 
@@ -283,6 +439,7 @@ def run_all(
     frame: pd.DataFrame,
     fact: pd.DataFrame,
     staged: pd.DataFrame,
+    flight_months: pd.DataFrame,
     external_dir: Path = ds.EXTERNAL_DIR,
 ) -> list[Check]:
     """Every check, in one pass, without stopping at the first failure."""
@@ -291,8 +448,10 @@ def run_all(
         check_targets_are_not_features(),
         check_horizons_are_nested(),
         check_lag_windows_closed(frame, fact),
+        check_lagged_features_use_earlier_months(frame, fact, flight_months),
         check_movements_from_schedule(frame, staged),
         check_previous_leg_precedes_departure(frame),
+        check_inbound_delay_ignores_the_clock(frame),
         check_targets_null_without_actual(frame),
         check_first_year_has_no_p90(frame),
         check_calendar_matches_the_table(frame, external_dir),
@@ -304,7 +463,8 @@ def assert_all(checks: list[Check]) -> None:
     failures = [check for check in checks if not check.passed]
     if failures:
         raise AssertionError(
-            "leakage checks failed:\n  " + "\n  ".join(str(check) for check in failures)
+            "leakage and integrity checks failed:\n  "
+            + "\n  ".join(str(check) for check in failures)
         )
 
 
@@ -316,8 +476,10 @@ def as_records(checks: list[Check]) -> list[dict[str, Any]]:
 
 
 __all__ = [
+    "FAMILY",
     "FORBIDDEN_EXACT",
     "FORBIDDEN_PREFIXES",
+    "LAGGED_FEATURES",
     "Check",
     "as_records",
     "assert_all",
@@ -325,7 +487,9 @@ __all__ = [
     "check_features_exclude_post_departure",
     "check_first_year_has_no_p90",
     "check_horizons_are_nested",
+    "check_inbound_delay_ignores_the_clock",
     "check_lag_windows_closed",
+    "check_lagged_features_use_earlier_months",
     "check_movements_from_schedule",
     "check_previous_leg_precedes_departure",
     "check_targets_are_not_features",

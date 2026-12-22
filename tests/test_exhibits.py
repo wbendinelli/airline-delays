@@ -161,3 +161,18 @@ def test_the_horizons_match_the_stored_folds() -> None:
             for metric in ("auc", "pr_auc"):
                 expected = fold["models"][horizon][metric]
                 assert cell[horizon][metric] == pytest.approx(expected, abs=1e-7)
+
+
+def test_the_calibration_covers_every_fold_and_adds_up() -> None:
+    """The bin-weighted means are the fold's own late share, and 2006 is the audit's case."""
+    data = _json(REPORT / "prediction_calibration.json")
+    folds = _json(ROOT / "reports" / "prediction" / "rolling.json")["folds"]
+    assert list(data["years"]) == [str(fold["test_years"][0]) for fold in folds]
+    for fold, cell in zip(folds, data["years"].values(), strict=True):
+        for horizon in ("D-1", "H-1"):
+            assert cell[horizon]["observed"] == pytest.approx(fold["base_rate_test"], abs=1e-6)
+            assert sum(row["n"] for row in cell[horizon]["bins"]) == fold["n_test"]
+            gap = cell[horizon]["observed"] - cell[horizon]["mean_predicted"]
+            assert cell[horizon]["gap"] == pytest.approx(gap, abs=1e-7)
+    first = data["years"]["2006"]["D-1"]
+    assert (round(first["mean_predicted"], 3), round(first["observed"], 3)) == (0.221, 0.302)

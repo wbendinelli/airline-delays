@@ -1,6 +1,6 @@
 # The evidence exhibits
 
-Written by `airline-delays exhibits`; never edited by hand. All three go beyond the article (Bendinelli, Bettini & Oliveira, 2016, *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001): they are this repository's **[Extension]**.
+Written by `airline-delays exhibits`; never edited by hand. All four go beyond the article (Bendinelli, Bettini & Oliveira, 2016, *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001): they are this repository's **[Extension]**.
 
 ## 1. Late arrivals by year
 
@@ -75,3 +75,20 @@ The result with the inbound delay known is a bound on what this feature adds in 
 | 2011 | 24.5% | 0.716 | 0.777 | 0.464 | 0.599 | 3.2% |
 | 2012 | 21.5% | 0.719 | 0.765 | 0.426 | 0.541 | 3.9% |
 | 2013 | 16.3% | 0.715 | 0.757 | 0.348 | 0.464 | 5.5% |
+
+## 4. Calibration by test year
+
+![In 2006 the day-ahead forecast expected 22% of flights to be late and 30% were: how far a probability can be trusted depends on the year](figures/prediction_calibration.svg)
+
+Gap: observed minus predicted, in percentage points; positive where the model expected too few late flights. The bins of each year are in `prediction_calibration.json` and in `reports/prediction/results.md`.
+
+| Test year | Late in the training years | Observed | Predicted, day ahead | Gap | Predicted, inbound delay known | Gap |
+|---|---|---|---|---|---|---|
+| 2006 | 19.9% | 30.2% | 22.1% | +8.0 | 25.2% | +5.0 |
+| 2007 | 21.3% | 41.1% | 35.0% | +6.1 | 36.7% | +4.3 |
+| 2008 | 23.1% | 28.6% | 32.1% | -3.5 | 30.6% | -1.9 |
+| 2009 | 26.2% | 20.2% | 21.9% | -1.6 | 21.2% | -1.0 |
+| 2010 | 26.6% | 24.3% | 22.2% | +2.2 | 21.6% | +2.7 |
+| 2011 | 25.6% | 24.5% | 24.5% | +0.1 | 24.1% | +0.4 |
+| 2012 | 25.4% | 21.5% | 23.1% | -1.7 | 22.5% | -1.0 |
+| 2013 | 25.2% | 16.3% | 17.3% | -1.0 | 16.9% | -0.6 |

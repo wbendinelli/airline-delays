@@ -1,0 +1,67 @@
+# Where the numbers of each section come from. Read by scripts/check_prose_numbers.py.
+#
+# ["<page>"]
+# "<heading, as typed, without the hashes>" = ["<key or key prefix of reports/summary.json>", ...]
+#
+# In a section listed here a number passes only as a value under one of its keys. An empty list
+# says that the section quotes no value of the summary. A section not listed accepts any value of
+# the summary, and the script counts it. Headings are H1 to H3; an H3 does not inherit from its H2.
+# Name the exact key where one number is quoted: the shorter the list, the stronger the check.
+# To map a page, list its sections with [] and run the script: each failure names the keys that
+# hold the number.
+
+["docs/README.md"]
+"docs/" = ["registry.columns_total", "registry.layers"]
+
+["data/README.md"]
+"data/" = []
+"The layers" = []
+"What is tracked" = [
+    "reconstruction.raw.files",
+    "reconstruction.fact.rows",
+    "reconstruction.fact.columns",
+    "reconstruction.city_month",
+    "reconstruction.airline_city_month",
+    "reconstruction.panel.rows",
+    "reconstruction.panel.columns",
+    "reconstruction.panel.nodes",
+    "article_panel.rows",
+    "article_panel.columns",
+    "external.",
+]
+"What is regenerated" = [
+    "reconstruction.raw.files",
+    "reconstruction.raw.gigabytes",
+    "reconstruction.staged.rows",
+    "prediction.rows",
+    "registry.columns_by_layer.ml",
+]
+"Which panel?" = [
+    "article_panel.rows",
+    "article_panel.columns",
+    "reconstruction.panel.rows",
+    "reconstruction.panel.columns",
+]
+"Licences" = []
+"Citing the article's estimation panel" = []
+
+["CONTRIBUTING.md"]
+"Contributing" = []
+"Your first contribution" = ["fixture.legs"]
+"What CI runs" = []
+"The hard rules" = []
+"Documentation changes" = []
+"Style" = []
+
+["docs/study/00-overview.md"]
+"Overview: two literatures, one equation" = []
+"Two literatures" = []
+"One equation, three hypotheses" = []
+"What the article found" = [
+    "published.table3.col2",
+    "estimation.totals.coefficients",
+    "estimation.totals.sign_agreement",
+    "estimation.totals.within_half_se",
+]
+"Where to go" = []
+"Where to check" = []
