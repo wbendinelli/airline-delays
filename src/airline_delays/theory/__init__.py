@@ -35,6 +35,14 @@ Layout
     The didactic games of the study's game-theory chapter -- a 2 x 2
     peak-flight game with and without a toll, the reaction function and the
     leader's profit along it -- cut out of the linear example.
+``unified``
+    One game for the article's two literatures: an airport stage (H1), a route
+    stage (H2) and the entrant (H3), written from the article's words, each
+    statement checked and marked as formalisation or extension.
+``unified_report``
+    Writes ``unified.json``, ``unified.md`` and the figure of the two
+    concentrations, with the published coefficients read from
+    ``reports/replication/results.json``.
 ``run``
     Writes ``reports/theory/`` (``model.json``, ``figures.json``, the SVG
     files and ``results.md``). Deterministic and offline: a second run on an

@@ -93,7 +93,7 @@ in four lines.
 
 ## Learn more
 
-`docs/study/` (the study: three parts, four appendices), `docs/notes/`,
+`docs/study/` (the study: four parts, four appendices), `docs/notes/`,
 `reports/` (the generated results of each stage). The sibling repositories `citation-audit` and
 `sapians-research`.
 

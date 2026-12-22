@@ -344,9 +344,9 @@ one that moves first gains for itself and makes the group worse off.
 
 **What this means for the article.** The dominant airline of an airport is the
 natural candidate for leader, and the model says that leadership weakens
-internalisation without cancelling it: concentration at the airport should
-reduce delay, but less than it would under Cournot. This gradation is what
-Proposition 1 of chapter 3 formalises.
+internalisation without cancelling it: traffic stays below the atomistic
+level, but above the Cournot one. This gradation is what Proposition 1 of
+chapter 3 formalises. It belongs to the model; the article does not test it.
 
 ## 5. Internalising an externality, in terms of a game
 

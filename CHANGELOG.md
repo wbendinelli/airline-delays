@@ -67,6 +67,24 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **Chapter 9 of the study, "One game for two literatures"**
+  (`docs/study/09-one-game-for-two-literatures.md`, ADR-0027). The article has
+  no formal model; the chapter writes one for it, after the fact, as
+  exposition and not as a test. An airline chooses flights at the airport and
+  effort on punctuality on the route, and one equation for delay carries both
+  concentrations with opposite signs: H1 and H2 hold together, the symmetry
+  the airport literature assumed hides one behind the other, and the sign of
+  low-cost entry is open because it is the sign of one difference the article
+  leaves to the data. A table compares the game with the article item by
+  item. `airline-delays theory` also writes `reports/theory/unified.json`,
+  `unified.md` and a figure that sets the two channels beside the article's
+  Table 4, where the route coefficient is the one that loses its stars when
+  the airport term is left out. 28 symbolic checks, each with a neighbouring
+  false statement that it must reject.
+- **Two pages beyond the article** under `docs/extensions/`: the concentration
+  at which the congestion toll is zero, and the prediction that
+  internalisation matters more where congestion is higher. Derived, not
+  estimated, and each opens by saying so.
 - **An architecture page and three guards that keep it true**
   (`docs/architecture.md`, `tests/test_layers.py`, `tests/test_paths.py`,
   `tests/test_prediction_run.py`). The page draws the pipeline, lists what
@@ -133,6 +151,12 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **Chapters 2, 3, 4, 7 and 8 no longer say that an estimate measures
+  Proposition 1**, nor that the congestion game gives the low-cost variables
+  an expected sign. The article tests the sign of H1 and imposes no sign on
+  H3. In the example of chapter 3 the more concentrated duopoly flies more
+  (index 0.556 against 0.50, traffic 67.5 against 60), so the index and the
+  proposition are not the same statement; the chapters now say so.
 - **What the type checker and the new tests found.** Thirty-one type errors,
   fixed with real types and no blanket ignore. The prediction report crashed
   when no legacy flight fell outside the scope; it now prints `n/a`, and the

@@ -9,6 +9,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Stage | Page to read | Files behind it | Written by |
 |---|---|---|---|
 | Theory | `theory/results.md` | `theory/model.json`, `theory/figures.json`, `theory/figures/*.svg` | `just theory` |
+| Theory, one game for two literatures | `theory/unified.md` | `theory/unified.json`, `theory/figures/unified_two_concentrations.svg` | `just theory` |
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
 
@@ -38,7 +39,10 @@ matplotlib in the SAPIANS figure style
   comparative statics, the low-cost entrant extension, the primer's discrete
   game and the bridge to the article's published signs), `figures.json` (the
   parameters and labelled points of every figure), `figures/*.svg` (eleven
-  figures) and `results.md`. Written by `airline-delays theory` without a
+  figures) and `results.md`; and, for chapter 9 of the study, `unified.json`
+  (assumptions, derived expressions, checks with their controls, illustration,
+  and the published coefficients read from `replication/results.json`),
+  `unified.md` and one more figure. Written by `airline-delays theory` without a
   timestamp, so a second run on an unchanged tree changes nothing.
 - `summary.json` -- every headline number the two READMEs, `data/README.md`
   and `CONTRIBUTING.md` quote, read from the manifests, the tables and the

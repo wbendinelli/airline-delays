@@ -5,7 +5,9 @@ as the article states them, and then places the game of chapter 3 next to each
 one. From here on, "the article". The article does not derive its hypotheses
 from a formal model. It takes them from two literatures that had grown apart,
 one about the airport and one about the route, and its contribution is to put
-both in a single equation. The reader leaves this chapter knowing what each
+both in a single equation. Chapter 9
+([09-one-game-for-two-literatures.md](09-one-game-for-two-literatures.md))
+writes that equation as a game, after the fact. The reader leaves this chapter knowing what each
 literature claimed and what it assumed away; the three hypotheses, two with a
 direction and one without; in which regressor each hypothesis ended up, and
 with what sign and stars it was published; why concentration is endogenous to
@@ -71,7 +73,7 @@ delivers in closed form. The marginal congestion damage is the cost that one
 more flight imposes on all the flights at the airport:
 $`\mathrm{MCD} = F\,c'(F)`$. An airline that operates $`f_i`$ of the $`F`$
 flights feels, of that damage, only the slice that falls on its own flights,
-$`f_i\,c'`$. Proposition 1 of chapter 3 measures what remains to be charged to
+$`f_i\,c'`$. Proposition 1 of chapter 3 gives what remains to be charged to
 take the equilibrium to the optimum: at the symmetric optimum, the leader's
 toll is $`(1 + \lambda)/2`$ of the marginal damage, with
 $`\lambda = -\partial f_2/\partial f_1`$ between 1/2 and 1
@@ -81,8 +83,12 @@ reference cases give the scale: Cournot 1/2, atomistic behaviour 1, monopoly 0
 (`tolls.cournot_over_MCD`, `tolls.atomistic_over_MCD`,
 `tolls.monopoly_over_MCD`). The larger the share, the larger the fraction of
 the damage the airline already pays and the smaller the toll that is missing.
-A negative and significant `maxcthhi` is Proposition 1 measured, with the own
-share of the damage in place of the toll that nobody charges.
+A negative `maxcthhi` has the sign this argument predicts; it does not measure
+the proposition, which is about the share of the damage an airline bears and
+not about the index. In the example of chapter 3 the two part: the Stackelberg
+duopoly is more concentrated than the Cournot one, with an index of 0.556
+against 0.50, and flies more, 67.5 against 60 (`duopolies_of_chapter_3` of
+`reports/theory/unified.json`).
 
 ### 1.2 The route: competition and quality
 

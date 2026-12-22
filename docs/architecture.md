@@ -34,6 +34,7 @@ flowchart TD
   ART --> EST["estimation<br/>just estimate"]
   PUB[("published tables<br/>published.json")] --> EST
   PUB --> THE["theory<br/>just theory"]
+  EST --> THE
   STAGED --> PRE["prediction<br/>just predict"]
   FACT --> PRE
   PRE --> ML[("flight-level table<br/>data/derived/ml/")]
@@ -71,7 +72,7 @@ checkout.
 | `panel` | The reconstruction panel at route x month | everything above |
 | `estimation` | The article's panel, its specifications, the published values and the comparison with them | everything above |
 | `prediction` | The flight-level table, the leakage checks, the temporal folds, the models and their report | everything above |
-| `theory` | The congestion model, its equilibria and figures, the bridge to the published signs | everything above |
+| `theory` | The congestion model, its equilibria and figures, the bridge to the published signs; the game of chapter 9 with its checks | everything above |
 | `reporting` | The numbers manifest that the entry pages quote | everything above |
 
 `src/airline_delays/cli.py` sits on top and may import all of them. Nothing
@@ -112,7 +113,7 @@ its declared types before writing it. A reader who depends on the width of a col
 | curation | the authors' base, on the owner's machine | `data/analysis/article_panel_route_month.parquet`, `data/analysis/article_panel_route_month.csv.gz`, `data/analysis/article_panel_manifest.json` |
 | estimation | the article's estimation panel, `src/airline_delays/estimation/published.json` | `reports/replication/` |
 | prediction | `data/staged/`, the fact table, `data/external/` | `data/derived/ml/`, then `reports/prediction/` |
-| theory | `src/airline_delays/estimation/published.json` | `reports/theory/` |
+| theory | `src/airline_delays/estimation/published.json`, `reports/replication/results.json` | `reports/theory/` |
 | schema | the registry and the tables of `data/analysis/` | `docs/dictionary.md`, `datapackage.json`, `.zenodo.json` |
 | reporting | the manifests, the tables and the reports above | `reports/summary.json` |
 

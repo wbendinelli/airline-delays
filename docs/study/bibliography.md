@@ -1,6 +1,6 @@
 # Bibliography
 
-This is the single list of the literature cited in the eight chapters and in
+This is the single list of the literature cited in the nine chapters and in
 the appendices of the study: one entry per work, in alphabetical order, and no
 chapter keeps a list of its own. In the body of the chapters the citation is
 author-year, with "and" in place of "&": "Brueckner and Van Dender (2008)",
@@ -204,11 +204,11 @@ reading, without discussing them.
 | Besanko et al. (2012) | 02 |
 | Bilotkach and Lakew (2014) | 04 |
 | Boguslaski, Ito and Lee (2004) | 04 |
-| Brueckner (2002) | 01, 02, 03, 04 |
+| Brueckner (2002) | 01, 02, 03, 04, 09 |
 | Brueckner (2009) | 01 |
 | Brueckner, Lee and Singer (2014) | 04 |
-| Brueckner and Van Dender (2008) | 01, 02, 03 |
-| Bubalo and Gaggero (2015) | 04 |
+| Brueckner and Van Dender (2008) | 01, 02, 03, 09 |
+| Bubalo and Gaggero (2015) | 04, 09 |
 | Button (2012) | 01 |
 | Calzada and Fageda (2023) | 08 |
 | Castillo-Manzano and Lopez-Valpuesta (2014) | 04 |
@@ -243,17 +243,17 @@ reading, without discussing them.
 | de Neufville and Odoni (2013) | 01, supporting reading |
 | Oliveira (2009) | 01 |
 | Oliveira (2012) | 01 |
-| Pels and Verhoef (2004) | 01 |
+| Pels and Verhoef (2004) | 01; `docs/extensions/efficient-concentration-and-the-toll.md` |
 | Piga and Bachis (2006) | 04 |
 | Pitfield (2008) | 01 |
-| Prince and Simon (2015) | 04, 07 |
+| Prince and Simon (2015) | 04, 07, 09 |
 | Roucolle, Seregina and Urdanoz (2020) | 08 |
 | Rupp (2009) | 01, 04 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |
 | Santos and Robin (2010) | 01, supporting reading; 04 |
 | Schank (2005) | 01, supporting reading |
-| Suzuki (2000) | 04 |
+| Suzuki (2000) | 04, 09 |
 | Villemeur et al. (2014) | 04 |
 | Weitzman (1974) | 01, observation of this repository |
 | Wooldridge (2010) | 06; note `docs/notes/monograph-2013.md` |
