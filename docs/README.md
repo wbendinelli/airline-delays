@@ -11,6 +11,7 @@ Everything below is reached from `README.md`, and every page is English
 | `editorial/` | The rules the prose follows: `style-guide.md` (seventeen rules, from tone to the naming of the two panels), `readme-outline.md` (the fixed skeleton of `README.md` and the `reports/summary.json` key of every number) and `number-allowlist.txt` (the few numbers that are constants, not measurements). |
 | `notes/` | The research notes behind the decisions in `DECISIONS.md`: staging, the fact table and panel, the replication, the reference tables, the prediction layer, the review panel of ADR-0017, the licence request to ANAC and the 2013 monograph. Index in `notes/README.md`. |
 | `study/` | The study, the final work: an opening, eight chapters in three parts -- the economics of airport congestion; game theory, from the fundamentals to the Stackelberg congestion model derived step by step; the article, from the model to the hypotheses, the data, specification and identification, results and replication, and reception -- four appendices (the delay predictor, how to reproduce, rights and licences, extensions) and the bibliography. Index in `study/README.md`. |
+| `extensions/` | Pages that go beyond the article, each one opening by saying so (ADR-0027). The index is `extensions/README.md`. |
 
 Every path and every `just` or `airline-delays` command quoted under `docs/`
 is checked by `scripts/check_docs_paths.py`, and every number on the entry

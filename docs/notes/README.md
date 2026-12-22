@@ -13,6 +13,7 @@ directory.
 | `references.md` | How every table under `data/external/` was built, what is confidence grade A (a primary source read directly) and what is grade B (a convergent but unverified secondary source), and the open items of each. |
 | `prediction.md` | The flight-level prediction layer: the unit and the five targets, the D-1 and H-1 horizons, the leakage rule and the nine checks that impose it, the rolling-origin result and the scope of the pre-2010 target. Behind ADR-0009, ADR-0015 and ADR-0017. |
 | `review-panel-adr0012.md` | The review panel of ADR-0010 on the empty actual times of the 2000-2009 files: the question, the method, the three opinions in full and the decision that became ADR-0017. |
+| `review-panel-2026-12-22.md` | The review panel of ADR-0010 on five decisions before the showcase is built (the size of the study, the name of the second prediction horizon, the theory figures, the page on inference, where the new theory lives): the questions, the three opinions in full and the decisions that became ADR-0026 and ADR-0027. |
 | `esic-vra-licence.md` | The text of the e-SIC request behind the VRA licence reading of ADR-0000; the protocol number and the reply go here when they exist. |
 | `monograph-2013.md` | The data side of the author's 2013 undergraduate monograph (USP): its sources, its 38 listed airports against the 27 nodes (`data/external/monograph_airports.csv`), its six airline groups as a dated source for `groups.csv`, what its surviving do-file does, and why its own regression is not re-estimated here. Behind ADR-0019. |
 
