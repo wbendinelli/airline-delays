@@ -13,6 +13,7 @@ LAYERS = (
     "schema",
     "ingest",
     "staging",
+    "reference",
     "fact",
     "panel",
     "estimation",

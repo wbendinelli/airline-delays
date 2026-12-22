@@ -77,6 +77,7 @@ checkout.
 | `schema` | The column registry, and what is generated from it: the dictionary, the data package, the Zenodo metadata | `definitions`, and `fact` by exception |
 | `ingest` | The download from ANAC, the two raw layouts, the fetch manifest | the two above |
 | `staging` | Raw files to typed flight legs, one year at a time; the DuckDB connection and the provenance helpers | everything above |
+| `reference` | The checks on the tables of `data/external/`: provenance on every table, and the ADR sets that `groups.csv` and `cause_codes.csv` encode | everything above |
 | `fact` | The fact table at airline group x route x month and every projection of it; the Parquet writer | everything above |
 | `panel` | The reconstruction panel at route x month | everything above |
 | `estimation` | The article's panel, its specifications, the published values and the comparison with them; the same columns under other inference choices; the event study of low-cost entry on the reconstruction panel | everything above |
@@ -87,22 +88,19 @@ checkout.
 `src/airline_delays/cli.py` sits on top and may import all of them. Nothing
 imports it except the `python -m airline_delays` entry point.
 
-Two facts about this map differ from what a reader would expect:
-
-- **One import points up.** `schema` imports `fact`, inside a function, to take
-  the fact table's column names from the code that writes them. The registry and
-  the table therefore cannot list different columns. There is no cycle, because
-  `fact` does not import `schema`. The exception is named in
-  `tests/test_layers.py`, and the test also fails when the exception stops being
-  needed.
-- **`reference` has no subpackage.** ADR-0021 lists one between `staging` and
-  `fact`. The stage exists as a command, and its checks are functions of
-  `src/airline_delays/cli.py` over the tables of `data/external/`.
+One import points up, against the order of the table. `schema` imports `fact`,
+inside a function, to take the fact table's column names from the code that
+writes them. The registry and the table therefore cannot list different columns.
+There is no cycle, because `fact` does not import `schema`. The exception is
+named in `tests/test_layers.py`, and the test also fails when the exception
+stops being needed.
 
 ## The data contracts
 
 Every table under `data/analysis/` is declared column by column in
-`src/airline_delays/schema/columns.py` and unique on its key (ADR-0016). The
+`src/airline_delays/schema/columns.py` and unique on its key (ADR-0016). That
+module is where callers import the registry from; the entries themselves are
+written in the private modules beside it, one per table family. The
 layers under `data/raw/`, `data/staged/` and `data/derived/` are regenerated and
 never committed, apart from the fetch manifest.
 

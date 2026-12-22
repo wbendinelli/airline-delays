@@ -100,7 +100,7 @@ class TestDatasetShape:
     def test_every_built_column_resolves_to_a_definition(self, ml_dataset) -> None:
         described = schema.describe_frame(ml_dataset["frame"], "ml")
         assert [column.name for column in described] == list(ds.DATASET_COLUMNS)
-        assert all(column.definition_en and column.definition_pt for column in described)
+        assert all(column.definition_en for column in described)
 
     def test_the_registry_dtypes_match_the_built_table(self, ml_dataset) -> None:
         schema.validate_schema(ml_dataset["frame"], schema.ML)

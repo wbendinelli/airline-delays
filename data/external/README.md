@@ -20,8 +20,8 @@ README's "Data availability" section, not a separate claim -- plus a
   `confidence`.
 
 Full methodology, what is verified vs. open, and outstanding items are in
-[`docs/notes/references.md`](../../docs/notes/references.md) (Portuguese,
-per `DECISIONS.md` ADR-0006). This file lists what each table is, its columns, its row count and where it
+[`docs/notes/references.md`](../../docs/notes/references.md) (English,
+per `DECISIONS.md` ADR-0024). This file lists what each table is, its columns, its row count and where it
 came from.
 
 ## Geography (ADR-0001)
