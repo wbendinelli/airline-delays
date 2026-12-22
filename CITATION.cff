@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "airline-delays: Brazil's scheduled domestic flights 2000-2013, from ANAC's raw records to a published article's tables, its theory, and a flight-level delay predictor"
+title: "airline-delays: two literatures on airline delays in one equation and one game, with the data, code and theory around Bendinelli, Bettini and Oliveira (2016)"
 type: software
-version: 1.1.0
-date-released: '2026-09-05'
+version: 2.0.0
+date-released: '2026-12-22'
 authors:
   - family-names: "Bendinelli"
     given-names: "William Eduardo"
@@ -13,8 +13,8 @@ authors:
 # has not been made, and a placeholder DOI in machine-readable citation metadata
 # is a dead identifier that harvesters would resolve (audit 2026-09-05, M-5).
 # `datapackage.json` omits its `id` for the same reason and carries
-# `pending_doi: true`. Both flip together once Zenodo mints one -- see
-# ROADMAP.md, "Open items". The `doi:` under `preferred-citation` below is the
+# `pending_doi: true`. Both flip together once Zenodo mints one: see
+# ROADMAP.md, "Next milestone". The `doi:` under `preferred-citation` below is the
 # published *article*'s DOI and is real.
 url: "https://github.com/wbendinelli/airline-delays"
 repository-code: "https://github.com/wbendinelli/airline-delays"
@@ -23,6 +23,8 @@ keywords:
   - airline delays
   - air transport
   - congestion
+  - game theory
+  - industrial organisation
   - low cost carriers
   - reproducible research
   - econometrics
@@ -31,25 +33,32 @@ keywords:
   - ANAC VRA
   - open data
 abstract: >-
-  Brazil's scheduled domestic flights of 2000-2013, from the Voo Regular Ativo
-  (VRA) flight-leg records that ANAC publishes -- 13,652,322 legs in 168
-  monthly files -- to the questions Bendinelli, Bettini & Oliveira (2016,
-  Transportation Research Part A 85, 39-52, doi:10.1016/j.tra.2016.01.001)
-  asked of them. Four products: the article's own estimation panel (24,589
-  route-months x 52 columns, 2002-2013), the open reconstruction of the VRA
-  into a fact table, a route-month panel of 31,313 route-months x 228 columns
-  and two city projections, the congestion game the article draws on --
-  Brueckner and Van Dender (2008) as set out in the author's 2013 monograph --
-  derived symbolically with its 29 identities checked, and a flight-level delay
-  predictor. Tables 2-7 re-estimated on the estimation panel track the
-  published tables: of 306 coefficients, 302 carry the published sign, 259 sit
-  within half a published standard error and the largest gap is 0.94 standard
-  errors; the re-estimated samples are 5.3 per cent larger than the published
-  ones. The predictor is evaluated out
-  of time over eight rolling-origin folds (2006-2013) at two horizons,
-  day-ahead and at the gate, with leakage checks in the test suite. Code under
-  MIT; text and curated data under CC BY 4.0; tables derived from the VRA
-  attributed to ANAC, Voo Regular Ativo (VRA), via dados.gov.br.
+  Two literatures studied airline delays apart: one at the airport, where a
+  dominant carrier bears much of the congestion its own flights cause, and one
+  on the route, where competition disciplines punctuality. Bendinelli, Bettini
+  & Oliveira (2016, Transportation Research Part A 85, 39-52,
+  doi:10.1016/j.tra.2016.01.001) put both in one equation, on Brazil's
+  scheduled domestic flights. This repository gathers what stands around that
+  article, and labels whatever goes beyond it. The data: the article's own
+  estimation panel (24,589 route-months x 52 columns, 2002-2013) and the open
+  reconstruction of the Voo Regular Ativo (VRA) flight-leg records that ANAC
+  publishes, 13,652,322 legs in 168 monthly files of 2000-2013, into a fact
+  table, a route-month panel of 31,313 route-months x 228 columns and two city
+  projections. The replication: Tables 2-7 re-estimated on the estimation
+  panel track the published tables. Of 306 coefficients, 302 carry the
+  published sign, 259 sit within half a published standard error and the
+  largest gap is 0.94 standard errors; the re-estimated samples are 5.3 per
+  cent larger than the published ones. The theory: the standard model of
+  airport congestion derived symbolically with its 29 identities checked, and
+  the article's argument written as one game with two choices, an exposition
+  added by this repository after the article was published, with three
+  labelled extensions. Beyond the article, and labelled as such: the estimates
+  under other inference choices, and a flight-level delay predictor evaluated
+  out of time over eight rolling-origin folds (2006-2013) at two horizons, the
+  day ahead and once the inbound delay is known, with leakage checks in the
+  test suite. Code under MIT; text and curated data under CC BY 4.0; tables
+  derived from the VRA attributed to ANAC, Voo Regular Ativo (VRA), via
+  dados.gov.br.
 preferred-citation:
   type: article
   title: "Airline delays, congestion internalization and non-price spillover effects of low cost carrier entry"

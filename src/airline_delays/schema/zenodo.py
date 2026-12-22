@@ -1,6 +1,6 @@
 """.zenodo.json: what Zenodo reads when a GitHub release is archived. Generated, never hand-edited.
 
-No DOI appears here -- Zenodo assigns it. An invalid file makes Zenodo fall
+No DOI appears here: Zenodo assigns it. An invalid file makes Zenodo fall
 back silently to inferred metadata, so `tests/test_metadata_consistency.py`
 parses the generated file and checks its enumerations.
 """
@@ -37,8 +37,8 @@ def build() -> dict[str, Any]:
         "notes": (
             "Code under MIT (LICENSE); curated data and text under CC BY 4.0 "
             "(LICENSE-CC-BY-4.0.md). VRA-derived tables are attributed to "
-            f"'{metadata.ATTRIBUTION_VRA}'. The heavy layers -- the raw ANAC files, the staged "
-            "flight table and the flight-level modelling table -- are not in this archive; they "
+            f"'{metadata.ATTRIBUTION_VRA}'. The heavy layers (the raw ANAC files, the staged "
+            "flight table and the flight-level modelling table) are not in this archive; they "
             "are regenerated from ANAC's public files by the documented commands, with sha256 "
             "provenance in data/raw/manifest.json."
         ),

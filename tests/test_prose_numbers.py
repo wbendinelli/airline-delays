@@ -3,12 +3,20 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-MAPPED = ("docs/README.md", "data/README.md", "CONTRIBUTING.md", "docs/study/00-overview.md")
+MAPPED = (
+    "README.md",
+    "README.pt-BR.md",
+    "docs/README.md",
+    "data/README.md",
+    "CONTRIBUTING.md",
+    "docs/study/00-overview.md",
+)
 
 
 def _load(name: str):
@@ -92,6 +100,7 @@ def test_a_section_does_not_inherit_the_keys_of_another(script, tmp_path: Path) 
         "3. The third item of a list.",
         r"\*\*\* 1%, \*\* 5%, \* 10%.",
         "`just demo 99` and https://example.org/99",
+        "Estimated by 2SGMM, the article's estimator.",
     ],
 )
 def test_the_exemptions_hold_in_a_mapped_section(script, tmp_path: Path, line: str) -> None:
@@ -106,6 +115,6 @@ def test_a_stale_entry_of_the_map_is_reported(script, tmp_path: Path) -> None:
 
 def test_the_run_counts_the_unmapped_sections(script, capsys) -> None:
     assert script.main(list(MAPPED)) == 0
-    assert "0 of 20 section(s) not in" in capsys.readouterr().out
+    assert re.search(r"\b0 of \d+ section\(s\) not in", capsys.readouterr().out)
     assert script.main(["docs/data-availability.md"]) in (0, 1)
     assert "(docs/data-availability.md " in capsys.readouterr().out

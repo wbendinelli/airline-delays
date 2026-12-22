@@ -349,7 +349,7 @@
    "max_abs_correlation_difference": 0.012330873335682085
   },
   "bandwidth": 4,
-  "seconds": 54.9
+  "seconds": 37.2
  },
  "robustness": {
   "table3_col2": {
@@ -886,6 +886,11 @@
       "positive_5pct": 32,
       "negative_5pct": 11
      }
+    },
+    "instrumented": {
+     "n": 336,
+     "articles_sign": 336,
+     "articles_sign_5pct": 133
     }
    },
    "maxcthhi": {
@@ -980,6 +985,11 @@
       "positive_5pct": 0,
       "negative_5pct": 46
      }
+    },
+    "instrumented": {
+     "n": 336,
+     "articles_sign": 336,
+     "articles_sign_5pct": 232
     }
    },
    "lcc": {
@@ -2089,11 +2099,11 @@
   ]
  },
  "decisions": {
-  "n_adrs": 27
+  "n_adrs": 28
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "f3f997a",
+  "git_commit": "116d236",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

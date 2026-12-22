@@ -844,7 +844,7 @@ next step for potential competition is the reconstruction panel, which starts in
   `instrument_subsets` and `placebo` (section 11), `in_levels` (section 12) and
   `weak_kp_factor` and `weak_cd_factor` (the factor of section 2, column by column).
 - `just robustness` writes all of these, the three figures and the tables of this
-  page, in about two minutes.
+  page, in under a minute.
 - `src/airline_delays/estimation/robustness.py`: the estimators, with the
   finite-sample factors and the analyst's choices in the docstrings.
 - `src/airline_delays/estimation/exclusion.py`,

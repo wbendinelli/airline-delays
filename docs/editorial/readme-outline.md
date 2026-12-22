@@ -1,9 +1,12 @@
 # The README outline
 
 `README.md`, the main page, follows this skeleton: these H2s in this order,
-these tables, these numbers -- each number a value of `reports/summary.json`,
+these tables, these numbers, each number a value of `reports/summary.json`,
 named below by its key. `README.pt-BR.md` does not follow it: it is a short
-Portuguese summary that points to the English pages (ADR-0024).
+Portuguese summary that points to the English pages (ADR-0024). The skeleton
+is led by the unification of the two literatures (ADR-0028). The H2s Overview,
+Quickstart, Reproducing, Citation and License are the ones the `research`
+profile of the docs lint requires.
 
 ## Header
 
@@ -13,98 +16,119 @@ Portuguese summary that points to the English pages (ADR-0024).
 - The identity line `> **Tier:** \`C\` · **Class:** \`Research\`` (required by
   the docs lint; keep verbatim).
 - The language switch: `[English](README.md) · [Português](README.pt-BR.md)`.
-- One bold tagline: *Brazil's scheduled domestic flights 2000-2013 -- from
-  ANAC's raw records to a published article's tables, its theory, and a
-  flight-level delay predictor.*
+- One bold tagline: two literatures on airline delays, one equation, one game;
+  the same sentence as the `description` of `.sapians-repo.yml` and of
+  `pyproject.toml`.
 
 ## Overview
 
-Thesis paragraph (see the plan): the boom, the two low-cost entrants (Gol
-2001, Azul 2008 -- years from `data/external/events.csv`), the policy question
-(internalise congestion or let competition cure it), the article's answer, and
-what this repository is: the research programme made fully open by its first
-author.
+Three paragraphs: the two literatures and what each leaves out; the article
+that puts both concentrations in one equation; what the repository gathers
+around it, with the rule that whatever goes beyond the article says so.
 
-### Why airport congestion matters
-Growth of scheduled domestic flights among the 27 nodes from the first to the
-last year of the series (`reconstruction.flights_scheduled_first_year`,
-`reconstruction.flights_scheduled_last_year`, `reconstruction.flights_growth_pct`);
-the 2006-2007 crisis as the moment congestion became national policy
-(`events.csv`); the two hypotheses in one sentence.
-
-### What the article found
-A two-row table, Table 3 column (2) (2SGMM) against Table 6 column (2) (OLS):
+### The finding: concentration cuts both ways
+The figure `reports/exhibits/figures/magnitudes.svg`, labelled as an extension
+(the article reports log-odds, not points). The mean share of late flights
+(`exhibits.mean_share_late`) and the points that a typical rise in each
+concentration goes with, on the published coefficients
+(`exhibits.concentration_pp.rthhi.within_route_sd.published.points`,
+`exhibits.concentration_pp.maxcthhi.within_route_sd.published.points`). The
+two-row table, Table 3 column (2) (2SGMM) against Table 6 column (2) (OLS):
 `published.table3.col2.{rthhi,maxcthhi,lcc,maxalccfu}.{b,se,stars}` and
-`published.table6.col2.*`, with `n_obs`. The reading: after instrumenting,
-airport concentration lowers delays (internalisation), route concentration
-raises them, low-cost presence at the city lowers rivals' delay odds -- the
-"non-price spillover" of the title; the OLS-to-2SGMM sign change is a statement
-about the ODDS columns.
+`published.table6.col2.*`, with `n_obs`. How the article reads the two
+coefficients, in its own terms and with its section. The low-cost carrier, as
+guarded as the article is.
 
-### What this repository gives you
-Four products, one line each, with the path: the open reconstruction panel
-(`reconstruction.panel.rows/columns/routes/months/nodes`, from
-`reconstruction.staged.rows` legs in `reconstruction.raw.files` files); the
-article's estimation panel and the replication of Tables 2-7
-(`article_panel.rows/columns`); the theory (`theory.n_identities`,
-`theory.n_figures`); the delay predictor (`prediction.rows`,
-`prediction.features_d1`). One sentence: the two panels share one set of
-definitions recorded in `DECISIONS.md`.
+### Two literatures, one equation
+The table of chapter 4, section 1: mechanism, concentration in the equation,
+what each literature assumes, hypothesis, and the sign in the baseline. No
+number.
+
+### One game for both
+The figure `reports/theory/figures/unified_two_concentrations.svg`. Chapter 9
+as exposition after the fact, not a test (ADR-0027): `theory.unified.n_checks`.
+The foundations (`theory.n_identities`) and the three extensions of the game
+(`theory.extensions.n_checks`), none of them tested on data.
+
+### Beyond the article: the two signs under other choices
+Labelled **[Extension]**. The article's own choice of errors first, with its
+section. Three rows of the baseline re-estimated here
+(`robustness.table3_col2.{hac_4,route,city_pair}.{rthhi,maxcthhi}.{b,se}` and
+`weak_kp_f`). The signs under all seven choices; the specification curve
+(`robustness.specification_curve.n_specifications`,
+`robustness.specification_curve.{rthhi,maxcthhi}.instrumented.{n,articles_sign,articles_sign_5pct}`).
+No verdict word (ADR-0027, item 2).
+
+## What is here
+
+A table from what the reader wants to the page to start at, then the four
+products, one line each, with the path: the article's estimation panel and the
+replication of Tables 2-7 (`article_panel.rows/columns`); the open
+reconstruction panel (`reconstruction.panel.rows/columns/routes/months/nodes`,
+from `reconstruction.staged.rows` legs in `reconstruction.raw.files` files);
+the theory; the delay predictor (`prediction.rows`, `prediction.features_d1`).
+One sentence: the two panels share one set of definitions recorded in
+`DECISIONS.md`.
 
 ## Quickstart
 
 `git clone`, `uv sync`, `just demo` (offline, the fixture of `fixture.legs`
 legs, seconds); `just estimate` re-estimates Tables 2-7 on the committed
-article panel (`estimation.seconds`); Python 3.12 via `uv`.
+article panel; `just theory` derives and checks the model, the game and its
+extensions; Python 3.12 via `uv`.
 
 ## Reproducing
 
 The pipeline table: stage · `just` recipe · reads -> writes · wall time
 (`reconstruction.raw.fetch_minutes`, `reconstruction.fact.seconds`,
-`reconstruction.panel.seconds`, `estimation.seconds`,
-`prediction.runtime_seconds`). Stages: fetch, stage, reference, fact, panel,
-article-panel, estimate, predict-dataset / predict, theory, summary / report.
-Machine line (16 GB, 10 cores, year by year). `uv run airline-delays --help`.
+`reconstruction.panel.seconds`, `prediction.runtime_seconds`). Stages: fetch,
+stage, reference, fact, panel, article-panel, estimate, robustness,
+event-study, predict-dataset / predict, theory, exhibits / summary. The times
+of the offline recipes are not on this page: they are measured in
+`reports/requirements.json` and shown in Appendix B. Machine line (16 GB, 10
+cores, year by year). `uv run airline-delays --help`.
 
 ## Results at a glance
 
 (a) Replication scorecard, five rows (`estimation.tables.table3..table7.*`) and
-the totals sentence (`estimation.totals.*`, `estimation.hhi.*`). (b) Prediction:
-horizon · AUC range over the rolling folds
+the totals sentence (`estimation.totals.*`, `estimation.hhi.*`). (b) Theory:
+the three layers and their checks (`theory.n_identities`, `theory.n_figures`,
+`theory.unified.n_checks`, `theory.extensions.n_checks`), the leader flies at
+least twice the follower's flights, the leader's toll
+(`theory.leader_toll_share_linear`) and the single toll of two thirds.
+(c) Prediction: horizon · AUC range over the rolling folds
 (`prediction.rolling.horizons.D-1/H-1.auc_min/auc_max`) · route-prevalence
 baseline (`prediction.rolling.baselines.route_prevalence_l1.*`); the linked
 inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
-`prediction.rolling.linked_share_min/max`). (c) Theory line
-(`theory.n_identities`, `theory.leader_toll_share_linear`, the leader flies at
-least twice the follower's flights).
+`prediction.rolling.linked_share_min/max`); the horizon named for what it
+knows (ADR-0026).
 
 ## Data availability
 
-### Data guide: what is in git (both panels, the fact table, the two
-projections, the 13 curated external tables, the manifests --
-`registry.columns_total` columns across `registry.layers` layers in
-`docs/dictionary.md`; `datapackage.json`), what is regenerated (`data/raw`,
-`data/staged`, `data/derived`) and what goes to Zenodo; the "Which panel?" box.
-### Sources: a table of about ten rows (VRA; IAC 1504; the article's estimation
-panel; ANAC tariff and statistical data; OurAirports; federal holiday laws;
-BNDES / slots / CADE reference tables; METAR; the article by DOI; the
-monograph). Licence per layer with the ANAC attribution string; TIER Protocol
-in four lines.
+What is in git (both panels, the fact table, the two projections, the 13
+curated external tables, the manifests: `registry.columns_total` columns
+across `registry.layers` layers in `docs/dictionary.md`; `datapackage.json`),
+what is regenerated (`data/raw`, `data/staged`, `data/derived`) and what goes
+to Zenodo; the "Which panel?" box. The sources are not listed on this page:
+one sentence points to `docs/data-availability.md`. Licence per layer with the
+ANAC attribution string; TIER Protocol in four lines.
 
 ## Learn more
 
-`docs/study/` (the study: four parts, six appendices), `docs/notes/`,
-`reports/` (the generated results of each stage). The sibling repositories `citation-audit` and
-`sapians-research`.
+`docs/study/` (the study: an overview, nine chapters in four parts, six
+appendices), `docs/extensions/`, `docs/notes/`, `DECISIONS.md`, `reports/` (the
+generated results of each stage). The sibling repositories `citation-audit`
+and `sapians-research`.
 
 ## Citation
 
-The fenced BibTeX block with the article and the software entries; one line on `CITATION.cff`; the dataset citation of
-the estimation panel: Bendinelli, W. E.; Bettini, H. F. A. J.; Oliveira,
-A. V. M. (2016 data; 2026 release). *Estimation panel of "Airline delays,
-congestion internalization and non-price spillover effects of low cost carrier
-entry"*, route x month, 2002-2013. Curated and published by W. E. Bendinelli.
-CC BY 4.0. DOI to follow the Zenodo deposit.
+The fenced BibTeX block with the article and the software entries; one line on
+`CITATION.cff`; the dataset citation of the estimation panel: Bendinelli,
+W. E.; Bettini, H. F. A. J.; Oliveira, A. V. M. (2016 data; 2026 release).
+*Estimation panel of "Airline delays, congestion internalization and non-price
+spillover effects of low cost carrier entry"*, route x month, 2002-2013.
+Curated and published by W. E. Bendinelli. CC BY 4.0. DOI to follow the Zenodo
+deposit.
 
 ## License
 
@@ -118,5 +142,6 @@ Scope, not confession: a research dataset for 2000-2013; not a live predictor;
 the IAC 1504 taxonomy retired around 2020; the reconstruction panel does not
 carry the article's passenger-weighted concentration terms, the codeshare
 dummy, the declared-capacity congestion counts or the instruments
-(`reconstruction.article_columns_missing`, rendered as a list); every number
-on the page is printed by `airline-delays summary`.
+(`reconstruction.article_columns_missing`, rendered as a list); the game and
+its extensions are exposition and derivation, not estimates; every number on
+the page is printed by `airline-delays summary`.

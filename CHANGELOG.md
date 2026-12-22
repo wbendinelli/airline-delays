@@ -3,14 +3,46 @@
 All notable changes to this repository are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This
 project does not follow semantic-version releases (tier C, no package
-consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
-`v1.1.0` are publication tags. Neither is archived on Zenodo yet
+consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
+`v1.1.0` and `v2.0.0` are publication tags. None is archived on Zenodo yet
 (`ROADMAP.md`).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
+The edition that presents the repository from the unification of the two
+literatures (ADR-0028). The release notes on GitHub give the short account.
+
 ### Changed
 
+- **The main page leads with what the article did** (ADR-0028). `README.md`
+  opens on the two literatures, the equation that joins them and the game,
+  then the two signs under other choices, with the three sections of
+  Appendix E on the instruments told in the appendix's own terms. The four
+  products, the stages and the results follow. Every section of `README.md`
+  and of `README.pt-BR.md` is in `docs/editorial/number-keys.toml`, so no
+  section of an entry page is left to the pooled test, and
+  `tests/test_prose_numbers.py` holds both pages to it.
+  `docs/editorial/readme-outline.md` follows the new skeleton.
+- **Version 2.0.0, a publication tag** (ADR-0028), in `pyproject.toml`,
+  `CITATION.cff`, `.zenodo.json`, `datapackage.json`, the BibTeX entry of the
+  main page and `uv.lock`. The title, the description and the keywords of
+  the metadata lead with the two literatures.
+- **`ROADMAP.md`** has a section on what this edition leaves open, and two
+  items that had gone stale say what was measured: which tracked files still
+  carry a wall time, and which manifests stamp a commit that is not in the
+  public history.
+- **The times quoted on the pages are those of
+  `reports/requirements.json`**, measured again for six recipes with nothing
+  else running: `just demo` 1.9 s, `just estimate` 37.2 s, `just robustness`
+  44.0 s, `just event-study` 8.8 s, `just theory` 11.6 s and `just test`
+  126.1 s at the median of three runs. Appendix B, section 10, is written
+  from that file.
+- **The headings of ADR-0000 to ADR-0022 take a colon**, as those of
+  ADR-0023 onwards already did, and the texts of `DECISIONS.md`, the
+  preamble of `LICENSE-CC-BY-4.0.md` and one comment of
+  `.github/dependabot.yml` lose their dashes. No decision changes.
 - **No dash is used as punctuation, in the pages or in the code.** The style
   guide's rule now reaches the comments, docstrings and messages of `src/`,
   `tests/`, `scripts/`, the `justfile`, the workflows and the configuration
@@ -126,6 +158,16 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Added
 
+- **ADR-0028**, the edition of 2026-12-22: the repository is presented from
+  the unification of the two literatures; extra robustness enters as an
+  extension and never revises the article's reading; the weak-instrument
+  statistics follow `ivreg2`; `v2.0.0` is a publication tag; and the context
+  of ADR-0019 is amended where it called the game the article's model.
+- **`tests/test_dependency_surface.py`**: no module of the repository
+  imports Pillow, and every figure is saved by one function, as SVG.
+- **`robustness.specification_curve.<term>.instrumented`** in
+  `reports/summary.json`: how many of the instrumented specifications carry
+  the article's sign, and how many at five per cent.
 - **One writer for every table of the registry.**
   `src/airline_delays/schema/writer.py` puts the columns in the registered
   order and the rows in the order of the primary key, compares names and
@@ -388,6 +430,9 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Security
 
+- **One advisory has no patched release**, GHSA-rr9w-vmjp-9cg9 in Pillow,
+  read on 2026-12-22. `SECURITY.md` records it and says why no code here
+  reaches it; the test above holds that.
 - `uv.lock`: Pillow 13.0.0, filelock 4.7.0, virtualenv 21.19.0, urllib3 2.8.1
   and certifi 2026.11.20, the patched releases for the open Dependabot alerts
   on those packages.
@@ -396,6 +441,20 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0` and
 
 ### Fixed
 
+- **Four stale times.** `just demo` was given as about a second and takes
+  about two; `just theory` as about one second and takes about twelve;
+  `just robustness` as about two minutes and `just event-study` as about
+  15 s, and they take under a minute and about 9 s. The `justfile`, the
+  contributing guide, the fixture's guide, chapters 1 to 3, Appendices B and
+  E and the help of the `theory` command now quote the measured values.
+- **`LICENSE-CC-BY-4.0.md` asked for an attribution with the previous
+  title.** It quotes the current one, and
+  `tests/test_metadata_consistency.py` holds it to `CITATION.cff`.
+- **`scripts/check_prose_numbers.py` no longer reads the 2 of 2SGMM as a
+  number.**
+- **The entries of 1.1.0, 1.0.0 and 0.1.0 in this file** used a double
+  hyphen as a dash in nine places; they now use a comma, a colon or
+  parentheses, and no fact in them changed.
 - **The dictionary and the data package give the type each table stores.** 51
   columns of `city_month`, 48 of `airline_city_month` and 40 of
   `panel_route_month` were declared in one type and stored in another, most of
@@ -721,7 +780,7 @@ article.
 
 ### Added
 
-- `docs/study/`: the study in Portuguese -- an opening, eight chapters in three
+- `docs/study/`: the study in Portuguese: an opening, eight chapters in three
   parts (the economics of airport congestion; game theory from the fundamentals
   to the Stackelberg congestion model derived step by step; the article: from
   the model to the hypotheses, data, specification and identification, results
@@ -779,8 +838,8 @@ package, one narrative in two languages (`DECISIONS.md` ADR-0020, ADR-0021).
   sha256 of the source and of both files, the header timestamp and the per-column null counts,
   never a path. Registry layer `article_panel` with bilingual definitions; `tests/test_article_panel.py`.
 - **Publication metadata at the Data Package v2 standard.** `datapackage.json` describes every
-  published table -- both panels, the fact table, the two projections, the curated
-  `data/external/` tables and the manifests -- with sha256, size, row count, licence, sources
+  published table (both panels, the fact table, the two projections, the curated
+  `data/external/` tables and the manifests) with sha256, size, row count, licence, sources
   and field constraints, and lists the regenerated layers under `x-regenerated` with the command
   that rebuilds them. `.zenodo.json` is generated (`airline-delays zenodo-json`) from
   `src/airline_delays/schema/metadata.py`, the single source of title, version, keywords,
@@ -818,7 +877,7 @@ package, one narrative in two languages (`DECISIONS.md` ADR-0020, ADR-0021).
   the published Table 3 and the replication freshness test run in CI; the demo's last step runs
   Table 2 on the article panel.
 - **`empty_actual_means_on_time`** replaces `legacy_missing_actual_as_zero` as the name of the
-  ADR-0012 convention -- parameter, CLI flag, manifest key and panel column; the reconstruction
+  ADR-0012 convention: parameter, CLI flag, manifest key and panel column; the reconstruction
   panel is regenerated with the one column renamed and every value unchanged.
 - **The prose, rewritten as one narrative**: `README.md`, `CLAUDE.md`, `AGENTS.md`,
   `CONTRIBUTING.md`, `SECURITY.md`, `ROADMAP.md`, `DECISIONS.md`, `docs/data-availability.md`.
@@ -846,11 +905,11 @@ The repository before the restructure: reconstruction, replication, prediction a
 ### Added
 
 - Repository scaffold: `LICENSE` (MIT) and `LICENSE-CC-BY-4.0.md`, `CITATION.cff` with the article as preferred citation, the governance pages, `pyproject.toml`, `justfile`, `ruff.toml`, pre-commit, CI (`ci.yml`, `docs-lint.yml`, `security.yml`) and Dependabot.
-- Ingest and staging: the 168 monthly ANAC VRA CSVs for 2000-2013 downloaded from the SIROS listing (2.17 GB, sha256 per file in `data/raw/manifest.json`, idempotent), a command that measures a raw file's layout instead of assuming it, and both raw layouts -- 12 columns, comma, latin-1, CRLF to 2009; 20 columns, semicolon, UTF-8, free-text justification from 2010 -- parsed into 13,652,322 flight legs at `data/staged/year=YYYY/part-0.parquet` (zstd 9); offline fixtures cut byte for byte from the real files; `docs/notes/staging.md`.
+- Ingest and staging: the 168 monthly ANAC VRA CSVs for 2000-2013 downloaded from the SIROS listing (2.17 GB, sha256 per file in `data/raw/manifest.json`, idempotent), a command that measures a raw file's layout instead of assuming it, and both raw layouts (12 columns, comma, latin-1, CRLF to 2009; 20 columns, semicolon, UTF-8, free-text justification from 2010) parsed into 13,652,322 flight legs at `data/staged/year=YYYY/part-0.parquet` (zstd 9); offline fixtures cut byte for byte from the real files; `docs/notes/staging.md`.
 - Reference tables under `data/external/`, every row with a source, a URL, a retrieval date and a confidence grade: node map and distances (OurAirports), dated airline groups and events, IAC 1504 code tables, federal holidays and computed observances, capacity and slot rows; `docs/notes/references.md`.
 - The fact table `group x route x month` over the replication universe (87 columns, one scan per staged year) with its city-month and airline-city-month projections through `aggregate()`, tested for additivity and shipped as the `v_check_additivity` view in `sql/views.sql`; the route-month reconstruction panel (228 columns over the 27 nodes of ADR-0001) with the article's column names, the declared variants and the new feature families; `docs/notes/features.md`.
 - Definitions: dated groups and four classes (ADR-0011), the article's three justification sets beside the ADR-0005 taxonomy, flight-share concentration with a passenger-weighted placeholder, the ADR-0007 p90 congestion proxy, a hub score with volume floors.
-- The ADR-0012 convention as a named parameter selecting the denominator of every proportion and mean -- `True` for the reconstruction panel, `False` for prediction -- and the per-year share of realised flights with no actual time.
+- The ADR-0012 convention as a named parameter selecting the denominator of every proportion and mean (`True` for the reconstruction panel, `False` for prediction) and the per-year share of realised flights with no actual time.
 - The column registry and the documentation generated from it, `docs/dictionary.md` and `datapackage.json` (Frictionless v2), never hand-edited and checked in both directions against the tables built.
 - The replication layer: Tables 2-7 of Bendinelli, Bettini & Oliveira (2016), one module per table; the do-files' sample filters, regressor and instrument lists, rebuilt route, time and seasonality dummies and HAC settings; `reports/replication.typ`; `docs/notes/replication.md`.
 - The Kleibergen-Paap rk LM and rk Wald F and the Cragg-Donald Wald, which no Python package provides, with the i.i.d. collapses tested; the published numbers parsed into `published.json`; the ADR-0008 sensitivity grid.
@@ -858,7 +917,7 @@ The repository before the restructure: reconstruction, replication, prediction a
 - Flight-level delay prediction: the modelling table of 10,200,560 scheduled flights with 46 D-1 features, 3 inbound-leg features for H-1 and five targets, one DuckDB scan per year; the rolling origin 2006-2013 and the fixed split of ADR-0009; XGBoost with early stopping on each fold's validation year; AUC, PR-AUC, Brier, calibration, two naive baselines and permutation importance; `reports/prediction/`, `reports/prediction.typ`, `docs/notes/prediction.md`.
 - The leakage rule as nine executable checks, run on the fixture in the test suite and on the real dataset in the prediction run, plus a test that plants a leak and asserts the checks catch it.
 - `just demo` (`scripts/demo.py`, `tests/test_demo.py`): the committed fixture through the same code path as the full pipeline in about one second, offline, writing only under the git-ignored `data/derived/demo/`.
-- The theory layer (ADR-0019): the Stackelberg congestion model of the author's 2013 undergraduate monograph re-derived with sympy -- equations (1)-(12), the reaction-slope bounds, the leader's toll at three quarters of the marginal damage under linear cost, the inelastic-demand condition, 29 identities pinned by `tests/test_theory.py` -- with numeric examples, comparative statics, a low-cost-entrant extension and the join of each theory object to the article's published signs; eleven figures drawn with matplotlib in the SAPIANS style; `reports/theory.typ` as a SAPIANS report on the design package vendored under `reports/sapians/`; the four Portuguese chapters of `docs/theory/` with `bibliografia.md`; tutorial module M14.
+- The theory layer (ADR-0019): the Stackelberg congestion model of the author's 2013 undergraduate monograph re-derived with sympy (equations (1)-(12), the reaction-slope bounds, the leader's toll at three quarters of the marginal damage under linear cost, the inelastic-demand condition, 29 identities pinned by `tests/test_theory.py`) with numeric examples, comparative statics, a low-cost-entrant extension and the join of each theory object to the article's published signs; eleven figures drawn with matplotlib in the SAPIANS style; `reports/theory.typ` as a SAPIANS report on the design package vendored under `reports/sapians/`; the four Portuguese chapters of `docs/theory/` with `bibliografia.md`; tutorial module M14.
 - The data side of the 2013 monograph: `data/external/monograph_airports.csv` (its 38 listed airports, grade A) with `scripts/monograph_airports.py` and its test; `docs/notes/monografia-2013.md`; source 15 of `docs/data-availability.md`.
 - Documentation: the README with cited numbers, the Data Availability Statement source by source, the Portuguese tutorial (M0-M13), `docs/notes/`; `scripts/check_docs_paths.py` in CI over the README and the tutorial.
 - An earlier verification layer compared the reconstruction with the authors' final base column by column and committed agreement statistics only; retired in the restructure above.

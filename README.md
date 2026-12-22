@@ -9,37 +9,46 @@
 
 [English](README.md) · [Português](README.pt-BR.md)
 
-**Brazil's scheduled domestic flights 2000-2013 -- from ANAC's raw records to a
-published article's tables, its theory, and a flight-level delay predictor.**
+**Two literatures on airline delays, one equation, one game: congestion
+internalised at the airport, competition on the route. Brazil's scheduled
+domestic flights 2000-2013: open data, code, theory.**
 
 ## Overview
 
-Between 2000 and 2013 Brazil's domestic air market grew fast, concentrated at
-a handful of airports, and saw two low-cost entrants redraw the competitive
-map: Gol in 2001 and Azul in 2008 -- the two carriers the article's low-cost
-dummies measure. Whether congestion at those airports is
-something airlines internalise -- flying less when they own the delay they
-cause -- or something competition cures has direct consequences for slot
-allocation, airport pricing and merger review. Bendinelli, Bettini & Oliveira
-(2016, *Transportation Research Part A* 85, 39-52, doi
-10.1016/j.tra.2016.01.001) addressed it with a route x month panel built from
-ANAC's flight-leg, traffic and tariff records and an instrumented design:
-concentration at the endpoint cities goes with lower full-service delays,
-concentration on the route with higher ones, and a low-cost carrier's presence
-at a city spills over onto the incumbents' punctuality. This repository opens
-the data, code and theory behind that article, published by its first author.
+Two literatures studied airline delays apart. One looks at the airport: a
+carrier that dominates it bears much of the delay its own flights cause, so it
+has a reason to hold congestion down. The other looks at the route: punctuality
+is part of quality, and a carrier that faces little competition has less reason
+to supply it. The first treats the routes out of an airport as alike. The
+second leaves the airport out. The same word, concentration, should then lower
+delay in one place and raise it in the other.
 
-### Why airport congestion matters
+Bendinelli, Bettini & Oliveira (2016, *Transportation Research Part A* 85,
+39-52, doi 10.1016/j.tra.2016.01.001) put both in one equation and estimated
+them together, on a route by month panel of Brazil's scheduled domestic
+flights. Both effects are there at once, with opposite signs.
 
-Scheduled domestic flights in the replication universe -- line types N, R and
-E, DI 0, every airport -- grew from 659,301 in 2000 to 984,956 in 2013, a rise
-of 49.4 per cent. The 2006-2007 crisis, the *apagão aéreo* that began after one
-fatal accident and was still running when the second happened, made airport
-congestion a matter of national policy (`data/external/events.csv`). Two
-hypotheses compete: a dominant carrier internalises the congestion it imposes
-on its own flights, or rivalry disciplines delays better than dominance does.
+This repository gathers what stands around that article: its estimation panel,
+its tables re-estimated, the game its argument describes, and what was built
+beyond it. Whatever goes beyond the article says so where it stands. The
+repository is published by the article's first author.
 
-### What the article found
+### The finding: concentration cuts both ways
+
+![A typical rise in concentration on the route comes with 1.9 points more late flights; at the endpoint city, with 1.6 fewer](reports/exhibits/figures/magnitudes.svg)
+
+*[Extension] The figure is this repository's reading of the article's baseline
+in percentage points. The article reports coefficients on the log-odds.*
+
+The baseline is the article's Table 3, column (2), estimated by two-step GMM
+with instruments. Concentration on the route enters with a positive
+coefficient, and concentration at the more concentrated endpoint city with a
+negative one. Read at the mean share of late flights, 23.8%, a typical rise in
+route concentration goes with about 1.9 more late flights in a hundred, and a
+typical rise at the endpoint city with about 1.6 fewer. Those are the
+coefficients re-estimated here, which the figure draws with their intervals;
+the published ones give 1.8 and 1.6. A typical rise is one standard deviation
+within a route.
 
 | Estimator | `rthhi` (route HHI) | `maxcthhi` (endpoint-city HHI, larger of the two) | `lcc` (route) | `maxalccfu` (endpoint cities) | N |
 |---|---|---|---|---|---|
@@ -49,44 +58,135 @@ on its own flights, or rivalry disciplines delays better than dominance does.
 Standard errors in parentheses; the stars are the article's significance
 levels. The regressand is `ODDS`, the log-odds of the share of the
 full-service carriers' (TAM, the Varig group, Transbrasil, Vasp) arrivals more
-than fifteen minutes late in the route-month. After instrumenting, a higher
-HHI at the more concentrated endpoint city goes with lower full-service delay
-odds and minutes -- which the article reads as the dominant carrier
-internalising its own congestion -- while a higher route HHI goes with higher
-ones. On the low-cost carrier the article is more guarded, and so is this
-page. It reports some evidence that a low-cost carrier at either endpoint city
-lowers the full-service carriers' delay odds, and none that it shortens the
-delays: the coefficient carries two stars in the odds column and none in the
-two minutes columns, -0.486 (1.683) and -0.823 (1.706) (article, Table 3,
-cols. 2, 4 and 6). The variable equals 1 in almost every route-month: Table 2
-gives it a mean of 1.00 and a standard deviation of 0.04. This is the
-"non-price spillover" of the title. The carrier's presence on the route itself
-is not significant for the odds and enters positively at the ten per cent
-level in the minutes columns (article, Table 3, cols. 4 and 6).
-The OLS-to-2SGMM sign change is a statement about the `ODDS` columns.
+than fifteen minutes late in the route-month.
 
-### What this repository gives you
+The article reads the city coefficient as clear evidence that dominant carriers
+internalise congestion, its first hypothesis, and the route coefficient as
+evidence for the relation between competition and service quality, its second
+(article, Section 4). Least squares gives route concentration the opposite
+sign, which is why the instruments matter. That reversal is a statement about
+the `ODDS` columns.
 
-- **The open reconstruction panel** -- `data/analysis/panel_route_month.parquet`:
-  31,313 route-months x 228 columns, 310 routes, 168 months, 27 nodes, built
-  from 13,652,322 flight legs in 168 monthly files.
-- **The article's estimation panel** -- the panel the authors estimated
-  Tables 2-7 on, published here as `data/analysis/article_panel_route_month.parquet`
-  (24,589 route-months x 52 columns); Tables 2-7 re-estimated in `reports/replication/`.
-- **The theory** -- the congestion game the article draws on, Brueckner and
-  Van Dender (2008) as set out in the author's 2013 monograph, derived
-  symbolically: 29 identities checked and 11 figures in `reports/theory/`.
-- **The delay predictor** -- 10,200,560 scheduled flights, 46 day-ahead
+On the low-cost carrier the article is more guarded, and so is this page. It
+reports some evidence that a low-cost carrier at either endpoint city lowers
+the full-service carriers' delay odds, and none that it shortens the delays:
+the coefficient carries two stars in the odds column and none in the two
+minutes columns (article, Table 3, cols. 2, 4 and 6). This is the "non-price
+spillover" of the title. The carrier's presence on the route itself is not
+significant for the odds and enters positively at the ten per cent level in
+the minutes columns (article, Table 3, cols. 4 and 6).
+
+### Two literatures, one equation
+
+| | The airport literature | The route literature | The article |
+|---|---|---|---|
+| Mechanism | congestion internalisation | competition and service quality | both, in parallel |
+| Concentration in the equation | at the airport | on the route | on the route (`rthhi`) and at the airport (`maxcthhi`) |
+| What it assumes | routes out of an airport are alike | no effect comes from the airport | neither |
+| Hypothesis | H1: concentration lowers delay | H2: concentration raises delay | H1, H2 and H3, the low-cost carrier |
+| Sign in the baseline | | | negative at the airport, positive on the route |
+
+The two readings point to opposite policies on slots, airport pricing and
+mergers, so they had to be estimated together. Chapter 4 of the study,
+`docs/study/04-from-the-model-to-the-hypotheses.md`, sets the argument out with
+the article's own references.
+
+### One game for both
+
+![The route coefficient is the one that needs the airport term beside it](reports/theory/figures/unified_two_concentrations.svg)
+
+The article states its argument in words and has no formal model. Chapter 9 of
+the study, `docs/study/09-one-game-for-two-literatures.md`, writes it as one
+game with two choices: how many flights to put through the airport, and how
+much punctuality to supply on the route. In that game delay falls with
+concentration at the airport and rises with concentration on the route, the
+two signs of the baseline. The game was written after the estimates were
+published. It is exposition, not a test, and nothing in it is estimated. Its
+28 statements are checked symbolically, each beside a false neighbouring
+statement that the same check rejects.
+
+The foundations are in chapters 2 and 3: game theory from the first
+definitions to the leader and follower model of airport congestion, with 29
+identities checked. Three extensions under `docs/extensions/` take the game
+further: to a fringe of small carriers, to an entrant that first threatens and
+then arrives, and to one toll against a toll per carrier or traded slots, with
+46 more checks. None of their predictions is tested on data, and each page
+says what it cannot claim.
+
+### Beyond the article: the two signs under other choices
+
+**[Extension]** The article tested its residuals, found heteroskedasticity and
+autocorrelation, and used Newey-West standard errors (article, Section 3.4).
+That is the first row. The other rows ask what the article did not ask: what
+happens when the errors are grouped by route or by city pair.
+
+| Errors, in the baseline re-estimated here | Route concentration | City concentration | First-stage F |
+|---|---|---|---|
+| Newey-West, the article's choice | +0.903 [0.399] | -1.484 [0.521] | 32.2 |
+| Clustered by route | +0.815 [0.560] | -1.452 [0.787] | 9.2 |
+| Clustered by city pair | +0.816 [0.585] | -1.404 [0.930] | 4.8 |
+
+The two signs are the same under all seven choices that were run, in the odds
+and in the minutes of delay. What moves is how far each coefficient stands from
+zero, and how strong the first stage is: both weaken when the errors are
+clustered. A specification curve then crosses the estimator, the errors, the
+sample and the controls in 504 combinations. Both concentrations carry the
+article's sign in all 336 instrumented ones. Route concentration is
+distinguishable from zero at 5% in 133 of them and city concentration in 232.
+
+Three further sections ask how much rests on the instruments. The
+Anderson-Rubin confidence set does not depend on the strength of the first
+stage. For the odds, the pair of zeros is outside it under the article's
+errors and under one more choice, and inside it under the other five; taken
+one coefficient at a time, its range includes zero under all seven. With one
+instrument left out at a time, no overidentification test rejects at the ten
+per cent level in the odds column, and the identification of the minutes
+column rests on one of the instruments. The 891 route-months that the log-odds
+drops, where no flight or every flight was late, return when the share itself
+is the outcome: both signs are the article's in all six rows.
+
+Appendix E of the study, `docs/study/appendix-e-other-inference-choices.md`,
+shows every row, favourable or not, and gives no verdict of its own: no choice
+there is the correct one by construction.
+
+## What is here
+
+| To | Start at |
+|---|---|
+| read the argument in one sitting | `docs/study/00-overview.md`, then chapters 4, 7 and 9 of `docs/study/` |
+| study the game theory | chapters 2, 3 and 9, then `docs/extensions/README.md` |
+| see the published tables beside the re-estimated ones | `reports/replication/tables.md` |
+| see the estimates under other choices | `docs/study/appendix-e-other-inference-choices.md` |
+| read what a regulator could argue from the two signs | `docs/extensions/implications-for-policy.md`, an extension |
+| use the data | `data/README.md`, `docs/dictionary.md`, `datapackage.json` |
+| see how the code is built | `docs/architecture.md` |
+| predict the delay of a flight | `docs/study/appendix-a-delay-prediction.md` |
+| reproduce any number | `docs/study/appendix-b-how-to-reproduce.md` |
+
+Four products sit under those pages:
+
+- **The article's estimation panel**, the panel the authors estimated Tables
+  2-7 on, published here as `data/analysis/article_panel_route_month.parquet`
+  (24,589 route-months x 52 columns), with Tables 2-7 re-estimated in
+  `reports/replication/`.
+- **The open reconstruction panel**,
+  `data/analysis/panel_route_month.parquet`: 31,313 route-months x 228
+  columns, 310 routes, 168 months, 27 nodes, built from 13,652,322 flight legs
+  in 168 monthly files of ANAC's records.
+- **The theory**, derived symbolically and checked by `just theory` into
+  `reports/theory/`: the congestion model of chapters 1 to 3, the game of
+  chapter 9 and its three extensions.
+- **The delay predictor**: 10,200,560 scheduled flights and 46 day-ahead
   features, evaluated out of time in `reports/prediction/`.
 
 The two panels share the universe, the node map and the carrier sets recorded
-in `DECISIONS.md`; the reconstruction follows the article's convention where
+in `DECISIONS.md`. The reconstruction follows the article's convention where
 the article states one and declares its own where it does not.
 
 ## Quickstart
 
 Python 3.12 through `uv`. The smallest reproduction runs offline on the
-committed fixture of 19,910 flight legs in about a second once the environment
+committed fixture of 19,910 flight legs in about two seconds once the environment
 exists (the first `uv run` builds it, which takes longer); the re-estimation
 of Tables 2-7 on the committed article panel takes under a minute.
 
@@ -95,6 +195,7 @@ git clone https://github.com/wbendinelli/airline-delays.git
 cd airline-delays && uv sync
 just demo       # fixture -> fact table -> reconstruction panel -> Table 2, offline
 just estimate   # Tables 2-7 re-estimated on the article's estimation panel
+just theory     # the model, the game and its extensions, derived and checked
 ```
 
 ## Reproducing
@@ -111,11 +212,17 @@ year at a time. Each recipe wraps one command of `uv run airline-delays --help`;
 | Reference | `just reference` | validates every row of `data/external/*.csv` | seconds |
 | Fact | `just fact` | staged legs -> `data/analysis/fact_group_route_month.parquet` and the two city projections | 11 s |
 | Panel | `just panel` | fact table -> `data/analysis/panel_route_month.parquet`, `docs/dictionary.md`, `datapackage.json` | 8 s |
-| Article panel | `just article-panel` | the authors' base -> `data/analysis/article_panel_route_month.parquet`, once, on the owner's machine | -- |
+| Article panel | `just article-panel` | the authors' base -> `data/analysis/article_panel_route_month.parquet`, once, on the owner's machine | n/a |
 | Estimation | `just estimate` | article panel -> `reports/replication/` | under a minute |
+| Other choices, an extension | `just robustness` | article panel -> `reports/replication/`, Appendix E | see Appendix B |
+| Entry as an event, an extension | `just event-study` | reconstruction panel -> `reports/extensions/` | see Appendix B |
 | Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 25 s, then 2,344 s |
-| Theory | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | about a second |
-| Reporting | `just summary` | the artefacts -> `reports/summary.json` | seconds |
+| Theory | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | see Appendix B |
+| Reporting | `just exhibits`, `just summary` | the artefacts -> `reports/exhibits/`, `reports/summary.json` | seconds |
+
+Appendix B of the study, `docs/study/appendix-b-how-to-reproduce.md`, lists the
+program behind every table and figure and the time and memory each offline
+recipe took, as measured in `reports/requirements.json`.
 
 ## Results at a glance
 
@@ -137,13 +244,24 @@ Across the five tables, 306 coefficients are compared: 302 carry the published
 sign, 296 keep the published verdict at the five per cent level, 259 (84.6 per
 cent) sit within half a published standard error, and the largest gap is 0.94
 standard errors. None of the 10 cells whose verdict changes is a
-market-structure coefficient of Table 3. The sign reversal on which the article's
-instrumented design rests -- OLS and 2SGMM give opposite signs to both HHI
-terms in the `ODDS` columns -- is a pattern over 12 comparisons: the published
-tables invert 4 of them, all 4 inversions reproduce, and the pattern agrees in
-12 of 12. The re-estimated samples hold
+market-structure coefficient of Table 3. The sign reversal between least
+squares and 2SGMM in the `ODDS` columns is a pattern over 12 comparisons: the
+published tables invert 4 of them, all 4 inversions reproduce, and the pattern
+agrees in 12 of 12. The re-estimated samples hold
 20,447-20,630 observations against 19,408-19,590 published, 5.3 per cent more.
 Table 2's 13 descriptive variables and 91 correlations are recovered; the largest absolute difference in a correlation is 0.012.
+
+### Theory
+
+Three layers, each checked by `sympy` every time `just theory` runs. The
+congestion model of chapters 1 to 3: 29 identities and 11 figures. The game of
+chapter 9: 28 checks. The three extensions of that game: 46 checks. Two results
+the derivation sharpens. With the same fare, tax and seats for both carriers,
+the leader flies at least twice the follower's flights under convex congestion
+cost and exactly twice under linear cost. And when the efficient traffic is
+split equally, the toll that corrects the leader is three quarters (0.75) of
+the marginal congestion damage at the optimum under linear cost, while a
+single toll for leader and follower alike is two thirds of it.
 
 ### Prediction
 
@@ -164,65 +282,38 @@ departure in 2.8% to 5.6% of the links with a readable arrival. The row
 measures what the inbound delay is worth once it is known. It is not the score
 of a forecast issued one hour ahead.
 
-### Theory
-
-All 29 identities of the congestion game hold under `sympy`, and 11 figures
-draw them. Two results the derivation sharpens: at an interior equilibrium with
-the same fare, tax and seats for both carriers, the Stackelberg leader flies at
-least twice the follower's flights under convex congestion cost and exactly
-twice under linear cost; and the leader's optimal toll at the symmetric
-first-best allocation is three quarters (0.75) of the marginal congestion
-damage under linear cost (at the Stackelberg equilibrium itself it is two
-thirds in that case).
-
 ## Data availability
 
-### Data guide
-
-**In git.** Both panels, the fact table, the two city projections, the 13
+**In git.** Both panels, the fact table, the two city projections, the thirteen
 curated external tables and the four manifests: 636 columns across 7 layers,
 defined in `docs/dictionary.md` and described as a
 Frictionless Data Package in `datapackage.json`; `data/README.md` is the guide.
 **Regenerated.** `data/raw/`, `data/staged/` and `data/derived/` are rebuilt
 from ANAC's files by `just fetch && just stage` and `just predict-dataset`;
 only their `README.md` and `data/raw/manifest.json` are tracked. **Zenodo.**
-The GitHub release archives the repository with its curated tables on Zenodo,
-which mints the DOI; until it exists, the badge above is the article's.
+No tag is archived on Zenodo yet. The first tag cut after the archive is
+enabled carries the DOI; until then, the badge above is the article's.
 
 | Which panel? | Use |
 |---|---|
 | Re-estimate Tables 2-7, or start from the authors' final base (the published estimation samples are a subset of it that the recorded filters do not reproduce exactly; see Replication) | the article's estimation panel, `data/analysis/article_panel_route_month.parquet`: 2002-2013, 24,589 route-months x 52 columns |
 | Study delays, concentration or low-cost presence over the full series, or build features for prediction | the reconstruction panel, `data/analysis/panel_route_month.parquet`: 2000-2013, 31,313 route-months x 228 columns |
 
-### Sources
-
-| Source | Holder | In this repository |
-|---|---|---|
-| Voo Regular Ativo (VRA), monthly flight-leg files 2000-2013 | ANAC, via dados.gov.br | Regenerated by `just fetch`; a sha256 per file in `data/raw/manifest.json`; every derived table |
-| IAC 1504 (justification codes, DI codes, line types) | ANAC | Transcribed into `data/external/cause_codes.csv`, `di_codes.csv` and `line_types.csv` |
-| The article's estimation panel | The authors' base of December 2015 | Curated once into `data/analysis/article_panel_route_month.parquet` |
-| Tariff microdata and statistical data | ANAC | Upstream of the article panel's concentration and low-cost variables; not redistributed as microdata |
-| Airport geography | OurAirports | `data/external/airports_br.csv`, `nodes.csv` and `distances_km.csv` |
-| Federal holiday laws | Diário Oficial da União | `data/external/holidays.csv` and the computed `observances.csv` |
-| Airport capacity, slot coordination, mergers | ANAC, CADE and press coverage, named in each row | Transcribed rows in `data/external/capacity.csv`, `slots.csv`, `groups.csv` and `events.csv` |
-| METAR weather | DECEA, via REDEMET | Not integrated; the article's weather signal is the VRA's own justification codes |
-| The article | Elsevier | Cited by DOI; its published cells parsed into `src/airline_delays/estimation/published.json` |
-| The author's 2013 undergraduate monograph (USP) | The author | Cited as an outside document; its airport list in `data/external/monograph_airports.csv` |
-
-The full statement, holder by holder, is `docs/data-availability.md`. Licences
-follow the layer: MIT for code, CC BY 4.0 for text and curated data, and the
-raw records are "ANAC, Voo Regular Ativo (VRA), via dados.gov.br". In the
-terms of the TIER Protocol, `data/raw/` is the original data, `data/staged/`
-the importable data, `data/analysis/` the analysis data, `src/` the command
-files, and `docs/dictionary.md` the data appendix.
+The statement of every source, holder by holder, is
+`docs/data-availability.md`. Licences follow the layer: MIT for code, CC BY 4.0
+for text and curated data, and the raw records are "ANAC, Voo Regular Ativo
+(VRA), via dados.gov.br". In the terms of the TIER Protocol, `data/raw/` is the
+original data, `data/staged/` the importable data, `data/analysis/` the
+analysis data, `src/` the command files, and `docs/dictionary.md` the data
+appendix.
 
 ## Learn more
 
-The study -- the final work that joins the economics of airport congestion,
-the game-theory model derived step by step, and the article's hypotheses, data,
-specification, results and replication -- is `docs/study/`. The research notes
-behind the decisions are in `docs/notes/`, and the generated results of each
-stage in `reports/`. Sibling repositories:
+The study in `docs/study/` is the long form: an overview, nine chapters in four
+parts and six appendices, indexed by `docs/study/README.md`. Pages that go
+beyond the article are in `docs/extensions/`. The research notes behind the
+decisions are in `docs/notes/`, the decisions themselves in `DECISIONS.md`, and
+the generated results of each stage in `reports/`. Sibling repositories:
 [citation-audit](https://github.com/wbendinelli/citation-audit) and
 [sapians-research](https://github.com/wbendinelli/sapians-research).
 
@@ -240,12 +331,12 @@ stage in `reports/`. Sibling repositories:
 }
 
 @software{bendinelli2026airlinedelays,
-  title   = {airline-delays: Brazil's scheduled domestic flights 2000-2013, from ANAC's raw
-             records to a published article's tables, its theory, and a flight-level delay predictor},
+  title   = {airline-delays: two literatures on airline delays in one equation and one game, with
+             the data, code and theory around Bendinelli, Bettini and Oliveira (2016)},
   author  = {Bendinelli, William Eduardo},
   year    = {2026},
   url     = {https://github.com/wbendinelli/airline-delays},
-  version = {1.1.0}
+  version = {2.0.0}
 }
 ```
 
@@ -259,8 +350,8 @@ the Zenodo deposit.
 ## License
 
 MIT for code (`src/`, `scripts/`, `tests/`, `.github/`) in `LICENSE`. CC BY 4.0
-for text and curated data -- this page, `docs/`, the prose of `reports/`, both
-panels, the fact table, the city projections and `data/external/` -- in
+for text and curated data (this page, `docs/`, the prose of `reports/`, both
+panels, the fact table, the city projections and `data/external/`) in
 `LICENSE-CC-BY-4.0.md`. The raw VRA records are ANAC's: they are refetched from
 ANAC's servers, not redistributed here, and the derived tables carry the
 attribution "ANAC, Voo Regular Ativo (VRA), via dados.gov.br".
@@ -276,5 +367,6 @@ declared-capacity congestion counts (`dailyflcong`, `dailyflncong`), the
 endpoint-city delay maximum (`maxprdel`) or the seven instruments
 (`h1_maxcthhi`, `h2_maxcthhi`, `h2_rthhi`, `h3_maxcthhi`, `l1h1_maxcthhi`,
 `l1h2_maxcthhi`, `lnh1_maxcthhi`); those live in the article's estimation
-panel. Every number on this page is printed by `airline-delays summary` into
-`reports/summary.json`.
+panel. The game of chapter 9 and its extensions are exposition and derivation,
+not estimates. Every number on this page is printed by
+`airline-delays summary` into `reports/summary.json`.

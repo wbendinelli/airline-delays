@@ -182,8 +182,10 @@ def map_problems(
 
 
 def _exempt(line: str, match: re.Match[str], token: str) -> bool:
-    """A year, a version, a table number, a multiplier, the level a star stands for."""
+    """A year, a version, a table number, a multiplier, the level a star stands for, the 2 of 2SGMM."""
     if not token or SKIP_RE.match(token):
+        return True
+    if token == "2" and line[match.end() :].startswith("SGMM"):
         return True
     if re.search(
         r"(ADR-|Table |Tabela |Tables |Tabelas |M|§|col\.? |column |coluna |\(|Section |Seção |Python |v|\\\* ?)$",

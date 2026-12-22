@@ -1,7 +1,7 @@
 # Appendix B. How to reproduce every number in this study
 
 This appendix is the practical guide. By the end of it, the reader knows how to
-set up the environment, run the smallest reproduction in about one second,
+set up the environment, run the smallest reproduction in about two seconds,
 re-estimate Tables 2-7 of Bendinelli, Bettini & Oliveira (2016,
 *Transportation Research Part A* 85, 39-52, doi 10.1016/j.tra.2016.01.001) in
 less than a minute, derive the model, and redo the whole chain from the ANAC
@@ -34,8 +34,8 @@ hooks, `uv run pre-commit install`; the contribution policy is
 It runs the chain end to end on the sample versioned in `tests/fixtures/`
 (19,910 flight legs of 3 routes in the years 2004, 2009 and 2012:
 `fixture.legs`, `fixture.routes`, `fixture.years`), from the staged legs to the
-fact table, the reconstruction panel and Table 2, with no network, in about one
-second once the environment exists (the first run is slower), writing only under `data/derived/demo/`. It is `scripts/demo.py`, and
+fact table, the reconstruction panel and Table 2, with no network, in about two
+seconds once the environment exists (the first run is slower), writing only under `data/derived/demo/`. It is `scripts/demo.py`, and
 `tests/test_demo.py` keeps it working.
 
 ```bash
@@ -73,7 +73,8 @@ It derives the model with `sympy`, checks the 29 identities
 (`theory.n_identities`, `theory.n_holding`), draws the 11 figures
 (`theory.n_figures`) and writes `reports/theory/model.json`, `figures.json`,
 `figures/*.svg` and `results.md`, with no timestamp: a second run on an
-unchanged tree changes nothing. About one second; no data are read.
+unchanged tree changes nothing. About twelve seconds for the whole recipe
+(section 10); no data are read.
 
 ```bash
 just theory
@@ -118,7 +119,7 @@ first author's machine.
 | 6 | article panel | `just article-panel` | the authors' final dataset → `data/analysis/article_panel_route_month.parquet` (24,589 × 52), once, on the first author's machine | n/a | `article_panel.rows`, `article_panel.columns` |
 | 7 | estimation | `just estimate` | the article's estimation panel → `reports/replication/` | section 10 | `estimation.seconds` |
 | 8 | prediction | `just predict-dataset`, `just predict` | staged legs → `data/derived/ml/` (10,200,560 rows) → `reports/prediction/` | 24.73 s; 2,344.2 s | `prediction.rows`, `prediction.dataset_build_seconds`, `prediction.runtime_seconds` |
-| 9 | theory | `just theory` | `src/airline_delays/theory/` → `reports/theory/` (29 identities, 11 figures) | about one second | `theory.n_identities`, `theory.n_figures` |
+| 9 | theory | `just theory` | `src/airline_delays/theory/` → `reports/theory/` (29 identities, 11 figures) | section 10 | `theory.n_identities`, `theory.n_figures` |
 | 10 | reports | `just summary` | the artefacts → `reports/summary.json` | seconds | n/a |
 
 `just check-analysis` (ADR-0014) rebuilds in memory the versioned tables of
@@ -248,17 +249,18 @@ any single process.
 
 | Recipe | What it does | Median time | Range | Peak memory |
 |---|---|---|---|---|
-| `just demo` | fixture to Table 2 | 1.8 s | 1.8 to 1.8 s | 737 MB |
-| `just estimate` | Tables 2-7 and the sensitivity grid | 54.9 s | 39.9 to 58.1 s | 2,568 MB |
-| `just theory` | the model and its figures | 3.2 s | 3.1 to 3.5 s | 165 MB |
-| `just test` | the test suite | 57.0 s | 56.7 to 81.6 s | 2,950 MB |
+| `just demo` | fixture to Table 2 | 1.9 s | 1.9 to 2.0 s | 734 MB |
+| `just estimate` | Tables 2-7 and the sensitivity grid | 37.2 s | 37.2 to 37.5 s | 2,634 MB |
+| `just robustness` | Appendix E: the columns under other choices | 44.0 s | 43.7 to 45.6 s | 1,740 MB |
+| `just event-study` | the low-cost carrier's arrival as an event | 8.8 s | 8.6 to 9.1 s | 1,042 MB |
+| `just theory` | the model, the game and its extensions, with their figures | 11.6 s | 11.6 to 11.6 s | 177 MB |
+| `just test` | the test suite | 126.1 s | 125.1 to 126.7 s | 2,746 MB |
 
 The keys are `recipes.<name>.median_seconds`, `runs` and `max_peak_memory_mb`.
-The machine was doing other work at the time, and `load_average_before` records
-how much, so an idle one should be faster. The times in sections 3, 4 and 6
+Nothing else was running on the machine. The times in sections 3, 4 and 6
 come from inside the programs, on earlier runs, and leave out the start-up. The
-four recipes together take about two minutes. `just robustness` and
-`just event-study` were added after this measurement and are not in it yet. The full chain is longer by its two
+six recipes together take about four minutes at their median
+times. The full chain is longer by its two
 slow stages, the download (17.0 min) and the prediction (2,344.2 s), both in
 section 6.
 
@@ -266,8 +268,8 @@ section 6.
 (`machine`). Continuous integration runs the suite on Linux. Windows is not
 tested.
 
-**Storage.** The tracked files take 49 MB and the Python environment
-605 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
+**Storage.** The tracked files take 51 MB and the Python environment
+606 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
 (`reconstruction.raw.gigabytes`), and the tables built from them.
 
 **Software.** Python 3.12.13, uv 0.11.26 and just 1.59.0. `uv sync` installs the

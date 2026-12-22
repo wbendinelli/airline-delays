@@ -485,6 +485,6 @@ The sentences of this chapter that rest on a file or a decision, in order:
 - `data/external/capacity.csv` and `data/external/slots.csv`: the hourly
   capacity of Congonhas and the dates of schedule coordination.
 - `uv run airline-delays theory` (or `just theory`) rewrites all of this in
-  about one second, offline; a second run on the unchanged tree changes
+  about twelve seconds, offline; a second run on the unchanged tree changes
   nothing.
 - Full references in [bibliography.md](bibliography.md).

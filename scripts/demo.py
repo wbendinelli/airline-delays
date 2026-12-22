@@ -21,7 +21,7 @@ Steps (they mirror the ``staged_tree`` and ``built`` fixtures of
 4. ``estimation.run`` on the committed article panel
    (``data/analysis/article_panel_route_month.parquet``, Table 2 only, no
    sensitivity grid) -> ``<out>/replication/{results,summary}.json`` and
-   ``tables.md``: the replication's own code path, in about a second.
+   ``tables.md``: the replication's own code path.
 
 Everything lands under ``data/derived/demo/`` by default, a git-ignored
 directory (``.gitignore``), and a ``summary.json`` with the counts and the

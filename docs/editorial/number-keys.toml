@@ -65,3 +65,69 @@
 ]
 "Where to go" = []
 "Where to check" = []
+
+["README.md"]
+"airline-delays" = []
+"Overview" = []
+"The finding: concentration cuts both ways" = ["exhibits.mean_share_late", "exhibits.concentration_pp."]
+"Two literatures, one equation" = []
+"One game for both" = ["theory.unified.", "theory.extensions.", "theory.n_identities"]
+"Beyond the article: the two signs under other choices" = [
+    "robustness.table3_col2.hac_4.",
+    "robustness.table3_col2.route.",
+    "robustness.table3_col2.city_pair.",
+    "robustness.specification_curve.n_specifications",
+    "robustness.specification_curve.rthhi.instrumented.",
+    "robustness.specification_curve.maxcthhi.instrumented.",
+    "robustness.identification.dropped_route_months.share_is_0_or_1",
+]
+"What is here" = [
+    "article_panel.rows",
+    "article_panel.columns",
+    "reconstruction.panel.",
+    "reconstruction.staged.rows",
+    "reconstruction.raw.files",
+    "prediction.rows",
+    "prediction.features_d1",
+]
+"Quickstart" = ["fixture.legs"]
+"Reproducing" = [
+    "reconstruction.raw.",
+    "reconstruction.staged.rows",
+    "reconstruction.fact.seconds",
+    "reconstruction.panel.seconds",
+    "prediction.dataset_build_seconds",
+    "prediction.runtime_seconds",
+]
+"Results at a glance" = []
+"Replication" = [
+    "estimation.tables.",
+    "estimation.totals.",
+    "estimation.hhi.",
+    "estimation.n_obs_published_range",
+    "estimation.n_obs_replicated_range",
+    "estimation.n_obs_excess_pct",
+    "estimation.table2.",
+]
+"Theory" = ["theory."]
+"Prediction" = ["prediction."]
+"Data availability" = [
+    "registry.columns_total",
+    "registry.layers",
+    "external.",
+    "article_panel.rows",
+    "article_panel.columns",
+    "reconstruction.panel.rows",
+    "reconstruction.panel.columns",
+]
+"Learn more" = []
+"Citation" = []
+"License" = []
+"Use and limits" = []
+
+["README.pt-BR.md"]
+"airline-delays" = []
+"O que é" = []
+"O que há aqui" = []
+"Como rodar" = []
+"Licença e citação" = []

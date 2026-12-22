@@ -18,15 +18,16 @@ runs everything from ANAC's servers to the numbers manifest.
 | 3 | reference | `just reference` | validates every table of `data/external/`: a source and a URL on every row | done |
 | 4 | fact | `just fact` | staged legs -> the `group x route x month` fact table (165,763 cells x 87 columns) and its city projections, about 11 s | done |
 | 5 | panel | `just panel` | fact table -> the reconstruction panel (31,313 route-months x 228 columns, 310 routes, 168 months, 27 nodes), about 8 s; then the dictionary and the data package | done |
-| 6 | estimation | `just article-panel`, `just estimate` | the article's estimation panel (24,589 x 52) -> Tables 2-7 re-estimated and compared with the published values, `reports/replication/`, about 41 s | done |
+| 6 | estimation | `just article-panel`, `just estimate`, `just robustness` | the article's estimation panel (24,589 x 52) -> Tables 2-7 re-estimated and compared with the published values; then, beyond the article, the same columns under other choices of errors, instruments and specification (Appendix E of the study), `reports/replication/` | done |
 | 7 | prediction | `just predict-dataset`, `just predict` | staged legs -> the flight-level table (10,200,560 rows, 46 day-ahead features plus 3 once the inbound delay is known, five targets) -> the rolling-origin evaluation, `reports/prediction/`, 2,344.2 s | done |
-| 8 | theory | `just theory` | the congestion model derived and checked (29 identities, 11 figures) -> `reports/theory/` | done |
-| 9 | reporting | `just summary`, `just publish` | `reports/summary.json`; the publication metadata checked and the release checklist printed | done |
+| 8 | theory | `just theory` | the congestion model (29 identities, 11 figures), the game of chapter 9 (28 checks) and its three extensions (46 checks), derived and checked -> `reports/theory/` | done |
+| 9 | reporting | `just exhibits`, `just summary`, `just publish` | the evidence exhibits, `reports/exhibits/`; `reports/summary.json`; the publication metadata checked and the release checklist printed | done |
 
 ## Next milestone: publication
 
-1. **The Zenodo archive.** `v1.0.0` and `v1.1.0` are tagged and released on
-   GitHub, and neither has a Zenodo record: `CITATION.cff` carries no `doi:`.
+1. **The Zenodo archive.** `v1.0.0`, `v1.1.0` and `v2.0.0` are publication
+   tags released on GitHub (ADR-0028 on the last), and none has a Zenodo
+   record: `CITATION.cff` carries no `doi:`.
    Enabling the GitHub-Zenodo integration for this repository is the owner's
    action. The first release cut after that, once CI is green and
    `just publish` reports the metadata consistent, is archived and gets the
@@ -43,23 +44,29 @@ runs everything from ANAC's servers to the numbers manifest.
    replaces `[DOI-MONOGRAFIA]` wherever the placeholder stands (`docs/study/`,
    `docs/notes/monograph-2013.md`, `docs/data-availability.md`), fills the `url` column of
    `data/external/monograph_airports.csv` and enters `CITATION.cff` under
-   `references` -- a `fix` commit, because it corrects an identifier already
+   `references`. It is a `fix` commit, because it corrects an identifier already
    in prose.
 
 ## Open items
 
-- **e-SIC reply** -- `docs/notes/esic-vra-licence.md` has the request text; it
+- **e-SIC reply.** `docs/notes/esic-vra-licence.md` has the request text; it
   has not been sent, so there is no protocol number or reply to record. The
   CC BY reading of ADR-0000 does not block on it.
-- **Capacity declarations** -- `data/external/capacity.csv` holds one row
+- **Capacity declarations.** `data/external/capacity.csv` holds one row
   (Congonhas, confidence B); ANAC's seasonal bulletins for the other nodes
   have not been located (`docs/data-availability.md`, source 6). The
   reconstruction panel carries no `prcongested` until they exist (ADR-0007);
   the article's estimation panel carries the authors' values.
-- **Slot-coordination dates** -- `data/external/slots.csv` has two rows
+- **Slot-coordination dates.** `data/external/slots.csv` has two rows
   (Guarulhos, Santos Dumont); Congonhas, Recife and Brasília are recorded as
-  not found (`docs/notes/references.md`).
-- **Passenger HHIs for the reconstruction panel** -- `rthhi`, `maxcthhi` and
+  not found (`docs/notes/references.md`). The article names Congonhas as the
+  only airport officially designated as coordinated in its period, and
+  Guarulhos as schedules facilitated (article, Section 3.1), so the file and
+  the article do not say the same thing. The file feeds one prediction
+  feature and no estimate; the conflict is stated in
+  `docs/extensions/one-toll-a-toll-per-carrier-or-slots.md` and is not
+  resolved.
+- **Passenger HHIs for the reconstruction panel.** `rthhi`, `maxcthhi` and
   `gmchhi` need ANAC's paid-passenger statistics by airline-route-month, not
   collected (source 3); `passenger_weighted_hhi` in
   `src/airline_delays/definitions/concentration.py` returns null until then,
@@ -70,35 +77,41 @@ runs everything from ANAC's servers to the numbers manifest.
   ADR-0017 keeps those legs in the universes but out of the delay targets;
   whether they should leave the universes altogether is an audit not yet done
   (`docs/notes/review-panel-adr0012.md`).
-- **`prev_arr_known_h1` is low in every year** -- the second horizon is named
+- **`prev_arr_known_h1` is low in every year.** The second horizon is named
   for what it knows, the inbound delay, and not for a clock (ADR-0026): the
   inbound leg had landed one hour before departure in 2.0% to 5.6% of the links
   with a readable arrival, 2000-2013 (`reports/prediction/results.md`, by
   year). The result is reported as a bound on what that feature adds, and the
   feature is not repaired. A model retrained on arrivals landed by a stated
   cut-off would be a third horizon; it needs `data/staged/`.
-- **A KP fixture with known statistics** -- `tests/test_estimation_kp.py`
+- **A KP fixture with known statistics.** `tests/test_estimation_kp.py`
   checks the algebra on synthetic data and the identification statistics of
   Table 3 against the published values on the committed article panel, with
   measured tolerances. A small synthetic panel whose Kleibergen-Paap
   statistics are known in closed form would make the second check independent
   of the article; it has not been built.
-- **Measured time in tracked files** -- `reports/replication/results.json`
-  and `reports/prediction/dataset.json` carry their own wall time, so a rerun
-  on an unchanged tree diffs by that value and nothing else;
-  `airline-delays estimate --rescore` rebuilds the derived files without
-  re-measuring. Moving the timing to an untracked sidecar has not been decided.
-- **Manifest commit stamps trail HEAD** -- the manifests under `data/analysis/`
-  and the reports stamp the commit that was HEAD when they were generated, by
-  construction the commit before the one that ships them. No stamp is
-  `UNCOMMITTED`; mapping an artefact onto its shipping commit needs a
-  two-phase commit, not yet worth the machinery.
+- **Measured time in tracked files.** `reports/prediction/dataset.json` and
+  the manifests of the fact table and of the reconstruction panel carry the
+  wall time of the run that wrote them, so a rebuild on an unchanged tree
+  diffs by that value. The estimation reports store no time: a second run of
+  `just estimate` changes no file, and the offline recipes are timed apart, in
+  `reports/requirements.json`.
+- **Manifest commit stamps.** The manifests of the fact table, of the
+  reconstruction panel and of the article panel stamp commits that are not in
+  the public history (`15cc020`, `62ee17f`), and the first two carry no
+  hashes. The sha256 of every committed table is in `datapackage.json`, and
+  `tests/test_datapackage.py` compares it with the file. A manifest written
+  from now on lists each file read and written with its sha256 and says
+  whether the tree had uncommitted changes. Rewriting the first two needs
+  `data/staged/`; the third needs the authors' base, which the owner holds.
+  A report stamps the commit that was HEAD when it was generated, by
+  construction the one before the commit that ships it.
 - **The monograph's residual cross-check** (`docs/notes/monograph-2013.md`):
   the CR2 measure, the airport-pair grain for the Viracopos dummy
   (`docs/study/appendix-d-extensions.md`), the 30-or-more against
   more-than-30 boundary, departure against arrival, and the airport count of
   its text against its tables.
-- **`o_icao`/`d_icao` wording** -- ADR-0001 says every table carries `o_icao`
+- **`o_icao`/`d_icao` wording.** ADR-0001 says every table carries `o_icao`
   and `d_icao`, but the dictionary has `origin_icao`/`dest_icao` only in the
   staged and modelling layers. Fixing the wording or adding the columns is a
   decision, not a documentation edit.
@@ -157,5 +170,44 @@ threat of entry, and what schedule padding does to the measure. The counted
 reception stays in the sister project, as the chapter declares.
 
 Counting the route-months where the low-cost variable is zero, re-estimating
-without them, and the sensitivity of the inference to the standard error would
-be extensions of the article. They wait for the owner.
+without them, and the sensitivity of the inference to the standard error are
+extensions of the article. They are in Appendix E of the study, labelled as
+such.
+
+## What the edition of 2026-12-22 leaves open
+
+- **The predictor is not refitted.** The modelling table is now written in a
+  fixed row order, and the scores under `reports/prediction/` predate that
+  change: they are those of `v1.1.0`. Refitting needs `data/staged/`, which is
+  rebuilt from ANAC's files and is not tracked.
+- **A horizon with a clock.** A model that uses only inbound arrivals landed
+  by a stated cut-off would be a third horizon with its own name (ADR-0026).
+  It needs the same files.
+- **The game's extensions are derived, not tested.** None of the predictions
+  of the three pages under `docs/extensions/` is taken to data. The threat
+  line of the entry game is confirmed in its worked example only, and the
+  page says so.
+- **The low-cost carrier's arrival as an event is inconclusive.** On the
+  threat the design does not pass its own pre-trend test, so the estimate is
+  not read as an effect; on the entry neither the test nor the estimate finds
+  anything (`docs/extensions/low-cost-entry-as-an-event.md`).
+- **The permutation test of the specification curve was not run.** Appendix
+  E, section 9, says why.
+- **The provenance notes inside `data/external/*.csv` are Portuguese.** They
+  are quotations of the sources as the rows were collected; the column
+  definitions and every page are English (ADR-0024).
+- **The deposit type.** `CITATION.cff` describes software under MIT and
+  `.zenodo.json` a dataset under CC BY 4.0. Both are true of a compendium
+  that holds code and data; which one the Zenodo record carries is the
+  owner's choice, to be made before the integration is enabled.
+- **Two leakage checks have not seen the full table.** They were written
+  after the stored run and pass on the fixture
+  (`docs/study/appendix-a-delay-prediction.md`); running them on the
+  10,200,560 flights needs `data/staged/`. So does
+  `just null-actual-by-carrier`.
+- **The typed tables were not rebuilt.** The registry's stored types were
+  checked against the committed tables, and the builders pass through the
+  writer on the fixture. A rebuild of the full series through the writer
+  needs `data/staged/`.
+- **One advisory has no patched release.** `SECURITY.md`, section
+  Dependencies, says what it is and why no code here reaches it.
