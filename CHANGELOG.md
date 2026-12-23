@@ -61,9 +61,35 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   and enters Appendix E as it stopped.
 - **One work in the bibliography**, Chernozhukov et al. (2018), from its
   Crossref record and read in abstract.
+- **Appendix G, section 7: carriers that learn, simulated** (ADR-0032), in an
+  appendix that is an **[Extension]** from its first line. Two pilots at the airport stage of chapter 9, each under a
+  protocol committed before its code. In the first the learners end below the
+  one-period Cournot outcome, and so does the control with no patience. In the
+  second a carrier leaves for one period: its rivals answer with more flights
+  in every combination tried, and the test does not show in every combination
+  that leaving ends in a loss. By the second protocol's rule the work stops
+  with one paragraph. `src/airline_delays/theory/learning.py` and
+  `punishment.py` are the simulation, `reports/theory/learning.json` and
+  `punishment.json` the reports, and `docs/notes/learning-carriers-2026-12-22.md`
+  and `docs/notes/learning-punishment-2026-12-22.md` the notes.
+  `just learning` and `just punishment` run the grids again, and with
+  `--render` they rewrite the pages from the committed reports. Appendix B,
+  section 11, now names four places that draw random numbers.
+- **ADR-0032**: the work on carriers that learn stops at the second pilot's
+  gate, and its record enters Appendix G as it stopped.
+- **Two works in the bibliography**, Calvano et al. (2020) and Waltman and
+  Kaymak (2008), from their Crossref records. The first was read in abstract,
+  and of the second only the title is stated.
 
 ### Fixed
 
+- **The times of the offline recipes are measured with the tests of the two
+  pilots in the suite**, on 2026-12-23. At the median of three runs
+  `just test` goes from 159.7 s to 163.8 s, `just estimate` from 39.8 s to
+  36.3 s, `just robustness` from 44.5 s to 42.5 s, `just demo` from 1.2 s to
+  1.1 s, `just event-study` from 7.9 s to 7.8 s and `just theory` from 18.7 s
+  to 18.6 s. Appendix B, section 10, follows, and `estimation.seconds` of
+  `reports/summary.json` with it.
 - **The times of the offline recipes are measured once more, after Appendix E,
   section 13**, whose tests the measurement below did not have. At the median
   of three runs `just test` goes from 152.5 s to 159.7 s, `just demo` from

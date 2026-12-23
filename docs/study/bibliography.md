@@ -61,6 +61,14 @@ Tirole (1984), Salant, Switzer and Reynolds (1983) and Singh and Vives (1984).
 They were looked up on 2026-12-22. The Crossref records of the last two give the
 first page only, and the List follows them.
 
+Two entries belong to the notes behind appendix G, section 7: Calvano et al.
+(2020) and Waltman and Kaymak (2008), resolved at Crossref on 2026-12-22. The
+abstract of the first was read on the same date (OpenAlex), and the note says
+of it only what the abstract states. Crossref, OpenAlex and Semantic Scholar
+hold no abstract of the second, and nothing is said of its content. Crossref
+and OpenAlex give its title without the first letter, which the List puts in
+brackets.
+
 Nine entries were added for appendix G. Their DOIs were resolved
 directly at Crossref on 2026-12-22, and the titles, authors, volumes and pages
 are the ones that record returns. Crossref lists 51 authors for Gottweis et al.
@@ -130,6 +138,8 @@ Cameron, A. C.; Gelbach, J. B.; Miller, D. L. (2011). Robust Inference With Mult
 Castillo-Manzano, J. I.; Lopez-Valpuesta, L. (2014). Can LCCs' economic efficiency create negative externalities for air transport? An analysis of passenger waiting time. *Applied Economics Letters*, 21(13), 878-881. DOI `10.1080/13504851.2014.896972`.
 
 de Chaisemartin, C.; D'Haultfoeuille, X. (2020). Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects. *American Economic Review*, 110(9), 2964-2996. DOI `10.1257/aer.20181169`.
+
+Calvano, E.; Calzolari, G.; Denicolò, V.; Pastorello, S. (2020). Artificial Intelligence, Algorithmic Pricing, and Collusion. *American Economic Review*, 110(10), 3267-3297. DOI `10.1257/aer.20190623`.
 
 Chen, Y.-H.; Lin, J.-J. (2021). Determinants of flight delays at East Asian airports from an airport, route and network perspective. *Journal of Air Transport Management*, 94, 102064. DOI `10.1016/j.jairtraman.2021.102064`.
 
@@ -257,6 +267,8 @@ Trinh, T. H.; Wu, Y.; Le, Q. V.; He, H.; Luong, T. (2024). Solving olympiad geom
 
 Villemeur, E.; Billette, D.; Ivaldi, M.; Quinet, E.; Urdanoz, M. (2014). The Social Cost of Air Traffic Delays. Toulouse School of Economics Working Paper, 14-545.
 
+Waltman, L.; Kaymak, U. (2008). [Q]-learning agents in a Cournot oligopoly model. *Journal of Economic Dynamics and Control*, 32(10), 3275-3293. DOI `10.1016/j.jedc.2008.01.003`.
+
 Weitzman, M. L. (1974). Prices vs. Quantities. *The Review of Economic Studies*, 41(4), 477-491. DOI `10.2307/2296698`.
 
 Wooldridge, J. M. (2010). *Econometric Analysis of Cross Section and Panel Data*. 2. ed. Cambridge, MA: MIT Press. 1096 p.
@@ -327,6 +339,7 @@ reading, without discussing them.
 | Cameron, Gelbach and Miller (2011) | appendix E |
 | Castillo-Manzano and Lopez-Valpuesta (2014) | 04 |
 | de Chaisemartin and D'Haultfoeuille (2020) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
+| Calvano et al. (2020) | note `docs/notes/learning-punishment-2026-12-22.md` |
 | Chen and Lin (2021) | 08; extension `docs/extensions/implications-for-policy.md` |
 | Chernozhukov and Hansen (2008) | appendix E |
 | Chernozhukov et al. (2018) | appendix E; note `docs/notes/flexible-controls-2026-12-22.md` |
@@ -390,6 +403,7 @@ reading, without discussing them.
 | Suzuki (2000) | 04, 09 |
 | Trinh et al. (2024) | appendix G |
 | Villemeur et al. (2014) | 04 |
+| Waltman and Kaymak (2008) | note `docs/notes/learning-punishment-2026-12-22.md` |
 | Weitzman (1974) | 01, observation of this repository |
 | Wooldridge (2010) | 06; note `docs/notes/monograph-2013.md` |
 | Zhang and Zhang (2006) | 01 |

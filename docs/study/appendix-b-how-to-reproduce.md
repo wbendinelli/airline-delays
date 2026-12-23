@@ -145,7 +145,7 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
 | Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8), `specification_curve.json` (section 9) and `identification.json` (sections 10 to 12) in the same directory; all four rendered in the tables of the appendix. `flexible_controls.json` (section 13), rendered in `flexible_controls.md` | `just robustness`; for section 13, `just flexible-controls` |
 | Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
-| Appendix G | `reports/theory/discussions.json`, rendered in `discussions.md`; `reports/theory/figures/discussion_*.svg` | `just theory` |
+| Appendix G | `reports/theory/discussions.json`, rendered in `discussions.md`; `reports/theory/figures/discussion_*.svg`. For the simulation of its section 7, `reports/theory/learning.json` and `punishment.json` | `just theory`; for the simulation, `just learning` and `just punishment` |
 
 The numbers marked "(article, Table N)" are transcriptions of the published
 tables; those marked "(monograph, outside document)" exist only in the author's
@@ -224,6 +224,8 @@ report, give another directory:
 | `reports/theory/unified.json`, `unified.md` and `figures/unified_two_concentrations.svg`, the game of chapter 9 | `src/airline_delays/theory/unified.py`, written by `unified_report.py` | `just theory` | yes |
 | `reports/theory/extensions.json`, `extensions.md` and `figures/extension_fringe.svg`, `extension_entry.svg` and `extension_instruments.svg`, the three extensions of the game (`docs/extensions/`) | `src/airline_delays/theory/extensions.py`, written by `extensions_report.py` | `just theory` | yes |
 | `reports/theory/discussions.json`, `discussions.md` and `figures/discussion_unequal.svg`, `discussion_margin.svg`, `discussion_endpoints.svg`, `discussion_buffer.svg` and `discussion_repeated.svg`, the five discussions of Appendix G | `src/airline_delays/theory/discussions.py`, written by `discussions_report.py` | `just theory` | yes |
+| `reports/theory/learning.json`, `learning.md` and `figures/learning_carriers.svg`, the carriers that learn (Appendix G, section 7) | `src/airline_delays/theory/learning.py`, written by `learning_report.py` | `just learning`, a long run that no other recipe starts | yes |
+| `reports/theory/punishment.json`, `punishment.md` and `figures/learning_punishment.svg`, the answer to a carrier that leaves (Appendix G, section 7) | `src/airline_delays/theory/punishment.py`, written by `punishment_report.py` | `just punishment`, a long run that no other recipe starts | yes |
 | `reports/exhibits/*.json`, `results.md` and `figures/*.svg`, the five evidence exhibits | `src/airline_delays/reporting/exhibits.py` | `just exhibits` | yes |
 | `reports/extensions/entry_event_study.json`, `entry_event_study.md` and its figure, an extension | `src/airline_delays/estimation/event_study.py`, written by `src/airline_delays/reporting/event_study_report.py` | `just event-study` | yes |
 | `reports/prediction/dataset.json`, the accounting of the modelling table | `src/airline_delays/prediction/dataset.py`, written by `run.py` | `just predict` | no: `data/staged/` |
@@ -246,18 +248,18 @@ This section says what the offline recipes need. Every value is measured by
 `scripts/measure_requirements.py` and stored in `reports/requirements.json`.
 
 **Time and memory.** Three runs of each recipe, one after the other, on
-2026-12-22. The time is the wall time of the whole command, start-up
+2026-12-23. The time is the wall time of the whole command, start-up
 included, once the environment exists. The memory is the largest resident set of
 any single process.
 
 | Recipe | What it does | Median time | Range | Peak memory |
 |---|---|---|---|---|
-| `just demo` | fixture to Table 2 | 1.2 s | 1.2 to 1.3 s | 714 MB |
-| `just estimate` | Tables 2-7 and the sensitivity grid | 39.8 s | 38.3 to 43.6 s | 2,556 MB |
-| `just robustness` | Appendix E: the columns under other choices | 44.5 s | 44.1 to 44.7 s | 1,730 MB |
-| `just event-study` | the low-cost carrier's arrival as an event | 7.9 s | 7.9 to 8.3 s | 1,036 MB |
-| `just theory` | the model, the game, its extensions and its discussions, with their figures | 18.7 s | 18.6 to 18.7 s | 182 MB |
-| `just test` | the test suite | 159.7 s | 153.8 to 166.8 s | 2,748 MB |
+| `just demo` | fixture to Table 2 | 1.1 s | 1.1 to 1.7 s | 710 MB |
+| `just estimate` | Tables 2-7 and the sensitivity grid | 36.3 s | 36.2 to 36.5 s | 2,623 MB |
+| `just robustness` | Appendix E: the columns under other choices | 42.5 s | 42.4 to 42.7 s | 1,686 MB |
+| `just event-study` | the low-cost carrier's arrival as an event | 7.8 s | 7.8 to 7.9 s | 1,034 MB |
+| `just theory` | the model, the game, its extensions and its discussions, with their figures | 18.6 s | 18.5 to 18.9 s | 183 MB |
+| `just test` | the test suite | 163.8 s | 157.6 to 166.9 s | 2,739 MB |
 
 The keys are `recipes.<name>.median_seconds`, `runs` and `max_peak_memory_mb`.
 No other job was started on the machine, and `runs` keeps the load average
@@ -267,6 +269,11 @@ six recipes together take about four and a half minutes at their median
 times. The full chain is longer by its two
 slow stages, the download (17.0 min) and the prediction (2,344.2 s), both in
 section 6.
+
+**Outside the table.** `just learning` and `just punishment`, the simulation
+of Appendix G, section 7, are long runs on several processes, and no other
+recipe starts them. Each report keeps its own duration and its number of
+processes under `meta.run`.
 
 **Machine.** Apple M5 (arm64), 10 cores, 16 GB of memory, macOS 27.4
 (`machine`). Continuous integration runs the suite on Linux. Windows is not
@@ -294,9 +301,10 @@ Python (chapter 7, section 2).
 
 ## 11. Randomness
 
-The replication and the theory draw no random number. Three places in the code
-do: two in the prediction layer and the pilot of Appendix E, section 13. Each
-carries a fixed seed.
+The replication draws no random number, and neither do the model, the game and
+the checks of the theory layer. Four places in the code do: two in the
+prediction layer, the pilot of Appendix E, section 13, and the carriers that
+learn of Appendix G, section 7. Each carries a fixed seed.
 
 | Part | Random draws | Seed | What to expect from a second run |
 |---|---|---|---|
@@ -306,6 +314,7 @@ carries a fixed seed.
 | gradient-boosted trees | rows and columns sampled for each tree | 0, key `random_state` of `DEFAULT_PARAMS` in `src/airline_delays/prediction/train.py` | the same table from this version on; the committed scores are older: see below |
 | permutation importance | rows sampled, one column shuffled at a time | 0, argument `seed` of `permutation_importance` in `src/airline_delays/prediction/evaluate.py` | the same table from this version on; the committed scores are older: see below |
 | the controls entered flexibly (Appendix E, section 13) | the folds of routes, the trees and the forest, the signs of the simulated panels | 2016001 to 2016020, `SEEDS`, and 20161222, `SIMULATION_SEED`, in `src/airline_delays/estimation/flexible_controls.py` | the same estimate for the same seed, which `tests/test_flexible_controls.py` holds on a small panel; the committed report is one run |
+| carriers that learn (Appendix G, section 7) | the exploration of each learner and the ties between its actions | 0 to 99, `SEEDS` in `src/airline_delays/theory/learning.py`, one generator for each seed and number of carriers | the same run for the same seed, which `tests/test_theory_learning.py` holds on short runs; each committed report is one run of the grid |
 | test suite | synthetic panels | fixed in each test, for example `SEED` in `tests/test_estimation_kp.py` | the same verdicts |
 
 **Why the committed scores are one draw.** Until this version the modelling

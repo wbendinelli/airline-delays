@@ -469,6 +469,26 @@ def theory(ctx: typer.Context) -> None:
     _passthrough(theory_run.main, ctx)
 
 
+@app.command(
+    name="learning", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
+)
+def learning(ctx: typer.Context) -> None:
+    """[Extension] Carriers that learn at the airport stage, a pilot -> reports/theory/ (about 45 minutes)."""
+    from airline_delays.theory import learning_report
+
+    _passthrough(learning_report.main, ctx)
+
+
+@app.command(
+    name="punishment", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
+)
+def punishment(ctx: typer.Context) -> None:
+    """[Extension] Carriers that learn: is a carrier that leaves answered -> reports/theory/ (about 35 minutes)."""
+    from airline_delays.theory import punishment_report
+
+    _passthrough(punishment_report.main, ctx)
+
+
 @app.command()
 def exhibits(
     out_dir: Annotated[
