@@ -1,7 +1,9 @@
-"""Other learners under the predictor's rolling origin: the pilot of 2026-12-23.
+"""Other learners under the predictor's rolling origin: the second protocol of the pilot.
 
-The protocol is the note of that date under `docs/notes/`, written before this
-module and frozen. The question is whether LightGBM, CatBoost or TabM predicts
+The protocol is `docs/notes/learners-second-protocol-2026-12-23.md`, written before
+this version of the module and frozen. The first protocol stopped at its gate 0;
+its outputs stay as they are, and the code that wrote them is at commit
+fc89094. The question is whether LightGBM, CatBoost or TabM predicts
 late arrivals better than the predictor's XGBoost by more than that XGBoost
 differs from itself when only its random seed changes.
 
@@ -15,8 +17,9 @@ the report.
 The candidates are not dependencies of the repository. They are imported only
 when a fit asks for them, so the module loads without them.
 
-Three stages, all resumable, because each fit is appended to a JSON-lines file
-as soon as it is scored::
+Three stages. The first two resume where they stopped, because each fit is
+appended to a JSON-lines file as soon as it is scored. Both hash the table on the
+disk first, and fit nothing unless it is the table of the stored run::
 
     python -m airline_delays.prediction.learner_benchmark gate0 --dataset-dir DIR
     python -m airline_delays.prediction.learner_benchmark grid --dataset-dir DIR
@@ -43,6 +46,7 @@ from typing import TYPE_CHECKING, Any
 
 from airline_delays import paths
 from airline_delays import staging as staging_mod
+from airline_delays.ingest import sha256_file
 from airline_delays.prediction import dataset as ds
 from airline_delays.prediction import evaluate as ev
 from airline_delays.prediction import split as sp
@@ -55,8 +59,12 @@ if TYPE_CHECKING:  # pragma: no cover - typing only
 REPO_ROOT = paths.REPO_ROOT
 REPORT_DIR = REPO_ROOT / "reports" / "prediction"
 REFERENCE_PATH = REPORT_DIR / "rolling.json"
-RESULTS_NAME = "learner_benchmark.jsonl"
-REPORT_NAME = "learner_benchmark"
+PROTOCOL = "docs/notes/learners-second-protocol-2026-12-23.md"
+RESULTS_NAME = "learner_benchmark_second.jsonl"
+REPORT_NAME = "learner_benchmark_second"
+
+TABLE_SHA256 = "270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb"
+"""The digest of the table the protocol is frozen on: the stored run's, at commit 22abdfd."""
 
 TARGET = "late15_arr"
 TEST_YEARS: tuple[int, ...] = (2006, 2013)
@@ -79,8 +87,8 @@ The stored run does not record its thread count. Eight is the default of
 `prediction.train.train` and of the `--jobs` option of the run that wrote it.
 """
 
-GATE0_AUC = 0.002
-GATE0_BRIER = 0.001
+GATE0_VALUES: tuple[str, ...] = ("auc", "brier", "best_iteration")
+"""What gate 0 compares with the stored run, by exact equality. The last counts from zero."""
 
 TABM_FIT_CAP_SECONDS = 75 * 60.0
 TABM_TOTAL_CAP_SECONDS = 4 * 60 * 60.0
@@ -134,7 +142,7 @@ READINGS: tuple[str, ...] = (
         "optimiser does not mention it. No clipping is applied."
     ),
     (
-        "TabM, missing values. The library takes none and the protocol does not say. A missing "
+        "TabM, missing values. The library takes none. A missing "
         "numeric value becomes the mean of the training years, zero after standardising, with no "
         "indicator column, so the feature list stays that of the reference. A missing category is a "
         "level of its own."
@@ -178,7 +186,11 @@ READINGS: tuple[str, ...] = (
         "reading the table and scoring the test year. Each fit runs in a process of its own."
     ),
 )
-"""Where the protocol needed a reading, and the reading taken. Written before any fit."""
+"""How the settings were read where a library leaves room. Part of the protocol."""
+
+
+class Refused(RuntimeError):
+    """A condition of the protocol does not hold, so nothing is fitted."""
 
 
 # ------------------------------------------------------------------- the settings
@@ -803,19 +815,23 @@ def _announce(record: Record) -> None:
 # ------------------------------------------------------------------------- gate 0
 
 
-def gate0_cell(scores: Record, stored: Record) -> dict[str, Any]:
-    """One cell of gate 0: both differences against their tolerances."""
-    auc = float(scores["auc"]) - float(stored["auc"])
-    brier = float(scores["brier"]) - float(stored["brier"])
-    return {
-        "auc": scores["auc"],
-        "auc_stored": stored["auc"],
-        "auc_difference": auc,
-        "brier": scores["brier"],
-        "brier_stored": stored["brier"],
-        "brier_difference": brier,
-        "passed": abs(auc) <= GATE0_AUC and abs(brier) <= GATE0_BRIER,
+def gate0_cell(record: Record, stored: Record) -> dict[str, Any]:
+    """One cell of gate 0: each value beside the stored one, and whether they are the same.
+
+    The stored scores come from a JSON file, which writes a float as the shortest text
+    that reads back as the same float. `==` therefore compares every digit.
+    """
+    here = {
+        "auc": record["auc"],
+        "brier": record["brier"],
+        "best_iteration": record["detail"]["best_iteration_from_zero"],
     }
+    out: dict[str, Any] = {
+        name: {"here": here[name], "stored": stored[name], "equal": here[name] == stored[name]}
+        for name in GATE0_VALUES
+    }
+    out["passed"] = all(out[name]["equal"] for name in GATE0_VALUES)
+    return out
 
 
 def _stored_folds(path: Path) -> dict[str, dict[str, Any]]:
@@ -834,6 +850,14 @@ def run_gate0(
     """XGBoost with seed 0 in the four cells, against the stored run."""
     folds = comparison_folds() if folds is None else folds
     stored = _stored_folds(reference)
+    described = Path(reference).with_name("dataset.json")
+    fitted_on = json.loads(described.read_text(encoding="utf-8"))["table_sha256"]
+    if fitted_on != TABLE_SHA256:
+        raise Refused(
+            f"the stored run was fitted on the table {fitted_on[:12]} and the protocol is frozen "
+            f"on {TABLE_SHA256[:12]}: nothing runs"
+        )
+    check_conditions(dataset_dir, read_records(results))
     _start(dataset_dir, results, "gate0")
     cells = []
     for fold in folds:
@@ -849,7 +873,8 @@ def run_gate0(
     gate = {
         "kind": "gate0",
         "passed": all(cell["passed"] for cell in cells),
-        "tolerance": {"auc": GATE0_AUC, "brier": GATE0_BRIER},
+        "rule": "exact equality",
+        "compared": list(GATE0_VALUES),
         "cells": cells,
     }
     append_record(results, gate)
@@ -885,10 +910,8 @@ def run_grid(
     gate = _last(records, "gate0")
     if gate is None or not gate["passed"]:
         state = "is not recorded" if gate is None else "did not pass"
-        raise RuntimeError(f"gate 0 {state} in {results}: nothing else runs")
-    first = next(record for record in records if record["kind"] == "run")
-    if first["dataset"] != describe_dataset(dataset_dir):
-        raise RuntimeError("the table is not the one gate 0 was read on: nothing else runs")
+        raise Refused(f"gate 0 {state} in {results}: nothing else runs")
+    check_conditions(dataset_dir, records)
     _start(dataset_dir, results, "grid")
     for learner, fold, horizon, seed in grid_order(folds):
         if learner == "tabm" and _tabm_seconds(results) >= TABM_TOTAL_CAP_SECONDS:
@@ -933,13 +956,37 @@ def _not_run(learner: str, fold: str, horizon: str, seed: int) -> Record:
 # ------------------------------------------------------------------- the metadata
 
 
+def table_on_disk(dataset_dir: Path) -> str:
+    """The digest of the table's files as they are now, whatever the manifest beside them says."""
+    files = sorted(Path(dataset_dir).glob("year=*/part-0.parquet"))
+    return ds.table_digest(
+        (int(path.parent.name.removeprefix("year=")), sha256_file(path)) for path in files
+    )
+
+
+def check_conditions(dataset_dir: Path, records: Sequence[Record]) -> None:
+    """Refuse unless the table is the protocol's and the file's fits share these conditions."""
+    found = table_on_disk(dataset_dir)
+    if found != TABLE_SHA256:
+        raise Refused(
+            f"the table in {dataset_dir} has the digest {found[:12]} and the protocol is frozen on "
+            f"{TABLE_SHA256[:12]}: nothing runs"
+        )
+    for run in (record for record in records if record["kind"] == "run"):
+        if run["dataset"].get("table_sha256") != found:
+            raise Refused("the results file holds fits on another table: nothing runs")
+        if run["versions"] != library_versions():
+            raise Refused("the results file holds fits of other library versions: nothing runs")
+
+
 def describe_dataset(dataset_dir: Path) -> dict[str, Any]:
-    """What identifies the table: where it is from here, its rows and its build."""
+    """What identifies the table: its digest, where it is from here, its rows and its build."""
     path = Path(dataset_dir) / "manifest.json"
     if not path.exists():
         raise FileNotFoundError(f"{path} is missing; run `airline-delays predict-dataset`")
     manifest = json.loads(path.read_text(encoding="utf-8"))
     return {
+        "table_sha256": table_on_disk(dataset_dir),
         "path": os.path.relpath(Path(dataset_dir).resolve(), REPO_ROOT.resolve()),
         "rows": manifest["rows"],
         "generated_at": manifest["generated_at"],
@@ -966,11 +1013,13 @@ def _start(dataset_dir: Path, results: Path, stage: str) -> None:
         {
             "kind": "run",
             "stage": stage,
+            "protocol": PROTOCOL,
             "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "dataset": describe_dataset(dataset_dir),
             "versions": library_versions(),
             "platform": platform.platform(),
             "cpu_count": os.cpu_count(),
+            "load_average": [round(value, 2) for value in os.getloadavg()],
             "threads": THREADS,
             "git_commit": staging_mod.git_commit(REPO_ROOT, short=True),
             "settings": [control.as_dict() for control in controls()],
@@ -1159,10 +1208,10 @@ def render_report(report: dict[str, Any]) -> str:
     """The report as a page; every number in it comes from `report`."""
     meta = report["meta"]
     lines = [
-        "# Other learners under the same rolling origin: the readings",
+        "# Other learners under the same rolling origin: the readings of the second protocol",
         "",
-        "**[Extension]** A pilot on the flight-level predictor. The protocol is the note of",
-        "2026-12-23 under `docs/notes/`. This page is written by",
+        "**[Extension]** A pilot on the flight-level predictor. The protocol is",
+        f"`{PROTOCOL}`. This page is written by",
         "`src/airline_delays/prediction/learner_benchmark.py` from the file that keeps each fit.",
         "",
         "## Outcome",
@@ -1177,19 +1226,18 @@ def render_report(report: dict[str, Any]) -> str:
         lines.append("Not read yet.")
     else:
         lines += [
-            (
-                f"Gate 0 {_verdict(gate0['passed'])}. Tolerances: {gate0['tolerance']['auc']} in AUC "
-                f"and {gate0['tolerance']['brier']} in the Brier score."
-            ),
+            f"Gate 0 {_verdict(gate0['passed'])}. The rule is {gate0['rule']} with the stored run in",
+            "every value, to the last digit. The best round counts from zero.",
             "",
-            "| fold | horizon | AUC | stored | difference | Brier | stored | difference | reading |",
-            "|---|---|---|---|---|---|---|---|---|",
+            "| fold | horizon | value | here | stored | reading |",
+            "|---|---|---|---|---|---|",
         ]
+        titles = {"auc": "AUC", "brier": "Brier", "best_iteration": "best round"}
         lines += [
-            f"| `{c['fold']}` | {c['horizon']} | {_num(c['auc'])} | {_num(c['auc_stored'])} | "
-            f"{_num(c['auc_difference'])} | {_num(c['brier'])} | {_num(c['brier_stored'])} | "
-            f"{_num(c['brier_difference'])} | {_verdict(c['passed'])} |"
+            f"| `{c['fold']}` | {c['horizon']} | {titles[name]} | {c[name]['here']!r} | "
+            f"{c[name]['stored']!r} | {'equal' if c[name]['equal'] else 'not equal'} |"
             for c in gate0["cells"]
+            for name in gate0["compared"]
         ]
     lines += [
         "",
@@ -1269,15 +1317,16 @@ def render_report(report: dict[str, Any]) -> str:
                 f"{meta['tabm']['total_cap_seconds'] / 3600:g} hours for all."
             ),
         ]
-    lines += ["", "## Where the protocol needed a reading", ""]
+    lines += ["", "## How the settings were read", ""]
     lines += [f"- {item}" for item in meta["readings_of_the_protocol"]]
     lines += ["", "## Conditions", ""]
     for run in meta["runs"]:
         versions = ", ".join(f"{k} {v}" for k, v in run["versions"].items() if v)
         lines.append(
             f"- `{run['stage']}`, started {run['started_at']}, commit `{run['git_commit']}`: "
-            f"{run['dataset']['rows']:,d} rows in `{run['dataset']['path']}` (built "
-            f"{run['dataset']['generated_at']}); {run['threads']} threads; {run['platform']}; "
+            f"{run['dataset']['rows']:,d} rows, digest `{run['dataset']['table_sha256']}` (built "
+            f"{run['dataset']['generated_at']}); {run['threads']} threads; load average "
+            f"{run['load_average'][0]:g} at the start; {run['platform']}; "
             f"{versions}."
         )
     return "\n".join(lines) + "\n"
@@ -1316,24 +1365,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=REPORT_DIR)
     args = parser.parse_args(argv)
 
-    if args.stage == "gate0":
-        gate = run_gate0(args.dataset_dir, args.results, args.reference)
-        for cell in gate["cells"]:
-            print(
-                f"gate 0 {cell['fold']} {cell['horizon']}: AUC {cell['auc_difference']:+.6f}, "
-                f"Brier {cell['brier_difference']:+.6f}: {_verdict(cell['passed'])}"
-            )
-        print(f"gate 0 {_verdict(gate['passed'])}")
-        return 0 if gate["passed"] else 1
-    if args.stage == "grid":
-        try:
-            run_grid(args.dataset_dir, args.results)
-        except RuntimeError as error:
-            if "nothing else runs" not in str(error):
-                raise
-            print(error)
-            return 1
-        return 0
+    try:
+        if args.stage == "gate0":
+            gate = run_gate0(args.dataset_dir, args.results, args.reference)
+            for cell in gate["cells"]:
+                for name in GATE0_VALUES:
+                    value = cell[name]
+                    print(
+                        f"gate 0 {cell['fold']} {cell['horizon']} {name}: {value['here']!r} here, "
+                        f"{value['stored']!r} stored, {'equal' if value['equal'] else 'NOT EQUAL'}"
+                    )
+            print(f"gate 0 {_verdict(gate['passed'])}")
+            return 0 if gate["passed"] else 1
+        if args.stage == "grid":
+            report = build_report(run_grid(args.dataset_dir, args.results))
+            print(f"grid finished: {len(report['fits'])} fits recorded. {report['decision']}")
+            return 0
+    except Refused as error:
+        print(f"refused: {error}")
+        return 2
     data, page = write_report(args.results, args.out)
     print(f"report: {data} and {page}")
     return 0

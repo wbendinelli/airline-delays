@@ -9,6 +9,7 @@ the tests that fit them skip where they are absent.
 from __future__ import annotations
 
 import json
+import math
 import shutil
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,8 @@ from airline_delays.prediction import learner_benchmark as lb
 from airline_delays.prediction import run as prediction_run
 from airline_delays.prediction import split as sp
 from airline_delays.prediction import train as tx
+
+ROOT = Path(__file__).resolve().parents[1]
 
 FOLDS = (
     sp.Fold("rolling_2009", "rolling", (2004,), 2005, (2009,)),
@@ -128,25 +131,59 @@ def test_a_missing_seed_leaves_a_tree_learner_unread() -> None:
 # ------------------------------------------------------------------------- gate 0
 
 
+STORED = {"auc": 0.7292478836826837, "brier": 0.1897585153902724, "best_iteration": 63}
+
+
+def _gate0_cell(**changed: Any) -> dict[str, Any]:
+    here = {**STORED, **changed}
+    detail = {"best_iteration_from_zero": here.pop("best_iteration")}
+    stored = json.loads(json.dumps(STORED))
+    return lb.gate0_cell({**json.loads(json.dumps(here)), "detail": detail}, stored)
+
+
+def test_gate0_passes_on_equal_values_read_back_from_json() -> None:
+    assert _gate0_cell()["passed"]
+
+
 @pytest.mark.parametrize(
-    ("auc", "brier", "passed"),
+    ("name", "value"),
     [
-        (0.0019, 0.0009, True),
-        (-0.0019, -0.0009, True),
-        (0.0021, 0.0, False),
-        (-0.0021, 0.0, False),
-        (0.0, 0.0011, False),
-        (0.0, -0.0011, False),
+        ("auc", math.nextafter(STORED["auc"], 1)),
+        ("auc", math.nextafter(STORED["auc"], 0)),
+        ("brier", math.nextafter(STORED["brier"], 1)),
+        ("brier", None),
+        ("best_iteration", 64),
     ],
 )
-def test_gate0_tolerances(auc: float, brier: float, passed: bool) -> None:
-    stored = {"auc": 0.7, "brier": 0.2}
-    assert lb.gate0_cell({"auc": 0.7 + auc, "brier": 0.2 + brier}, stored)["passed"] is passed
+def test_gate0_fails_on_the_last_digit(name: str, value: Any) -> None:
+    cell = _gate0_cell(**{name: value})
+    assert not cell["passed"]
+    assert [key for key in lb.GATE0_VALUES if not cell[key]["equal"]] == [name]
+
+
+def test_the_protocol_is_frozen_on_the_stored_runs_table() -> None:
+    """The digest in the code is the one the note prints and the stored run records."""
+    note = (ROOT / lb.PROTOCOL).read_text(encoding="utf-8")
+    stored = json.loads((lb.REPORT_DIR / "dataset.json").read_text(encoding="utf-8"))
+    assert lb.TABLE_SHA256 in note
+    assert stored["table_sha256"] == lb.TABLE_SHA256
+    folds = lb._stored_folds(lb.REFERENCE_PATH)
+    for fold in lb.comparison_folds():
+        for horizon in lb.HORIZONS:
+            entry = folds[fold.name]["models"][horizon]
+            row = " | ".join(repr(entry[name]) for name in lb.GATE0_VALUES)
+            assert f"| `{fold.name}` | {horizon} | {row} |" in note
+
+
+def test_the_outputs_do_not_touch_those_of_the_first_protocol() -> None:
+    assert lb.RESULTS_NAME == "learner_benchmark_second.jsonl"
+    assert lb.REPORT_NAME == "learner_benchmark_second"
 
 
 def _gate(passed: bool) -> dict[str, Any]:
-    tolerance = {"auc": lb.GATE0_AUC, "brier": lb.GATE0_BRIER}
-    return {"kind": "gate0", "passed": passed, "tolerance": tolerance, "cells": []}
+    compared = list(lb.GATE0_VALUES)
+    rule = "exact equality"
+    return {"kind": "gate0", "passed": passed, "rule": rule, "compared": compared, "cells": []}
 
 
 def test_the_grid_refuses_without_gate0(tmp_path: Path) -> None:
@@ -156,7 +193,7 @@ def test_the_grid_refuses_without_gate0(tmp_path: Path) -> None:
     lb.append_record(results, _gate(False))
     with pytest.raises(RuntimeError, match="did not pass"):
         lb.run_grid(tmp_path, results)
-    assert lb.main(["grid", "--dataset-dir", str(tmp_path), "--results", str(results)]) == 1
+    assert lb.main(["grid", "--dataset-dir", str(tmp_path), "--results", str(results)]) == 2
 
 
 # ----------------------------------------------------------------- the decision rule
@@ -271,8 +308,9 @@ def _shrink(patch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture
-def small(monkeypatch: pytest.MonkeyPatch) -> None:
+def small(monkeypatch: pytest.MonkeyPatch, ml_dataset: Any) -> None:
     _shrink(monkeypatch)
+    monkeypatch.setattr(lb, "TABLE_SHA256", lb.table_on_disk(ml_dataset["dir"]))
 
 
 @pytest.fixture(scope="module")
@@ -281,6 +319,7 @@ def gate_on_fixture(ml_dataset: Any, tmp_path_factory: pytest.TempPathFactory) -
     out = tmp_path_factory.mktemp("learners")
     with pytest.MonkeyPatch.context() as patch:
         _shrink(patch)
+        patch.setattr(lb, "TABLE_SHA256", lb.table_on_disk(ml_dataset["dir"]))
         entries = [
             prediction_run.run_fold(
                 fold,
@@ -296,8 +335,14 @@ def gate_on_fixture(ml_dataset: Any, tmp_path_factory: pytest.TempPathFactory) -
         ]
         reference = out / "rolling.json"
         reference.write_text(json.dumps({"target": lb.TARGET, "folds": entries}), encoding="utf-8")
+        shutil.copy(ml_dataset["dir"] / "manifest.json", out / "dataset.json")
         gate = lb.run_gate0(ml_dataset["dir"], out / "results.jsonl", reference, FOLDS)
-    return {"dir": ml_dataset["dir"], "results": out / "results.jsonl", "gate": gate}
+    return {
+        "dir": ml_dataset["dir"],
+        "results": out / "results.jsonl",
+        "reference": reference,
+        "gate": gate,
+    }
 
 
 @pytest.fixture
@@ -309,10 +354,10 @@ def gated(small: None, gate_on_fixture: dict[str, Any], tmp_path: Path) -> dict[
 
 
 def test_the_reference_is_the_predictors_own_fit(gated: dict[str, Any]) -> None:
+    """Equal to the last digit, though the predictor's loop fits both horizons in one process."""
     assert gated["gate"]["passed"]
     for cell in gated["gate"]["cells"]:
-        assert cell["auc_difference"] == pytest.approx(0, abs=1e-9)
-        assert cell["brier_difference"] == pytest.approx(0, abs=1e-9)
+        assert all(cell[name]["here"] == cell[name]["stored"] for name in lb.GATE0_VALUES)
         assert all(rows["here"] == rows["stored"] for rows in cell["rows"].values())
 
 
@@ -345,14 +390,101 @@ def test_a_recorded_fit_is_not_fitted_again(
     assert len(calls) == 77
 
 
-def test_the_grid_refuses_another_table(gated: dict[str, Any], tmp_path: Path) -> None:
+def test_gate0_resumes_without_refitting(
+    gated: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A stop after two fits: the next start fits the other two and reads the same gate."""
+    lines = gated["results"].read_text(encoding="utf-8").splitlines(keepends=True)
+    recorded = {lb._key(r): r for r in map(json.loads, lines) if r["kind"] == "fit"}
+    gated["results"].write_text("".join(lines[:3]), encoding="utf-8")
+    fitted = []
+
+    def fit(job: lb.Job) -> Any:
+        fitted.append((job.learner, job.fold.name, job.horizon, job.seed))
+        return recorded[fitted[-1]]
+
+    monkeypatch.setattr(lb, "fit_and_score", fit)
+    again = lb.run_gate0(gated["dir"], gated["results"], gated["reference"], FOLDS)
+    assert fitted == list(recorded)[2:]
+    assert again == gated["gate"]
+
+
+def test_the_commands_of_the_protocol(
+    gated: dict[str, Any],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Gate 0, the grid and the report as they are typed, with their last lines and codes."""
+    monkeypatch.setattr(lb, "comparison_folds", lambda: FOLDS)
+    monkeypatch.setattr(lb, "fit_apart", _stand_in)
+    paths = ["--dataset-dir", str(gated["dir"]), "--results", str(gated["results"])]
+    paths += ["--reference", str(gated["reference"]), "--out", str(tmp_path / "out")]
+    assert lb.main(["gate0", *paths]) == 0
+    assert capsys.readouterr().out.endswith("gate 0 passes\n")
+    assert lb.main(["grid", *paths]) == 0
+    assert "grid finished: 80 fits recorded." in capsys.readouterr().out
+    assert lb.main(["report", *paths]) == 0
+    page = (tmp_path / "out" / f"{lb.REPORT_NAME}.md").read_text(encoding="utf-8")
+    assert page.count("| equal |") == 12 and "not equal" not in page
+
+    stored = json.loads(gated["reference"].read_text(encoding="utf-8"))
+    stored["folds"][0]["models"]["D-1"]["best_iteration"] += 1
+    moved = tmp_path / "rolling.json"
+    moved.write_text(json.dumps(stored), encoding="utf-8")
+    shutil.copy(gated["dir"] / "manifest.json", tmp_path / "dataset.json")
+    assert lb.main(["gate0", *paths, "--reference", str(moved)]) == 1
+    assert capsys.readouterr().out.endswith("gate 0 does not pass\n")
+    assert lb.main(["grid", *paths]) == 2
+
+
+def _no_fit(job: lb.Job) -> Any:
+    raise AssertionError(f"{job} was fitted")
+
+
+def test_nothing_runs_on_another_table(
+    gated: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The files are hashed: a manifest that names the right digest does not help."""
+    monkeypatch.setattr(lb, "fit_and_score", _no_fit)
     other = tmp_path / "other"
-    other.mkdir()
-    manifest = json.loads((gated["dir"] / "manifest.json").read_text(encoding="utf-8"))
-    manifest["rows"] += 1
-    (other / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-    with pytest.raises(RuntimeError, match="not the one gate 0 was read on"):
+    shutil.copytree(gated["dir"], other)
+    with next(other.glob("year=*/part-0.parquet")).open("ab") as handle:
+        handle.write(b"x")
+    fresh = tmp_path / "fresh.jsonl"
+    with pytest.raises(lb.Refused, match="has the digest"):
+        lb.run_gate0(other, fresh, gated["reference"], FOLDS)
+    with pytest.raises(lb.Refused, match="has the digest"):
         lb.run_grid(other, gated["results"], FOLDS)
+    assert not fresh.exists()
+
+
+def test_nothing_runs_against_another_stored_run(
+    gated: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(lb, "fit_and_score", _no_fit)
+    reference = tmp_path / "rolling.json"
+    shutil.copy(gated["reference"], reference)
+    (tmp_path / "dataset.json").write_text(json.dumps({"table_sha256": "0" * 64}), "utf-8")
+    fresh = tmp_path / "fresh.jsonl"
+    with pytest.raises(lb.Refused, match="stored run was fitted on"):
+        lb.run_gate0(gated["dir"], fresh, reference, FOLDS)
+    assert not fresh.exists()
+
+
+def test_a_run_does_not_mix_conditions(
+    gated: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Neither other library versions nor the file of the first protocol can be added to."""
+    monkeypatch.setattr(lb, "fit_and_score", _no_fit)
+    first = lb.REPORT_DIR / "learner_benchmark.jsonl"
+    before = first.read_bytes()
+    with pytest.raises(lb.Refused, match="another table"):
+        lb.run_gate0(gated["dir"], first, gated["reference"], FOLDS)
+    assert first.read_bytes() == before
+    monkeypatch.setattr(lb, "library_versions", lambda: {"xgboost": "0"})
+    with pytest.raises(lb.Refused, match="other library versions"):
+        lb.run_grid(gated["dir"], gated["results"], FOLDS)
 
 
 def test_tabm_stops_at_its_budget(gated: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
