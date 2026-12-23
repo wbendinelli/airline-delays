@@ -90,6 +90,11 @@ null-actual-by-carrier:
 complexity-ladder *args:
     uv run python -m airline_delays.prediction.complexity_ladder {{args}}
 
+[group('7-prediction')]
+[doc('[Extension] Why the linear model of the ladder scores close to XGBoost, seven diagnostics, about an hour; fits only what the JSON lacks -> reports/prediction/')]
+ladder-diagnostics:
+    uv run python -m airline_delays.prediction.complexity_ladder_diagnostics
+
 [group('8-theory')]
 [doc('The congestion model, the game of chapter 9, its three extensions and five discussions, derived and checked, with their figures -> reports/theory/')]
 theory:
