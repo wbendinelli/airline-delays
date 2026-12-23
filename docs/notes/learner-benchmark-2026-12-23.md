@@ -198,3 +198,64 @@ One thing is known and not settled by a reading: the stored scores of seed 0
 were produced before the row order of the table was fixed, so the same seed
 may draw other rows now. Whether the differences stay inside the tolerances of
 gate 0 is what gate 0 measures.
+
+## Results
+
+Read on 2026-12-23 from `reports/prediction/learner_benchmark.md`, which the
+module writes from the file that keeps each fit
+(`reports/prediction/learner_benchmark.jsonl`).
+
+**Gate 0 does not pass.** Three of the four cells are inside both tolerances.
+`rolling_2006` at D-1 is outside the tolerance in AUC.
+
+| Fold | Horizon | AUC here | AUC stored | Difference | Brier here | Brier stored | Difference | Reading |
+|---|---|---|---|---|---|---|---|---|
+| `rolling_2006` | D-1 | 0.730562 | 0.727586 | 0.002976 | 0.189600 | 0.190574 | -0.000974 | does not pass |
+| `rolling_2006` | H-1 | 0.820415 | 0.820917 | -0.000502 | 0.149034 | 0.148331 | 0.000702 | passes |
+| `rolling_2013` | D-1 | 0.714662 | 0.714927 | -0.000265 | 0.123524 | 0.123564 | -0.000040 | passes |
+| `rolling_2013` | H-1 | 0.756330 | 0.756774 | -0.000445 | 0.113188 | 0.113164 | 0.000024 | passes |
+
+By the rule of gate 0, nothing else ran: no further seed of XGBoost, no
+LightGBM, no CatBoost, no TabM. Gate 1 is not read. This note says nothing
+about whether another learner predicts better than the predictor's XGBoost.
+
+### What the difference shows, and what it does not
+
+- **The rows are the same.** In each cell the counts of training, validation
+  and test rows equal the stored ones, and so do the base rates
+  (`reports/prediction/rolling.json` against the fits kept in
+  `reports/prediction/learner_benchmark.json`).
+- **The fits are not the same.** The stored run records best iterations of 59,
+  64, 356 and 417 in the four cells, in the order of the table. The fits here
+  record 44, 80, 295 and 387, read from the same attribute of the library.
+- **The stored run is older than the code fitted here.** The stored file gives
+  its own date and commit: 2026-09-05, `14d12b6`. The history of the file shows
+  no change after that day. Commits of 2026-12-22 then changed the code that
+  builds the table, among them `a36eb41`, which fixed the row order, and
+  `4d3b894`, which added the leakage and integrity checks.
+- **The cause is not isolated.** The row order, which this protocol named in
+  advance, is one candidate. The other changes of 2026-12-22 to the table are
+  another. No fit here tells them apart, and by the rule of gate 0 none was
+  made to try.
+
+### Departures from the protocol
+
+1. **The page writer changed after gate 0 was read.** As first written, the
+   report listed each candidate under gate 1 as "does not pass", with its
+   missing seeds, although no candidate had been fitted. The protocol says that
+   no comparison is read, so the section now says "Not read" when gate 0 does
+   not pass. A test holds it. No fit, gate, tolerance or score changed.
+2. **The state of the machine.** The protocol asks for no other job on the
+   machine. No other job of the session that ran the fits was running, and two
+   background browsers left by its earlier work were stopped first. The
+   one-minute load average still read 3.41 less than a minute before the first
+   fit. That bears on the seconds per fit. Whether it bears on the scores was
+   not measured.
+
+### What a comparison would need
+
+A comparison can be read only against a reference that the present code
+reproduces. That takes two things, and neither is decided here: the stored run
+regenerated on the rebuilt table, which changes numbers the repository
+publishes and is a decision of its own; and a second protocol, with its own
+date, whose gate 0 is set before that run is compared with anything.

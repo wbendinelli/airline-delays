@@ -1215,32 +1215,35 @@ def render_report(report: dict[str, Any]) -> str:
             f"{_triple(cell['auc'])} | {_triple(cell['pr_auc'])} | {_triple(cell['brier'])} | "
             f"{_triple(cell['seconds'], 1)} | {_triple(cell['kept'], 1)} |"
         )
-    lines += [
-        "",
-        "## Gate 1: better than the reference by more than its own spread",
-        "",
-        "A gain is positive when the candidate is better. A cell passes when both gains are",
-        "larger than XGBoost's spread over its five seeds.",
-        "",
-        (
-            "| candidate | fold | horizon | seeds | AUC gain | AUC spread | Brier gain "
-            "| Brier spread | reading |"
-        ),
-        "|---|---|---|---|---|---|---|---|---|",
-    ]
-    for name in CANDIDATES:
-        for c in report["gate1"][name]["cells"]:
-            lines.append(
-                f"| {LABEL[name]} | `{c['fold']}` | {c['horizon']} | {c['seeds']} | "
-                f"{_num(c['auc']['gain'])} | {_num(c['auc']['spread'])} | "
-                f"{_num(c['brier']['gain'])} | {_num(c['brier']['spread'])} | "
-                f"{_verdict(c['passed'])} |"
-            )
-    lines.append("")
-    for name in CANDIDATES:
-        reading = report["gate1"][name]
-        lines.append(f"- {LABEL[name]} {_verdict(reading['passed'])}.")
-        lines += [f"  - Missing, {item}." for item in reading["missing"]]
+    lines += ["", "## Gate 1: better than the reference by more than its own spread", ""]
+    if gate0 is not None and not gate0["passed"]:
+        lines.append(
+            "Not read. Gate 0 did not pass, so no candidate is compared with the reference."
+        )
+    else:
+        lines += [
+            "A gain is positive when the candidate is better. A cell passes when both gains are",
+            "larger than XGBoost's spread over its five seeds.",
+            "",
+            (
+                "| candidate | fold | horizon | seeds | AUC gain | AUC spread | Brier gain "
+                "| Brier spread | reading |"
+            ),
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
+        for name in CANDIDATES:
+            for c in report["gate1"][name]["cells"]:
+                lines.append(
+                    f"| {LABEL[name]} | `{c['fold']}` | {c['horizon']} | {c['seeds']} | "
+                    f"{_num(c['auc']['gain'])} | {_num(c['auc']['spread'])} | "
+                    f"{_num(c['brier']['gain'])} | {_num(c['brier']['spread'])} | "
+                    f"{_verdict(c['passed'])} |"
+                )
+        lines.append("")
+        for name in CANDIDATES:
+            reading = report["gate1"][name]
+            lines.append(f"- {LABEL[name]} {_verdict(reading['passed'])}.")
+            lines += [f"  - Missing, {item}." for item in reading["missing"]]
     lines += [
         "",
         "## Settings",

@@ -182,6 +182,15 @@ def test_the_decision_rule() -> None:
     assert "XGBoost stays" in outcome(out_of_budget)
 
 
+def test_a_failed_gate0_leaves_gate1_unread() -> None:
+    records = _records("lightgbm", 0.5, 0.25)
+    unread = lb.render_report(lb.build_report([_gate(False), *records]))
+    assert "Not read. Gate 0 did not pass" in unread
+    assert "LightGBM does not pass" not in unread
+    read = lb.render_report(lb.build_report([_gate(True), *records]))
+    assert "LightGBM does not pass" in read
+
+
 # --------------------------------------------------------------- settings and order
 
 
