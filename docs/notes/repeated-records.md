@@ -1,19 +1,21 @@
 # Records equal in every field in the VRA files
 
 What this note measures: how many records of ANAC's monthly files are equal in every
-field, where they are, and what counting each of them once would move. It changes no
-table and proposes no rule. Whether two records equal in every field are one flight is a
-decision this repository has not taken: ADR-0016 is about keys that a join of this code
-repeated, and not about the source.
+field, where they are, and what counting each of them once would move. It is the
+evidence for ADR-0034, which was decided on it the same day: staging now keeps a record
+repeated in every raw field once. Everything below describes the state before that rule.
 
 Every number is in `reports/repeated_records.json`, written by
 `scripts/measure_repeated_records.py`; the keys are named section by section. The
 measurement is of 2026-12-23, on the raw files of `data/raw/manifest.json`.
 
 A **repeat** is every copy of a record after the first. "As it is" is the reconstruction
-panel as committed. "Once" is the same panel built by the same code from the same staged
-rows with each record counted once. The script first builds the panel as it is and stops
-unless it gives the committed one.
+panel as it was before the rule. "Once" is the same panel built by the same code from the same rows
+with each record counted once, where records are compared as typed. ADR-0034 compares the
+raw fields instead, so it keeps the 240 records of section 2 that are equal only once
+typed. The script reads the raw files, where nothing is ever dropped, so it gives these
+numbers after the rule as well. It stops unless the raw rows without the repeats of
+ADR-0034 are those of `data/staged/`.
 
 ## 1. The article's panel
 
@@ -232,7 +234,8 @@ those with a value of `late15_arr` (`folds_rows_with_a_target`).
 
 The copies of a record have the same date, so they fall in the same part of a fold, and
 none is both a training and a test row. Nothing was fitted, so what the repeats do to a
-score is not measured.
+score was not measured here. After the rule the run was made:
+`reports/prediction/run_comparison.md`, section 2.
 
 ## 6. What this note cannot say
 
@@ -240,10 +243,11 @@ score is not measured.
 - Whether two records equal in every field are one flight. The files carry no
   record number and no aircraft registration that could tell.
 - What a score of the predictor or the event study would be with each record
-  counted once: neither was run.
+  counted once: neither was run for this note. Both were run after the rule of
+  ADR-0034 (`reports/prediction/run_comparison.md`,
+  `reports/extensions/entry_event_study.md`).
 
 ## How to reproduce
 
-`uv run python scripts/measure_repeated_records.py`. It needs `data/raw/`,
-`data/staged/` and `data/derived/ml/`, which are not in git, and works in a
-temporary folder.
+`uv run python scripts/measure_repeated_records.py`. It needs `data/raw/` and
+`data/staged/`, which are not in git, and works in a temporary folder.

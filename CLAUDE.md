@@ -76,7 +76,7 @@ A red CI is correct behaviour -- fix the cause, never weaken the check.
   fact table is `group x route x month`; every other grain is a tested,
   additive projection of it. A second hand-built table is a second source of truth.
 - **pandas over a scan of the raw or staged files.** DuckDB is what keeps a
-  16 GB machine from swapping on 13,652,322 staged legs.
+  16 GB machine from swapping on 13,618,329 staged legs.
 - **A hand-typed number.** A number in an entry page is a value of
   `reports/summary.json` or a transcription marked "(article, Table 1)" or
   "(monografia -- documento externo)"; `scripts/check_prose_numbers.py`

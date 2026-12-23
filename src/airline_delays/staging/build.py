@@ -39,8 +39,8 @@ Cleaning decisions, all counted and reported in ``docs/notes/staging.md``:
 
 **The partition is the flight's own year, not the source file's.** ``flight_date``
 comes from the scheduled departure, and a monthly file carries a handful of legs
-scheduled just outside its own month. 3,723 rows over the series do not match
-their file: 2,100 carry no date at all, and most of the other 1,623 lie across
+scheduled just outside its own month. 2,702 rows over the series do not match
+their file: 1,189 carry no date at all, and most of the other 1,513 lie across
 a 31 December / 1 January boundary, a few being outright typos (``2099``,
 ``2088``). ``airline_delays.fact.build_fact`` therefore selects each calendar year by
 its ``year`` column across the whole staged tree rather than trusting the

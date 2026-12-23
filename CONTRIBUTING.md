@@ -19,7 +19,7 @@ checks most of it on every pull request.
    ```
 
 3. **Run the two reproductions.** `just demo` runs the pipeline end to end on
-   the committed fixture of 19,910 flight legs (staged legs to fact table to
+   the committed fixture of 19,715 flight legs (staged legs to fact table to
    reconstruction panel to Table 2) in about two seconds once the environment
    exists, offline, writing only under the git-ignored `data/derived/demo/`.
    `just estimate` re-estimates Tables 2-7 on the committed article panel,

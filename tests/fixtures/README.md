@@ -13,7 +13,7 @@ time:
 - `vra_raw_sample_2012.csv`: the same for the 20-column layout
   (semicolon, UTF-8).
 - `vra_sample.parquet`: staged rows for the routes SBAR-SBBR, MRSP-MRRJ
-  and SBCT-MRSP cut from the 2004, 2009 and 2012 files: 19,910 legs, a few of
+  and SBCT-MRSP cut from the 2004, 2009 and 2012 files: 19,715 legs, a few of
   them dated in the following January (the ADR-0016 case, kept on purpose).
   It is what the `src/airline_delays/` unit tests build the analysis layer
   from and what `just demo` runs end to end in about two seconds, an explicit

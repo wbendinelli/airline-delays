@@ -104,13 +104,13 @@ and 0.019 by city pair. The leads rise and then fall, between -2.6 and +2.9
 points. That is about as large as any month of the year after the event. The
 headline of +1.0 point, with an interval of [-1.6, +3.6] by route and [-2.8,
 +4.8] dyadic, is therefore not an estimate of the effect of the threat. Without
-the January 2001 cohort the test no longer rejects (p = 0.132), but 36 treated
+the January 2001 cohort the test no longer rejects (p = 0.131), but 36 treated
 routes are left and the dyadic interval runs from -8.8 to +4.4.
 
 ## 5. The entry
 
 The sample has 180 routes, 144 of them treated, in 29 different months. The
-leads are flat (p = 0.812). The headline is +1.4 points, [-0.6, +3.4] by route
+leads are flat (p = 0.811). The headline is +1.4 points, [-0.6, +3.4] by route
 and [-1.0, +3.8] dyadic. The design would detect a change of about 2.8 points
 with 80% power by route, and 3.4 with the dyadic variance. Large changes are
 excluded; a change of one or two points is not.
@@ -121,9 +121,9 @@ Three things cut across the headline, and none changes the reading.
   Month 12 is back at +0.1. A response that lasts one quarter, nine months after
   the event, was not predicted by the design.
 - On route-months already under threat, the estimate is +2.8 points, [+0.2,
-  +5.3] by route. The dyadic interval, [-0.1, +5.6], includes zero. It is one of
+  +5.3] by route. The dyadic interval, [-0.1, +5.7], includes zero. It is one of
   eleven sensitivities, and the only one whose route interval excludes zero.
-- Weighted by flights, the estimate is +0.1 points, [-0.9, +1.2], and the
+- Weighted by flights, the estimate is +0.2 points, [-0.9, +1.2], and the
   pre-trend test rejects (p = 0.034). The positive point estimate leans on
   thin routes.
 

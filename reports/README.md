@@ -82,6 +82,9 @@ matplotlib in the SAPIANS figure style
   and what counting each once would move. Written by
   `scripts/measure_repeated_records.py` and read in
   `docs/notes/repeated-records.md`.
+- `staging_profile.json`: what staging read, dropped and kept, by year of the
+  source file. Written by `scripts/profile_staged.py` and read in chapter 5
+  and in `docs/notes/staging.md`.
 - `summary.json`: every headline number the two READMEs, `data/README.md`
   and `CONTRIBUTING.md` quote, read from the manifests, the tables and the
   report files above by `airline-delays summary`; `scripts/check_prose_numbers.py`

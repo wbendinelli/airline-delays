@@ -14,7 +14,7 @@ as long as someone needs that particular grain locally.
 
 The flight-level modelling table of the prediction stage:
 `data/derived/ml/year=YYYY/part-0.parquet`, one row per **scheduled** flight of
-the replication universe (ADR-0002), 10,200,560 rows over 2000-2013, plus a
+the replication universe (ADR-0002), 10,177,300 rows over 2000-2013, plus a
 `manifest.json` with the per-year accounting, the sha256 of each year's file
 (`by_year`, `sha256`) and one digest of the whole table (`table_sha256`, the
 sha256 of the list of files and hashes that `shasum -a 256 year=*/part-0.parquet`

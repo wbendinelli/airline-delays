@@ -11,9 +11,9 @@ Package; this page is the guide to both.
 ```text
  raw  -------->  staged  -------->  fact / analysis  -------->  derived
  data/raw/       data/staged/       data/analysis/              data/derived/ml/
- 168 monthly     13,652,322         the fact table, the two     the flight-level
+ 168 monthly     13,618,329         the fact table, the two     the flight-level
  CSVs, 2.17 GB   flight legs,       city projections and the    modelling table,
- (just fetch)    one parquet per    reconstruction panel        10,200,560 rows
+ (just fetch)    one parquet per    reconstruction panel        10,177,300 rows
                  year (just stage)  (just fact, just panel)     (just predict-dataset)
                                           ^
                                           |  the article's estimation panel enters
@@ -61,9 +61,9 @@ holds the hand-curated reference tables those definitions are read from.
 `data/raw/`, `data/staged/` and `data/derived/` are git-ignored beyond their
 `README.md` (and, for `data/raw/`, the manifest). `just fetch && just stage`
 rebuilds the raw files (168 files, 2.17 GB) and the staged flight table
-(13,652,322 legs, one parquet per year) from ANAC's servers; `just fact` writes
+(13,618,329 legs, one parquet per year) from ANAC's servers; `just fact` writes
 two intermediates under `data/derived/`; `just predict-dataset` writes the
-flight-level modelling table under `data/derived/ml/` (10,200,560 rows x 65
+flight-level modelling table under `data/derived/ml/` (10,177,300 rows x 65
 columns); `just demo` writes under `data/derived/demo/`. No Zenodo record
 exists yet (`ROADMAP.md`); once a release is deposited, its record archives the
 repository with its tracked tables, and the regenerated layers are still

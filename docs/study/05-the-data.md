@@ -45,7 +45,7 @@ the 49 codes of annex 2 of IAC 1504. The table summarises what
 
 Staging (`just stage`, one year at a time) brings the two layouts into a single
 schema of 32 columns, written to `data/staged/year=YYYY/part-0.parquet`:
-13,652,322 flight legs in 14 annual partitions. The columns fall into six
+13,618,329 flight legs in 14 annual partitions. The columns fall into six
 families; the definition of each one is in the `staged` layer of
 `docs/dictionary.md`.
 
@@ -57,6 +57,33 @@ families; the definition of each one is in the `staged` layer of
 | calendar | `flight_date`, `year`, `month`, `ym`, `dep_hour`, `arr_hour`, `dow` |
 | derived measures | `dep_delay_min`, `arr_delay_min`, `sched_block_min`, `actual_block_min`, `actual_time_suspect` |
 | group, class and universe | `group`, `class`, `universe_repl`, `universe_ml`, `is_realized` |
+
+Staging drops one thing. Some files carry the same record twice or more: a
+record equal to an earlier one in every field the source gives is read as the
+same flight and kept once, inside a file and across files. The files have no
+record number, so this is a declared rule and not a fact they state. The table
+gives what was dropped and what stays, by year of the file. The last three
+columns count records that stay as they are: dated in another month than the
+file's, without any date, and different in some field from another record of the
+same scheduled leg.
+
+| Year | Rows read | Repeats dropped | In another month's file | No date | Same leg, other fields |
+|---|---|---|---|---|---|
+| 2000 | 883,313 | 147 | 1,711 | 36 | 38 |
+| 2001 | 927,440 | 258 | 979 | 61 | 64 |
+| 2002 | 918,079 | 536 | 899 | 79 | 102 |
+| 2003 | 801,739 | 293 | 1,107 | 126 | 65 |
+| 2004 | 752,818 | 97 | 1,178 | 45 | 57 |
+| 2005 | 787,750 | 127 | 2,067 | 109 | 5 |
+| 2006 | 832,069 | 44 | 1,003 | 90 | 1 |
+| 2007 | 940,217 | 95 | 1,096 | 110 | 19 |
+| 2008 | 894,597 | 226 | 925 | 99 | 10 |
+| 2009 | 990,233 | 16,515 | 8,642 | 89 | 12 |
+| 2010 | 1,125,951 | 15,097 | 1,085 | 28 | 18 |
+| 2011 | 1,253,200 | 391 | 1,208 | 316 | 5 |
+| 2012 | 1,289,283 | 61 | 1,006 | 1 | 4 |
+| 2013 | 1,255,633 | 106 | 1,100 | 0 | 7 |
+| all | 13,652,322 | 33,993 | 24,006 | 1,189 | 407 |
 
 There are three things that staging does not do, by decision. It does not impute
 an actual time: the empty field stays null, and so does the delay built on it.
@@ -73,20 +100,20 @@ the flights of the replication universe.
 
 | Year | Scheduled flights | Realised flights | Realised with no recorded arrival | Share |
 |---|---|---|---|---|
-| 2000 | 659,301 | 587,007 | 470,274 | 80.1% |
-| 2001 | 691,582 | 610,676 | 462,913 | 75.8% |
-| 2002 | 678,949 | 564,375 | 433,947 | 76.9% |
-| 2003 | 565,672 | 431,646 | 332,415 | 77.0% |
-| 2004 | 536,555 | 456,323 | 345,947 | 75.8% |
-| 2005 | 552,056 | 476,192 | 337,941 | 71.0% |
-| 2006 | 588,640 | 493,853 | 339,684 | 68.8% |
-| 2007 | 641,635 | 513,081 | 303,510 | 59.2% |
-| 2008 | 663,781 | 600,121 | 420,910 | 70.1% |
-| 2009 | 756,194 | 686,216 | 533,389 | 77.7% |
-| 2010 | 874,236 | 796,922 | 146 | 0.02% |
-| 2011 | 983,073 | 898,923 | 145 | 0.02% |
-| 2012 | 1,023,977 | 942,587 | 115 | 0.01% |
-| 2013 | 984,956 | 894,671 | 11 | 0.001% |
+| 2000 | 659,225 | 586,936 | 470,203 | 80.1% |
+| 2001 | 691,547 | 610,641 | 462,878 | 75.8% |
+| 2002 | 678,870 | 564,304 | 433,876 | 76.9% |
+| 2003 | 565,597 | 431,583 | 332,352 | 77.0% |
+| 2004 | 536,492 | 456,264 | 345,888 | 75.8% |
+| 2005 | 552,046 | 476,185 | 337,936 | 71.0% |
+| 2006 | 588,639 | 493,852 | 339,683 | 68.8% |
+| 2007 | 641,623 | 513,069 | 303,498 | 59.2% |
+| 2008 | 663,777 | 600,120 | 420,909 | 70.1% |
+| 2009 | 743,397 | 673,843 | 521,945 | 77.5% |
+| 2010 | 864,317 | 789,378 | 112 | 0.01% |
+| 2011 | 982,966 | 898,834 | 145 | 0.02% |
+| 2012 | 1,023,975 | 942,585 | 115 | 0.01% |
+| 2013 | 984,876 | 894,592 | 11 | 0.001% |
 
 Scheduled flights rose by 49.4% between 2000 and 2013. The break between 2009
 and 2010 is the change of layout, not of on-time performance. What the empty
@@ -246,7 +273,7 @@ code in its reference table.
 
 There is one canonical grain, and everything else is a projection of it. The
 fact table is `group × route × month` (group x route x month) in the replication
-universe: 165,763 cells x 87 columns, built in 10.97 s by `just fact`, in one
+universe: 165,763 cells x 87 columns, built in 8.95 s by `just fact`, in one
 scan per calendar year of the flight. Behind them are 201,055 route-months and,
 for the peak measure, 4,269,847 node-day-hours. It carries the keys, the flight
 counts (`flights` = realised + cancelled = the article's `f`), the symmetric
@@ -272,7 +299,7 @@ flights. The keys are unique by construction and by test:
 
 The reconstruction panel is the route x month projection plus what exists only
 at that grain: 31,313 route-months x 228 columns, 310 routes, 168 months from
-2000-01 to 2013-12, 27 nodes, built in 7.63 s by `just panel`. Three blocks
+2000-01 to 2013-12, 27 nodes, built in 7.3 s by `just panel`. Three blocks
 live together in it, and the names say which is which. The article block
 carries the article's columns under the article's names, computed from the VRA
 under the article's definitions: `f`, `fl_can`, `fsc_prdelarr`, `fsc_oddsarr`,
@@ -399,7 +426,7 @@ the thirteen columns.
 | route-months x columns | 31,313 x 228 | 24,589 x 52 |
 | routes; months | 310; 168, from 2000-01 to 2013-12 | 209; 144, from 2002-01 to 2013-12 |
 | nodes | the 27 of section 3 | the same 27 |
-| parquet size | 9,941,210 bytes | 2,202,177 bytes |
+| parquet size | 9,937,185 bytes | 2,202,177 bytes |
 | role | the extended open base and the predictor's input | the single input of `just estimate` |
 | key in `reports/summary.json` | `reconstruction.panel` | `article_panel` |
 
@@ -437,7 +464,9 @@ record of `DECISIONS.md`, named by its number:
 | 1 | 168 monthly files, 2.17 GB, about 17 minutes; the sha256 of each | `reconstruction.raw`: `files`, `gigabytes`, `fetch_minutes`; `data/raw/manifest.json` |
 | 1 | 49 justification codes | `external.cause_codes` |
 | 1 | the two layouts | `docs/notes/staging.md`, section 1 |
-| 1 | 32 columns; 13,652,322 legs in 14 partitions | `registry.columns_by_layer.staged`; `reconstruction.staged`: `rows`, `partitions` |
+| 1 | 32 columns; 13,618,329 legs in 14 partitions | `registry.columns_by_layer.staged`; `reconstruction.staged`: `rows`, `partitions` |
+| 1 | a repeated record is kept once; the evidence for the rule | ADR-0034; `docs/notes/repeated-records.md` |
+| 1 | the table of what was dropped and what stays | `by_year_of_the_file` and `total` of `reports/staging_profile.json` |
 | 1 | staging does not cut outliers | ADR-0008 |
 | 2 | an empty actual time is an on-time flight; a measured delay keeps its sign | ADR-0012; ADR-0008 |
 | 2 | the prediction layer's own reading of the empty field | ADR-0017 |

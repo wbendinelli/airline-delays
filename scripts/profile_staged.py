@@ -54,7 +54,8 @@ MEANING = {
     "suspect_actual_time": "ADR-0015: a delay of a whole day or more in absolute value",
     "same_schedule": (
         "records beyond the first that share airline, flight number, date, origin, destination "
-        "and scheduled departure with another, and differ in some other field"
+        "and scheduled departure with another of the same year of files, and differ in some "
+        "other raw field"
     ),
     "same_schedule_flown_and_cancelled": (
         "scheduled legs of the universe with one record flown and one cancelled"

@@ -115,7 +115,7 @@ every `"2007-03"` and the interval test would become "always true", duplicating
 each flight of an airline that changed group. `_register_groups` refuses the
 table if two intervals of the same airline overlap, instead of widening the
 join. Changes checked in the output: Varig→Gol in 2007-04, Webjet→Gol in
-2011-11, Trip→Azul in 2012-05. 1,536,481 rows are left with a null `group`:
+2011-11, Trip→Azul in 2012-05. 1,532,111 rows are left with a null `group`:
 airlines outside the table, mostly foreign.
 
 Derived columns: `flight_date` (date of the scheduled departure, with a fallback
@@ -170,13 +170,14 @@ Counts measured over the 168 raw files (2000-2013).
 | `Código Justificativa` that is not two letters (`00`, `M`, `X0`, `30`, …) becomes null | same | ~1,220 in the old layout |
 | Timestamp that does not parse becomes null | a delay built on it is also null | check `rows_without_flight_date` in the manifest |
 | `flight_date` uses the scheduled departure, with a fallback to the actual departure | rows without a scheduled departure (DI 7 and 9, mostly) do not lose the date | see manifest |
+| A record equal to an earlier one in every raw field is dropped (ADR-0034, section 4.3) | one record is one flight | 33,993 |
 | No airport is dropped | international flights and aerodromes outside the capitals stay in the dataset | n/a |
 | No outlier is cut in staging | the cut is a decision of the analysis layer (ADR-0008) | n/a |
 
 ### 4.1 The finding that most affects interpretation: empty actual time in the old layout
 
-In 2002, of the 785,546 flights with status `REALIZADO`, only **152,104** have
-`Partida Real` filled in, and 154,341 have a justification code. The two sets
+In 2002, of the 785,448 flights with status `REALIZADO`, only **152,104** have
+`Partida Real` filled in, and 154,338 have a justification code. The two sets
 almost coincide. That is, **in the old layout the actual time is recorded only
 when there was an occurrence**; a flight operated without an occurrence comes
 with both "actual" fields empty.
@@ -222,39 +223,78 @@ prediction layer excludes these rows from the targets and counts how many there
 are per year; the analysis layer never sees them in a sum of minutes, because
 the outlier cut of ADR-0015 is symmetric (|delay| < 313.25).
 
+### 4.3 A repeated record is kept once
+
+Some monthly files carry a record more than once. Staging keeps one copy of a
+record equal in every raw field, and reads two that differ in any field as two
+records (ADR-0034). The text of the fields is compared before it is typed, and the
+copy kept is the one of the earliest month. The files have no record number, so the
+rule is a declared reading and not a fact the source states.
+
+| Source file | Rows read | Repeats inside the file | Repeats of an earlier file |
+|---|---|---|---|
+| `VRA_20093.csv` | 79,857 | 67 | 7,707 |
+| `VRA_200912.csv` | 101,506 | 8,415 | 0 |
+| `VRA_2010_01.csv` | 104,214 | 14,206 | 0 |
+| all 168 | 13,652,322 | 25,651 | 8,342 |
+
+`data/staged/manifest.json` has these counts for every file.
+`docs/notes/repeated-records.md` measures the state before the rule and gives the
+evidence for it. The two layouts have different fields, so a record of one never
+equals a record of the other.
+
+### 4.4 What the cleaned table still carries
+
+`scripts/profile_staged.py` reads the raw files again with the same rule and counts,
+by year of the file, what stays in the table (`reports/staging_profile.json`). None of
+these records is dropped or repaired in staging.
+
+| What | Records | In the replication universe |
+|---|---|---|
+| dated outside the month of their file | 24,006 | 10,765 |
+| without a date | 1,189 | 0 |
+| without a scheduled departure | 1,169,210 | n/a |
+| with an actual time a whole day or more away (ADR-0015) | 13,475 | n/a |
+| scheduled to arrive at or before the departure | 168 | n/a |
+| of a scheduled leg that already has a record, and different from it in some field | 407 | 348 |
+
+The first line includes the March records that `VRA_20092.csv` carries, which are the
+copies kept. Of the last, 40 scheduled legs of the universe have one record flown
+and one cancelled. The parser accepts every line: 13,652,322 lines, 13,652,322 rows read.
+
 ## 5. Count per year (staged)
 
-Measured on 2026-09-05, DuckDB 1.5.5, PyArrow
+Measured on 2026-12-23, DuckDB 1.5.5, PyArrow
 25.0.1, Python 3.12.13. Source:
 `data/staged/manifest.json`.
 
-| year | layout | rows | parquet (MB) | without `flight_date` | derived year ≠ file year |
-|---|---|---|---|---|---|
-| 2000 | legacy_12col | 883,313 | 16.5 | 36 | 306 |
-| 2001 | legacy_12col | 927,440 | 17.0 | 136 | 204 |
-| 2002 | legacy_12col | 918,079 | 16.8 | 504 | 580 |
-| 2003 | legacy_12col | 801,739 | 14.1 | 284 | 370 |
-| 2004 | legacy_12col | 752,818 | 13.1 | 53 | 166 |
-| 2005 | legacy_12col | 787,750 | 14.1 | 130 | 245 |
-| 2006 | legacy_12col | 832,069 | 14.9 | 101 | 224 |
-| 2007 | legacy_12col | 940,217 | 17.7 | 132 | 232 |
-| 2008 | legacy_12col | 894,597 | 16.5 | 235 | 345 |
-| 2009 | legacy_12col | 990,233 | 18.3 | 144 | 334 |
-| 2010 | wide_20col | 1,125,951 | 23.3 | 28 | 154 |
-| 2011 | wide_20col | 1,253,200 | 26.9 | 316 | 408 |
-| 2012 | wide_20col | 1,289,283 | 28.2 | 1 | 85 |
-| 2013 | wide_20col | 1,255,633 | 27.3 | 0 | 70 |
+| year | layout | rows read | repeats dropped | rows | parquet (MB) | without `flight_date` | derived year ≠ file year |
+|---|---|---|---|---|---|---|---|
+| 2000 | legacy_12col | 883,313 | 147 | 883,166 | 16.3 | 36 | 306 |
+| 2001 | legacy_12col | 927,440 | 258 | 927,182 | 16.9 | 61 | 129 |
+| 2002 | legacy_12col | 918,079 | 536 | 917,543 | 16.6 | 79 | 155 |
+| 2003 | legacy_12col | 801,739 | 293 | 801,446 | 14.0 | 126 | 212 |
+| 2004 | legacy_12col | 752,818 | 97 | 752,721 | 13.2 | 45 | 154 |
+| 2005 | legacy_12col | 787,750 | 127 | 787,623 | 14.6 | 109 | 214 |
+| 2006 | legacy_12col | 832,069 | 44 | 832,025 | 15.1 | 90 | 205 |
+| 2007 | legacy_12col | 940,217 | 95 | 940,122 | 17.9 | 110 | 206 |
+| 2008 | legacy_12col | 894,597 | 226 | 894,371 | 16.1 | 99 | 191 |
+| 2009 | legacy_12col | 990,233 | 16,515 | 973,718 | 16.3 | 89 | 216 |
+| 2010 | wide_20col | 1,125,951 | 15,097 | 1,110,854 | 28.6 | 28 | 151 |
+| 2011 | wide_20col | 1,253,200 | 391 | 1,252,809 | 33.3 | 316 | 408 |
+| 2012 | wide_20col | 1,289,283 | 61 | 1,289,222 | 34.5 | 1 | 85 |
+| 2013 | wide_20col | 1,255,633 | 106 | 1,255,527 | 33.2 | 0 | 70 |
 
-Total: **13,652,322 flight legs** in 168 files, 265 MB of parquet from 2.17 GB
-of CSV. The last two columns measure date dirt at the source: 3,723 rows in
-total (0.03%) have a derived year different from the file year, and 2,100 of
+Total: **13,618,329 flight legs** in 168 files, 287 MB of parquet from 2.17 GB
+of CSV. The last two columns measure date dirt at the source: 2,702 rows in
+total (0.03%) have a derived year different from the file year, and 1,189 of
 them have no date at all. No row is dropped because of this.
 
-Most of the other 1,623 are calendar boundary (a December file that carries legs
+Most of the other 1,513 are calendar boundary (a December file that carries legs
 scheduled for 1 January, and vice versa), and the rest are year typos: 136 rows
 dated 2099, 88 dated 2020, 7 dated 2088 and nine more scattered between 2018 and
 2071. **None of the rows with a typographical year is in the replication
-universe**; the boundary ones are: 494 rows ±1 year, plus 18 rows dated January
+universe**; the boundary ones are: 453 rows ±1 year, 18 of them dated January
 2014 in the 2013 files.
 
 It was exactly this divergence that produced the duplicate keys of ADR-0016. The
@@ -288,7 +328,8 @@ a second `year` column in conflict with the derived one, and the mismatch would
 be zero by construction, without ceasing to exist.
 
 `data/staged/manifest.json` records, per year: rows, source files, layout, path,
-bytes, sha256, rows without a date, rows with a divergent year and the time
+bytes, sha256, rows read and repeats dropped, by source file as well,
+rows without a date, rows with a divergent year and the time
 spent; and, in the header, `git_commit`, whether the tree had uncommitted
 changes, and the versions of Python, DuckDB and PyArrow. A list of inputs gives
 the sha256 of every raw file and of `groups.csv`.
@@ -299,6 +340,7 @@ the sha256 of every raw file and of `groups.csv`.
 uv run airline-delays fetch      # 168 files, 2.17 GB, sequential and polite (~17 min)
 uv run airline-delays layouts    # measures the layout of the first file of each year
 uv run airline-delays stage      # one year at a time
+uv run python scripts/profile_staged.py    # what the cleaned table holds, by year
 uv run airline-delays fixture    # regenerates tests/fixtures from the real data
 ```
 

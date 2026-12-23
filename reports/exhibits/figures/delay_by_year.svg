@@ -227,20 +227,20 @@ L 502.848 212.4
 " style="fill: none; stroke: #e5e0d8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="line2d_26">
-    <path d="M 60.449143 159.906318
-L 93.219429 151.643179
-L 125.989714 153.480688
-L 158.76 162.490686
-L 191.530286 156.629929
-L 224.300571 140.875916
-L 257.070857 129.652562
-L 289.841143 101.107286
-L 322.611429 132.627246
-L 355.381714 155.228201
-L 388.152 141.605034
-L 420.922286 140.906894
-L 453.692571 149.889583
-L 486.462857 164.992178
+    <path d="M 60.449143 159.899967
+L 93.219429 151.639698
+L 125.989714 153.473275
+L 158.76 162.4834
+L 191.530286 156.622716
+L 224.300571 140.876088
+L 257.070857 129.652393
+L 289.841143 101.104681
+L 322.611429 132.627112
+L 355.381714 154.504109
+L 388.152 143.120897
+L 420.922286 140.918597
+L 453.692571 149.88945
+L 486.462857 164.988968
 " clip-path="url(#p043a1f137a)" style="fill: none; stroke: #6d675f; stroke-width: 1.6; stroke-linecap: round"/>
     <defs>
      <path id="ma3ad73d782" d="M 0 1.8
@@ -256,70 +256,70 @@ z
 " style="stroke: #6d675f"/>
     </defs>
     <g clip-path="url(#p043a1f137a)">
-     <use xlink:href="#ma3ad73d782" x="60.449143" y="159.906318" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="93.219429" y="151.643179" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="125.989714" y="153.480688" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="158.76" y="162.490686" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="191.530286" y="156.629929" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="224.300571" y="140.875916" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="257.070857" y="129.652562" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="289.841143" y="101.107286" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="322.611429" y="132.627246" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="355.381714" y="155.228201" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="388.152" y="141.605034" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="420.922286" y="140.906894" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="453.692571" y="149.889583" style="fill: #6d675f; stroke: #6d675f"/>
-     <use xlink:href="#ma3ad73d782" x="486.462857" y="164.992178" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="60.449143" y="159.899967" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="93.219429" y="151.639698" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="125.989714" y="153.473275" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="158.76" y="162.4834" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="191.530286" y="156.622716" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="224.300571" y="140.876088" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="257.070857" y="129.652393" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="289.841143" y="101.104681" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="322.611429" y="132.627112" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="355.381714" y="154.504109" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="388.152" y="143.120897" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="420.922286" y="140.918597" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="453.692571" y="149.88945" style="fill: #6d675f; stroke: #6d675f"/>
+     <use xlink:href="#ma3ad73d782" x="486.462857" y="164.988968" style="fill: #6d675f; stroke: #6d675f"/>
     </g>
    </g>
    <g id="text_21">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="60.449143" y="153.906318" transform="rotate(-0 60.449143 153.906318)">18%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="60.449143" y="153.899967" transform="rotate(-0 60.449143 153.899967)">18%</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="93.219429" y="145.643179" transform="rotate(-0 93.219429 145.643179)">21%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="93.219429" y="145.639698" transform="rotate(-0 93.219429 145.639698)">21%</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="125.989714" y="147.480688" transform="rotate(-0 125.989714 147.480688)">20%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="125.989714" y="147.473275" transform="rotate(-0 125.989714 147.473275)">20%</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="158.76" y="175.490686" transform="rotate(-0 158.76 175.490686)">17%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="158.76" y="175.4834" transform="rotate(-0 158.76 175.4834)">17%</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="182.530286" y="150.629929" transform="rotate(-0 182.530286 150.629929)">19%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="182.530286" y="150.622716" transform="rotate(-0 182.530286 150.622716)">19%</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="224.300571" y="134.875916" transform="rotate(-0 224.300571 134.875916)">25%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="224.300571" y="134.876088" transform="rotate(-0 224.300571 134.876088)">25%</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.070857" y="123.652562" transform="rotate(-0 248.070857 123.652562)">28%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="248.070857" y="123.652393" transform="rotate(-0 248.070857 123.652393)">28%</text>
    </g>
    <g id="text_28">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c96f3f" x="289.841143" y="95.107286" transform="rotate(-0 289.841143 95.107286)">38%</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c96f3f" x="289.841143" y="95.104681" transform="rotate(-0 289.841143 95.104681)">38%</text>
    </g>
    <g id="text_29">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="331.611429" y="126.627246" transform="rotate(-0 331.611429 126.627246)">27%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="331.611429" y="126.627112" transform="rotate(-0 331.611429 126.627112)">27%</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="355.381714" y="168.228201" transform="rotate(-0 355.381714 168.228201)">20%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="355.381714" y="167.504109" transform="rotate(-0 355.381714 167.504109)">20%</text>
    </g>
    <g id="text_31">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="388.152" y="135.605034" transform="rotate(-0 388.152 135.605034)">24%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="388.152" y="137.120897" transform="rotate(-0 388.152 137.120897)">24%</text>
    </g>
    <g id="text_32">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="420.922286" y="134.906894" transform="rotate(-0 420.922286 134.906894)">25%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="420.922286" y="134.918597" transform="rotate(-0 420.922286 134.918597)">25%</text>
    </g>
    <g id="text_33">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="453.692571" y="143.889583" transform="rotate(-0 453.692571 143.889583)">21%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="453.692571" y="143.88945" transform="rotate(-0 453.692571 143.88945)">21%</text>
    </g>
    <g id="text_34">
-    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="495.462857" y="158.992178" transform="rotate(-0 495.462857 158.992178)">16%</text>
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6d675f" x="495.462857" y="158.988968" transform="rotate(-0 495.462857 158.988968)">16%</text>
    </g>
    <g id="text_35">
     <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(375.766857 91.113165)">arrival times recorded</text>
     <text style="font-size: 7px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6d675f" transform="translate(375.766857 99.582891)">for almost every flight</text>
    </g>
    <g id="line2d_27">
-    <path d="M 289.841143 101.107286
+    <path d="M 289.841143 101.104681
 " clip-path="url(#p043a1f137a)" style="fill: none; stroke: #c96f3f; stroke-width: 1.6; stroke-linecap: round"/>
     <defs>
      <path id="mdee9117133" d="M 0 3.25
@@ -335,7 +335,7 @@ z
 " style="stroke: #c96f3f"/>
     </defs>
     <g clip-path="url(#p043a1f137a)">
-     <use xlink:href="#mdee9117133" x="289.841143" y="101.107286" style="fill: #c96f3f; stroke: #c96f3f"/>
+     <use xlink:href="#mdee9117133" x="289.841143" y="101.104681" style="fill: #c96f3f; stroke: #c96f3f"/>
     </g>
    </g>
   </g>
