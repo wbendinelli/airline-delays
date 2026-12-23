@@ -83,6 +83,14 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Fixed
 
+- **Chapter 9 and the derivation page say what `x` in (9.9) is a share of.**
+  Both described it as a share of the incumbents' load. The equation applies
+  it to all the flights of the congested period, the entrant's included, and
+  the text now says so, as do the comment and the docstring of
+  `src/airline_delays/theory/unified.py`. No formula and no number changes;
+  `reports/theory/unified.md` is regenerated. The archived session briefs of
+  2026-12-22, under `discussions/2026-12-22/`, keep the earlier wording beside
+  the equation and are not edited.
 - **`airline-delays fetch` checks a download against `data/raw/manifest.json`**
   instead of rewriting it: a file that differs in size or sha256 is reported,
   its entry stays and the command exits with code 1. `--update-manifest`
