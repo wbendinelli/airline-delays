@@ -259,3 +259,31 @@ reproduces. That takes two things, and neither is decided here: the stored run
 regenerated on the rebuilt table, which changes numbers the repository
 publishes and is a decision of its own; and a second protocol, with its own
 date, whose gate 0 is set before that run is compared with anything.
+
+## Addendum of 2026-12-23: why gate 0 did not pass
+
+Written after the results above, which stay as they were read. "The cause is not
+isolated" was true when it was written. The cause has since been identified.
+
+**The modelling table was not the same from one build to the next.** Two records of one
+flight number can share a scheduled minute, and the build returned either one first. The
+table that gate 0 read here and a second build from the same staged files and the same code
+differ in 584 of 10,200,560 rows. That table is `before_1` in
+`reports/prediction/build_comparison.json`, with the same time of build. The stored run of
+2026-09-05 was fitted on a build that no longer exists and whose digest was not recorded,
+and that build also came before the row order was fixed. Gate 0 therefore compared fits on
+two different tables.
+
+**On one table the fit repeats to every digit.** The test
+`TestARefitRepeatsTheStoredScores` of `tests/test_analysis_staleness.py` fits one fold again
+and requires exact equality with `reports/prediction/rolling.json`. The learner, its seed
+and its threads do not explain the difference.
+
+How much of the difference came from the tied records and how much from the row order cannot
+be measured, because the older table is gone. The correction is ADR-0033 in `DECISIONS.md`.
+ADR-0034 then changed the table once more, and the stored run was fitted again each time
+(`reports/prediction/run_comparison.md`).
+
+The second protocol, `docs/notes/learners-second-protocol-2026-12-23.md`, starts from the
+stored run on the table that repeats. The code of the comparison changes with it; the code
+that wrote the outputs of this note is the one at commit `fc89094`.
