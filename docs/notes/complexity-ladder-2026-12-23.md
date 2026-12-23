@@ -65,8 +65,11 @@ for a single tree.
 - *Learning rate 1 instead of 0.08.* The rate is the weight of each tree in a sum. It changes
   neither the shape of a first tree nor the order in which it ranks flights, so it does not
   change AUC or PR-AUC. It does change the probabilities. The tree starts from the late share
-  of the training years. At rate 1 each leaf moves to its own late share, held back a little by
-  the penalty. At 0.08 every flight would stay close to the starting share, and the Brier score
+  of the training years. At rate 1 each leaf takes one full Newton step in log-odds towards its
+  own late share, held back a little by the penalty. One step does not land on that share: it
+  can stop short of it or pass it, and boosting would correct it in later rounds. So the
+  probabilities of step 2 are near the late shares of its leaves and not equal to them, which
+  can cost it in Brier. At 0.08 every flight would stay close to the starting share, and the Brier score
   would measure the rate and not the tree.
 
 A tree of depth 7 has at most 128 leaves, so at most 128 different probabilities and many ties.
@@ -151,6 +154,12 @@ with their reasons.
 - One target of five, and one seed for the trees.
 - Neighbouring test years share most of their training years, so the sixteen cells are not
   sixteen independent readings.
+
+## Corrected before any fit
+
+The first version of this page said that at rate 1 each leaf moves to its own late share. That
+was wrong: it takes one Newton step towards it. The sentence was corrected with the code, before
+any fit on the modelling table. No setting changed.
 
 ## Results
 
