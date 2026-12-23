@@ -15,8 +15,8 @@ table is a resource of `datapackage.json`.
 | File | What it is | Rows x columns | Bytes |
 |---|---|---|---|
 | `fact_group_route_month.parquet` | airline group x route x month, replication universe. The canonical table (ADR-0004); every other grain is an `aggregate()` projection of it. Unique on `(group, route, ym)` by construction and by test (ADR-0016). | 165,763 x 87 | -- |
-| `panel_route_month.parquet` | route x month, 2000-2013, the 27 nodes of ADR-0001: the reconstruction panel, the article's columns that the VRA supports plus the new feature set. Unique on `(route, ym)`. | 31,313 x 228 | 9,941,210 |
-| `panel_route_month.csv.gz` | the reconstruction panel in CSV, for readers without a parquet reader (ADR-0004). | 31,313 x 228 | 11,788,959 |
+| `panel_route_month.parquet` | route x month, 2000-2013, the 27 nodes of ADR-0001: the reconstruction panel, the article's columns that the VRA supports plus the new feature set. Unique on `(route, ym)`. | 31,313 x 228 | 9,937,185 |
+| `panel_route_month.csv.gz` | the reconstruction panel in CSV, for readers without a parquet reader (ADR-0004). | 31,313 x 228 | 11,776,441 |
 | `article_panel_route_month.parquet` | route x month, 2002-2013: the article's estimation panel, curated from the authors' final base of December 2015 (a Stata file of 24,589 route-months x 1,829 variables). The 52 columns kept are the keys and geography, the flight counts, the six regressands, the exogenous regressors, the concentration terms, the seven instruments and the components of the two low-cost dummies; the route, time and seasonality dummies are rebuilt by code. | 24,589 x 52 | 2,202,177 |
 | `article_panel_route_month.csv.gz` | the article's estimation panel in CSV. | 24,589 x 52 | 2,916,686 |
 | `city_month.parquet` | city node x month, departures and arrivals both counted, with the congestion proxy of ADR-0007. Unique on `(node, ym)`. | 21,231 x 91 | -- |

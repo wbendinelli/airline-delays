@@ -640,7 +640,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `sched_dep_hour` | int8 | hour | none | Hour of the scheduled departure, 0-23, computed from sched_dep alone, unlike the staged dep_hour, which falls back to the actual departure. |
 | `sched_arr_hour` | int8 | hour | none | Hour of the scheduled arrival, 0-23, computed from sched_arr alone. |
 | `sched_block_min` | int16 | minutes | mean | Scheduled block time: minutes between the scheduled departure and the scheduled arrival. |
-| `leg_index` | int8 | count | mean | Position of this leg in the day's chain for the same airline and flight number, 1 for the first. |
+| `leg_index` | int8 | count | mean | Position of this leg in the day's chain for the same airline and flight number, by scheduled departure, 1 for the first. Legs scheduled to leave at the same minute share the position (ADR-0033). |
 | `origin_icao` | string | ICAO code | none | ICAO code of the origin aerodrome. |
 | `dest_icao` | string | ICAO code | none | ICAO code of the destination aerodrome. |
 | `origin_node` | string | node code | none | Origin node (ADR-0001). |
@@ -674,7 +674,7 @@ must be rebuilt from the flights, `none` is a key or label).
 | `dest_late15_l1` | float32 | share | recompute | Share of arrivals at the destination node more than 15 minutes late in the previous month. |
 | `origin_weather_l1` | float32 | share | recompute | Share of departures from the origin node carrying a weather justification code (ADR-0005 category 'weather') in the previous month: the closed-window stand-in for a METAR the VRA does not have. |
 | `dest_weather_l1` | float32 | share | recompute | The same weather-code share among arrivals at the destination node. |
-| `prev_leg` | int8 | flag | sum | 1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs. |
+| `prev_leg` | int8 | flag | sum | 1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs. Where several are, the inbound leg is the one scheduled to arrive last; ADR-0033 says which record is read when two share that minute. |
 | `prev_turnaround_min` | float32 | minutes | mean | Scheduled turnaround: minutes between the inbound leg's scheduled arrival and this flight's scheduled departure. Null without a linked leg. |
 | `prev_arr_delay_min` | float32 | minutes | mean | H-1 only. Signed arrival delay of the inbound leg, in minutes. Its actual outcome, whether or not it had landed an hour before departure; never known the day before. |
 | `prev_late15` | float32 | flag | sum | H-1 only. 1 when the inbound leg arrived more than 15 minutes late. |

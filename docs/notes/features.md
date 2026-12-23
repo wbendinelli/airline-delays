@@ -17,7 +17,7 @@ cut become two sources of truth, and the one that is wrong only shows up months
 later, inside a regression.
 
 ```
-data/staged/year=YYYY/part-0.parquet          13,652,322 flight legs
+data/staged/year=YYYY/part-0.parquet          13,618,329 flight legs
         │  one scan per year (airline_delays.fact.build.build_fact)
         ▼
 data/analysis/fact_group_route_month.parquet  165,763 cells × 87 columns
@@ -36,7 +36,7 @@ machine swap.
 
 The unit of the scan is the **calendar year of the flight**, not the directory
 `year=YYYY` (ADR-0016). The directory is the year of the source file and the column
-`year` comes from `flight_date`: the two diverge in 3,723 rows, and grouping inside
+`year` comes from `flight_date`: the two diverge in 2,702 rows, and grouping inside
 the directory and concatenating emitted the same cell twice (844 rows over
 422 keys in the fact table and 866 rows over 433 keys in the panel), with equal
 counts and different medians, because each copy computed its own over part of the
@@ -80,20 +80,20 @@ times. Measured by year on the whole dataset
 
 | year | realised in the universe | without actual arrival | % |
 |---|---|---|---|
-| 2000 | 587,007 | 470,274 | 80.1% |
-| 2001 | 610,676 | 462,913 | 75.8% |
-| 2002 | 564,375 | 433,947 | 76.9% |
-| 2003 | 431,646 | 332,415 | 77.0% |
-| 2004 | 456,323 | 345,947 | 75.8% |
-| 2005 | 476,192 | 337,941 | 71.0% |
-| 2006 | 493,853 | 339,684 | 68.8% |
-| 2007 | 513,081 | 303,510 | 59.2% |
-| 2008 | 600,121 | 420,910 | 70.1% |
-| 2009 | 686,216 | 533,389 | 77.7% |
-| 2010 | 796,922 | 146 | 0.02% |
-| 2011 | 898,923 | 145 | 0.02% |
-| 2012 | 942,587 | 115 | 0.01% |
-| 2013 | 894,671 | 11 | 0.001% |
+| 2000 | 586,936 | 470,203 | 80.1% |
+| 2001 | 610,641 | 462,878 | 75.8% |
+| 2002 | 564,304 | 433,876 | 76.9% |
+| 2003 | 431,583 | 332,352 | 77.0% |
+| 2004 | 456,264 | 345,888 | 75.8% |
+| 2005 | 476,185 | 337,936 | 71.0% |
+| 2006 | 493,852 | 339,683 | 68.8% |
+| 2007 | 513,069 | 303,498 | 59.2% |
+| 2008 | 600,120 | 420,909 | 70.1% |
+| 2009 | 673,843 | 521,945 | 77.5% |
+| 2010 | 789,378 | 112 | 0.01% |
+| 2011 | 898,834 | 145 | 0.02% |
+| 2012 | 942,585 | 115 | 0.01% |
+| 2013 | 894,592 | 11 | 0.001% |
 
 The break in 2010 is the change of layout, not of on-time performance.
 

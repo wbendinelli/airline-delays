@@ -56,7 +56,8 @@ H_a, H_r = sp.symbols("H_a H_r", positive=True)
 v, k, phi, sigma, omega, m = sp.symbols("v k phi sigma omega m", positive=True)
 e, e_bar, q, Q_o, D = sp.symbols("e e_bar q Q_o D", positive=True)
 A, B, c, S_0 = sp.symbols("A B c S_0", positive=True)
-#: Low-cost entry. ``x`` is the share of its peak load the incumbents move away.
+#: Low-cost entry. ``x`` is the share of all peak flights, the entrant's included, that the
+#: incumbents move away.
 x = sp.Symbol("x", real=True)
 H_0, gap = sp.symbols("H_0 gap", positive=True)
 s = sp.Symbol("s", real=True)
@@ -250,7 +251,8 @@ def _never_both_reversed() -> bool:
 
 # --------------------------------------------------------------- the entrant
 def delay_with_entrant(h_a: Any = H_a, h_r: Any = H_r) -> sp.Expr:
-    """``d = delta (1 - x) F(H_a) - e(H_r)``: ``x`` is the peak load the incumbents move away."""
+    """``d = delta (1 - x) F(H_a) - e(H_r)``: ``x`` is the share of all peak flights the incumbents
+    move away."""
     return delta * (1 - x) * traffic(h_a) - route_stage()["effort"].subs(H_r, h_r)
 
 

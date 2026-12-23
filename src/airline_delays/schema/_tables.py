@@ -21,7 +21,8 @@ def _names(text: str) -> tuple[str, ...]:
 
 
 #: The primary key of each layer, which is also its row order. The two flight-level layers have
-#: none: some rows repeat another in full (15 of the 19,910 in the test fixture do).
+#: none: the source numbers no record, and two that differ only in a field staging does not keep
+#: are equal here (ADR-0034).
 PRIMARY_KEYS: dict[Layer, tuple[str, ...]] = {
     "staged": (),
     "fact": ("ym", "route", "group"),

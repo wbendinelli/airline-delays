@@ -1,8 +1,9 @@
 {
   "layer": "analysis",
   "grain": "one row per group x route x month, replication universe",
-  "generated_at": "2026-09-05T19:12:52+00:00",
-  "git_commit": "15cc020",
+  "generated_at": "2026-12-23T16:07:48+00:00",
+  "git_commit": "1f15d80",
+  "tree_dirty": true,
   "tool_versions": {
     "python": "3.12.13",
     "duckdb": "1.5.5",
@@ -30,119 +31,119 @@
   "fact_rows": 165763,
   "route_months": 201055,
   "node_day_hours": 4269847,
-  "seconds": 10.97,
+  "seconds": 8.95,
   "missing_actual_by_year": [
     {
       "year": 2000,
-      "realized": 587007,
-      "dep_missing_actual": 470272,
-      "arr_missing_actual": 470274,
-      "sh_dep_missing": 0.8011352505166037,
-      "sh_arr_missing": 0.8011386576309993
+      "realized": 586936,
+      "dep_missing_actual": 470201,
+      "arr_missing_actual": 470203,
+      "sh_dep_missing": 0.8011111944062044,
+      "sh_arr_missing": 0.8011146019327491
     },
     {
       "year": 2001,
-      "realized": 610676,
-      "dep_missing_actual": 462916,
-      "arr_missing_actual": 462913,
-      "sh_dep_missing": 0.7580386325973184,
-      "sh_arr_missing": 0.7580337200086461
+      "realized": 610641,
+      "dep_missing_actual": 462881,
+      "arr_missing_actual": 462878,
+      "sh_dep_missing": 0.7580247641412876,
+      "sh_arr_missing": 0.7580198512710414
     },
     {
       "year": 2002,
-      "realized": 564375,
-      "dep_missing_actual": 433947,
-      "arr_missing_actual": 433947,
-      "sh_dep_missing": 0.7688983388704319,
-      "sh_arr_missing": 0.7688983388704319
+      "realized": 564304,
+      "dep_missing_actual": 433876,
+      "arr_missing_actual": 433876,
+      "sh_dep_missing": 0.7688692619580935,
+      "sh_arr_missing": 0.7688692619580935
     },
     {
       "year": 2003,
-      "realized": 431646,
-      "dep_missing_actual": 332427,
-      "arr_missing_actual": 332415,
-      "sh_dep_missing": 0.7701380297743985,
-      "sh_arr_missing": 0.7701102292156072
+      "realized": 431583,
+      "dep_missing_actual": 332364,
+      "arr_missing_actual": 332352,
+      "sh_dep_missing": 0.7701044758482146,
+      "sh_arr_missing": 0.770076671231258
     },
     {
       "year": 2004,
-      "realized": 456323,
-      "dep_missing_actual": 345945,
-      "arr_missing_actual": 345947,
-      "sh_dep_missing": 0.7581143181474526,
-      "sh_arr_missing": 0.7581187010078387
+      "realized": 456264,
+      "dep_missing_actual": 345886,
+      "arr_missing_actual": 345888,
+      "sh_dep_missing": 0.758083039643715,
+      "sh_arr_missing": 0.7580874230708537
     },
     {
       "year": 2005,
-      "realized": 476192,
-      "dep_missing_actual": 337944,
-      "arr_missing_actual": 337941,
-      "sh_dep_missing": 0.7096801290235871,
-      "sh_arr_missing": 0.7096738290437471
+      "realized": 476185,
+      "dep_missing_actual": 337939,
+      "arr_missing_actual": 337936,
+      "sh_dep_missing": 0.7096800613207052,
+      "sh_arr_missing": 0.7096737612482543
     },
     {
       "year": 2006,
-      "realized": 493853,
-      "dep_missing_actual": 339683,
-      "arr_missing_actual": 339684,
-      "sh_dep_missing": 0.6878220847094175,
-      "sh_arr_missing": 0.687824109603465
+      "realized": 493852,
+      "dep_missing_actual": 339682,
+      "arr_missing_actual": 339683,
+      "sh_dep_missing": 0.6878214525809352,
+      "sh_arr_missing": 0.6878234774790828
     },
     {
       "year": 2007,
-      "realized": 513081,
-      "dep_missing_actual": 303569,
-      "arr_missing_actual": 303510,
-      "sh_dep_missing": 0.5916590168024152,
-      "sh_arr_missing": 0.5915440252123934
+      "realized": 513069,
+      "dep_missing_actual": 303557,
+      "arr_missing_actual": 303498,
+      "sh_dep_missing": 0.591649466251128,
+      "sh_arr_missing": 0.5915344719716061
     },
     {
       "year": 2008,
-      "realized": 600121,
-      "dep_missing_actual": 420909,
-      "arr_missing_actual": 420910,
-      "sh_dep_missing": 0.7013735563328062,
-      "sh_arr_missing": 0.7013752226634296
+      "realized": 600120,
+      "dep_missing_actual": 420908,
+      "arr_missing_actual": 420909,
+      "sh_dep_missing": 0.7013730587215891,
+      "sh_arr_missing": 0.701374725054989
     },
     {
       "year": 2009,
-      "realized": 686216,
-      "dep_missing_actual": 533392,
-      "arr_missing_actual": 533389,
-      "sh_dep_missing": 0.7772946127749863,
-      "sh_arr_missing": 0.7772902409736876
+      "realized": 673843,
+      "dep_missing_actual": 521948,
+      "arr_missing_actual": 521945,
+      "sh_dep_missing": 0.7745839906328329,
+      "sh_arr_missing": 0.774579538557201
     },
     {
       "year": 2010,
-      "realized": 796922,
-      "dep_missing_actual": 146,
-      "arr_missing_actual": 146,
-      "sh_dep_missing": 0.00018320488077879643,
-      "sh_arr_missing": 0.00018320488077879643
+      "realized": 789378,
+      "dep_missing_actual": 112,
+      "arr_missing_actual": 112,
+      "sh_dep_missing": 0.00014188386299086116,
+      "sh_arr_missing": 0.00014188386299086116
     },
     {
       "year": 2011,
-      "realized": 898923,
+      "realized": 898834,
       "dep_missing_actual": 143,
       "arr_missing_actual": 145,
-      "sh_dep_missing": 0.0001590792537291848,
-      "sh_arr_missing": 0.00016130413839672585
+      "sh_dep_missing": 0.00015909500530687535,
+      "sh_arr_missing": 0.00016132011027620227
     },
     {
       "year": 2012,
-      "realized": 942587,
+      "realized": 942585,
       "dep_missing_actual": 115,
       "arr_missing_actual": 115,
-      "sh_dep_missing": 0.0001220046531513802,
-      "sh_arr_missing": 0.0001220046531513802
+      "sh_dep_missing": 0.00012200491202384931,
+      "sh_arr_missing": 0.00012200491202384931
     },
     {
       "year": 2013,
-      "realized": 894671,
+      "realized": 894592,
       "dep_missing_actual": 11,
       "arr_missing_actual": 11,
-      "sh_dep_missing": 1.2295022416061324e-05,
-      "sh_arr_missing": 1.2295022416061324e-05
+      "sh_dep_missing": 1.2296108169981399e-05,
+      "sh_arr_missing": 1.2296108169981399e-05
     }
   ],
   "rows_outside_years": [
@@ -203,8 +204,132 @@
     },
     {
       "year": null,
-      "rows": 2100,
+      "rows": 1189,
       "universe_rows": 0
+    }
+  ],
+  "inputs": [
+    {
+      "path": "part-0.parquet",
+      "bytes": 16338531,
+      "sha256": "55f7228ea75fe7d4f124406eb27aaa6d02e48909951449086ae3c46dba1d89da",
+      "rows": 883166
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 16872404,
+      "sha256": "b1e10ea39822fc94356ea522450f924f3bc0f93b491b942d29ae0a8d226e1a93",
+      "rows": 927182
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 16612382,
+      "sha256": "b0f77507a55077846c0e2b900619838fb5dcdd18872442d238557070b09eb44b",
+      "rows": 917543
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 14035175,
+      "sha256": "c881828a52da36ac1977d7ede9d068262a0a264594c429fdac1f84be7afc5b8e",
+      "rows": 801446
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 13215102,
+      "sha256": "49486d1e14f6714e4e0c53bd05a2ded801403b15454948194aed5823df249913",
+      "rows": 752721
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 14590130,
+      "sha256": "08373f26b7ae0816d23f9196b23ba93588417ef74f4f9d8dc96aea5b5c22f11f",
+      "rows": 787623
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 15146816,
+      "sha256": "5b1f8b29a75b30f8a52fae02c355dceadbdca537856a37478bf1e587c70777cb",
+      "rows": 832025
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 17923191,
+      "sha256": "7acd8dba7dd26d75e5709618a40e7f2cd812ecff521b8930c39845ceab1c6111",
+      "rows": 940122
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 16068701,
+      "sha256": "2356c1cf02a5500204519314480889e3e9ec850a024954f383e46dbbc250e545",
+      "rows": 894371
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 16337404,
+      "sha256": "53f3af875c541571955d115968b3d3900160821adca508d5f655ffeb97f73460",
+      "rows": 973718
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 28625695,
+      "sha256": "222073d0b1556e12bf2ed9367bd4dac8c3394f485b2a23d1e34317c103fc43ad",
+      "rows": 1110854
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 33309565,
+      "sha256": "e31d3f2559edc243fb1f47926cd2fa6a0005618fa3f0b4a52e5485c28ff8714f",
+      "rows": 1252809
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 34457998,
+      "sha256": "2eb0d4a7af6b3733534dbd8286e7ccd23258f1b921f9f9e7342abac6bc9413a6",
+      "rows": 1289222
+    },
+    {
+      "path": "part-0.parquet",
+      "bytes": 33248950,
+      "sha256": "a9b60a35cd51affd9f6346b6c27eb5437fb5dd1538bec7dc2b976f390bd20de4",
+      "rows": 1255527
+    },
+    {
+      "path": "data/external/groups.csv",
+      "bytes": 22199,
+      "sha256": "a3e8c7bee2d30d0c474b226ec6dd03b9433b4accb98d7d6bb45d781fb03ec74b",
+      "rows": 50
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/analysis/fact_group_route_month.parquet",
+      "bytes": 8021173,
+      "sha256": "34eb886637927cfa45946f67120f4d9090bb033f5b66f2fb24900ac4b8cb88a1",
+      "rows": 165763
+    },
+    {
+      "path": "data/derived/route_month_context.parquet",
+      "bytes": 1974451,
+      "sha256": "39e8cb8e243754564ad6f8da899ffec3d049f003f15cf39c0e6e26b91421a40c",
+      "rows": 201055
+    },
+    {
+      "path": "data/derived/node_day_hour.parquet",
+      "bytes": 16292167,
+      "sha256": "d066c4888e0cf69c94f43177bc2b87d5ad5b011d174810fa37b8b2b48a2379d4",
+      "rows": 4269847
+    },
+    {
+      "path": "data/analysis/city_month.parquet",
+      "bytes": 2320343,
+      "sha256": "7e10789fcdd40ef0a11855a54bec73b47dd4e141398439d0de03a75731fe0b9b",
+      "rows": 21231
+    },
+    {
+      "path": "data/analysis/airline_city_month.parquet",
+      "bytes": 4170367,
+      "sha256": "acb5825c625cce8bc9c855a6ddf80b36b4bf2c9b05c98cd67c4092b1cac798ae",
+      "rows": 49801
     }
   ]
 }

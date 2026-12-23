@@ -44,12 +44,16 @@ matplotlib in the SAPIANS figure style
 - `prediction/`: `rolling.json` (the headline: one entry per test year
   2006-2013, both horizons), `fixed.json` (the illustrative split, four
   targets), `calibration.json`, `importance.json`, `dataset.json` (the
-  per-year accounting of the modelling table), `leakage.json` (the nine
+  per-year accounting of the modelling table), `leakage.json` (the
   checks run against the real dataset), the sensitivity files
   `rolling_reading_A.json` and `dataset_reading_A.json`,
   `null_actual_by_carrier.csv` and `results.md`. Written by
   `airline-delays predict`, except the CSV, which `just null-actual-by-carrier`
-  writes from `data/staged/`.
+  writes from `data/staged/`. Two comparisons sit beside them:
+  `build_comparison.json`, two builds of the modelling table (ADR-0033),
+  written by `scripts/compare_modelling_tables.py`; and
+  `run_comparison.json` with `run_comparison.md`, the stored run before
+  and after it was refitted, written by `scripts/compare_prediction_runs.py`.
 - `theory/`: `model.json` (every identity of the congestion model with
   whether it holds, the reaction-slope bounds, the tolls, numeric examples,
   comparative statics, the low-cost entrant extension, the primer's discrete
@@ -74,6 +78,13 @@ matplotlib in the SAPIANS figure style
 - `requirements.json`: time and peak memory of the offline recipes, the
   machine and the software versions. Written by
   `scripts/measure_requirements.py`.
+- `repeated_records.json`: the records of the VRA files equal in every field
+  and what counting each once would move. Written by
+  `scripts/measure_repeated_records.py` and read in
+  `docs/notes/repeated-records.md`.
+- `staging_profile.json`: what staging read, dropped and kept, by year of the
+  source file. Written by `scripts/profile_staged.py` and read in chapter 5
+  and in `docs/notes/staging.md`.
 - `summary.json`: every headline number the two READMEs, `data/README.md`
   and `CONTRIBUTING.md` quote, read from the manifests, the tables and the
   report files above by `airline-delays summary`; `scripts/check_prose_numbers.py`

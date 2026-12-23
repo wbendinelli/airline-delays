@@ -24,9 +24,12 @@ Two raw layouts exist in 2000-2013 and this module names them:
     text of the IAC 1504 justification, not the code, so `stage` maps the text
     back to the code.
 
-Everything downloaded is recorded in ``data/raw/manifest.json`` with url,
-file, bytes, sha256, retrieved_at and http_status, which makes `fetch`
-idempotent: a file whose sha256 already matches the manifest is skipped.
+``data/raw/manifest.json`` records every file with url, file, bytes, sha256,
+retrieved_at and http_status, and `fetch` works against it. A file on disk
+whose sha256 matches its entry is skipped, a download that matches its entry
+leaves the manifest as it was, and one that differs is refused unless
+`update_manifest` says to record it. A file with no entry is recorded, and an
+entry whose file the server no longer lists is reported.
 """
 
 from __future__ import annotations
@@ -47,6 +50,7 @@ from airline_delays.ingest.manifest import (
     CHUNK_BYTES,
     Manifest,
     ManifestEntry,
+    ManifestMismatchError,
     sha256_file,
 )
 
@@ -151,54 +155,95 @@ def _download(url: str, target: Path, session: requests.Session) -> tuple[int, i
     raise RuntimeError(f"failed to download {url} after {MAX_RETRIES} attempts") from last
 
 
+def _is_recorded(path: Path, entry: ManifestEntry) -> bool:
+    """Whether the file on disk is the one the manifest entry describes."""
+    return (
+        path.exists() and path.stat().st_size == entry.bytes and sha256_file(path) == entry.sha256
+    )
+
+
 def fetch(
     raw_dir: Path,
     years: tuple[int, ...] = YEARS,
     manifest_path: Path | None = None,
     force: bool = False,
     delay_s: float = REQUEST_DELAY_S,
+    update_manifest: bool = False,
 ) -> Iterator[str]:
     """Download every monthly CSV of `years` into ``raw_dir/vra/{year}/``.
 
-    Sequential and polite by design. Yields one progress line per file so a CLI
-    can print it. Idempotent: a file already on disk whose sha256 matches the
-    manifest is skipped unless `force`.
+    Sequential and polite by design. Yields progress lines so a CLI can print
+    them. Idempotent: a file already on disk whose sha256 matches the manifest
+    is skipped unless `force`.
+
+    A download whose size or sha256 differs from its manifest entry is refused:
+    the entry stays, the bytes are left beside the target as ``{name}.new``,
+    where `stage` does not read them and a good copy on disk is not replaced,
+    and the other files go on. With `update_manifest` the download is recorded
+    instead.
+
+    A file with an entry that the listing no longer has is reported too, unless
+    the copy on disk is the recorded one and `force` did not ask the server
+    again. Its entry is never removed, with or without `update_manifest`: a
+    listing that came back incomplete looks the same.
+
+    `ManifestMismatchError` is raised after the last file in both cases.
     """
     raw_dir = Path(raw_dir)
     manifest_path = manifest_path or raw_dir / "manifest.json"
     manifest = Manifest.load(manifest_path)
     session = _session()
+    differing: list[str] = []
+    missing: list[str] = []
     for year in years:
         remote_files = list_year(year, session=session)
         yield f"{year}: {len(remote_files)} files listed"
+        # Manifest keys are repository-relative on purpose: the file must be
+        # identifiable from a clone, not from this machine's absolute paths.
+        prefix = f"data/raw/vra/{year}/"
+        listed = {f"{prefix}{remote.name}" for remote in remote_files}
         for remote in remote_files:
             target = raw_dir / "vra" / str(year) / remote.name
-            # Manifest keys are repository-relative on purpose: the file must be
-            # identifiable from a clone, not from this machine's absolute paths.
-            key = f"data/raw/vra/{year}/{remote.name}"
+            key = f"{prefix}{remote.name}"
             known = manifest.entries.get(key)
-            if (
-                not force
-                and known
-                and target.exists()
-                and target.stat().st_size == known.bytes
-                and sha256_file(target) == known.sha256
-            ):
+            if not force and known and _is_recorded(target, known):
                 yield f"  skip {remote.name} ({known.bytes:,} B, sha256 matches)"
                 continue
-            status, written = _download(remote.url, target, session)
-            manifest.entries[key] = ManifestEntry(
-                url=remote.url,
-                file=key,
-                bytes=written,
-                sha256=sha256_file(target),
-                retrieved_at=datetime.now(UTC).isoformat(timespec="seconds"),
-                http_status=status,
-                year=year,
-                month=remote.month,
-            )
-            manifest.save()
-            yield f"  got  {remote.name} ({written:,} B, HTTP {status})"
+            fresh = target.with_name(f"{target.name}.new")
+            status, written = _download(remote.url, fresh, session)
+            digest = sha256_file(fresh)
+            matches = known is not None and (written, digest) == (known.bytes, known.sha256)
+            if known and not matches and not update_manifest:
+                differing.append(key)
+                yield f"  FAIL {remote.name} differs from the manifest; entry kept, see {fresh.name}"
+                yield f"       expected {known.bytes:,} B, sha256 {known.sha256}"
+                yield f"       found    {written:,} B, sha256 {digest}"
+            elif matches:
+                fresh.replace(target)
+                yield f"  ok   {remote.name} ({written:,} B, sha256 matches the manifest)"
+            else:
+                fresh.replace(target)
+                manifest.entries[key] = ManifestEntry(
+                    url=remote.url,
+                    file=key,
+                    bytes=written,
+                    sha256=digest,
+                    retrieved_at=datetime.now(UTC).isoformat(timespec="seconds"),
+                    http_status=status,
+                    year=year,
+                    month=remote.month,
+                )
+                manifest.save()
+                yield f"  got  {remote.name} ({written:,} B, HTTP {status}), recorded"
             time.sleep(delay_s)
-    manifest.save()
+        for key in sorted(k for k in manifest.entries if k.startswith(prefix) and k not in listed):
+            name = key.removeprefix(prefix)
+            target = raw_dir / "vra" / str(year) / name
+            if not force and _is_recorded(target, manifest.entries[key]):
+                yield f"  skip {name} (no longer listed; sha256 on disk matches)"
+                continue
+            missing.append(key)
+            yield f"  FAIL {name} is in the manifest and the server does not list it; entry kept"
     yield f"manifest: {len(manifest.entries)} files, {sum(e.bytes for e in manifest.entries.values()):,} bytes"
+    if differing or missing:
+        raise ManifestMismatchError(differing, missing)

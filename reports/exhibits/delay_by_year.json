@@ -4,109 +4,109 @@
  "empty_actual_means_on_time": true,
  "years": {
   "2000": {
-   "arrivals": 587005,
+   "arrivals": 586934,
    "late_arrivals": 105867,
-   "share_late": 0.1803511,
-   "mean_delay_min": 8.75757679,
-   "share_without_actual_time": 0.80114139
+   "share_late": 0.18037292,
+   "mean_delay_min": 8.75863859,
+   "share_without_actual_time": 0.80111733
   },
   "2001": {
-   "arrivals": 610672,
+   "arrivals": 610637,
    "late_arrivals": 127472,
-   "share_late": 0.20874054,
-   "mean_delay_min": 9.55275732,
-   "share_without_actual_time": 0.75803869
+   "share_late": 0.2087525,
+   "mean_delay_min": 9.55330558,
+   "share_without_actual_time": 0.75802482
   },
   "2002": {
-   "arrivals": 564375,
+   "arrivals": 564304,
    "late_arrivals": 114245,
-   "share_late": 0.20242746,
-   "mean_delay_min": 9.25035364,
-   "share_without_actual_time": 0.76889834
+   "share_late": 0.20245293,
+   "mean_delay_min": 9.25151945,
+   "share_without_actual_time": 0.76886926
   },
   "2003": {
-   "arrivals": 431633,
+   "arrivals": 431570,
    "late_arrivals": 74013,
-   "share_late": 0.17147206,
-   "mean_delay_min": 8.03546207,
-   "share_without_actual_time": 0.77013342
+   "share_late": 0.17149709,
+   "mean_delay_min": 8.03664525,
+   "share_without_actual_time": 0.77009987
   },
   "2004": {
-   "arrivals": 456323,
+   "arrivals": 456264,
    "late_arrivals": 87435,
-   "share_late": 0.1916077,
-   "mean_delay_min": 8.41462883,
-   "share_without_actual_time": 0.7581187
+   "share_late": 0.19163248,
+   "mean_delay_min": 8.41572144,
+   "share_without_actual_time": 0.75808742
   },
   "2005": {
-   "arrivals": 476191,
-   "late_arrivals": 117016,
-   "share_late": 0.24573333,
-   "mean_delay_min": 10.78473562,
-   "share_without_actual_time": 0.70967532
+   "arrivals": 476184,
+   "late_arrivals": 117014,
+   "share_late": 0.24573274,
+   "mean_delay_min": 10.78471768,
+   "share_without_actual_time": 0.70967525
   },
   "2006": {
-   "arrivals": 493853,
+   "arrivals": 493852,
    "late_arrivals": 140399,
-   "share_late": 0.2842931,
-   "mean_delay_min": 16.34422273,
-   "share_without_actual_time": 0.68782411
+   "share_late": 0.28429368,
+   "mean_delay_min": 16.34425596,
+   "share_without_actual_time": 0.68782348
   },
   "2007": {
-   "arrivals": 513080,
+   "arrivals": 513068,
    "late_arrivals": 196184,
-   "share_late": 0.38236532,
-   "mean_delay_min": 25.12513252,
-   "share_without_actual_time": 0.59154518
+   "share_late": 0.38237427,
+   "mean_delay_min": 25.12572337,
+   "share_without_actual_time": 0.59153562
   },
   "2008": {
-   "arrivals": 600121,
+   "arrivals": 600120,
    "late_arrivals": 164477,
-   "share_late": 0.27407306,
-   "mean_delay_min": 13.30501987,
-   "share_without_actual_time": 0.70137522
+   "share_late": 0.27407352,
+   "mean_delay_min": 13.30504208,
+   "share_without_actual_time": 0.70137473
   },
   "2009": {
-   "arrivals": 686216,
-   "late_arrivals": 134789,
-   "share_late": 0.19642358,
-   "mean_delay_min": 8.40378691,
-   "share_without_actual_time": 0.77729024
+   "arrivals": 673843,
+   "late_arrivals": 134035,
+   "share_late": 0.19891132,
+   "mean_delay_min": 8.50922874,
+   "share_without_actual_time": 0.77457954
   },
   "2010": {
-   "arrivals": 796922,
-   "late_arrivals": 193834,
-   "share_late": 0.24322832,
-   "mean_delay_min": 10.55589827,
-   "share_without_actual_time": 0.0001832
+   "arrivals": 789378,
+   "late_arrivals": 187888,
+   "share_late": 0.23802031,
+   "mean_delay_min": 10.29232225,
+   "share_without_actual_time": 0.00014188
   },
   "2011": {
-   "arrivals": 898904,
-   "late_arrivals": 220795,
-   "share_late": 0.2456269,
-   "mean_delay_min": 10.11406406,
-   "share_without_actual_time": 0.00016131
+   "arrivals": 898815,
+   "late_arrivals": 220737,
+   "share_late": 0.24558669,
+   "mean_delay_min": 10.11159634,
+   "share_without_actual_time": 0.00016132
   },
   "2012": {
-   "arrivals": 942587,
+   "arrivals": 942585,
    "late_arrivals": 202435,
-   "share_late": 0.21476532,
+   "share_late": 0.21476578,
    "mean_delay_min": 7.97807422,
    "share_without_actual_time": 0.000122
   },
   "2013": {
-   "arrivals": 894671,
-   "late_arrivals": 145722,
-   "share_late": 0.16287775,
-   "mean_delay_min": 5.93043646,
+   "arrivals": 894592,
+   "late_arrivals": 145719,
+   "share_late": 0.16288878,
+   "mean_delay_min": 5.93084699,
    "share_without_actual_time": 1.23e-05
   }
  },
  "peak_year": 2007,
- "peak_share_late": 0.38236532,
+ "peak_share_late": 0.38237427,
  "first_year": 2000,
  "last_year": 2013,
- "last_year_share_late": 0.16287775,
+ "last_year_share_late": 0.16288878,
  "first_year_with_recorded_times": 2010,
  "crisis": {
   "label": "Air traffic crisis",

@@ -13,13 +13,13 @@ runs everything from ANAC's servers to the numbers manifest.
 
 | # | Stage | Recipe | Reads -> writes | Status |
 |---|---|---|---|---|
-| 1 | ingest | `just fetch` | ANAC's monthly CSVs -> `data/raw/` with `manifest.json`: 168 files, 2.17 GB, about 17 minutes | done |
-| 2 | staging | `just stage` | `data/raw/` -> `data/staged/year=YYYY/`, 13,652,322 flight legs over 14 years | done |
+| 1 | ingest | `just fetch` | ANAC's monthly CSVs -> `data/raw/`, each checked against `manifest.json`: 168 files, 2.17 GB, about 17 minutes | done |
+| 2 | staging | `just stage` | `data/raw/` -> `data/staged/year=YYYY/`, 13,618,329 flight legs over 14 years | done |
 | 3 | reference | `just reference` | validates every table of `data/external/`: a source and a URL on every row | done |
 | 4 | fact | `just fact` | staged legs -> the `group x route x month` fact table (165,763 cells x 87 columns) and its city projections, about 11 s | done |
 | 5 | panel | `just panel` | fact table -> the reconstruction panel (31,313 route-months x 228 columns, 310 routes, 168 months, 27 nodes), about 8 s; then the dictionary and the data package | done |
 | 6 | estimation | `just article-panel`, `just estimate`, `just robustness` | the article's estimation panel (24,589 x 52) -> Tables 2-7 re-estimated and compared with the published values; then, beyond the article, the same columns under other choices of errors, instruments and specification (Appendix E of the study), `reports/replication/` | done |
-| 7 | prediction | `just predict-dataset`, `just predict` | staged legs -> the flight-level table (10,200,560 rows, 46 day-ahead features plus 3 once the inbound delay is known, five targets) -> the rolling-origin evaluation, `reports/prediction/`, 2,344.2 s | done |
+| 7 | prediction | `just predict-dataset`, `just predict` | staged legs -> the flight-level table (10,177,300 rows, 46 day-ahead features plus 3 once the inbound delay is known, five targets) -> the rolling-origin evaluation, `reports/prediction/`, 1,658.1 s | done |
 | 8 | theory | `just theory` | the congestion model (29 identities, 11 figures), the game of chapter 9 (28 checks), its three extensions (46 checks) and the five discussions of Appendix G (20 checks), derived and checked -> `reports/theory/` | done |
 | 9 | reporting | `just exhibits`, `just summary`, `just publish` | the evidence exhibits, `reports/exhibits/`; `reports/summary.json`; the publication metadata checked and the release checklist printed | done |
 
@@ -182,13 +182,10 @@ such.
 
 ## What the edition of 2026-12-22 leaves open
 
-- **The predictor is not refitted.** The modelling table is now written in a
-  fixed row order, and the scores under `reports/prediction/` predate that
-  change: they are those of `v1.1.0`. Refitting needs `data/staged/`, which is
-  rebuilt from ANAC's files and is not tracked.
 - **A horizon with a clock.** A model that uses only inbound arrivals landed
   by a stated cut-off would be a third horizon with its own name (ADR-0026).
-  It needs the same files.
+  It needs `data/staged/`, which is rebuilt from ANAC's files and is not
+  tracked.
 - **The game's extensions are derived, not tested.** None of the predictions
   of the three pages under `docs/extensions/` is taken to data. The threat
   line of the entry game is confirmed in its worked example only, and the
@@ -206,14 +203,5 @@ such.
   `.zenodo.json` a dataset under CC BY 4.0. Both are true of a compendium
   that holds code and data; which one the Zenodo record carries is the
   owner's choice, to be made before the integration is enabled.
-- **Two leakage checks have not seen the full table.** They were written
-  after the stored run and pass on the fixture
-  (`docs/study/appendix-a-delay-prediction.md`); running them on the
-  10,200,560 flights needs `data/staged/`. So does
-  `just null-actual-by-carrier`.
-- **The typed tables were not rebuilt.** The registry's stored types were
-  checked against the committed tables, and the builders pass through the
-  writer on the fixture. A rebuild of the full series through the writer
-  needs `data/staged/`.
 - **One advisory has no patched release.** `SECURITY.md`, section
   Dependencies, says what it is and why no code here reaches it.

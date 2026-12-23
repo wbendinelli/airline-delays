@@ -125,11 +125,12 @@ file the run read and wrote, and says whether the tree had uncommitted changes;
 the fact and panel manifests give the row count of each file as well. The
 committed manifests of the fact table and of the reconstruction panel predate
 this and carry no hashes; `datapackage.json` has the hash of every committed
-table.
+table. The manifest of the modelling table gives the sha256 of each year's file
+and one digest of the whole table (ADR-0033).
 
 | Stage | Reads | Writes |
 |---|---|---|
-| ingest | ANAC's server | `data/raw/`, with `data/raw/manifest.json` |
+| ingest | ANAC's server, `data/raw/manifest.json` | `data/raw/`; the manifest only for a file with no entry, or with `--update-manifest` |
 | staging | `data/raw/`, `data/external/groups.csv` | `data/staged/`, one Parquet file per year, with a manifest |
 | reference | `data/external/*.csv` | nothing: it validates, and fails on a row without a source or a repeated primary key |
 | fact | `data/staged/`, `data/external/groups.csv` | `data/analysis/fact_group_route_month.parquet`, `data/analysis/city_month.parquet`, `data/analysis/airline_city_month.parquet`, `data/analysis/manifest.json`; the context tables of `data/derived/` |
@@ -188,3 +189,5 @@ force" means that no later record changes the decision.
 | 0030 | The five discussions stand in Appendix G; their sessions are archived under `discussions/` | in force; amends 0029 (1), (4) and (7) |
 | 0031 | The pilot on flexible controls stops at its first-stage gate and enters Appendix E as it stopped | in force |
 | 0032 | The work on carriers that learn stops at the second pilot's gate; its record enters Appendix G as it stopped | in force |
+| 0033 | Records that tie in a day's chain, and the digest of the modelling table | in force |
+| 0034 | A record repeated in every field is kept once | in force |

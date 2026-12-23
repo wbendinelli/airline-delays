@@ -46,7 +46,7 @@ Estimates are in percentage points of the share of the incumbents' realised flig
 |---|---|---|---|---|---|
 | Clustered by route | +1.0 | 1.3 | [-1.6, +3.6] | 0.46 | 3.8 |
 | Clustered by city pair | +1.0 | 1.6 | [-2.2, +4.2] | 0.54 | 4.6 |
-| Dyadic: routes sharing a city | +1.0 | 1.8 | [-2.8, +4.8] | 0.60 | 5.3 |
+| Dyadic: routes sharing a city | +1.0 | 1.8 | [-2.8, +4.8] | 0.59 | 5.3 |
 
 Plain two-way fixed effects on the same route-months, for comparison: +0.4 points (standard error 1.2).
 
@@ -55,11 +55,11 @@ Joint test of the six leads: F(6, 152) = 3.18, p = 0.006 by route; F(6, 77) = 2.
 | Event month | Points | 95% interval | Treated routes |
 |---|---|---|---|
 | -6 | -0.5 | [-3.1, +2.1] | 147 |
-| -5 | +2.3 | [0.0, +4.7] | 144 |
+| -5 | +2.4 | [0.0, +4.7] | 144 |
 | -4 | +2.9 | [-0.1, +6.0] | 145 |
-| -3 | +2.5 | [-0.6, +5.6] | 145 |
+| -3 | +2.4 | [-0.6, +5.5] | 145 |
 | -2 | -2.6 | [-5.5, +0.3] | 144 |
-| -1 | -0.8 | [-3.5, +1.9] | 143 |
+| -1 | -0.9 | [-3.5, +1.8] | 143 |
 | 0 | +0.8 | [-1.8, +3.4] | 120 |
 | 1 | +0.2 | [-2.8, +3.2] | 120 |
 | 2 | +0.8 | [-1.9, +3.4] | 120 |
@@ -68,28 +68,28 @@ Joint test of the six leads: F(6, 152) = 3.18, p = 0.006 by route; F(6, 77) = 2.
 | 5 | +2.9 | [-1.1, +6.9] | 107 |
 | 6 | +2.2 | [-2.7, +7.2] | 98 |
 | 7 | +1.2 | [-3.1, +5.5] | 99 |
-| 8 | +2.2 | [-1.9, +6.3] | 95 |
+| 8 | +2.2 | [-1.9, +6.4] | 95 |
 | 9 | +3.0 | [-1.2, +7.3] | 91 |
 | 10 | +1.1 | [-3.5, +5.6] | 89 |
 | 11 | -2.4 | [-8.4, +3.6] | 80 |
 | 12 | +0.1 | [-4.1, +4.3] | 74 |
-| 13 | -2.7 | [-9.6, +4.1] | 68 |
-| 14 | +0.4 | [-5.1, +5.9] | 67 |
-| 15 | -3.2 | [-8.8, +2.4] | 61 |
-| 16 | -4.6 | [-11.0, +1.8] | 57 |
+| 13 | -2.7 | [-9.5, +4.2] | 68 |
+| 14 | +0.4 | [-5.0, +5.9] | 67 |
+| 15 | -3.2 | [-8.8, +2.5] | 61 |
+| 16 | -4.5 | [-10.9, +1.9] | 57 |
 | 17 | -0.8 | [-6.1, +4.6] | 57 |
 
 | Sensitivity | Estimate | 95% interval, by route | 95% interval, dyadic | Pre-trend p | Treated routes | Last month |
 |---|---|---|---|---|---|---|
-| Weighted by the incumbents' realised flights | +1.9 | [-0.5, +4.3] | [-1.4, +5.3] | < 0.001 | 122 | 200211 |
-| Route-months with at least 30 incumbent flights | +1.0 | [-1.7, +3.7] | [-3.0, +5.0] | 0.002 | 117 | 200210 |
+| Weighted by the incumbents' realised flights | +2.0 | [-0.4, +4.3] | [-1.4, +5.3] | < 0.001 | 122 | 200211 |
+| Route-months with at least 30 incumbent flights | +1.0 | [-1.7, +3.7] | [-3.0, +5.1] | 0.002 | 117 | 200210 |
 | Route x incumbent carrier as the unit | +0.3 | [-2.2, +2.8] | [-2.8, +3.4] | 0.004 | 122 | 200211 |
-| Three months of anticipation allowed | +0.8 | [-2.4, +4.0] | [-3.2, +4.8] | 0.011 | 120 | 200208 |
-| Without the cohort of January 2001 | -2.2 | [-6.3, +1.8] | [-8.8, +4.4] | 0.132 | 36 | 200211 |
+| Three months of anticipation allowed | +0.8 | [-2.4, +4.1] | [-3.2, +4.8] | 0.011 | 120 | 200208 |
+| Without the cohort of January 2001 | -2.2 | [-6.3, +1.8] | [-8.8, +4.4] | 0.131 | 36 | 200211 |
 | Share more than 30 minutes late | +0.3 | [-1.9, +2.5] | [-2.4, +3.0] | 0.017 | 122 | 200211 |
 | Log odds of delay (the article's ODDS) | +0.09 log odds | [-0.06, +0.24] | [-0.09, +0.27] | 0.003 | 121 | 200209 |
 | Mean positive delay in minutes, own flights | +0.04 minutes | [-1.53, +1.61] | [-1.78, +1.86] | 0.013 | 122 | 200211 |
-| Routes kept after a low-cost carrier enters them | +0.4 | [-2.2, +3.1] | [-3.5, +4.4] | 0.006 | 142 | 200211 |
+| Routes kept after a low-cost carrier enters them | +0.5 | [-2.2, +3.1] | [-3.5, +4.4] | 0.006 | 142 | 200211 |
 
 ## The entry: a low-cost carrier starts to fly the route (H3b)
 
@@ -113,12 +113,12 @@ Joint test of the six leads: F(6, 152) = 3.18, p = 0.006 by route; F(6, 77) = 2.
 | Headline estimate | Points | Standard error | 95% interval | p | Detectable at 80% power |
 |---|---|---|---|---|---|
 | Clustered by route | +1.4 | 1.0 | [-0.6, +3.4] | 0.17 | 2.8 |
-| Clustered by city pair | +1.4 | 1.1 | [-0.9, +3.6] | 0.22 | 3.2 |
+| Clustered by city pair | +1.4 | 1.1 | [-0.8, +3.6] | 0.22 | 3.2 |
 | Dyadic: routes sharing a city | +1.4 | 1.2 | [-1.0, +3.8] | 0.24 | 3.4 |
 
 Plain two-way fixed effects on the same route-months, for comparison: +1.2 points (standard error 1.0).
 
-Joint test of the six leads: F(6, 179) = 0.49, p = 0.812 by route; F(6, 90) = 0.49, p = 0.815 by city pair.
+Joint test of the six leads: F(6, 179) = 0.50, p = 0.811 by route; F(6, 90) = 0.49, p = 0.813 by city pair.
 
 | Event month | Points | 95% interval | Treated routes |
 |---|---|---|---|
@@ -149,14 +149,14 @@ Joint test of the six leads: F(6, 179) = 0.49, p = 0.812 by route; F(6, 90) = 0.
 
 | Sensitivity | Estimate | 95% interval, by route | 95% interval, dyadic | Pre-trend p | Treated routes | Last month |
 |---|---|---|---|---|---|---|
-| Weighted by the incumbents' realised flights | +0.1 | [-0.9, +1.2] | [-1.2, +1.5] | 0.034 | 144 | 200703 |
-| Route-months with at least 30 incumbent flights | +0.8 | [-1.0, +2.6] | [-1.9, +3.5] | 0.171 | 127 | 200610 |
+| Weighted by the incumbents' realised flights | +0.2 | [-0.9, +1.2] | [-1.2, +1.5] | 0.034 | 144 | 200703 |
+| Route-months with at least 30 incumbent flights | +0.8 | [-0.9, +2.6] | [-1.8, +3.5] | 0.167 | 127 | 200610 |
 | Route x incumbent carrier as the unit | +0.1 | [-1.4, +1.6] | [-2.0, +2.2] | 0.214 | 141 | 200703 |
 | Three months of anticipation allowed | +1.2 | [-0.9, +3.4] | [-1.4, +3.9] | 0.922 | 142 | 200703 |
 | Without the cohort of January 2001 | +1.9 | [-0.3, +4.2] | [-0.8, +4.6] | 0.932 | 126 | 200703 |
-| Share more than 30 minutes late | +1.0 | [-0.4, +2.4] | [-0.7, +2.6] | 0.789 | 144 | 200703 |
+| Share more than 30 minutes late | +1.0 | [-0.4, +2.4] | [-0.7, +2.6] | 0.787 | 144 | 200703 |
 | Log odds of delay (the article's ODDS) | +0.05 log odds | [-0.07, +0.17] | [-0.07, +0.18] | 0.255 | 139 | 200703 |
-| Mean positive delay in minutes, own flights | +0.77 minutes | [-0.58, +2.12] | [-1.30, +2.83] | 0.434 | 144 | 200703 |
-| Only route-months already under threat | +2.8 | [+0.2, +5.3] | [-0.1, +5.6] | 0.782 | 108 | 200703 |
-| Without the crisis months from October 2006 | +1.3 | [-0.6, +3.3] | [-0.8, +3.5] | 0.844 | 137 | 200609 |
-| Study period allowed to run to 2013 | +1.4 | [-0.6, +3.4] | [-1.1, +3.9] | 0.673 | 147 | 200708 |
+| Mean positive delay in minutes, own flights | +0.77 minutes | [-0.58, +2.12] | [-1.30, +2.84] | 0.432 | 144 | 200703 |
+| Only route-months already under threat | +2.8 | [+0.2, +5.3] | [-0.1, +5.7] | 0.781 | 108 | 200703 |
+| Without the crisis months from October 2006 | +1.3 | [-0.6, +3.3] | [-0.8, +3.5] | 0.843 | 137 | 200609 |
+| Study period allowed to run to 2013 | +1.4 | [-0.6, +3.4] | [-1.1, +3.9] | 0.672 | 147 | 200708 |

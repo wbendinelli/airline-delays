@@ -47,7 +47,7 @@ RESOURCE_NOTES: dict[str, str] = {
         "Flight-level modelling table for delay prediction: one row per scheduled "
         "flight of the replication universe (ADR-0002), pre-departure features only "
         "(ADR-0009), targets null where ADR-0012 leaves no actual timestamp. "
-        "Partitioned by year, about 313 MB, rebuilt in about 25 seconds by `just predict-dataset` "
+        "Partitioned by year, about 162 MB, rebuilt in about 27 seconds by `just predict-dataset` "
         "and therefore not tracked in git (ADR-0004)."
     ),
     "staged": (
@@ -437,7 +437,7 @@ def built_layers(root: Path) -> dict[str, list[Column]]:
     for layer, filename in files:
         if (analysis / filename).exists():
             layers[layer] = layer_columns(layer)
-    # The flight-level modelling table is 313 MB and never enters git (ADR-0004),
+    # The flight-level modelling table is 162 MB and never enters git (ADR-0004),
     # so its entry is the registry's declared list rather than a built file:
     # a reader of the dictionary must be able to see the columns of a table they
     # will rebuild, not only of the tables that ship.

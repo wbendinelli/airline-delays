@@ -30,6 +30,7 @@ from .manifest import (
     CHUNK_BYTES,
     Manifest,
     ManifestEntry,
+    ManifestMismatchError,
     sha256_file,
 )
 
@@ -46,6 +47,7 @@ __all__ = [
     "YEARS",
     "Manifest",
     "ManifestEntry",
+    "ManifestMismatchError",
     "RawLayout",
     "RemoteFile",
     "expected_names",

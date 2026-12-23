@@ -13,6 +13,22 @@ BASE_URL = "https://siros.anac.gov.br/siros/registros/diversos/vra"
 CHUNK_BYTES = 1 << 20
 
 
+class ManifestMismatchError(RuntimeError):
+    """What the server gives is not what the manifest records.
+
+    `differing` are the files downloaded with another size or sha256, `missing`
+    the files with an entry that the server no longer lists.
+    """
+
+    def __init__(self, differing: list[str], missing: list[str]) -> None:
+        self.differing = differing
+        self.missing = missing
+        super().__init__(
+            f"{len(differing)} file(s) differ from the manifest: {differing}; "
+            f"{len(missing)} not listed by the server: {missing}"
+        )
+
+
 @dataclass
 class ManifestEntry:
     url: str

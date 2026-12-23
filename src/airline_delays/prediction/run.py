@@ -31,7 +31,7 @@ Outputs, all under ``reports/prediction/``:
 
 Usage::
 
-    uv run airline-delays predict                     # everything, about 30 minutes
+    uv run airline-delays predict                     # everything, about 28 minutes
     uv run airline-delays predict --rebuild           # rebuild the dataset first
     uv run airline-delays predict --test-years 2012,2013 --skip-fixed
     uv run airline-delays predict --render            # results.md from the JSON, no flight table

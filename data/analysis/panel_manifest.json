@@ -1,8 +1,9 @@
 {
   "layer": "panel",
   "grain": "one row per route x month, replication universe",
-  "generated_at": "2026-09-05T19:13:01+00:00",
-  "git_commit": "15cc020",
+  "generated_at": "2026-12-23T16:07:58+00:00",
+  "git_commit": "1f15d80",
+  "tree_dirty": true,
   "tool_versions": {
     "python": "3.12.13",
     "duckdb": "1.5.5",
@@ -13,7 +14,47 @@
   "outlier_threshold_min": 313.25,
   "rows": 31313,
   "columns": 228,
-  "parquet_bytes": 9941210,
-  "csv_bytes": 11788959,
-  "seconds": 7.63
+  "parquet_bytes": 9937185,
+  "csv_bytes": 11776441,
+  "seconds": 7.3,
+  "inputs": [
+    {
+      "path": "data/analysis/fact_group_route_month.parquet",
+      "bytes": 8021173,
+      "sha256": "34eb886637927cfa45946f67120f4d9090bb033f5b66f2fb24900ac4b8cb88a1",
+      "rows": 165763
+    },
+    {
+      "path": "data/derived/route_month_context.parquet",
+      "bytes": 1974451,
+      "sha256": "39e8cb8e243754564ad6f8da899ffec3d049f003f15cf39c0e6e26b91421a40c",
+      "rows": 201055
+    },
+    {
+      "path": "data/derived/node_day_hour.parquet",
+      "bytes": 16292167,
+      "sha256": "d066c4888e0cf69c94f43177bc2b87d5ad5b011d174810fa37b8b2b48a2379d4",
+      "rows": 4269847
+    },
+    {
+      "path": "data/external/distances_km.csv",
+      "bytes": 233606,
+      "sha256": "4f56af96085c693c31447b51cc53fa30e89fb979351e47a3aba54220521a9088",
+      "rows": 702
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/analysis/panel_route_month.parquet",
+      "bytes": 9937185,
+      "sha256": "764dd5af1223e14cc00b4416e7c11686d81541b97e9548c6c4ffcd97a3189e56",
+      "rows": 31313
+    },
+    {
+      "path": "data/analysis/panel_route_month.csv.gz",
+      "bytes": 11776441,
+      "sha256": "b19057e060ba1bb221f828cc18d8707952e937d296eaa15ef3f142b0e909bee4",
+      "rows": 31313
+    }
+  ]
 }
