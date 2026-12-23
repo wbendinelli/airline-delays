@@ -304,4 +304,34 @@ The report is also written when gate 0 does not pass.
 
 ## Results
 
-None yet. No fit of this protocol had been made when this page was committed.
+Closed on 2026-12-23 by the owner's decision, with 53 of the 80 fits recorded. The readings
+are in `reports/prediction/learner_benchmark_second.md`, written from
+`learner_benchmark_second.jsonl` and from nothing else.
+
+- **Gate 0 passes.** The four cells equal the stored run in AUC, in Brier score and in the
+  best round, to the last digit.
+- **LightGBM does not pass gate 1.** It has its five seeds in the four cells. It passes in
+  one, `rolling_2013` with the inbound delay known, and not in the other three.
+- **CatBoost cannot pass gate 1.** It has its five seeds in the two cells of `rolling_2006`,
+  and its mean AUC is below XGBoost's in both, by 0.004933 and by 0.008257. A candidate has
+  to pass in all four cells.
+- **The reference against itself.** XGBoost's spread over its five seeds runs from 0.001057
+  to 0.007219 in AUC over the four cells. The gains of the two tree learners are of that
+  size.
+- **XGBoost stays.** No candidate passed, so no further pilot on another tree learner follows.
+
+### Departures from the protocol
+
+1. **The grid was stopped** on 2026-12-23 at 20:06 UTC, during a CatBoost fit of
+   `rolling_2013`, D-1. A fit cut midway is not recorded. CatBoost has 3 of its 5 seeds in
+   that cell and none in `rolling_2013`, H-1. By the rule of this protocol a learner with a
+   dropped cell has no reading of gate 1. Its two complete cells are reported as they are.
+2. **TabM was not fitted.** No score of TabM exists on any modelling table of this
+   repository.
+
+The reason is one for both, and it is the owner's decision. It was taken after the readings
+of LightGBM and of CatBoost's two complete cells had been shown to him, so it is not blind
+to them. The three tree learners are one family, and CatBoost could no longer pass. A network
+fitted at default settings under a time cap is not the comparison he wants: a network gets a
+protocol of its own, with its training and its tuning designed first. No fit will be added
+to this protocol.
