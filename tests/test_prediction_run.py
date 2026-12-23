@@ -106,6 +106,11 @@ def test_the_importance_is_of_the_last_fold(artefacts) -> None:
         assert {row["feature"] for row in importance["horizons"][horizon]} == set(features)
 
 
+def test_the_run_carries_the_digest_of_the_table(artefacts, ml_dataset) -> None:
+    built = json.loads((ml_dataset["dir"] / "manifest.json").read_text(encoding="utf-8"))
+    assert artefacts["dataset.json"]["table_sha256"] == built["table_sha256"]
+
+
 def test_the_accounting_adds_up(artefacts) -> None:
     for row in artefacts["dataset.json"]["accounting"]["by_year"]:
         assert row["scheduled"] == row["targets_available"] + sum(row["excluded"].values())

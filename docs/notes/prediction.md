@@ -128,6 +128,23 @@ origin airport of this flight before the scheduled departure) and the matching i
 by ICAO, not by node: an aircraft that lands at Congonhas does not take off from
 Guarulhos.
 
+**Records that tie (ADR-0033).** Some days hold two records of one flight number at the same scheduled
+minute, equal in every field or with different outcomes. The position of the leg in the day (`leg_index`)
+is one plus the number of legs scheduled to leave earlier, so tied legs share it: a tie-break would have
+to read the outcome, which the day before does not know. The inbound leg is the one scheduled to arrive
+last. Where two records share that minute, the table reads, in this order, the one that flew before the
+one that was cancelled, a time not marked as suspect (ADR-0015) before a suspect one, a written arrival
+before an empty one, and the later arrival before the earlier.
+
+**What was wrong until 2026-12-23.** The two steps sorted by the scheduled time alone, and DuckDB
+returned tied records in either order. Two builds from the same staged files and the same code differed
+in 584 of 10,200,560 rows, in 11 of the 14 years; with `leg_index` left out, 24 of them still differed.
+Sorting the rows before writing, the change of 2026-12-22, fixed their order and not their values. The
+table with the rule differs from those two builds in 23,871 and 23,879 rows, and in 16 and 32 with
+`leg_index` left out: the rest are duplicated records that now share a position. The counts by year are
+in `reports/prediction/build_comparison.json`, written by `scripts/compare_modelling_tables.py`. The
+scores on this page were fitted on a table built before the rule.
+
 The scheduled turnaround (`prev_turnaround_min`) and the flag for the existence of the leg
 (`prev_leg`) belong to the **day before**: they are already in the published schedule. Only the outcome of the
 previous leg belongs to the second horizon.
@@ -483,5 +500,10 @@ uv run airline-delays predict --render   # rewrites results.md from the versione
 `data/derived/ml/` is git-ignored (ADR-0004): 320 MB of flight table do not enter
 the repository. The 65 columns are declared in `src/airline_delays/schema/columns.py`,
 rendered in `docs/dictionary.md` and described as a resource in
-`datapackage.json`. Whoever clones the repository rebuilds the table in 25 seconds and knows
-exactly what they will find.
+`datapackage.json`. Whoever clones the repository rebuilds the table in 25 seconds and can check
+it: `data/derived/ml/manifest.json` carries the sha256 of each year's file (`by_year`, `sha256`) and one
+digest of the whole table (`table_sha256`), and a run copies both into `reports/prediction/dataset.json`.
+Inside `data/derived/ml/`, `shasum -a 256 year=*/part-0.parquet | shasum -a 256` prints the same digest.
+A Parquet file depends on the version that writes it, so the digests compare under the locked versions,
+which the manifest also records (`tool_versions`). The digest of the table under the rule of ADR-0033 is
+`builds.with_rule.table_sha256` of `reports/prediction/build_comparison.json`.

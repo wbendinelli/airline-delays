@@ -177,7 +177,7 @@ _ML_DOCS: dict[str, _Doc] = {
     "leg_index": _Doc(
         "int8",
         "count",
-        "Position of this leg in the day's chain for the same airline and flight number, 1 for the first.",
+        "Position of this leg in the day's chain for the same airline and flight number, by scheduled departure, 1 for the first. Legs scheduled to leave at the same minute share the position (ADR-0033).",
         "mean",
     ),
     "origin_icao": _Doc(
@@ -381,7 +381,7 @@ _ML_DOCS: dict[str, _Doc] = {
     "prev_leg": _Doc(
         "int8",
         "flag",
-        "1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs.",
+        "1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs. Where several are, the inbound leg is the one scheduled to arrive last; ADR-0033 says which record is read when two share that minute.",
         "sum",
     ),
     "prev_turnaround_min": _Doc(

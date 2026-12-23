@@ -183,8 +183,8 @@ such.
 ## What the edition of 2026-12-22 leaves open
 
 - **The predictor is not refitted.** The modelling table is now written in a
-  fixed row order, and the scores under `reports/prediction/` predate that
-  change: they are those of `v1.1.0`. Refitting needs `data/staged/`, which is
+  fixed row order, with a rule for the records that tie (ADR-0033), and the
+  scores under `reports/prediction/` predate both changes: they are those of `v1.1.0`. Refitting needs `data/staged/`, which is
   rebuilt from ANAC's files and is not tracked.
 - **A horizon with a clock.** A model that uses only inbound arrivals landed
   by a stated cut-off would be a third horizon with its own name (ADR-0026).

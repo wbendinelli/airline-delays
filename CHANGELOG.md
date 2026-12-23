@@ -91,6 +91,17 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   `reports/theory/unified.md` is regenerated. The archived session briefs of
   2026-12-22, under `discussions/2026-12-22/`, keep the earlier wording beside
   the equation and are not edited.
+- **Two builds of the prediction's modelling table are the same table**
+  (ADR-0033). Where two records of one flight number shared a scheduled
+  minute, DuckDB returned either one first, and two builds from the same
+  staged files differed in 584 of 10,200,560 rows
+  (`reports/prediction/build_comparison.json`, written by
+  `scripts/compare_modelling_tables.py`). `leg_index` now gives tied legs the
+  same position, and a stated order chooses the inbound record. The table
+  differs from the two earlier builds in 23,871 and 23,879 rows, nearly all
+  in `leg_index`. `data/derived/ml/manifest.json` gains the sha256 of each
+  year's file and `table_sha256`, which a run copies into
+  `reports/prediction/dataset.json`. The stored scores predate the rule.
 - **`airline-delays fetch` checks a download against `data/raw/manifest.json`**
   instead of rewriting it: a file that differs in size or sha256 is reported,
   its entry stays and the command exits with code 1. `--update-manifest`

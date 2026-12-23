@@ -9245,7 +9245,7 @@
             "name": "leg_index",
             "type": "integer",
             "title": "count",
-            "description": "Position of this leg in the day's chain for the same airline and flight number, 1 for the first.",
+            "description": "Position of this leg in the day's chain for the same airline and flight number, by scheduled departure, 1 for the first. Legs scheduled to leave at the same minute share the position (ADR-0033).",
             "x-aggregation": "mean",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           },
@@ -9517,7 +9517,7 @@
             "name": "prev_leg",
             "type": "integer",
             "title": "flag",
-            "description": "1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs.",
+            "description": "1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs. Where several are, the inbound leg is the one scheduled to arrive last; ADR-0033 says which record is read when two share that minute.",
             "x-aggregation": "sum",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           },

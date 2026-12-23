@@ -234,6 +234,7 @@ report, give another directory:
 | `reports/prediction/results.md` | `src/airline_delays/prediction/run.py` | `uv run airline-delays predict --render` | yes: re-rendered from the committed JSON; `just predict` also rebuilds that JSON |
 | `reports/prediction/null_actual_by_carrier.csv` | `scripts/null_actual_by_carrier.py` | `uv run python scripts/null_actual_by_carrier.py` | no: `data/staged/` |
 | `reports/prediction/rolling_reading_A.json`, `dataset_reading_A.json` | an earlier run, kept for comparison (`docs/notes/prediction.md`) | none: the current code does not rewrite them | no |
+| `reports/prediction/build_comparison.json`, how many rows differ between builds of the modelling table | `scripts/compare_modelling_tables.py` | none: two of its three builds came from code that did not repeat itself (ADR-0033) | no |
 | `reports/requirements.json`, the measurements of section 10 | `scripts/measure_requirements.py` | `uv run python scripts/measure_requirements.py` | yes |
 | `reports/summary.json`, the numbers manifest | `src/airline_delays/reporting/summary.py` | `just summary` | yes |
 | `docs/dictionary.md` and `datapackage.json` | `src/airline_delays/schema/dictionary.py`, `datapackage.py` | `uv run airline-delays dictionary`; `uv run airline-delays datapackage` | yes |
@@ -324,8 +325,13 @@ same rows in three different orders. With the same seed, a different order
 samples different rows for each tree, so the scores could move from one rebuild
 to the next. The table is now written sorted by every column. Three builds on
 the same sample give the same files, byte for byte, and
-`tests/test_prediction_row_order.py` holds the order. The scores committed in
-`reports/prediction/` were fitted before this change and are not refitted here:
+`tests/test_prediction_row_order.py` holds the order. On the full series that
+was not enough: two builds of 2026-12-23 differed in 584 of 10,200,560 rows,
+because records that tie on a scheduled minute were read in either order. The
+rule of ADR-0033 settles those ties, `tests/test_prediction_ties.py` holds it,
+and `table_sha256` in `data/derived/ml/manifest.json` lets two builds be
+compared. The scores committed in
+`reports/prediction/` were fitted before both changes and are not refitted here:
 the fit needs `data/staged/`, which is not in git. Read the scores of Appendix A
 as one draw; how far a rebuild moves them is not measured. Tables 2-7 and the
 theory do not depend on it.

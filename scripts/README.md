@@ -14,6 +14,10 @@ tools around it, not stages of it:
   year behind the scope of ADR-0017, written to
   `reports/prediction/null_actual_by_carrier.csv`; it reads `data/staged/` and
   `data/external/groups.csv` (`just null-actual-by-carrier`).
+- `compare_modelling_tables.py`: how many rows differ between builds of
+  `data/derived/ml/`, by year, with and without `leg_index`; it wrote
+  `reports/prediction/build_comparison.json`, the evidence of ADR-0033, and
+  compares a reader's build with another.
 - `monograph_airports.py`: joins `data/external/monograph_airports.csv`
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that

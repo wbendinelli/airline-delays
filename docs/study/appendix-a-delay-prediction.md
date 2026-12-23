@@ -295,6 +295,15 @@ is read twice.
 | building the dataset, 14 years (`just predict-dataset`) | 24.73 s | `prediction.dataset_build_seconds` |
 | full evaluation: rolling origin, importances and fixed split (`just predict`) | 2,344.2 s | `prediction.runtime_seconds` |
 
+Two builds of the table give the same files, and `manifest.json` carries their
+digest, `table_sha256`. Until 2026-12-23 they did not: where two records of one
+flight number shared a scheduled minute, the build read either one first, and
+two builds differed in 584 of 10,200,560 rows
+(`reports/prediction/build_comparison.json`). Tied legs now share their
+position in the day, and a stated order chooses the inbound record (ADR-0033;
+`docs/notes/prediction.md`, section 2). The scores of this appendix were fitted
+on a table built before that rule.
+
 The flight-level table, `data/derived/ml/`, is regenerated and not versioned
 (ADR-0004); its 65 columns (`registry.columns_by_layer.ml`) are declared in
 `src/airline_delays/schema/columns.py` and rendered in `docs/dictionary.md`.
