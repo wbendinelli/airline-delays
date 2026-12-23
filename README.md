@@ -211,7 +211,7 @@ year at a time. Each recipe wraps one command of `uv run airline-delays --help`;
 
 | Stage | Recipe | Reads -> writes | Wall time |
 |---|---|---|---|
-| Ingest | `just fetch` | ANAC's monthly CSVs -> `data/raw/` (168 files, 2.17 GB) and `data/raw/manifest.json` | 17.0 min |
+| Ingest | `just fetch` | ANAC's monthly CSVs -> `data/raw/` (168 files, 2.17 GB), each checked against `data/raw/manifest.json` | 17.0 min |
 | Staging | `just stage` | `data/raw/` -> `data/staged/year=YYYY/part-0.parquet`, 13,652,322 legs | one year at a time |
 | Reference | `just reference` | validates every row of `data/external/*.csv` | seconds |
 | Fact | `just fact` | staged legs -> `data/analysis/fact_group_route_month.parquet` and the two city projections | 11 s |

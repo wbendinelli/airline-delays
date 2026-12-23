@@ -129,7 +129,7 @@ table.
 
 | Stage | Reads | Writes |
 |---|---|---|
-| ingest | ANAC's server | `data/raw/`, with `data/raw/manifest.json` |
+| ingest | ANAC's server, `data/raw/manifest.json` | `data/raw/`; the manifest only for a file with no entry, or with `--update-manifest` |
 | staging | `data/raw/`, `data/external/groups.csv` | `data/staged/`, one Parquet file per year, with a manifest |
 | reference | `data/external/*.csv` | nothing: it validates, and fails on a row without a source or a repeated primary key |
 | fact | `data/staged/`, `data/external/groups.csv` | `data/analysis/fact_group_route_month.parquet`, `data/analysis/city_month.parquet`, `data/analysis/airline_city_month.parquet`, `data/analysis/manifest.json`; the context tables of `data/derived/` |

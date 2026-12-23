@@ -111,7 +111,7 @@ first author's machine.
 
 | # | Stage | Recipe | Reads → writes | Measured time | Key in `reports/summary.json` |
 |---|---|---|---|---|---|
-| 1 | ingestion | `just fetch` | ANAC's monthly CSV files → `data/raw/` (168 files, 2.17 GB) and `data/raw/manifest.json`, with the sha256 of each file | 17.0 min | `reconstruction.raw.files`, `raw.gigabytes`, `raw.fetch_minutes` |
+| 1 | ingestion | `just fetch` | ANAC's monthly CSV files → `data/raw/` (168 files, 2.17 GB), each checked against its size and sha256 in `data/raw/manifest.json` | 17.0 min | `reconstruction.raw.files`, `raw.gigabytes`, `raw.fetch_minutes` |
 | 2 | staging | `just stage` | `data/raw/` → `data/staged/year=YYYY/part-0.parquet`, 13,652,322 flight legs | one year at a time | `reconstruction.staged.rows` |
 | 3 | reference | `just reference` | validates every row of `data/external/*.csv`: source, URL, confidence grade and the sets of the ADRs | seconds | `external.*` |
 | 4 | fact table | `just fact` | staged legs → `data/analysis/fact_group_route_month.parquet` (165,763 × 87) and the two city projections | 10.97 s | `reconstruction.fact.rows`, `fact.columns`, `fact.seconds` |

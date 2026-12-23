@@ -304,4 +304,5 @@ uv run airline-delays fixture    # regenerates tests/fixtures from the real data
 
 `just fetch` and `just stage` wrap the first and third commands.
 `airline-delays fetch` is idempotent: a file already on disk whose sha256 matches
-`data/raw/manifest.json` is skipped.
+`data/raw/manifest.json` is skipped. A download that differs from its entry is
+refused and the command exits with code 1; `data/raw/README.md` has the rules.
