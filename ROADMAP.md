@@ -13,7 +13,7 @@ runs everything from ANAC's servers to the numbers manifest.
 
 | # | Stage | Recipe | Reads -> writes | Status |
 |---|---|---|---|---|
-| 1 | ingest | `just fetch` | ANAC's monthly CSVs -> `data/raw/` with `manifest.json`: 168 files, 2.17 GB, about 17 minutes | done |
+| 1 | ingest | `just fetch` | ANAC's monthly CSVs -> `data/raw/`, each checked against `manifest.json`: 168 files, 2.17 GB, about 17 minutes | done |
 | 2 | staging | `just stage` | `data/raw/` -> `data/staged/year=YYYY/`, 13,652,322 flight legs over 14 years | done |
 | 3 | reference | `just reference` | validates every table of `data/external/`: a source and a URL on every row | done |
 | 4 | fact | `just fact` | staged legs -> the `group x route x month` fact table (165,763 cells x 87 columns) and its city projections, about 11 s | done |

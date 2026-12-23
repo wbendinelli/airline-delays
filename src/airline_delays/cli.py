@@ -15,7 +15,13 @@ from typing import Annotated
 import typer
 
 from airline_delays import paths, schema
-from airline_delays.ingest import YEARS, Manifest, inspect_file, layout_for
+from airline_delays.ingest import (
+    YEARS,
+    Manifest,
+    ManifestMismatchError,
+    inspect_file,
+    layout_for,
+)
 from airline_delays.ingest import fetch as fetch_raw
 from airline_delays.staging import stage as stage_years
 
@@ -70,11 +76,25 @@ def fetch(
     year_to: Annotated[int, typer.Option("--to", help="Last year to download.")] = YEARS[-1],
     raw_dir: Annotated[Path | None, typer.Option(help="Destination; defaults to data/raw.")] = None,
     force: Annotated[bool, typer.Option(help="Re-download even when the sha256 matches.")] = False,
+    update_manifest: Annotated[
+        bool,
+        typer.Option(
+            "--update-manifest",
+            help="Record a download that differs from its manifest entry instead of failing.",
+        ),
+    ] = False,
 ) -> None:
-    """Download the monthly VRA CSVs and record them in data/raw/manifest.json."""
+    """Download the monthly VRA CSVs and check each against data/raw/manifest.json."""
     target = raw_dir or repo_root() / "data" / "raw"
-    for line in fetch_raw(target, years=_years(year_from, year_to), force=force):
-        typer.echo(line)
+    years = _years(year_from, year_to)
+    try:
+        for line in fetch_raw(target, years=years, force=force, update_manifest=update_manifest):
+            typer.echo(line)
+    except ManifestMismatchError as exc:
+        for file in exc.files:
+            typer.echo(f"fetch: {file} is not the file the manifest records", err=True)
+        typer.echo("fetch: to record what ANAC serves now, add --update-manifest", err=True)
+        raise typer.Exit(code=1) from exc
 
 
 @app.command()

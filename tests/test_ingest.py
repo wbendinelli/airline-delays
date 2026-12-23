@@ -1,7 +1,8 @@
-"""Layout description, discovery patterns and manifest bookkeeping.
+"""Layout description, discovery patterns, manifest bookkeeping and the fetch check.
 
 Nothing here touches the network: `list_year` is exercised through its parser
-and its fallback, not through a request.
+and its fallback, not through a request, and `fetch` runs against a stubbed
+listing and a stubbed download in a temporary folder.
 """
 
 from __future__ import annotations
@@ -10,8 +11,10 @@ import json
 from pathlib import Path
 
 import pytest
+from typer.testing import CliRunner
 
 from airline_delays import ingest
+from airline_delays.cli import app
 from airline_delays.ingest import download
 
 
@@ -180,3 +183,139 @@ class TestManifest:
         assert ingest.sha256_file(path) == (
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         )
+
+
+class TestFetchAgainstTheManifest:
+    """`airline-delays fetch` checks a download against the manifest and does not rewrite it."""
+
+    NAMES = ("VRA_20021.csv", "VRA_20022.csv", "VRA_20023.csv")
+
+    @pytest.fixture
+    def server(self, monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
+        """What ANAC serves in the test: file name -> bytes, editable by each test."""
+        served = {name: f"{name}\r\n".encode() for name in self.NAMES}
+
+        def list_year(year: int, session: object = None) -> list[ingest.RemoteFile]:
+            return [
+                ingest.RemoteFile(year, month, name, f"https://example.invalid/{name}")
+                for month, name in enumerate(served, start=1)
+            ]
+
+        def fake_download(url: str, target: Path, session: object) -> tuple[int, int]:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            return 200, target.write_bytes(served[url.rsplit("/", 1)[1]])
+
+        monkeypatch.setattr(download, "_session", lambda: None)
+        monkeypatch.setattr(download, "list_year", list_year)
+        monkeypatch.setattr(download, "_download", fake_download)
+        monkeypatch.setattr(download.time, "sleep", lambda seconds: None)
+        return served
+
+    @staticmethod
+    def run(raw_dir: Path, *options: str):
+        window = ["--from", "2002", "--to", "2002", "--raw-dir", str(raw_dir)]
+        return CliRunner().invoke(app, ["fetch", *window, *options])
+
+    @pytest.fixture
+    def clone(self, tmp_path: Path, server: dict[str, bytes]) -> Path:
+        """A raw folder as a clean clone has it: the manifest and no CSV."""
+        assert self.run(tmp_path).exit_code == 0
+        for path in tmp_path.glob("vra/*/*"):
+            path.unlink()
+        # An old stamp, so that a rewrite within the same second still shows.
+        manifest = tmp_path / "manifest.json"
+        document = json.loads(manifest.read_text(encoding="utf-8"))
+        document["generated_at"] = "2026-09-05T00:00:00+00:00"
+        for entry in document["files"]:
+            entry["retrieved_at"] = "2026-09-05T00:00:00+00:00"
+        manifest.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+        return tmp_path
+
+    @staticmethod
+    def entries(raw_dir: Path) -> dict[str, dict]:
+        document = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
+        return {Path(entry["file"]).name: entry for entry in document["files"]}
+
+    def test_a_file_with_no_entry_is_recorded(
+        self, tmp_path: Path, server: dict[str, bytes]
+    ) -> None:
+        assert self.run(tmp_path).exit_code == 0
+        entries = self.entries(tmp_path)
+        assert list(entries) == list(self.NAMES)
+        for name, entry in entries.items():
+            path = tmp_path / "vra" / "2002" / name
+            assert path.read_bytes() == server[name]
+            assert (entry["bytes"], entry["sha256"]) == (
+                len(server[name]),
+                ingest.sha256_file(path),
+            )
+
+    @pytest.mark.parametrize("options", [(), ("--force",), ("--force", "--update-manifest")])
+    def test_a_match_leaves_the_manifest_byte_identical(
+        self, clone: Path, options: tuple[str, ...]
+    ) -> None:
+        before = (clone / "manifest.json").read_bytes()
+        result = self.run(clone, *options)
+        assert result.exit_code == 0, result.output
+        assert (clone / "manifest.json").read_bytes() == before
+        assert sorted(p.name for p in clone.glob("vra/2002/*")) == list(self.NAMES)
+
+    @pytest.mark.parametrize("changed", [b"VRA_20022.csV\r\n", b"longer than it was\r\n"])
+    def test_a_mismatch_fails_keeps_the_entry_and_goes_on(
+        self, clone: Path, server: dict[str, bytes], changed: bytes
+    ) -> None:
+        before = (clone / "manifest.json").read_bytes()
+        expected = self.entries(clone)["VRA_20022.csv"]
+        server["VRA_20022.csv"] = changed
+        result = self.run(clone)
+        assert result.exit_code == 1
+        assert (clone / "manifest.json").read_bytes() == before
+        year = clone / "vra" / "2002"
+        assert sorted(p.name for p in year.iterdir()) == [
+            "VRA_20021.csv",
+            "VRA_20022.csv.new",
+            "VRA_20023.csv",
+        ]
+        found = ingest.sha256_file(year / "VRA_20022.csv.new")
+        assert "FAIL VRA_20022.csv" in result.output
+        assert f"expected {expected['bytes']:,} B, sha256 {expected['sha256']}" in result.output
+        assert f"found    {len(changed):,} B, sha256 {found}" in result.output
+
+    def test_a_mismatch_does_not_replace_a_good_copy_on_disk(
+        self, clone: Path, server: dict[str, bytes]
+    ) -> None:
+        assert self.run(clone).exit_code == 0
+        good = clone / "vra" / "2002" / "VRA_20022.csv"
+        before = good.read_bytes()
+        server[good.name] = b"changed upstream\r\n"
+        assert self.run(clone, "--force").exit_code == 1
+        assert good.read_bytes() == before
+
+    def test_the_flag_records_the_download_that_differs(
+        self, clone: Path, server: dict[str, bytes]
+    ) -> None:
+        before = self.entries(clone)
+        server["VRA_20022.csv"] = b"changed upstream\r\n"
+        assert self.run(clone).exit_code == 1
+        assert self.run(clone, "--update-manifest").exit_code == 0
+        after = self.entries(clone)
+        path = clone / "vra" / "2002" / "VRA_20022.csv"
+        assert path.read_bytes() == server[path.name]
+        assert after[path.name]["sha256"] == ingest.sha256_file(path)
+        assert after[path.name]["bytes"] == len(server[path.name])
+        assert not path.with_name("VRA_20022.csv.new").exists()
+        # Only the file that differed is recorded again.
+        assert {n: e for n, e in after.items() if n != path.name} == {
+            n: e for n, e in before.items() if n != path.name
+        }
+        assert self.run(clone).exit_code == 0
+
+    def test_the_library_raises_after_the_last_file(
+        self, clone: Path, server: dict[str, bytes]
+    ) -> None:
+        server["VRA_20021.csv"] = b"changed upstream\r\n"
+        lines: list[str] = []
+        with pytest.raises(ingest.ManifestMismatchError) as caught:
+            lines.extend(ingest.fetch(clone, years=(2002,)))
+        assert caught.value.files == ["data/raw/vra/2002/VRA_20021.csv"]
+        assert any(line.startswith("  ok   VRA_20023.csv") for line in lines)

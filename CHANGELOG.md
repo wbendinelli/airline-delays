@@ -83,6 +83,10 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Fixed
 
+- **`airline-delays fetch` checks a download against `data/raw/manifest.json`**
+  instead of rewriting it: a file that differs in size or sha256 is reported,
+  its entry stays and the command exits with code 1. `--update-manifest`
+  records it on purpose.
 - **The times of the offline recipes are measured with the tests of the two
   pilots in the suite**, on 2026-12-23. At the median of three runs
   `just test` goes from 159.7 s to 163.8 s, `just estimate` from 39.8 s to

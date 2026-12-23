@@ -15,7 +15,7 @@ pipeline: reference fact panel estimate robustness event-study theory exhibits s
 pipeline-full: fetch stage reference fact panel estimate robustness event-study predict theory exhibits summary
 
 [group('1-ingest')]
-[doc('Download the monthly ANAC VRA CSVs into data/raw/ and write manifest.json (about 17 min, 2.2 GB)')]
+[doc('Download the monthly ANAC VRA CSVs into data/raw/ and check each against manifest.json (about 17 min, 2.2 GB)')]
 fetch:
     uv run airline-delays fetch
 

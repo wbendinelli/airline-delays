@@ -13,6 +13,14 @@ BASE_URL = "https://siros.anac.gov.br/siros/registros/diversos/vra"
 CHUNK_BYTES = 1 << 20
 
 
+class ManifestMismatchError(RuntimeError):
+    """Downloaded files whose size or sha256 is not the one the manifest records."""
+
+    def __init__(self, files: list[str]) -> None:
+        self.files = files
+        super().__init__(f"{len(files)} downloaded file(s) differ from the manifest: {files}")
+
+
 @dataclass
 class ManifestEntry:
     url: str
