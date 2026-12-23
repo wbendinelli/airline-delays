@@ -7,213 +7,213 @@
     "D-1": [
       {
         "feature": "flight_no_late15_l3",
-        "auc_drop": 0.10603059562834309,
-        "auc_drop_sd": 0.00065735293127767,
-        "total_gain": 3490106.25
+        "auc_drop": 0.11156238606905415,
+        "auc_drop_sd": 0.0005041157543014915,
+        "total_gain": 3475971.5
       },
       {
         "feature": "sched_block_min",
-        "auc_drop": 0.060675271951227315,
-        "auc_drop_sd": 0.00023241219807914652,
-        "total_gain": 68770.2109375
+        "auc_drop": 0.05893606839253096,
+        "auc_drop_sd": 5.9457968874345475e-05,
+        "total_gain": 63848.61328125
       },
       {
         "feature": "distance_km",
-        "auc_drop": 0.03731754384858562,
-        "auc_drop_sd": 0.00026032216106267357,
-        "total_gain": 47286.05859375
-      },
-      {
-        "feature": "month",
-        "auc_drop": 0.013949660194903549,
-        "auc_drop_sd": 0.00043819055033495564,
-        "total_gain": 297881.59375
+        "auc_drop": 0.03836026391537495,
+        "auc_drop_sd": 0.00024025647302435707,
+        "total_gain": 43263.15625
       },
       {
         "feature": "origin_movements_hour",
-        "auc_drop": 0.011941621430671975,
-        "auc_drop_sd": 0.00039867158159182593,
-        "total_gain": 55701.48828125
+        "auc_drop": 0.01130519927350937,
+        "auc_drop_sd": 0.00037416814310940787,
+        "total_gain": 51845.74609375
+      },
+      {
+        "feature": "month",
+        "auc_drop": 0.011295239243275098,
+        "auc_drop_sd": 8.35350970502695e-05,
+        "total_gain": 282446.5
       },
       {
         "feature": "dow",
-        "auc_drop": 0.009054957274216088,
-        "auc_drop_sd": 8.946857076696312e-05,
-        "total_gain": 117535.921875
+        "auc_drop": 0.008476236954771288,
+        "auc_drop_sd": 0.0003569629384136851,
+        "total_gain": 106940.6953125
       },
       {
         "feature": "route_late15_l1",
-        "auc_drop": 0.006866018037925599,
-        "auc_drop_sd": 0.00020991067561582777,
-        "total_gain": 543539.375
+        "auc_drop": 0.0063989157440251425,
+        "auc_drop_sd": 0.0001823152558446459,
+        "total_gain": 540111.625
       },
       {
         "feature": "sched_dep_hour",
-        "auc_drop": 0.005899044541374539,
-        "auc_drop_sd": 0.00028137609009642106,
-        "total_gain": 145870.890625
+        "auc_drop": 0.005025702824595986,
+        "auc_drop_sd": 0.0003603020868127768,
+        "total_gain": 145742.703125
       },
       {
         "feature": "origin_icao",
-        "auc_drop": 0.005137424942400548,
-        "auc_drop_sd": 0.00019829395520799687,
-        "total_gain": 441273.53125
-      },
-      {
-        "feature": "dest_icao",
-        "auc_drop": 0.0026679722189833686,
-        "auc_drop_sd": 0.00021710957640193744,
-        "total_gain": 403693.75
+        "auc_drop": 0.004521824692713339,
+        "auc_drop_sd": 0.0006188909986897081,
+        "total_gain": 416982.46875
       },
       {
         "feature": "is_high_season",
-        "auc_drop": 0.0025768954672276503,
-        "auc_drop_sd": 0.00017471863596797487,
-        "total_gain": 87450.28125
+        "auc_drop": 0.002881410640068527,
+        "auc_drop_sd": 1.1669689648332604e-05,
+        "total_gain": 91580.796875
       },
       {
-        "feature": "group_late15_l1",
-        "auc_drop": 0.0022868170904727,
-        "auc_drop_sd": 0.00015089462655203903,
-        "total_gain": 323169.6875
-      },
-      {
-        "feature": "prev_turnaround_min",
-        "auc_drop": 0.0020881593066850814,
-        "auc_drop_sd": 0.00011014688160768751,
-        "total_gain": 39594.80859375
+        "feature": "dest_icao",
+        "auc_drop": 0.002432702467740929,
+        "auc_drop_sd": 7.043897351660363e-05,
+        "total_gain": 349745.46875
       },
       {
         "feature": "flight_no_obs_l3",
-        "auc_drop": 0.002058458876806335,
-        "auc_drop_sd": 4.621208945125603e-05,
-        "total_gain": 57828.90234375
+        "auc_drop": 0.001897860139385495,
+        "auc_drop_sd": 5.563986421838117e-05,
+        "total_gain": 49604.1484375
+      },
+      {
+        "feature": "prev_turnaround_min",
+        "auc_drop": 0.0017644906927030506,
+        "auc_drop_sd": 0.00010636623793065264,
+        "total_gain": 37944.0234375
       },
       {
         "feature": "is_holiday_window",
-        "auc_drop": 0.0014940396909184361,
-        "auc_drop_sd": 8.833575921057188e-05,
-        "total_gain": 45759.6328125
-      },
-      {
-        "feature": "leg_index",
-        "auc_drop": 0.00138301999227608,
-        "auc_drop_sd": 8.97992210193183e-05,
-        "total_gain": 21730.240234375
+        "auc_drop": 0.0014992828423855409,
+        "auc_drop_sd": 9.107990416829602e-05,
+        "total_gain": 45298.95703125
       },
       {
         "feature": "airline_origin_share_l1",
-        "auc_drop": 0.001166792850498884,
-        "auc_drop_sd": 8.14686945808657e-05,
-        "total_gain": 44047.80078125
+        "auc_drop": 0.0010535112907703221,
+        "auc_drop_sd": 0.00014559462221394113,
+        "total_gain": 42609.6484375
       },
       {
-        "feature": "sched_arr_hour",
-        "auc_drop": 0.0007325067765769541,
-        "auc_drop_sd": 0.00014441044919223046,
-        "total_gain": 38940.58984375
-      },
-      {
-        "feature": "airline",
-        "auc_drop": 0.0007096752620348775,
-        "auc_drop_sd": 0.00010242105495603571,
-        "total_gain": 246875.296875
+        "feature": "group_late15_l1",
+        "auc_drop": 0.0008397279233994063,
+        "auc_drop_sd": 6.073213381090114e-05,
+        "total_gain": 318063.0625
       },
       {
         "feature": "is_observance",
-        "auc_drop": 0.0006406878610672647,
-        "auc_drop_sd": 9.627442493815821e-05,
-        "total_gain": 17858.486328125
+        "auc_drop": 0.0007146651218955155,
+        "auc_drop_sd": 7.655777036281677e-05,
+        "total_gain": 15816.0908203125
+      },
+      {
+        "feature": "sched_arr_hour",
+        "auc_drop": 0.0006179753924968612,
+        "auc_drop_sd": 5.132601801979022e-05,
+        "total_gain": 36240.5234375
       },
       {
         "feature": "dest_movements_hour",
-        "auc_drop": 0.0006121387824284952,
-        "auc_drop_sd": 6.732216676693506e-05,
-        "total_gain": 18426.017578125
+        "auc_drop": 0.0005772504528274899,
+        "auc_drop_sd": 0.00012950665725905725,
+        "total_gain": 17004.51953125
+      },
+      {
+        "feature": "leg_index",
+        "auc_drop": 0.0005226789829894848,
+        "auc_drop_sd": 0.00013273171202186839,
+        "total_gain": 9642.9560546875
       },
       {
         "feature": "origin_late15_l1",
-        "auc_drop": 0.0005637793483701525,
-        "auc_drop_sd": 7.24255478145893e-05,
-        "total_gain": 46171.4140625
-      },
-      {
-        "feature": "route_obs_l1",
-        "auc_drop": 0.00038398776617639313,
-        "auc_drop_sd": 8.525708846963429e-05,
-        "total_gain": 21436.552734375
+        "auc_drop": 0.00036384562278705496,
+        "auc_drop_sd": 9.891086841385545e-05,
+        "total_gain": 37688.109375
       },
       {
         "feature": "route_late15_l12",
-        "auc_drop": 0.0002328710218984694,
-        "auc_drop_sd": 3.9993819385609434e-05,
-        "total_gain": 37885.09765625
-      },
-      {
-        "feature": "prev_leg",
-        "auc_drop": 0.00018001841481278072,
-        "auc_drop_sd": 8.78979993455247e-06,
-        "total_gain": 3264.9892578125
+        "auc_drop": 0.0002165561582267624,
+        "auc_drop_sd": 5.1105201964992215e-05,
+        "total_gain": 33148.43359375
       },
       {
         "feature": "origin_movements_day",
-        "auc_drop": 0.0001775962175275906,
-        "auc_drop_sd": 3.3865058514220116e-05,
-        "total_gain": 32604.19140625
-      },
-      {
-        "feature": "airline_route_share_l1",
-        "auc_drop": 0.00017402280603788048,
-        "auc_drop_sd": 3.656489791405876e-05,
-        "total_gain": 21473.568359375
-      },
-      {
-        "feature": "origin_weather_l1",
-        "auc_drop": 0.00017263514716481243,
-        "auc_drop_sd": 5.103575794874758e-05,
-        "total_gain": 48126.34375
+        "auc_drop": 0.00019972240474238254,
+        "auc_drop_sd": 0.00010567358476325922,
+        "total_gain": 32500.796875
       },
       {
         "feature": "origin_p90_hour",
-        "auc_drop": 0.00014719477364588673,
-        "auc_drop_sd": 3.459465700166724e-05,
-        "total_gain": 14313.2841796875
+        "auc_drop": 0.0001838528508597189,
+        "auc_drop_sd": 9.874348281123797e-05,
+        "total_gain": 14791.8349609375
+      },
+      {
+        "feature": "origin_weather_l1",
+        "auc_drop": 0.00014721968954230688,
+        "auc_drop_sd": 9.910939986194794e-05,
+        "total_gain": 44745.80078125
+      },
+      {
+        "feature": "dest_weather_l1",
+        "auc_drop": 8.599325056472355e-05,
+        "auc_drop_sd": 4.6397186448094895e-05,
+        "total_gain": 26149.08203125
       },
       {
         "feature": "is_weekend",
-        "auc_drop": 0.00011296544367248955,
-        "auc_drop_sd": 1.9124654513232575e-05,
-        "total_gain": 3652.359619140625
+        "auc_drop": 5.3943337524879155e-05,
+        "auc_drop_sd": 2.1758432683902434e-05,
+        "total_gain": 2690.1943359375
       },
       {
-        "feature": "months_on_route",
-        "auc_drop": 6.560339187614932e-05,
-        "auc_drop_sd": 0.00014498487366224966,
-        "total_gain": 72354.40625
+        "feature": "prev_leg",
+        "auc_drop": 4.271181866666307e-05,
+        "auc_drop_sd": 9.558890421664065e-06,
+        "total_gain": 1508.400146484375
       },
       {
-        "feature": "dest_slot_coordinated",
-        "auc_drop": 1.785347137524725e-05,
-        "auc_drop_sd": 1.4054006186402718e-05,
-        "total_gain": 617.18212890625
+        "feature": "dest_movements_day",
+        "auc_drop": 4.107573985845381e-05,
+        "auc_drop_sd": 1.2455377197282262e-05,
+        "total_gain": 21813.046875
+      },
+      {
+        "feature": "dest_late15_l1",
+        "auc_drop": 3.219011132356749e-05,
+        "auc_drop_sd": 3.009238893240002e-05,
+        "total_gain": 27204.02734375
       },
       {
         "feature": "route_kind",
-        "auc_drop": 1.321686151356527e-05,
-        "auc_drop_sd": 5.8977227898201175e-06,
-        "total_gain": 1490.5501708984375
+        "auc_drop": 2.3274938411662244e-05,
+        "auc_drop_sd": 5.3342700879687765e-06,
+        "total_gain": 1496.89697265625
       },
       {
         "feature": "class",
-        "auc_drop": 3.511432369688687e-07,
-        "auc_drop_sd": 1.1974218476261764e-06,
-        "total_gain": 559.9179077148438
+        "auc_drop": 1.280797852787341e-05,
+        "auc_drop_sd": 4.099300324297519e-06,
+        "total_gain": 1725.3189697265625
+      },
+      {
+        "feature": "dest_p90_hour",
+        "auc_drop": 2.681211144661688e-06,
+        "auc_drop_sd": 9.744221890645947e-06,
+        "total_gain": 1452.5537109375
+      },
+      {
+        "feature": "origin_metro",
+        "auc_drop": 2.789036334475507e-07,
+        "auc_drop_sd": 5.521454775775549e-07,
+        "total_gain": 39.092926025390625
       },
       {
         "feature": "dest_metro",
-        "auc_drop": 1.0747484976055452e-08,
-        "auc_drop_sd": 5.106010203055333e-07,
-        "total_gain": 26.041688919067383
+        "auc_drop": 0.0,
+        "auc_drop_sd": 0.0,
+        "total_gain": 11.535401344299316
       },
       {
         "feature": "is_new_on_route",
@@ -222,300 +222,294 @@
         "total_gain": 0.0
       },
       {
-        "feature": "origin_metro",
-        "auc_drop": -1.1837894590508806e-07,
-        "auc_drop_sd": 3.0223516156866516e-07,
-        "total_gain": 20.26317596435547
-      },
-      {
-        "feature": "dest_p90_hour",
-        "auc_drop": -7.9563102319824e-06,
-        "auc_drop_sd": 9.610134178807345e-06,
-        "total_gain": 1229.0626220703125
-      },
-      {
-        "feature": "dest_movements_day",
-        "auc_drop": -1.9434193447261567e-05,
-        "auc_drop_sd": 9.527827348220809e-05,
-        "total_gain": 27268.373046875
+        "feature": "dest_slot_coordinated",
+        "auc_drop": -5.285320108757337e-06,
+        "auc_drop_sd": 1.2119308865277298e-05,
+        "total_gain": 973.4971313476562
       },
       {
         "feature": "origin_slot_coordinated",
-        "auc_drop": -2.4339079326011575e-05,
-        "auc_drop_sd": 3.911071325304409e-06,
-        "total_gain": 1069.383544921875
+        "auc_drop": -7.552615317374389e-06,
+        "auc_drop_sd": 2.2923660526487776e-06,
+        "total_gain": 796.0436401367188
       },
       {
-        "feature": "is_holiday",
-        "auc_drop": -0.0001240463551221612,
-        "auc_drop_sd": 7.155899513932917e-06,
-        "total_gain": 8320.232421875
-      },
-      {
-        "feature": "dest_late15_l1",
-        "auc_drop": -0.00020046212793671062,
-        "auc_drop_sd": 3.963119366242394e-05,
-        "total_gain": 33093.46484375
-      },
-      {
-        "feature": "origin_node",
-        "auc_drop": -0.00026430931421631926,
-        "auc_drop_sd": 2.142600152132547e-05,
-        "total_gain": 102933.4609375
+        "feature": "airline_route_share_l1",
+        "auc_drop": -2.515625126420229e-05,
+        "auc_drop_sd": 9.31694876386793e-06,
+        "total_gain": 19897.251953125
       },
       {
         "feature": "dest_node",
-        "auc_drop": -0.0003118967695489028,
-        "auc_drop_sd": 4.513913904417877e-05,
-        "total_gain": 93195.125
+        "auc_drop": -3.2119845208936994e-05,
+        "auc_drop_sd": 9.80983729869508e-05,
+        "total_gain": 86412.6640625
+      },
+      {
+        "feature": "months_on_route",
+        "auc_drop": -4.432238009077771e-05,
+        "auc_drop_sd": 0.00012246220834936624,
+        "total_gain": 65371.71875
+      },
+      {
+        "feature": "route_obs_l1",
+        "auc_drop": -0.00010382730907954052,
+        "auc_drop_sd": 2.941105509524577e-05,
+        "total_gain": 15493.7177734375
+      },
+      {
+        "feature": "is_holiday",
+        "auc_drop": -0.000106801292428275,
+        "auc_drop_sd": 1.553469371416631e-05,
+        "total_gain": 5523.734375
+      },
+      {
+        "feature": "origin_node",
+        "auc_drop": -0.0005256167626901398,
+        "auc_drop_sd": 6.134144116412775e-05,
+        "total_gain": 81776.5078125
       },
       {
         "feature": "group",
-        "auc_drop": -0.0005384704113061319,
-        "auc_drop_sd": 6.050946935951782e-05,
-        "total_gain": 74740.71875
+        "auc_drop": -0.0006124789990299048,
+        "auc_drop_sd": 2.6960876834157012e-05,
+        "total_gain": 65051.0078125
       },
       {
-        "feature": "dest_weather_l1",
-        "auc_drop": -0.000602586911156037,
-        "auc_drop_sd": 0.00011205897951254596,
-        "total_gain": 28592.859375
+        "feature": "airline",
+        "auc_drop": -0.0007921858348191035,
+        "auc_drop_sd": 0.00020896150473866058,
+        "total_gain": 225558.0625
       }
     ],
     "H-1": [
       {
         "feature": "flight_no_late15_l3",
-        "auc_drop": 0.07283132197416409,
-        "auc_drop_sd": 0.0001570673536887196,
-        "total_gain": 2971008.75
+        "auc_drop": 0.07316446297350847,
+        "auc_drop_sd": 0.0008339254543409274,
+        "total_gain": 2964643.5
       },
       {
         "feature": "sched_block_min",
-        "auc_drop": 0.0710133556521847,
-        "auc_drop_sd": 0.00018953480695691532,
-        "total_gain": 95120.0390625
-      },
-      {
-        "feature": "distance_km",
-        "auc_drop": 0.05046843399120782,
-        "auc_drop_sd": 0.00017275355288140032,
-        "total_gain": 70117.578125
+        "auc_drop": 0.06582262205441658,
+        "auc_drop_sd": 0.0002466402880024594,
+        "total_gain": 94376.2265625
       },
       {
         "feature": "prev_arr_delay_min",
-        "auc_drop": 0.04761051835852067,
-        "auc_drop_sd": 0.000272585894756806,
-        "total_gain": 4120579.25
+        "auc_drop": 0.04778197970872474,
+        "auc_drop_sd": 0.00040890775003383644,
+        "total_gain": 4120833.25
+      },
+      {
+        "feature": "distance_km",
+        "auc_drop": 0.04700328268924392,
+        "auc_drop_sd": 0.00011128164084514006,
+        "total_gain": 72487.734375
       },
       {
         "feature": "prev_turnaround_min",
-        "auc_drop": 0.017217467244573254,
-        "auc_drop_sd": 8.22993561035179e-05,
-        "total_gain": 130613.125
+        "auc_drop": 0.016635029400568935,
+        "auc_drop_sd": 0.0001382178843964306,
+        "total_gain": 130563.5390625
       },
       {
         "feature": "origin_movements_hour",
-        "auc_drop": 0.015521000241248176,
-        "auc_drop_sd": 0.00017808645445004394,
-        "total_gain": 141640.421875
+        "auc_drop": 0.015915570821367703,
+        "auc_drop_sd": 0.00018127213152787456,
+        "total_gain": 140574.046875
       },
       {
         "feature": "month",
-        "auc_drop": 0.011644004133714284,
-        "auc_drop_sd": 0.0002000787449229351,
-        "total_gain": 227225.265625
+        "auc_drop": 0.009805406456674678,
+        "auc_drop_sd": 0.00023178366036793368,
+        "total_gain": 218319.078125
       },
       {
         "feature": "dow",
-        "auc_drop": 0.00672330856756409,
-        "auc_drop_sd": 6.811835366582228e-05,
-        "total_gain": 100410.46875
-      },
-      {
-        "feature": "origin_icao",
-        "auc_drop": 0.005760058771103453,
-        "auc_drop_sd": 0.00028670639024012186,
-        "total_gain": 475601.375
-      },
-      {
-        "feature": "route_late15_l1",
-        "auc_drop": 0.0052389043786204015,
-        "auc_drop_sd": 0.00015973686697316085,
-        "total_gain": 230496.171875
-      },
-      {
-        "feature": "dest_icao",
-        "auc_drop": 0.004599076884064764,
-        "auc_drop_sd": 0.0001663033138199766,
-        "total_gain": 489697.28125
+        "auc_drop": 0.006510630360639628,
+        "auc_drop_sd": 0.0002507418497194754,
+        "total_gain": 103760.4375
       },
       {
         "feature": "sched_dep_hour",
-        "auc_drop": 0.0043548861177183555,
-        "auc_drop_sd": 0.00022577269409802377,
-        "total_gain": 99228.1484375
+        "auc_drop": 0.005246894719514709,
+        "auc_drop_sd": 0.0003086183434110386,
+        "total_gain": 98979.0546875
+      },
+      {
+        "feature": "dest_icao",
+        "auc_drop": 0.004942496469184025,
+        "auc_drop_sd": 0.00013507023775401894,
+        "total_gain": 485369.75
+      },
+      {
+        "feature": "origin_icao",
+        "auc_drop": 0.004904739148250366,
+        "auc_drop_sd": 0.00042460412775570383,
+        "total_gain": 466210.0
+      },
+      {
+        "feature": "route_late15_l1",
+        "auc_drop": 0.004751279053752351,
+        "auc_drop_sd": 0.00018205976476059324,
+        "total_gain": 231429.1875
       },
       {
         "feature": "group_late15_l1",
-        "auc_drop": 0.0025582463491680882,
-        "auc_drop_sd": 0.00010167617889915496,
-        "total_gain": 224960.625
-      },
-      {
-        "feature": "airline",
-        "auc_drop": 0.0018649002362616611,
-        "auc_drop_sd": 8.236016659785277e-05,
-        "total_gain": 235256.125
+        "auc_drop": 0.0022491615222123285,
+        "auc_drop_sd": 0.00019899721154525272,
+        "total_gain": 228684.296875
       },
       {
         "feature": "is_high_season",
-        "auc_drop": 0.0016504277339628448,
-        "auc_drop_sd": 5.5317262187428085e-05,
-        "total_gain": 59258.87109375
+        "auc_drop": 0.0020880418318934466,
+        "auc_drop_sd": 7.992915917102227e-05,
+        "total_gain": 62159.77734375
       },
       {
         "feature": "airline_origin_share_l1",
-        "auc_drop": 0.0016056496985961493,
-        "auc_drop_sd": 0.00010397792029383719,
-        "total_gain": 45185.0859375
+        "auc_drop": 0.0020555048491541403,
+        "auc_drop_sd": 0.00015324484978107014,
+        "total_gain": 45652.38671875
       },
       {
         "feature": "flight_no_obs_l3",
-        "auc_drop": 0.0015860989663915397,
-        "auc_drop_sd": 8.767386591881746e-05,
-        "total_gain": 55324.1640625
+        "auc_drop": 0.0014940129230690546,
+        "auc_drop_sd": 8.288966758344978e-05,
+        "total_gain": 50698.16015625
       },
       {
         "feature": "is_holiday_window",
-        "auc_drop": 0.0014311581925875079,
-        "auc_drop_sd": 7.132137602779736e-05,
-        "total_gain": 26987.275390625
+        "auc_drop": 0.0010908070397449194,
+        "auc_drop_sd": 0.00011607765295254515,
+        "total_gain": 30294.5390625
       },
       {
-        "feature": "leg_index",
-        "auc_drop": 0.0011504288943975371,
-        "auc_drop_sd": 8.472563489737194e-05,
-        "total_gain": 20769.177734375
-      },
-      {
-        "feature": "sched_arr_hour",
-        "auc_drop": 0.0009575981072034168,
-        "auc_drop_sd": 5.055340792478657e-05,
-        "total_gain": 46914.15625
+        "feature": "airline",
+        "auc_drop": 0.0010475580005846104,
+        "auc_drop_sd": 0.0001564590408277446,
+        "total_gain": 229146.265625
       },
       {
         "feature": "dest_movements_hour",
-        "auc_drop": 0.0008783507930057258,
-        "auc_drop_sd": 4.54447223646361e-05,
-        "total_gain": 21305.099609375
+        "auc_drop": 0.001030009760344804,
+        "auc_drop_sd": 8.958247555939385e-05,
+        "total_gain": 22125.07421875
       },
       {
         "feature": "prev_late15",
-        "auc_drop": 0.0006972141503492161,
-        "auc_drop_sd": 8.382910463451224e-05,
-        "total_gain": 527507.5625
+        "auc_drop": 0.000796485582798027,
+        "auc_drop_sd": 1.3672565750869488e-05,
+        "total_gain": 526483.8125
       },
       {
         "feature": "is_observance",
-        "auc_drop": 0.0006415798435865187,
-        "auc_drop_sd": 7.390523543618864e-05,
-        "total_gain": 13352.6767578125
+        "auc_drop": 0.0007671102216317468,
+        "auc_drop_sd": 7.271931813356479e-05,
+        "total_gain": 13799.6181640625
       },
       {
-        "feature": "origin_late15_l1",
-        "auc_drop": 0.0004256699385909816,
-        "auc_drop_sd": 5.620297825229587e-05,
-        "total_gain": 41976.78125
-      },
-      {
-        "feature": "months_on_route",
-        "auc_drop": 0.0003571726542582754,
-        "auc_drop_sd": 6.472219669317842e-05,
-        "total_gain": 71327.4609375
-      },
-      {
-        "feature": "origin_movements_day",
-        "auc_drop": 0.00025544524282616887,
-        "auc_drop_sd": 4.664380385988244e-05,
-        "total_gain": 80417.1328125
-      },
-      {
-        "feature": "origin_p90_hour",
-        "auc_drop": 0.0002194045603253573,
-        "auc_drop_sd": 2.5628914841028364e-05,
-        "total_gain": 11669.6611328125
-      },
-      {
-        "feature": "route_late15_l12",
-        "auc_drop": 0.00020596601480589913,
-        "auc_drop_sd": 9.262289945318412e-05,
-        "total_gain": 40531.10546875
+        "feature": "sched_arr_hour",
+        "auc_drop": 0.0006177101413514426,
+        "auc_drop_sd": 2.6507184546159837e-05,
+        "total_gain": 38909.33984375
       },
       {
         "feature": "prev_cancelled",
-        "auc_drop": 0.0001902728662061722,
-        "auc_drop_sd": 1.67984300197273e-05,
-        "total_gain": 4838.7431640625
+        "auc_drop": 0.0002565994556871602,
+        "auc_drop_sd": 1.1496933409598176e-05,
+        "total_gain": 4897.83935546875
       },
       {
-        "feature": "route_obs_l1",
-        "auc_drop": 0.00017299277021509685,
-        "auc_drop_sd": 4.955562549896089e-05,
-        "total_gain": 20740.205078125
-      },
-      {
-        "feature": "is_weekend",
-        "auc_drop": 7.34867210083386e-05,
-        "auc_drop_sd": 1.1072552738645514e-05,
-        "total_gain": 3942.105224609375
-      },
-      {
-        "feature": "origin_weather_l1",
-        "auc_drop": 7.174609828619616e-05,
-        "auc_drop_sd": 1.2204178726227124e-05,
-        "total_gain": 45801.09765625
+        "feature": "months_on_route",
+        "auc_drop": 0.00021607476560514538,
+        "auc_drop_sd": 7.922121060393488e-05,
+        "total_gain": 69794.5390625
       },
       {
         "feature": "airline_route_share_l1",
-        "auc_drop": 6.164412805883164e-05,
-        "auc_drop_sd": 3.7628751759598402e-06,
-        "total_gain": 26389.33203125
+        "auc_drop": 0.0001768808296957284,
+        "auc_drop_sd": 4.467863405821386e-05,
+        "total_gain": 25698.296875
       },
       {
-        "feature": "dest_slot_coordinated",
-        "auc_drop": 3.943130844104766e-05,
-        "auc_drop_sd": 7.799972957199118e-06,
-        "total_gain": 338.9488525390625
+        "feature": "route_obs_l1",
+        "auc_drop": 0.00016802651348598227,
+        "auc_drop_sd": 1.9165165415738338e-05,
+        "total_gain": 18022.556640625
       },
       {
-        "feature": "route_kind",
-        "auc_drop": 2.4962257263450027e-05,
-        "auc_drop_sd": 3.170923698954436e-05,
-        "total_gain": 706.00537109375
+        "feature": "origin_movements_day",
+        "auc_drop": 0.0001579166791167245,
+        "auc_drop_sd": 2.3083040069560828e-05,
+        "total_gain": 77294.4296875
+      },
+      {
+        "feature": "is_weekend",
+        "auc_drop": 0.00015754375993256206,
+        "auc_drop_sd": 9.140564913081873e-06,
+        "total_gain": 4992.77734375
+      },
+      {
+        "feature": "origin_late15_l1",
+        "auc_drop": 0.00015436603038817184,
+        "auc_drop_sd": 7.047019189874832e-05,
+        "total_gain": 42085.25390625
+      },
+      {
+        "feature": "origin_p90_hour",
+        "auc_drop": 0.0001483225552059153,
+        "auc_drop_sd": 6.624759795213112e-05,
+        "total_gain": 11276.98828125
       },
       {
         "feature": "prev_leg",
-        "auc_drop": 1.34516617579609e-05,
-        "auc_drop_sd": 1.3957566338484878e-05,
-        "total_gain": 2972.12646484375
+        "auc_drop": 0.0001328917078202707,
+        "auc_drop_sd": 8.935282698485018e-06,
+        "total_gain": 1893.140869140625
+      },
+      {
+        "feature": "route_late15_l12",
+        "auc_drop": 5.806666392815796e-05,
+        "auc_drop_sd": 3.814058433461437e-05,
+        "total_gain": 33913.796875
+      },
+      {
+        "feature": "is_holiday",
+        "auc_drop": 5.7303362161402006e-05,
+        "auc_drop_sd": 1.332194234143946e-05,
+        "total_gain": 4296.28466796875
+      },
+      {
+        "feature": "class",
+        "auc_drop": 1.0548462290871363e-05,
+        "auc_drop_sd": 2.0266863685478487e-06,
+        "total_gain": 624.0490112304688
+      },
+      {
+        "feature": "origin_metro",
+        "auc_drop": 1.02990637466475e-05,
+        "auc_drop_sd": 4.6909328751216253e-07,
+        "total_gain": 60.126216888427734
+      },
+      {
+        "feature": "leg_index",
+        "auc_drop": 5.654880191589366e-06,
+        "auc_drop_sd": 2.699674014262024e-06,
+        "total_gain": 4500.40380859375
       },
       {
         "feature": "origin_slot_coordinated",
-        "auc_drop": 6.3424451873054606e-06,
-        "auc_drop_sd": 2.0238860274553273e-06,
-        "total_gain": 619.2682495117188
-      },
-      {
-        "feature": "dest_p90_hour",
-        "auc_drop": 3.842176918918601e-06,
-        "auc_drop_sd": 3.1568407656474957e-06,
-        "total_gain": 1459.547119140625
+        "auc_drop": 4.6590343190840615e-06,
+        "auc_drop_sd": 1.3277300057522982e-05,
+        "total_gain": 1061.6697998046875
       },
       {
         "feature": "dest_metro",
-        "auc_drop": 0.0,
-        "auc_drop_sd": 0.0,
-        "total_gain": 0.0
+        "auc_drop": 1.5734737994025732e-08,
+        "auc_drop_sd": 8.604955818876211e-09,
+        "total_gain": 45.501853942871094
       },
       {
         "feature": "is_new_on_route",
@@ -524,58 +518,64 @@
         "total_gain": 0.0
       },
       {
-        "feature": "origin_metro",
-        "auc_drop": -6.311455617395249e-08,
-        "auc_drop_sd": 4.513188142086248e-08,
-        "total_gain": 20.057514190673828
+        "feature": "dest_p90_hour",
+        "auc_drop": -2.018446692860406e-06,
+        "auc_drop_sd": 1.2419989397383472e-05,
+        "total_gain": 2266.353271484375
       },
       {
-        "feature": "class",
-        "auc_drop": -1.2583954066558434e-06,
-        "auc_drop_sd": 2.776586856200299e-06,
-        "total_gain": 726.014892578125
+        "feature": "dest_slot_coordinated",
+        "auc_drop": -5.762076777604541e-06,
+        "auc_drop_sd": 4.281485082227741e-06,
+        "total_gain": 213.28948974609375
       },
       {
-        "feature": "group",
-        "auc_drop": -1.2576221360231324e-05,
-        "auc_drop_sd": 8.175041003210123e-05,
-        "total_gain": 51924.3046875
-      },
-      {
-        "feature": "is_holiday",
-        "auc_drop": -6.842373551511442e-05,
-        "auc_drop_sd": 6.66730438049434e-06,
-        "total_gain": 3829.4052734375
-      },
-      {
-        "feature": "dest_late15_l1",
-        "auc_drop": -0.0001329119339009699,
-        "auc_drop_sd": 7.050709441754288e-05,
-        "total_gain": 27462.48046875
+        "feature": "route_kind",
+        "auc_drop": -1.9798916736535332e-05,
+        "auc_drop_sd": 3.376653996182454e-06,
+        "total_gain": 852.0183715820312
       },
       {
         "feature": "dest_node",
-        "auc_drop": -0.00018220917900705716,
-        "auc_drop_sd": 6.183280091312412e-05,
-        "total_gain": 76042.296875
+        "auc_drop": -0.00011058144046309042,
+        "auc_drop_sd": 6.108140452911887e-05,
+        "total_gain": 72964.53125
       },
       {
-        "feature": "dest_movements_day",
-        "auc_drop": -0.0003218575738130891,
-        "auc_drop_sd": 8.379822299241289e-05,
-        "total_gain": 26683.7578125
+        "feature": "origin_weather_l1",
+        "auc_drop": -0.00016685829267459873,
+        "auc_drop_sd": 8.837526492113766e-05,
+        "total_gain": 43298.078125
       },
       {
         "feature": "origin_node",
-        "auc_drop": -0.0003241518779852903,
-        "auc_drop_sd": 9.715420604553695e-05,
-        "total_gain": 93632.1953125
+        "auc_drop": -0.00023596962299143875,
+        "auc_drop_sd": 3.946594103839107e-05,
+        "total_gain": 94549.671875
+      },
+      {
+        "feature": "dest_late15_l1",
+        "auc_drop": -0.0002822453499974342,
+        "auc_drop_sd": 3.257990694089987e-05,
+        "total_gain": 27481.904296875
+      },
+      {
+        "feature": "group",
+        "auc_drop": -0.00040050253354058835,
+        "auc_drop_sd": 3.054014203085324e-05,
+        "total_gain": 47046.8046875
       },
       {
         "feature": "dest_weather_l1",
-        "auc_drop": -0.0004171407228100721,
-        "auc_drop_sd": 0.0001449273313961369,
-        "total_gain": 30151.154296875
+        "auc_drop": -0.0007730076250138662,
+        "auc_drop_sd": 4.2759843865521414e-05,
+        "total_gain": 27116.7109375
+      },
+      {
+        "feature": "dest_movements_day",
+        "auc_drop": -0.00078339473257553,
+        "auc_drop_sd": 0.00014738362506234908,
+        "total_gain": 24789.439453125
       }
     ]
   }

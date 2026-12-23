@@ -19,7 +19,7 @@ the replication universe (ADR-0002), 10,200,560 rows over 2000-2013, plus a
 (`by_year`, `sha256`) and one digest of the whole table (`table_sha256`, the
 sha256 of the list of files and hashes that `shasum -a 256 year=*/part-0.parquet`
 prints in that folder). Built by `just predict-dataset`
-in about 25 seconds, one DuckDB scan per staged year. Its 65 columns are
+in about 27 seconds, one DuckDB scan per staged year. Its 65 columns are
 declared in `src/airline_delays/schema/columns.py` (layer `ml`), rendered in
 `docs/dictionary.md` and described in `datapackage.json`; the table itself is
 flight-level and stays out of git like the staged layer (ADR-0004).

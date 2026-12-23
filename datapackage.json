@@ -9115,7 +9115,7 @@
       "name": "flights_features",
       "x-path-pattern": "data/derived/ml/year=*/part-0.parquet",
       "format": "parquet",
-      "description": "Flight-level modelling table for delay prediction: one row per scheduled flight of the replication universe (ADR-0002), pre-departure features only (ADR-0009), targets null where ADR-0012 leaves no actual timestamp. Partitioned by year, about 313 MB, rebuilt in about 25 seconds by `just predict-dataset` and therefore not tracked in git (ADR-0004).",
+      "description": "Flight-level modelling table for delay prediction: one row per scheduled flight of the replication universe (ADR-0002), pre-departure features only (ADR-0009), targets null where ADR-0012 leaves no actual timestamp. Partitioned by year, about 162 MB, rebuilt in about 27 seconds by `just predict-dataset` and therefore not tracked in git (ADR-0004).",
       "x-command": "just predict-dataset",
       "x-approx-bytes": 316000000,
       "x-manifest": "data/derived/ml/manifest.json",

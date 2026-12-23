@@ -476,7 +476,7 @@ def predict_dataset() -> None:
     name="predict", context_settings={"allow_extra_args": True, "ignore_unknown_options": True}
 )
 def predict(ctx: typer.Context) -> None:
-    """Rolling-origin delay prediction -> reports/prediction/ (about 39 minutes)."""
+    """Rolling-origin delay prediction -> reports/prediction/ (about 22 minutes)."""
     from airline_delays.prediction import run as prediction_run
 
     _passthrough(prediction_run.main, ctx)
