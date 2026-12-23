@@ -337,8 +337,11 @@ compared. The scores committed in `reports/prediction/` are those of the run of
 same settings and the same seed on an earlier table, and the AUC of a rolling
 cell moved by up to 0.0019 between the two
 (`reports/prediction/run_comparison.md`). Read the scores of Appendix A as one
-draw. A new fit needs `data/staged/`, which is not in git. Tables 2-7 and the
-theory do not depend on it.
+draw. A new fit needs `data/staged/`, which is not in git. Where the table built
+from it has the stored digest, `uv run pytest -k refit_repeats` fits the first
+fold again at both horizons and requires the stored AUC, PR-AUC, Brier score and
+number of trees to the last digit; elsewhere it skips. Tables 2-7 and the theory
+do not depend on it.
 
 ## 12. The data editors' template, item by item
 

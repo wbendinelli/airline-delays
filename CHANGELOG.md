@@ -119,6 +119,8 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   The times are one measurement each, on one machine. Every score before and
   after is in `reports/prediction/run_comparison.md`, written by the new
   `scripts/compare_prediction_runs.py`. Exhibits 3 and 4 are redrawn.
+  A test in `tests/test_analysis_staleness.py` fits the first fold again and
+  requires the stored scores, where the table with the stored digest is built.
 - **The size given for the modelling table** is 162 MB, measured on the files
   of that run. The data package said 313 MB and `docs/notes/prediction.md`
   320 MB.
