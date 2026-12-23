@@ -1,14 +1,19 @@
 #!/usr/bin/env python
 """Records of the raw VRA files that are equal in every field: where they are, what they move.
 
-A repeat is every copy of a record after the first. The script changes no table. It reads the
-raw files with the staging stage's own SELECT, keeping the file each row came from, checks that
-the rows are those of `data/staged/`, and counts the repeats by file, month and universe. It
-then builds the fact table and the reconstruction panel twice in a temporary folder with the
-code of the two stages: from the staged rows as they are, which must give the committed panel
-again, and from the same rows with each record counted once. The two panels are set beside each
+This is the state before the rule of ADR-0034, which was decided on these numbers. It stays
+measurable because everything here is read from `data/raw/`, where no record is ever dropped.
+
+A repeat is every copy of a record after the first. The script changes no table. It reads every
+row of the raw files with the staging stage's own SELECT, keeping the file each row came from,
+and counts the repeats by file, month and universe. As a control, the same rows without the
+repeats of ADR-0034 must be those of `data/staged/`. It then builds the fact table and the
+reconstruction panel twice in a temporary folder with the code of the two stages: from the rows
+as they are, and from the same rows with each record counted once. The two panels are set beside each
 other and beside the article's estimation panel, on the variables that the two sources share.
-Last, it counts the repeats in the years of each fold of the predictor. Nothing is fitted.
+Last, it builds the
+predictor's table from the rows as they are and counts the repeats in the years of each fold.
+Nothing is fitted.
 
 Output: ``reports/repeated_records.json``, read in ``docs/notes/repeated-records.md``.
 
@@ -16,7 +21,7 @@ Usage::
 
     uv run python scripts/measure_repeated_records.py
 
-It needs `data/raw/`, `data/staged/` and `data/derived/ml/`.
+It needs `data/raw/` and `data/staged/`.
 """
 
 from __future__ import annotations
@@ -36,7 +41,7 @@ from airline_delays.ingest import layout_for
 from airline_delays.prediction import dataset as ds
 from airline_delays.prediction import split as sp
 from airline_delays.staging import build as staging_build
-from airline_delays.staging.select import build_select
+from airline_delays.staging.select import build_select, read_csv_sql
 
 OUT = paths.REPO_ROOT / "reports" / "repeated_records.json"
 YEARS = range(2000, 2014)
@@ -79,7 +84,7 @@ def tag_rows(con: Any, folder: Path) -> tuple[str, str]:
     """The staged rows with the file they came from and a hash of the raw fields.
 
     Returns the source to select from and the list of the staged columns. The SELECT is the
-    staging stage's, with two columns carried through it.
+    staging stage's, with two columns carried through it and no repeat dropped.
     """
     staging_build._register_helpers(con)
     staging_build._register_groups(con, paths.EXTERNAL / "groups.csv")
@@ -87,15 +92,11 @@ def tag_rows(con: Any, folder: Path) -> tuple[str, str]:
         layout = layout_for(year)
         glob = str(paths.DATA / "raw" / "vra" / str(year) / "*.csv")
         fields = ", ".join(f"c{i}" for i in range(layout.n_columns))
-        carried = f", parse_filename(src.filename) AS file, hash({fields}) AS raw_key"
-        select = build_select(glob, layout, with_groups=True)
-        for old, new in (
-            ("AS actual_arr\n    FROM src", f"AS actual_arr{carried}\n    FROM src"),
-            ("AS actual_time_suspect\n", "AS actual_time_suspect, dated.file, dated.raw_key\n"),
-        ):
-            if select.count(old) != 1:
-                raise ValueError("the staging SELECT changed; carry the two columns another way")
-            select = select.replace(old, new)
+        source = (
+            f"(SELECT *, parse_filename(filename) AS file, hash({fields}) AS raw_key "
+            f"FROM {read_csv_sql(glob, layout)})"
+        )
+        select = build_select("", layout, True, source=source, carried=("file", "raw_key"))
         # The file name has no fixed width for the month: VRA_20093.csv, VRA_2010_03.csv.
         month = "CAST(regexp_extract(file, 'VRA_[0-9]{4}_?([0-9]+)', 1) AS INTEGER)"
         con.execute(
@@ -107,9 +108,11 @@ def tag_rows(con: Any, folder: Path) -> tuple[str, str]:
     names = [row[0] for row in con.execute(f"DESCRIBE SELECT * FROM {tagged}").fetchall()]
     columns = ", ".join(f'"{name}"' for name in names if name not in extra)
     staged = f"read_parquet('{paths.STAGED}/year=*/*.parquet', hive_partitioning=false)"
-    sizes = [con.execute(f"SELECT count(*) FROM {side}").fetchone()[0] for side in (tagged, staged)]
+    # The rows of one hash are one record of ADR-0034, which staging keeps once.
+    kept = f"(SELECT DISTINCT ON (raw_key) {columns} FROM {tagged})"
+    sizes = [con.execute(f"SELECT count(*) FROM {side}").fetchone()[0] for side in (kept, staged)]
     missing = con.execute(
-        f"SELECT count(*) FROM (SELECT {columns} FROM {tagged} "
+        f"SELECT count(*) FROM (SELECT {columns} FROM {kept} "
         f"EXCEPT ALL SELECT {columns} FROM {staged})"
     ).fetchone()[0]
     if missing or sizes[0] != sizes[1]:
@@ -205,24 +208,19 @@ def where_they_are(con: Any, tagged: str, columns: str) -> dict[str, Any]:
 
 def both_panels(con: Any, tagged: str, columns: str, folder: Path) -> dict[str, pd.DataFrame]:
     """The panel from the staged rows as they are and with each record counted once."""
-    once = folder / "staged_once"
-    for year in YEARS:
-        target = once / f"year={year}"
-        target.mkdir(parents=True)
-        con.execute(
-            f"COPY (SELECT DISTINCT {columns} FROM {tagged} WHERE year = {year}) "
-            f"TO '{target}/part-0.parquet' (FORMAT parquet)"
-        )
     panels = {}
-    for name, source in (("as_they_are", paths.STAGED), ("once", once)):
+    for name, what in (("as_they_are", ""), ("once", "DISTINCT ")):
+        source = folder / name / "staged"
+        for year in YEARS:
+            target = source / f"year={year}"
+            target.mkdir(parents=True)
+            con.execute(
+                f"COPY (SELECT {what}{columns} FROM {tagged} WHERE year = {year}) "
+                f"TO '{target}/part-0.parquet' (FORMAT parquet)"
+            )
         analysis, derived = folder / name / "analysis", folder / name / "derived"
         fact_mod.build_fact(source, analysis, derived, years=tuple(YEARS), verbose=False)
         panels[name], _ = panel_mod.build_panel(analysis, derived, write=False)
-    committed = pd.read_parquet(paths.ANALYSIS / "panel_route_month.parquet")
-    # A failure here means the comparison would not be about the committed panel.
-    pd.testing.assert_frame_equal(
-        panels["as_they_are"][list(committed.columns)], committed, check_dtype=False
-    )
     return {name: panel.set_index(KEY) for name, panel in panels.items()}
 
 
@@ -364,12 +362,18 @@ def against_the_article(panels: dict[str, pd.DataFrame]) -> dict[str, Any]:
     }
 
 
-def in_the_predictor(con: Any) -> dict[str, Any]:
-    """Repeats of the modelling table, `leg_index` left out, in the years of each fold."""
+def in_the_predictor(con: Any, folder: Path) -> dict[str, Any]:
+    """Repeats of the modelling table, `leg_index` left out, in the years of each fold.
+
+    `folder` holds the staged rows and the fact table as they are, from `both_panels`.
+    """
+    table = folder / "ml"
+    fact = folder / "as_they_are" / "analysis" / "fact_group_route_month.parquet"
+    ds.build_dataset(folder / "as_they_are" / "staged", table, fact_path=fact, verbose=False)
     names = ", ".join(f'"{name}"' for name in ds.DATASET_COLUMNS if name != "leg_index")
     rows = {}
-    for year in ds.staged_years(ds.DATASET_DIR):
-        source = f"read_parquet('{ds.DATASET_DIR}/year={year}/*.parquet', hive_partitioning=false)"
+    for year in ds.staged_years(table):
+        source = f"read_parquet('{table}/year={year}/*.parquet', hive_partitioning=false)"
         rows[year] = records(
             con,
             "SELECT sum(n)::BIGINT AS rows, sum(n - 1)::BIGINT AS repeats, "
@@ -385,9 +389,7 @@ def in_the_predictor(con: Any) -> dict[str, Any]:
             "repeats": sum(rows[year]["repeats_with_target"] for year in years),
         }
 
-    hashes = [
-        (year, ds.sha256_file(ds.DATASET_DIR / f"year={year}" / "part-0.parquet")) for year in rows
-    ]
+    hashes = [(year, ds.sha256_file(table / f"year={year}" / "part-0.parquet")) for year in rows]
     return {
         "table_sha256": ds.table_digest(hashes),
         "rows": sum(row["rows"] for row in rows.values()),
@@ -423,7 +425,7 @@ def main() -> int:
         panels = both_panels(con, tagged, columns, folder)
         document["reconstruction_panel"] = what_moves(panels)
         document["against_the_article_panel"] = against_the_article(panels)
-        document["predictor"] = in_the_predictor(con)
+        document["predictor"] = in_the_predictor(con, folder)
     con.close()
     text = json.dumps(document, indent=1)
     OUT.write_text(text + "\n", encoding="utf-8")

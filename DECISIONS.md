@@ -213,3 +213,15 @@ ADR-0018 is reserved for that code-share audit and has not been written.
 **Consequences.** The table with the rule differs from the two earlier builds in 23,871 and 23,879 rows, nearly all of them duplicated records that used to be numbered one after the other and now share a position; with `leg_index` left out the counts are 16 and 32. The universe, the targets and the row counts do not change.
 
 **Added 2026-12-23.** The predictor was refitted on the day of the decision, on a table built with this rule. That run replaced the one of 2026-09-05; `reports/prediction/run_comparison.md` sets the two side by side.
+
+## ADR-0034: A record repeated in every field is kept once (2026-12-23)
+
+**Context.** Some monthly VRA files carry the same record more than once: the same line again inside one file, or a line that another month already has. Staging read every line as a flight, and no decision said whether a repeated line is one flight or several.
+
+**Evidence.** `scripts/measure_repeated_records.py` counted them before this rule existed (`reports/repeated_records.json`, read in `docs/notes/repeated-records.md`). Three months hold most of the copies in the replication universe: 5,845 in 2009-03, 6,798 in 2009-12 and 9,390 in 2010-01. The flight count of the article's estimation panel tells how that panel was fed. In those three months it equals the count with each record taken once in 394 of the 418 route-months with a repeat, and the count of every line in 1. In 2002 to 2008 and in 2013 the copies are few and scattered, and there it equals the count of every line in 180 of 199 route-months (`flights_split` of that file).
+
+**Decision.** (1) A record equal to an earlier one in every field the source gives is the same record and is kept once. The comparison is of the raw text of all the fields of the layout, 12 or 20, before any is typed, inside a file and across files. The copy kept is the one of the earliest month. (2) The rule sits in staging, so every table built from `data/staged/` inherits it. `data/raw/` is not touched. (3) `data/staged/manifest.json` records, for each source file, the rows read, the repeats inside the file and the repeats of an earlier file. (4) Nothing else is dropped. Two records that differ in any raw field are two records, also where the field is one that staging does not keep: most such pairs differ in `Referência`, the date the source gives to the flight.
+
+**What is not known.** The files carry no record number. That a record equal in every field is one flight is a declared rule, not a verified fact.
+
+**Consequences.** After the rule the reconstruction panel is closer to the article's flight counts where the copies are many. Where they are few it now counts fewer flights than the article's panel, 268 over those 199 route-months. None of the article's tables reads these data. ADR-0020 stands: the comparison with the article's panel, value by value, is evidence for this rule only, and does not return as a product or as an agreement rate.

@@ -8,6 +8,7 @@ justification, the empty actual timestamps or the free-text 2010 layout.
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from pathlib import Path
 
@@ -372,3 +373,66 @@ class TestBuiltSql:
         wide = staging.positions_for(LAYOUT_2010)
         assert legacy["dest_icao"] != wide["dest_icao"]
         assert wide["dest_icao"] == "c11"
+
+
+class TestRepeatedRecords:
+    """ADR-0034: a record equal to an earlier one in every raw field is kept once."""
+
+    @pytest.fixture(scope="class")
+    def staged(self, tmp_path_factory, raw_2002: Path, raw_2012: Path):
+        """Five small files cut from the real ones, with copies placed on purpose."""
+        root = tmp_path_factory.mktemp("repeats")
+        header, *legacy = raw_2002.read_bytes().splitlines(keepends=True)
+        legacy = list(dict.fromkeys(legacy))
+        wide_header, *wide = raw_2012.read_bytes().splitlines(keepends=True)
+        wide = list(dict.fromkeys(wide))
+        # The same leg with another number of seats, a field staging does not keep.
+        fields = wide[0].split(b";")
+        fields[6] = b"999"
+        files = {
+            # January holds 0-9, with 0 three times. October sorts before February by name.
+            "2008/VRA_20081.csv": [header, *legacy[:10], legacy[0], legacy[0]],
+            "2008/VRA_200810.csv": [header, *legacy[20:30], legacy[10]],
+            "2008/VRA_20082.csv": [header, *legacy[10:20], legacy[1], legacy[1]],
+            # A record of the year before.
+            "2009/VRA_20091.csv": [header, *legacy[30:35], legacy[2]],
+            "2010/VRA_2010_01.csv": [wide_header, *wide[:5], b";".join(fields), wide[0]],
+        }
+        for name, lines in files.items():
+            path = root / "raw" / "vra" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"".join(lines))
+        years = (2008, 2009, 2010)
+        staging.stage(root / "raw", root / "staged", years=years, root=root)
+        manifest = json.loads((root / "staged" / "manifest.json").read_text(encoding="utf-8"))
+        return root / "staged", manifest
+
+    def test_what_was_dropped_is_counted_by_file(self, staged) -> None:
+        found = {
+            source["file"]: tuple(source[key] for key in list(source)[1:])
+            for year in staged[1]["years"]
+            for source in year["sources"]
+        }
+        assert found == {
+            "VRA_20081.csv": (12, 2, 0),
+            "VRA_20082.csv": (12, 1, 1),
+            "VRA_200810.csv": (11, 0, 1),
+            "VRA_20091.csv": (6, 0, 1),
+            "VRA_2010_01.csv": (7, 1, 0),
+        }
+
+    def test_the_counts_add_up_to_the_staged_rows(self, staged) -> None:
+        manifest = staged[1]
+        assert [year["rows"] for year in manifest["years"]] == [30, 5, 6]
+        dropped = manifest["total_repeats_in_file"] + manifest["total_repeats_of_earlier_file"]
+        assert manifest["total_rows_read"] - dropped == manifest["total_rows"] == 41
+
+    def test_no_repeat_leaves_staging(self, duck, staged) -> None:
+        # The record that differs in the number of seats alone is another record: it stays, and it
+        # is the one pair of staged rows that are equal.
+        source = f"read_parquet('{staged[0]}/*/*.parquet', hive_partitioning=false)"
+        rows, distinct = duck.execute(
+            f"SELECT (SELECT count(*) FROM {source}), "
+            f"(SELECT count(*) FROM (SELECT DISTINCT * FROM {source}))"
+        ).fetchone()
+        assert (rows, distinct) == (41, 40)
