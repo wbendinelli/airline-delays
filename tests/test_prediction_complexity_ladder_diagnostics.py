@@ -74,11 +74,11 @@ def test_every_reading_runs_on_the_fixture_and_the_page_is_written(
     """A few rounds on a few thousand legs. No score is asserted."""
     fold = sp.Fold("rolling_2012", "rolling", (2004, 2005), 2009, (2012,))
     monkeypatch.setattr(cd, "_fold", lambda year: fold)
-    settings = {**cd._settings(), "threads": 2, "rounds": 12, "seeds": [0, 1]}
+    settings = {**cd._settings(), "threads": 2, "rounds": 12, "seeds": [0, 1], "logged_rounds": 12}
     root, cell = ml_dataset["dir"], (2012, "D-1")
     tasks = {
         f"{kind} 2012 D-1": cd._work(kind, *cell, root, settings) | {"seconds_total": 1.0}
-        for kind in ("cell", "seeds", "hold_out", "window", "probes")
+        for kind in ("cell", "seeds", "hold_out", "window", "probes", "logged", "hold_out_months")
     }
     whole = tasks["cell 2012 D-1"]
     kept = whole["rules"]["log_loss_patience_40"]
@@ -106,4 +106,4 @@ def test_every_reading_runs_on_the_fixture_and_the_page_is_written(
     parts = tasks["hold_out 2012 D-1"]["n"]
     assert min(parts.values()) > 0
     page = cd.render(json.loads(json.dumps(report)))
-    assert all(f"## {letter}" in page for letter in "ABCDEFG")
+    assert all(f"## {letter}" in page for letter in "ABCDEFGHI")

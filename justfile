@@ -91,7 +91,7 @@ complexity-ladder *args:
     uv run python -m airline_delays.prediction.complexity_ladder {{args}}
 
 [group('7-prediction')]
-[doc('[Extension] Why the linear model of the ladder scores close to XGBoost, seven diagnostics, about an hour; fits only what the JSON lacks -> reports/prediction/')]
+[doc('[Extension] Why the linear model of the ladder scores close to XGBoost, nine diagnostics, about an hour and a half; fits only what the JSON lacks -> reports/prediction/')]
 ladder-diagnostics:
     uv run python -m airline_delays.prediction.complexity_ladder_diagnostics
 

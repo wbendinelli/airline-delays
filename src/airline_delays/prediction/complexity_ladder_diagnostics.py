@@ -4,7 +4,8 @@
 
 **What it follows.** The section "Diagnostics after the ladder" of
 `docs/notes/complexity-ladder-2026-12-23.md`, which names readings A to G and was committed
-before any fit here. Both models keep the settings of the ladder. What varies is the number of
+before any fit here. Readings H and I were added there after A to G were read, and
+before their own fits. Both models keep the settings of the ladder. What varies is the number of
 trees, the rows, the seed, or one named setting. A test year is read to describe and never to
 choose: trees are counted on a validation year or on days held out of the training years.
 
@@ -49,6 +50,10 @@ TARGET = cl.TARGET
 ROUNDS = 600
 """Trees fitted for the curves, with no early stopping."""
 
+# Note, "Diagnostics after the ladder", reading H.
+LOGGED_ROUNDS = 300
+"""Trees fitted for reading H, more than the stored rule keeps in any of its cells."""
+
 # Note, "Diagnostics after the ladder", reading B.
 GRID: tuple[int, ...] = (10, 25, 50, 75, 100, 150, 200, 300, 400, 500, 600)
 """Numbers of trees at which the validation and the test year are scored."""
@@ -58,6 +63,10 @@ SEEDS: tuple[int, ...] = (0, 1, 2, 3, 4)
 # Note, "Diagnostics after the ladder", reading D.
 HOLD_DAYS, STOP_DAYS, HOLD_ROWS = 0.10, 0.05, 0.05
 """Shares of the training years: whole days to score, whole days to stop on, rows to score."""
+
+# Note, "Diagnostics after the ladder", reading I.
+HOLD_MONTHS, STOP_MONTHS = 0.20, 0.10
+"""Shares of the months of the training years: whole months to score and whole months to stop on."""
 
 # Note, "Diagnostics after the ladder", reading G.
 PROBES: dict[str, dict[str, Any]] = {
@@ -86,6 +95,10 @@ TASKS: tuple[tuple[str, int, str], ...] = (
     ("window", 2011, "D-1"),
     ("probes", 2008, "D-1"),
     ("probes", 2011, "D-1"),
+    ("hold_out_months", 2008, "D-1"),
+    ("hold_out_months", 2011, "D-1"),
+    ("logged", 2008, "D-1"),
+    ("logged", 2011, "H-1"),
 )
 """Kind of task, test year and horizon, in the order they run."""
 
@@ -414,12 +427,18 @@ def seeds(root: Path, year: int, horizon: str, settings: Record) -> Record:
     return {"fits": fits}
 
 
-def hold_out(root: Path, year: int, horizon: str, settings: Record) -> Record:
-    """Reading D: three models fitted once, scored inside the training years and on the test year.
+def hold_out(
+    root: Path, year: int, horizon: str, settings: Record, *, months: bool = False
+) -> Record:
+    """Readings D and I: three models fitted once, scored inside the training years and after them.
 
     Days are held out whole, so that no flight of a scored day is in training. Rows are held out
     too, to show how much sharing a day flatters. A third set of days chooses the number of
     trees, the best of all rounds, so that the trees stop on years like those they learned from.
+
+    With `months`, reading I, the whole months of the calendar take the place of the days. The
+    lagged shares of a route or an airline have one value in a month, so a model can know a month
+    by them. Days held out share their month with the training rows, and months held out do not.
     """
     import numpy as np
     import pandas as pd
@@ -427,10 +446,19 @@ def hold_out(root: Path, year: int, horizon: str, settings: Record) -> Record:
     fold = _fold(year)
     whole, test = _frames(root, horizon, fold.train_years, fold.test_years)
     rng = np.random.default_rng(0)
-    code, days = pd.factorize(whole["flight_date"], sort=True)
-    draw = rng.random(len(days))[code]
-    to_score = draw < HOLD_DAYS
-    to_stop = (draw >= HOLD_DAYS) & (draw < HOLD_DAYS + STOP_DAYS)
+    if months:
+        unit = "months"
+        code, blocks = pd.factorize(whole["ym"], sort=True)
+        # A place in a random order, so that the number of months held out is exact.
+        draw = (rng.permutation(len(blocks)) / len(blocks))[code]
+        score, stop_on = HOLD_MONTHS, STOP_MONTHS
+    else:
+        unit = "days"
+        code, blocks = pd.factorize(whole["flight_date"], sort=True)
+        draw = rng.random(len(blocks))[code]
+        score, stop_on = HOLD_DAYS, STOP_DAYS
+    to_score = draw < score
+    to_stop = (draw >= score) & (draw < score + stop_on)
     rest = ~to_score & ~to_stop
     row = rest & (rng.random(len(whole)) < HOLD_ROWS)
     kept = rest & ~row
@@ -438,18 +466,22 @@ def hold_out(root: Path, year: int, horizon: str, settings: Record) -> Record:
         whole[mask].reset_index(drop=True) for mask in (to_score, to_stop, row, kept)
     )
     del whole
-    places = {"held_out_days": held, "held_out_rows": rows, "test_year": test}
+    places = {f"held_out_{unit}": held, "held_out_rows": rows, "test_year": test}
     record: Record = {
         "n": {
             "train": len(train),
-            "stop_days": len(stop),
+            f"stop_{unit}": len(stop),
             **{name: len(frame) for name, frame in places.items()},
         }
     }
+
+    def read(frame: pd.DataFrame, p: np.ndarray) -> Record:
+        """The scores of one place, with the AUC inside its months."""
+        return scores(_y(frame), p) | {"within_month": within(_y(frame), p, frame["ym"].to_numpy())}
+
     fitted, predicted = fit_linear(train, horizon, settings["linear"], list(places.values()))
     record["linear"] = fitted | {
-        name: scores(_y(frame), p)
-        for (name, frame), p in zip(places.items(), predicted, strict=True)
+        name: read(frame, p) for (name, frame), p in zip(places.items(), predicted, strict=True)
     }
     for label, params in (("stumps", STUMPS), ("trees", {})):
         model, (history,), seconds = fit_rounds(train, [stop], horizon, params, settings)
@@ -457,7 +489,7 @@ def hold_out(root: Path, year: int, horizon: str, settings: Record) -> Record:
         record[label] = {
             "trees": trees,
             "seconds": round(seconds, 2),
-            **{name: scores(_y(f), _after(model, f, horizon, trees)) for name, f in places.items()},
+            **{name: read(f, _after(model, f, horizon, trees)) for name, f in places.items()},
         }
     return record
 
@@ -516,11 +548,83 @@ def probes(root: Path, year: int, horizon: str, settings: Record) -> Record:
     return record
 
 
+def logged(root: Path, year: int, horizon: str, settings: Record) -> Record:
+    """Reading H: the validation score the stopping rule reads, against the model's own predictions.
+
+    The library scores the validation year during the fit on a binned copy of it. The same trees
+    are asked here for their predictions on the same flights, round by round, and once more on a
+    binned copy made as the library makes it. A flight is `new` when one of its categories has a
+    level that no training flight has.
+    """
+    import numpy as np
+    import xgboost as xgb
+
+    count = settings.get("logged_rounds", LOGGED_ROUNDS)
+    fold = _fold(year)
+    train, valid = _frames(root, horizon, fold.train_years, (fold.valid_year,))
+    features = list(tx.HORIZONS[horizon])
+    new = np.zeros(len(valid), dtype=bool)
+    for name in ds.CATEGORICAL:
+        seen = set(train[name].cat.codes.unique())
+        new |= ~valid[name].cat.codes.isin(seen).to_numpy()
+    model, (history,), seconds = fit_rounds(
+        train, [valid], horizon, {}, {**settings, "rounds": count}
+    )
+    y = _y(valid)
+    rounds = [
+        model.predict_proba(valid[features], iteration_range=(0, trees))[:, 1].astype("float64")
+        for trees in range(1, count + 1)
+    ]
+    own = [scores(y, p) for p in rounds]
+    predicted = {
+        "logloss": [entry["log_loss"] for entry in own],
+        "auc": [entry["auc"] for entry in own],
+    }
+    kept = {"logged": _rules(history), "predicted": _rules(predicted)}
+    trees = kept["logged"]["log_loss_patience_40"]
+    options = {"enable_categorical": True, "max_bin": tx.DEFAULT_PARAMS["max_bin"]}
+    reference = xgb.QuantileDMatrix(train[features], _y(train), **options)
+    binned = model.get_booster().predict(
+        xgb.QuantileDMatrix(valid[features], y, ref=reference, **options),
+        iteration_range=(0, trees),
+    )
+    differs = np.abs(binned - rounds[trees - 1]) > 1e-5
+    return {
+        "seconds": round(seconds, 2),
+        "trees_kept": kept,
+        "at_the_stored_rule": {
+            "trees": trees,
+            "log_loss_logged": history["logloss"][trees - 1],
+            "log_loss_predicted": predicted["logloss"][trees - 1],
+            "log_loss_binned_copy": scores(y, binned.astype("float64"))["log_loss"],
+            "auc_logged": history["auc"][trees - 1],
+            "auc_predicted": predicted["auc"][trees - 1],
+        },
+        "largest_gap_log_loss": max(
+            abs(a - b) for a, b in zip(history["logloss"], predicted["logloss"], strict=True)
+        ),
+        "flights": {
+            "all": len(valid),
+            "new": int(new.sum()),
+            "differ": int(differs.sum()),
+            "differ_and_new": int((differs & new).sum()),
+        },
+    }
+
+
 def _work(kind: str, year: int, horizon: str, root: Path, settings: Record) -> Record:
     """One task by its kind. Runs in a process of its own, which gives the memory back."""
     if kind in ("cell", "curve"):
         return curve(root, year, horizon, settings, linear=kind == "cell")
-    done = {"seeds": seeds, "hold_out": hold_out, "window": window, "probes": probes}[kind]
+    if kind == "hold_out_months":
+        return hold_out(root, year, horizon, settings, months=True)
+    done = {
+        "seeds": seeds,
+        "hold_out": hold_out,
+        "window": window,
+        "probes": probes,
+        "logged": logged,
+    }[kind]
     return done(root, year, horizon, settings)
 
 
@@ -661,6 +765,31 @@ def lead_against_seeds(report: Record, ladder: Record) -> list[Record]:
             }
         out.append(entry)
     return out
+
+
+def _held_out(tasks: Sequence[tuple[str, Record]], block: str) -> list[str]:
+    """The table of readings D and I: three models by where they are scored."""
+    places = (block, "held_out_rows", "test_year")
+    return _table(
+        (
+            "cell",
+            "model",
+            "trees",
+            *(p.replace("_", " ") for p in places),
+            *(f"Brier, {p.replace('_', ' ')}" for p in places),
+        ),
+        [
+            (
+                name,
+                label,
+                t[label].get("trees", "none"),
+                *(_f(t[label][p]["auc"]) for p in places),
+                *(_f(t[label][p]["brier"]) for p in places),
+            )
+            for name, t in tasks
+            for label in ("linear", "stumps", "trees")
+        ],
+    )
 
 
 def render(report: Record) -> str:
@@ -856,28 +985,7 @@ def render(report: Record) -> str:
         "",
         "AUC of three models fitted once each, on the same rows.",
     ]
-    places = ("held_out_days", "held_out_rows", "test_year")
-    held = _of(report, "hold_out")
-    lines += _table(
-        (
-            "cell",
-            "model",
-            "trees",
-            *(p.replace("_", " ") for p in places),
-            *(f"Brier, {p.replace('_', ' ')}" for p in places),
-        ),
-        [
-            (
-                name,
-                label,
-                t[label].get("trees", "none"),
-                *(_f(t[label][p]["auc"]) for p in places),
-                *(_f(t[label][p]["brier"]) for p in places),
-            )
-            for name, t in held
-            for label in ("linear", "stumps", "trees")
-        ],
-    )
+    lines += _held_out(_of(report, "hold_out"), "held_out_days")
     lines += ["## E. The training window"]
     lines += _table(
         ("cell", "rows", "n", "linear AUC", "trees AUC", "trees minus linear"),
@@ -957,6 +1065,63 @@ def render(report: Record) -> str:
             "seconds",
         ),
         rows,
+    )
+    lines += [
+        "## H. The validation score the stopping rule reads",
+        "",
+        "The library logs a validation score at each round, and the rule reads it. The same trees",
+        "are then asked for their predictions on the same flights. A flight is new when one of its",
+        "categories has a level that no training flight has.",
+    ]
+    record = _of(report, "logged")
+    lines += _table(
+        (
+            "cell",
+            "trees kept, logged",
+            "trees kept, predictions",
+            "log loss there: logged",
+            "predictions",
+            "binned copy",
+            "AUC there: logged",
+            "predictions",
+            "flights",
+            "new",
+            "predicted apart",
+            "apart and new",
+        ),
+        [
+            (
+                name,
+                t["trees_kept"]["logged"]["log_loss_patience_40"],
+                t["trees_kept"]["predicted"]["log_loss_patience_40"],
+                *(_f(at[f"log_loss_{k}"]) for k in ("logged", "predicted", "binned_copy")),
+                *(_f(at[f"auc_{k}"]) for k in ("logged", "predicted")),
+                *(f"{t['flights'][k]:,}" for k in ("all", "new", "differ", "differ_and_new")),
+            )
+            for name, t in record
+            for at in (t["at_the_stored_rule"],)
+        ],
+    )
+    lines += [
+        "## I. Whole months held out",
+        "",
+        "As D, with whole months held out in place of days. The second table is the AUC inside",
+        "months, which leaves out the order between them.",
+    ]
+    held = _of(report, "hold_out_months")
+    lines += _held_out(held, "held_out_months")
+    lines += _table(
+        ("cell", "model", "inside months, held out months", "inside months, test year"),
+        [
+            (
+                name,
+                label,
+                _f(t[label]["held_out_months"]["within_month"]),
+                _f(t[label]["test_year"]["within_month"]),
+            )
+            for name, t in held
+            for label in ("linear", "stumps", "trees")
+        ],
     )
     seconds = report["seconds"]
     lines += [
