@@ -80,6 +80,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 - **Two works in the bibliography**, Calvano et al. (2020) and Waltman and
   Kaymak (2008), from their Crossref records. The first was read in abstract,
   and of the second only the title is stated.
+- **A measurement of the records equal in every field in the VRA files**,
+  `docs/notes/repeated-records.md`, with `scripts/measure_repeated_records.py`
+  and `reports/repeated_records.json`: where they are, which reading of them
+  the article's flight counts agree with, and what counting each once would
+  move. No table, score or definition changes.
 
 ### Fixed
 

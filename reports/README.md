@@ -78,6 +78,10 @@ matplotlib in the SAPIANS figure style
 - `requirements.json`: time and peak memory of the offline recipes, the
   machine and the software versions. Written by
   `scripts/measure_requirements.py`.
+- `repeated_records.json`: the records of the VRA files equal in every field
+  and what counting each once would move. Written by
+  `scripts/measure_repeated_records.py` and read in
+  `docs/notes/repeated-records.md`.
 - `summary.json`: every headline number the two READMEs, `data/README.md`
   and `CONTRIBUTING.md` quote, read from the manifests, the tables and the
   report files above by `airline-delays summary`; `scripts/check_prose_numbers.py`

@@ -22,6 +22,12 @@ tools around it, not stages of it:
   beside the run it replaced, read from the git history, and every value of
   `reports/summary.json` that moved; writes
   `reports/prediction/run_comparison.json` and `run_comparison.md`.
+- `measure_repeated_records.py`: the records of the raw VRA files that are
+  equal in every field, by file, month and universe, and what counting each
+  once would move in the reconstruction panel, beside the article's estimation
+  panel; it needs `data/raw/`, `data/staged/` and `data/derived/ml/`, changes
+  no table and writes `reports/repeated_records.json`
+  (`docs/notes/repeated-records.md`).
 - `monograph_airports.py`: joins `data/external/monograph_airports.csv`
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that
