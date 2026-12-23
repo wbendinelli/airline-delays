@@ -245,3 +245,47 @@ uses one.
    open, a music player among them. That bears on the seconds and not on the scores, which repeat.
 2. **Comments and docstrings of the module were completed after the fits.** The code itself did not
    change after commit `447c5fb`, on which every fit was made.
+
+## Diagnostics after the ladder
+
+Added on 2026-12-23, after the ladder was finished and read, and before any fit below. The
+question is why the linear model scores close to the boosted trees. These readings describe. They
+change no step of the ladder and choose no setting.
+
+**What was known.** The scores of the ladder and of the stored run on every test year, and the
+spread of XGBoost over five seeds in the folds of 2006 and 2013. The folds below were picked with
+that in view: 2007 and 2008 because the linear model is ahead there on the day before, and 2011
+because the trees are ahead there by about as much as anywhere. 2013 has the most training rows
+and a measured seed spread, but one linear fit on it took more than seven minutes in the ladder,
+so only the trees are fitted there. The folds are not a sample of the years, and what they show is
+not an average over years.
+
+**Rules.** The number of trees kept is always decided on a validation year or on days held out of
+the training years. Scores on a test year are printed beside it to describe. Every fit uses the
+settings of the ladder except for the one thing the row names. One fit at a time, 8 threads.
+
+**The explanations.** (1) The comparison is not like for like. (2) This XGBoost is weak: its
+stopping rule, its settings or its handling of categories. (3) The signal is mostly additive in
+these columns. (4) What the trees learn beyond the line does not carry to later years. (5) The two
+order the flights alike, or they differ and tie by accident.
+
+| Diagnostic | Where | What it would show |
+|---|---|---|
+| **A. Same rows, same columns.** The code of both models is read, and the linear model and the trees are fitted again on one frame in one process | 2008 and 2011, both horizons | Both must return the stored scores. If they do not, (1) stands. A leak shared by both would not show here |
+| **B. Score by number of trees.** 600 rounds with no early stopping; log loss and AUC on the validation year at every round. Four rules compared: log loss or AUC, stopping after 40 rounds without gain or taking the best of the 600 | the same four cells, and 2007 and 2013 on the day before | (2) predicts that validation AUC keeps rising well after the round log loss picks. If it is flat there, the rule costs no ranking |
+| **C. Agreement.** Rank correlation of the two predictions on the same flights, the flights both put in their top tenth, the AUC of each where they part most, with and without a linked inbound leg, and inside each month. The mean of the two in log-odds, with equal weights | the four cells | (5) alike: high correlation, and the mean adds nothing. (5) by accident: lower correlation, and the mean beats both. If the linear lead goes away inside months, it comes from the order of the months and not of the flights in them |
+| **D. When time does not move.** Whole days (10%) and then rows (5%) are held out of the training years at random, another 5% of days chooses the number of trees. The linear model, trees of one cut (curves but no interaction, rate 0.3) and the predictor's trees are each fitted once and scored on the held-out days, the held-out rows and the later test year | 2008 and 2011, day before | (3) predicts a small gap also inside the years, and one-cut trees close to the full ones. (4) predicts a wide gap inside the years that shrinks on the later year. Held-out rows share their day with training rows, so they flatter whatever memorises a day |
+| **E. Size of the training window.** Both models on the last two training years, and on as many rows drawn from all of them | 2011, day before | If trees need more rows than the line, the gap is smaller in both. If only the recent window changes it, the age of the data matters and not the size |
+| **F. Seed spread.** The stored settings under seeds 0 to 4 | 2007 day before, 2008 both horizons | Whether the linear lead is wider than the spread of XGBoost in the same cell |
+| **G. One setting at a time.** One-hot splits for every category; depth 4 in place of 7; rate 0.03 in place of 0.08 with room for 3000 trees | 2008 and 2011, day before | (2) predicts a better validation score by more than the seed spread. This is a probe of three settings, not a search, and none is adopted |
+
+Limits known in advance. The validation year is scored by the same model that stopped on it, so
+its score is a little favourable to the rule that chose. One seed for everything but F. The fold of 2011
+trains on years in which most arrivals are recorded only in alteration bulletins (ADR-0017) and
+tests on a year in which every arrival is, so its test year differs in the record as well as in
+the traffic. In D the
+models read fewer rows than in the ladder. A probe that shows no gain does not show that a search
+would find none.
+
+The code is `src/airline_delays/prediction/complexity_ladder_diagnostics.py`. The readings are
+`complexity_ladder_diagnostics.json` and `.md` under `reports/prediction/`.
