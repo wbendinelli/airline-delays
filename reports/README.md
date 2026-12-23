@@ -44,12 +44,16 @@ matplotlib in the SAPIANS figure style
 - `prediction/`: `rolling.json` (the headline: one entry per test year
   2006-2013, both horizons), `fixed.json` (the illustrative split, four
   targets), `calibration.json`, `importance.json`, `dataset.json` (the
-  per-year accounting of the modelling table), `leakage.json` (the nine
+  per-year accounting of the modelling table), `leakage.json` (the
   checks run against the real dataset), the sensitivity files
   `rolling_reading_A.json` and `dataset_reading_A.json`,
   `null_actual_by_carrier.csv` and `results.md`. Written by
   `airline-delays predict`, except the CSV, which `just null-actual-by-carrier`
-  writes from `data/staged/`.
+  writes from `data/staged/`. Two comparisons sit beside them:
+  `build_comparison.json`, two builds of the modelling table (ADR-0033),
+  written by `scripts/compare_modelling_tables.py`; and
+  `run_comparison.json` with `run_comparison.md`, the stored run before
+  and after it was refitted, written by `scripts/compare_prediction_runs.py`.
 - `theory/`: `model.json` (every identity of the congestion model with
   whether it holds, the reaction-slope bounds, the tolls, numeric examples,
   comparative statics, the low-cost entrant extension, the primer's discrete
