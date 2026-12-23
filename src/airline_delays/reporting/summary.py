@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime
+from itertools import pairwise
 from pathlib import Path
 from statistics import median
 from typing import Any
@@ -22,6 +24,11 @@ from airline_delays.estimation.specification import REQUIRED_COLUMNS
 from airline_delays.staging import git_commit
 
 SUMMARY_PATH: Path = paths.REPORTS / "summary.json"
+
+FETCH_BREAK_S = 3600
+
+"""A longer gap between two recorded files is the time between two runs of
+`airline-delays fetch`: inside the committed run the longest is 19 seconds."""
 
 
 def _json(path: Path) -> dict[str, Any]:
@@ -35,18 +42,29 @@ def _parquet_shape(path: Path) -> tuple[int, int]:
     return metadata.num_rows, metadata.num_columns
 
 
+def _fetch_minutes(retrieved_at: list[str]) -> float | None:
+    """The minutes of the `fetch` run that recorded the most files.
+
+    A file recorded later, with `--update-manifest`, belongs to another run, and
+    the months between the two are not download time.
+    """
+    if not retrieved_at:
+        return None
+    stamps = sorted(datetime.fromisoformat(stamp) for stamp in retrieved_at)
+    runs = [[stamps[0]]]
+    for before, after in pairwise(stamps):
+        if (after - before).total_seconds() > FETCH_BREAK_S:
+            runs.append([])
+        runs[-1].append(after)
+    run = max(runs, key=len)
+    return round((run[-1] - run[0]).total_seconds() / 60, 1)
+
+
 def _reconstruction(previous: dict[str, Any]) -> dict[str, Any]:
     import pandas as pd
 
     raw = _json(paths.RAW / "manifest.json")
     years = sorted({int(entry["year"]) for entry in raw["files"]})
-    retrieved = sorted(entry["retrieved_at"] for entry in raw["files"])
-    fetch_minutes = None
-    if retrieved:
-        from datetime import datetime
-
-        begun, ended = (datetime.fromisoformat(retrieved[0]), datetime.fromisoformat(retrieved[-1]))
-        fetch_minutes = round((ended - begun).total_seconds() / 60, 1)
     out: dict[str, Any] = {
         "raw": {
             "files": raw["n_files"],
@@ -54,7 +72,7 @@ def _reconstruction(previous: dict[str, Any]) -> dict[str, Any]:
             "gigabytes": round(raw["total_bytes"] / 1e9, 2),
             "years": [years[0], years[-1]],
             "retrieved_on": raw["generated_at"][:10],
-            "fetch_minutes": fetch_minutes,
+            "fetch_minutes": _fetch_minutes([entry["retrieved_at"] for entry in raw["files"]]),
         }
     }
     staged_manifest = paths.STAGED / "manifest.json"

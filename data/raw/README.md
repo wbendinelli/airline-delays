@@ -23,13 +23,16 @@ series this repository was built from:
   target as `VRA_*.csv.new`, which no later stage reads, goes on with the other
   files and exits with code 1.
 - **The file has no entry.** It is recorded.
+- **ANAC no longer lists a file the manifest has.** The command names it, keeps
+  the entry and exits with code 1. No flag removes an entry: a listing that
+  came back incomplete looks the same.
 
-A file already on disk whose sha256 matches is skipped, so a rerun downloads
-only what is missing or altered here. `airline-delays fetch --force` downloads
-everything again and checks it, which is how to ask whether ANAC still serves
-the same files. `airline-delays fetch --update-manifest` records a download
-that differs, on purpose. With `--raw-dir`, the manifest is the one in that
-folder.
+A file already on disk whose sha256 matches is skipped, listed or not, so a
+rerun downloads only what is missing or altered here. `airline-delays fetch
+--force` downloads everything again and checks it, which is how to ask whether
+ANAC still serves the same files. `airline-delays fetch --update-manifest`
+records a download that differs, on purpose. With `--raw-dir`, the manifest is
+the one in that folder.
 
 Processing reads this directory **year by year**, never two full raw scans at
 once: see `CLAUDE.md`.

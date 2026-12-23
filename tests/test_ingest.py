@@ -8,6 +8,7 @@ listing and a stubbed download in a temporary folder.
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -317,5 +318,48 @@ class TestFetchAgainstTheManifest:
         lines: list[str] = []
         with pytest.raises(ingest.ManifestMismatchError) as caught:
             lines.extend(ingest.fetch(clone, years=(2002,)))
-        assert caught.value.files == ["data/raw/vra/2002/VRA_20021.csv"]
+        assert caught.value.differing == ["data/raw/vra/2002/VRA_20021.csv"]
+        assert caught.value.missing == []
         assert any(line.startswith("  ok   VRA_20023.csv") for line in lines)
+
+    @pytest.mark.parametrize("options", [(), ("--update-manifest",)])
+    def test_a_file_the_server_no_longer_lists_fails_and_keeps_its_entry(
+        self, clone: Path, server: dict[str, bytes], options: tuple[str, ...]
+    ) -> None:
+        before = (clone / "manifest.json").read_bytes()
+        del server["VRA_20022.csv"]
+        result = self.run(clone, *options)
+        assert result.exit_code == 1
+        assert "FAIL VRA_20022.csv" in result.output
+        assert (clone / "manifest.json").read_bytes() == before
+        assert sorted(p.name for p in clone.glob("vra/2002/*")) == [
+            "VRA_20021.csv",
+            "VRA_20023.csv",
+        ]
+
+    def test_an_empty_listing_is_not_a_verified_download(
+        self, clone: Path, server: dict[str, bytes]
+    ) -> None:
+        server.clear()
+        with pytest.raises(ingest.ManifestMismatchError) as caught:
+            list(ingest.fetch(clone, years=(2002,)))
+        assert [Path(file).name for file in caught.value.missing] == list(self.NAMES)
+
+    def test_a_good_copy_on_disk_stands_in_for_the_listing_unless_forced(
+        self, clone: Path, server: dict[str, bytes]
+    ) -> None:
+        assert self.run(clone).exit_code == 0
+        del server["VRA_20022.csv"]
+        assert self.run(clone).exit_code == 0
+        assert self.run(clone, "--force").exit_code == 1
+        assert (clone / "vra" / "2002" / "VRA_20022.csv").exists()
+
+    def test_a_year_outside_the_window_is_not_reported(
+        self, clone: Path, server: dict[str, bytes]
+    ) -> None:
+        manifest = ingest.Manifest.load(clone / "manifest.json")
+        entry = next(iter(manifest.entries.values()))
+        other = "data/raw/vra/2003/VRA_20031.csv"
+        manifest.entries[other] = replace(entry, file=other, year=2003)
+        manifest.save()
+        assert self.run(clone).exit_code == 0

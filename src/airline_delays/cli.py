@@ -91,9 +91,12 @@ def fetch(
         for line in fetch_raw(target, years=years, force=force, update_manifest=update_manifest):
             typer.echo(line)
     except ManifestMismatchError as exc:
-        for file in exc.files:
+        for file in exc.differing:
             typer.echo(f"fetch: {file} is not the file the manifest records", err=True)
-        typer.echo("fetch: to record what ANAC serves now, add --update-manifest", err=True)
+        for file in exc.missing:
+            typer.echo(f"fetch: {file} is in the manifest and ANAC does not list it", err=True)
+        if exc.differing:
+            typer.echo("fetch: to record what ANAC serves now, add --update-manifest", err=True)
         raise typer.Exit(code=1) from exc
 
 

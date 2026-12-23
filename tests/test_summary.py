@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from airline_delays import reporting
+from airline_delays.reporting.summary import _fetch_minutes
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = (
@@ -64,6 +65,13 @@ def test_the_headline_values_are_what_the_artefacts_say(built: dict) -> None:
     assert built["theory"]["n_identities"] == built["theory"]["n_holding"]
     assert built["prediction"]["rolling"]["folds"] == 8
     assert built["registry"]["columns_by_layer"]["article_panel"] == 52
+
+
+def test_a_file_recorded_later_does_not_stretch_the_download_time() -> None:
+    first_run = [f"2026-09-05T04:{minute:02d}:00+00:00" for minute in range(18)]
+    assert _fetch_minutes(first_run) == 17.0
+    assert _fetch_minutes([*first_run[:5], *first_run[6:], "2027-03-01T10:00:00+00:00"]) == 17.0
+    assert _fetch_minutes([]) is None
 
 
 def test_the_committed_summary_is_fresh() -> None:
