@@ -113,7 +113,7 @@ Each moves against its own sign. For both to pass zero, $`bC > |a|V_a`$ and $`|a
 
 ### H3a: entry and a route the entrant does not fly
 
-Entry lowers airport concentration from $`H_0`$ to $`H_1`$ and the incumbents move a share $`x`$ of their peak load. The route term cancels. The change in delay is zero at
+Entry lowers airport concentration from $`H_0`$ to $`H_1`$ and the incumbents move a share $`x`$ of the flights in the peak, the entrant's included. The route term cancels. The change in delay is zero at
 
 ```math
 x = \frac{(H_{0} - H_{1})}{H_{0} + 1}

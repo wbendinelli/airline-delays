@@ -433,8 +433,8 @@ def _derivations() -> list[tuple[str, list[str | sp.Basic]]]:
             [
                 (
                     "Entry lowers airport concentration from $`H_0`$ to $`H_1`$ and the incumbents "
-                    "move a share $`x`$ of their peak load. The route term cancels. The change in "
-                    "delay is zero at"
+                    "move a share $`x`$ of the flights in the peak, the entrant's included. The "
+                    "route term cancels. The change in delay is zero at"
                 ),
                 sp.Eq(u.x, d["entry.full_offset_response"]),
                 (

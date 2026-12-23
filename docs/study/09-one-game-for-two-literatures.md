@@ -281,7 +281,8 @@ competition makes them cut costs. Bubalo and Gaggero (2015) find the contrary
 ### The airport side, H3a
 
 **[Formalisation]** Suppose that with a low-cost carrier in the city the
-incumbents move a share $`x`$ of their load out of the congested period. The
+incumbents move flights out of the congested period. Write $`x`$ for what they
+move, as a share of all the flights in that period, the entrant's included. The
 article suggests this reading: a depeaking of the incumbents' schedule, or
 better management of the network (Section 4, p. 49). Delay becomes
 
