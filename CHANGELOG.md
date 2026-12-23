@@ -91,6 +91,10 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   `reports/theory/unified.md` is regenerated. The archived session briefs of
   2026-12-22, under `discussions/2026-12-22/`, keep the earlier wording beside
   the equation and are not edited.
+- **`reports/README.md` lists what `reports/prediction/` holds now.** It gave
+  a count of checks for `leakage.json` that the refitted run no longer has, and
+  did not name the two comparison files. The count is gone and the files are
+  listed.
 - **Two builds of the prediction's modelling table are the same table**
   (ADR-0033). Where two records of one flight number shared a scheduled
   minute, DuckDB returned either one first, and two builds from the same
