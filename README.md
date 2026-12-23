@@ -220,7 +220,7 @@ year at a time. Each recipe wraps one command of `uv run airline-delays --help`;
 | Estimation | `just estimate` | article panel -> `reports/replication/` | under a minute |
 | Other choices, an extension | `just robustness` | article panel -> `reports/replication/`, Appendix E | see Appendix B |
 | Entry as an event, an extension | `just event-study` | reconstruction panel -> `reports/extensions/` | see Appendix B |
-| Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 25 s, then 2,344 s |
+| Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 27 s, then 1,310 s |
 | Theory | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | see Appendix B |
 | Reporting | `just exhibits`, `just summary` | the artefacts -> `reports/exhibits/`, `reports/summary.json` | seconds |
 
@@ -280,14 +280,14 @@ protocol fixed in advance closed at its second pilot.
 
 | Horizon | Information | AUC over the eight rolling folds, 2006-2013 |
 |---|---|---|
-| Day ahead (key `D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 |
-| Inbound delay known (key `H-1`), a bound | the day-ahead features plus the inbound leg's actual delay | 0.757-0.824 |
+| Day ahead (key `D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.742 |
+| Inbound delay known (key `H-1`), a bound | the day-ahead features plus the inbound leg's actual delay | 0.755-0.826 |
 
 The learner is XGBoost: gradient-boosted trees with native categorical
 features and early stopping on the validation year of each fold.
 The target is `late15_arr`, an arrival more than fifteen minutes late, over
 10,200,560 scheduled flights of 2000-2013, with 46 day-ahead features. The
-stored run passed 3 leakage checks, which test what a feature's values may
+stored run passed 5 leakage checks, which test what a feature's values may
 know, and 6 integrity checks on names, keys, targets and the calendar. The
 previous month's route prevalence scores 0.608-0.673 on
 the same folds. On the 20-35% of flights with a linked inbound leg, the

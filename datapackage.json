@@ -9115,7 +9115,7 @@
       "name": "flights_features",
       "x-path-pattern": "data/derived/ml/year=*/part-0.parquet",
       "format": "parquet",
-      "description": "Flight-level modelling table for delay prediction: one row per scheduled flight of the replication universe (ADR-0002), pre-departure features only (ADR-0009), targets null where ADR-0012 leaves no actual timestamp. Partitioned by year, about 313 MB, rebuilt in about 25 seconds by `just predict-dataset` and therefore not tracked in git (ADR-0004).",
+      "description": "Flight-level modelling table for delay prediction: one row per scheduled flight of the replication universe (ADR-0002), pre-departure features only (ADR-0009), targets null where ADR-0012 leaves no actual timestamp. Partitioned by year, about 162 MB, rebuilt in about 27 seconds by `just predict-dataset` and therefore not tracked in git (ADR-0004).",
       "x-command": "just predict-dataset",
       "x-approx-bytes": 316000000,
       "x-manifest": "data/derived/ml/manifest.json",
@@ -9245,7 +9245,7 @@
             "name": "leg_index",
             "type": "integer",
             "title": "count",
-            "description": "Position of this leg in the day's chain for the same airline and flight number, 1 for the first.",
+            "description": "Position of this leg in the day's chain for the same airline and flight number, by scheduled departure, 1 for the first. Legs scheduled to leave at the same minute share the position (ADR-0033).",
             "x-aggregation": "mean",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           },
@@ -9517,7 +9517,7 @@
             "name": "prev_leg",
             "type": "integer",
             "title": "flag",
-            "description": "1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs.",
+            "description": "1 when a previous leg of the same airline and flight number, on the same day, is scheduled to arrive at this flight's origin airport before it departs. Where several are, the inbound leg is the one scheduled to arrive last; ADR-0033 says which record is read when two share that minute.",
             "x-aggregation": "sum",
             "x-source": "derived in airline_delays.prediction.dataset from data/staged and the fact table"
           },

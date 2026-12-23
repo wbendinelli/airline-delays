@@ -13,10 +13,16 @@ disk: CI's ordinary job has no `data/staged/` and therefore no `data/derived/`
 (ADR-0004, `CLAUDE.md`), so the rebuild this test performs cannot run there.
 It runs wherever `just fact && just panel` has already been executed, which
 is exactly where a stale second edit is possible.
+
+The last class asks the same of the stored scores of the predictor. It needs
+`data/derived/ml/` and fits two models, so it carries no `analysis` mark:
+`just check-analysis` refits nothing.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -48,6 +54,11 @@ def _checksum(frame: pd.DataFrame) -> int:
     import pandas as pd
 
     return int(pd.util.hash_pandas_object(frame.reset_index(drop=True), index=False).sum())
+
+
+def _sha256(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 @pytest.mark.analysis
@@ -223,3 +234,53 @@ class TestOneYearOfTheFactTableRebuilds:
         right = committed[columns].sort_values(keys).reset_index(drop=True)
         assert len(left) == len(right)
         pd.testing.assert_frame_equal(left, right, check_dtype=False, check_categorical=False)
+
+
+class TestARefitRepeatsTheStoredScores:
+    """One fold of the predictor, fitted again on the same table, gives the committed scores."""
+
+    FOLD = "rolling_2006"
+    SCORES = ("auc", "pr_auc", "brier", "best_iteration")
+
+    def test_a_refit_repeats_the_stored_scores(self) -> None:
+        from airline_delays.prediction import dataset as ds
+        from airline_delays.prediction import run as prediction_run
+        from airline_delays.prediction import split as sp
+        from airline_delays.prediction import train as tx
+
+        files = sorted(ds.DATASET_DIR.glob("year=*/part-0.parquet"))
+        if not files:
+            pytest.skip("data/derived/ml/ is absent (run `just predict-dataset` first)")
+        reports = ROOT / "reports" / "prediction"
+        # The files are hashed here: the manifest beside them could be of another build.
+        on_disk = ds.table_digest(
+            (int(path.parent.name.removeprefix("year=")), _sha256(path)) for path in files
+        )
+        fitted_on = json.loads((reports / "dataset.json").read_text("utf-8"))["table_sha256"]
+        if on_disk != fitted_on:
+            pytest.skip(
+                f"data/derived/ml/ has the digest {on_disk[:12]} and the stored run was fitted "
+                f"on {fitted_on[:12]}: a difference would say nothing about the learner"
+            )
+
+        rolling = json.loads((reports / "rolling.json").read_text("utf-8"))
+        meta = rolling["meta"]
+        # The report leaves out two entries, the objective and the metric of early stopping.
+        reported = {k: v for k, v in tx.DEFAULT_PARAMS.items() if k in meta["params"]}
+        assert meta["params"] == reported, "the settings changed; run `just predict`"
+        assert meta["early_stopping_rounds"] == tx.EARLY_STOPPING_ROUNDS
+        stored = next(fold for fold in rolling["folds"] if fold["name"] == self.FOLD)
+        again = prediction_run.run_fold(
+            next(fold for fold in sp.rolling_origin() if fold.name == self.FOLD),
+            target=stored["target"],
+            horizons=tuple(meta["horizons"]),
+            dataset_dir=ds.DATASET_DIR,
+            learner=meta["learner"],
+            sample_rate=meta["sample_rate"],
+            jobs=8,  # the default of `airline-delays predict`
+            calibrate=False,
+        )
+        for horizon in meta["horizons"]:
+            fresh = {key: again["models"][horizon][key] for key in self.SCORES}
+            committed = {key: stored["models"][horizon][key] for key in self.SCORES}
+            assert fresh == committed, horizon

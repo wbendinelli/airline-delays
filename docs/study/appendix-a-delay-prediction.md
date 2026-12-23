@@ -102,7 +102,7 @@ forecast is made. An **integrity check** reads names, keys, targets or the
 calendar: it says that the table is what it claims to be, and a leak could still
 sit inside a column that passes.
 
-The stored run of `just predict` holds nine: 3 leakage checks
+The stored run of `just predict` holds eleven: 5 leakage checks
 (`prediction.leakage_checks`) and 6 integrity checks
 (`prediction.integrity_checks`), run on the first and the last year of the real
 dataset, with the years, the number of rows and the result in
@@ -113,6 +113,8 @@ dataset, with the years, the number of rows and the result in
 | `lag_windows_closed` | the route's lagged late rate matches the rate at t-1 and not the one at t, in the cells where the two differ |
 | `movements_from_schedule` | the count of movements per airport-day-hour is rebuilt from the scheduled times only |
 | `first_year_has_no_p90` | the busy-hour flag uses the p90 of the previous calendar year; the first year does not have it |
+| `lagged_features_use_earlier_months` | each of the 14 features read from earlier months, `flight_no_late15_l3` included, can be rebuilt for month t with month t and everything later removed |
+| `inbound_delay_ignores_the_clock` | the second horizon carries the inbound leg's own arrival delay, whether or not that leg had landed one hour before departure |
 
 | Integrity check | What it imposes |
 |---|---|
@@ -123,19 +125,13 @@ dataset, with the years, the number of rows and the result in
 | `targets_null_without_actual` | the target follows exactly the three rules of section 1 |
 | `calendar_matches_the_table` | the holiday flags match `data/external/holidays.csv` |
 
-The three leakage checks left two questions open: the strongest feature,
-`flight_no_late15_l3`, was tested by none of them, and neither was the clock of
-the second horizon. Two more leakage checks now ask them. The stored run predates
-both (`prediction.checks_not_in_the_stored_run`), so they have passed on the
-versioned sample of `tests/fixtures/` and not yet on the real dataset; the next
-full run stores their result.
+The last two leakage checks ask what the first three left open: the strongest
+feature, `flight_no_late15_l3`, and the clock of the second horizon. They were
+written after the run of 2026-09-05, and the run of 2026-12-23 is the first to
+hold them on the real dataset (`prediction.checks_not_in_the_stored_run` counts
+the checks a stored run lacks, now none).
 
-| Leakage check, added after the stored run | What it imposes |
-|---|---|
-| `lagged_features_use_earlier_months` | each of the 14 features read from earlier months, `flight_no_late15_l3` included, can be rebuilt for month t with month t and everything later removed |
-| `inbound_delay_ignores_the_clock` | the second horizon carries the inbound leg's own arrival delay, whether or not that leg had landed one hour before departure |
-
-The second does not say that the feature is available one hour ahead. It says
+`inbound_delay_ignores_the_clock` does not say that the feature is available one hour ahead. It says
 that this page describes it correctly (limit 2 below). All eleven checks run on
 the sample at every `pytest`. There, companion tests plant the leak and require
 the check to fail, and one rewrites every outcome from a given month on, rebuilds
@@ -166,8 +162,8 @@ evaluation design, not a tuned model. The target is `late15_arr`.
 
 | Horizon | Information | AUC over the eight folds | Median AUC | Median PR-AUC | Median Brier |
 |---|---|---|---|---|---|
-| Day ahead (`D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.741 | 0.726 | 0.462 | 0.163 |
-| Inbound delay known (`H-1`), a bound: limit 2 below | the day-ahead features plus the realised arrival of the previous leg | 0.757-0.824 | 0.788 | 0.604 | 0.143 |
+| Day ahead (`D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.742 | 0.725 | 0.462 | 0.163 |
+| Inbound delay known (`H-1`), a bound: limit 2 below | the day-ahead features plus the realised arrival of the previous leg | 0.755-0.826 | 0.788 | 0.604 | 0.143 |
 | baseline: route prevalence at t-1 | the rate of the route in the previous month | 0.608-0.673 | n/a | n/a | n/a |
 | baseline: group prevalence at t-1 | the rate of the group in the previous month | 0.549-0.641 | n/a | n/a | n/a |
 
@@ -175,6 +171,12 @@ Keys: `prediction.rolling.horizons.D-1` and `.H-1` (`auc_min`, `auc_max`,
 `auc_median`, `pr_auc_median`, `brier_median`) and
 `prediction.rolling.baselines.route_prevalence_l1` and `.group_prevalence_l1`
 (`auc_min`, `auc_max`).
+
+The run is of 2026-12-23. The one it replaces, of 2026-09-05, was fitted on a
+table built before the fixed row order and the rule of ADR-0033.
+`reports/prediction/run_comparison.md` sets every score of the two side by side:
+over the 16 cells of the rolling origin the largest change is 0.0019 in AUC and
+0.0010 in Brier.
 
 Three readings. The second horizon beats the first in every year, and the gain
 is the value of the inbound delay once it is known, which is rarely one hour
@@ -197,7 +199,7 @@ because it uses the inbound leg's delay even where that leg had not landed: only
 before the scheduled departure in the eight test years, and 3.0% to 5.5% in
 2010-2013 (`inbound_landed_one_hour_before_recorded_years`; limit 2 below).*
 
-Knowing the inbound delay adds between 0.042 and 0.093 of AUC to the day-ahead forecast
+Knowing the inbound delay adds between 0.040 and 0.094 of AUC to the day-ahead forecast
 (`gain_auc_min`, `gain_auc_max`), and the gain is smallest in 2013 and largest
 in 2006. The PR-AUC falls with the share of late flights, so it is read against
 the dashed line of its own year and not across years.
@@ -210,7 +212,7 @@ not the population.
 
 | Horizon | AUC on the linked subset, eight folds | Key |
 |---|---|---|
-| Day ahead | 0.705-0.760 | `prediction.rolling.horizons.D-1.linked_subset_auc_min`, `linked_subset_auc_max` |
+| Day ahead | 0.707-0.760 | `prediction.rolling.horizons.D-1.linked_subset_auc_min`, `linked_subset_auc_max` |
 | Inbound delay known | 0.869-0.934 | `prediction.rolling.horizons.H-1.linked_subset_auc_min`, `linked_subset_auc_max` |
 
 Measured on the same population, the inbound delay is worth a good deal more
@@ -218,9 +220,10 @@ than the table of section 4 suggests: there it is diluted by the flights with
 no identifiable link, to which it adds nothing. Permutation importance tells the
 same story from the other side: in the 2013 fold, `flight_no_late15_l3` (the
 history of the flight number itself over the three previous months) is the
-strongest single feature at both horizons, followed by `sched_block_min` and
-`distance_km` (`reports/prediction/importance.json`); `prev_arr_delay_min`
-appears behind them at the second horizon because `prev_late15` is the same signal in binary
+strongest single feature at both horizons, followed by `sched_block_min`
+(`reports/prediction/importance.json`). `distance_km` is third on the day ahead.
+At the second horizon `prev_arr_delay_min` is third and `distance_km` fourth:
+the inbound delay ranks no higher because `prev_late15` is the same signal in binary
 form, and shuffling one while leaving the other intact underestimates both.
 
 ## 6. Calibration, year by year
@@ -231,27 +234,27 @@ of the eight folds. The gap is observed minus predicted, in percentage points.
 
 | Test year | Late in the training years | Observed | Predicted, day ahead | Gap | Predicted, inbound delay known | Gap |
 |---|---|---|---|---|---|---|
-| 2006 | 0.199 | 0.302 | 0.221 | +8.0 | 0.252 | +5.0 |
-| 2007 | 0.213 | 0.411 | 0.350 | +6.1 | 0.367 | +4.3 |
-| 2008 | 0.231 | 0.286 | 0.321 | -3.5 | 0.306 | -1.9 |
-| 2009 | 0.262 | 0.202 | 0.219 | -1.6 | 0.212 | -1.0 |
-| 2010 | 0.266 | 0.243 | 0.222 | +2.2 | 0.216 | +2.7 |
-| 2011 | 0.256 | 0.245 | 0.245 | +0.1 | 0.241 | +0.4 |
-| 2012 | 0.254 | 0.215 | 0.231 | -1.7 | 0.225 | -1.0 |
-| 2013 | 0.252 | 0.163 | 0.173 | -1.0 | 0.169 | -0.6 |
+| 2006 | 0.199 | 0.302 | 0.221 | +8.0 | 0.249 | +5.3 |
+| 2007 | 0.213 | 0.411 | 0.346 | +6.4 | 0.369 | +4.1 |
+| 2008 | 0.231 | 0.286 | 0.324 | -3.8 | 0.303 | -1.7 |
+| 2009 | 0.262 | 0.202 | 0.216 | -1.4 | 0.214 | -1.1 |
+| 2010 | 0.266 | 0.243 | 0.222 | +2.1 | 0.221 | +2.2 |
+| 2011 | 0.256 | 0.245 | 0.243 | +0.3 | 0.240 | +0.5 |
+| 2012 | 0.254 | 0.215 | 0.228 | -1.4 | 0.223 | -0.8 |
+| 2013 | 0.252 | 0.163 | 0.175 | -1.3 | 0.170 | -0.7 |
 
 Calibration depends on the year, and 2013 is among the good ones. In 2006 the
 day-ahead model expected 22.1% of the flights to be late and 30.2% were; in 2007,
-the peak of the air traffic crisis, 35.0% against 41.1%. In 2006 the miss runs
-through the bins that hold most of the flights: where the model said 0.247, 0.358
-were late, and where it said 0.344, 0.485 were. In 2008 it erred the other way,
-32.1% against 28.6%. From 2009 on the yearly gap stays within 2.2 points, and in
-2011 it closes to 0.1. Knowing the inbound delay narrows the gap in six of the
+the peak of the air traffic crisis, 34.6% against 41.1%. In 2006 the miss runs
+through the bins that hold most of the flights: where the model said 0.247, 0.354
+were late, and where it said 0.344, 0.490 were. In 2008 it erred the other way,
+32.4% against 28.6%. From 2009 on the yearly gap stays within 2.1 points, and in
+2011 it closes to 0.3. Knowing the inbound delay narrows the gap in six of the
 eight years and widens it in 2010 and 2011. The late rate of the training years
 does not account for the sign: it was below the test year's in 2008, when the
 model expected too many late flights, and above it in 2010, when it expected too
 few. The highest day-ahead bins hold few flights and can be far off: in 2013,
-230 flights were given a mean probability of 0.936 and a share of 0.543 were late. A
+196 flights were given a mean probability of 0.923 and a share of 0.566 were late. A
 user of these probabilities, and not only of the ranking, would have to
 recalibrate them on recent months; this repository does not.
 
@@ -272,10 +275,10 @@ why the rolling origin is the main result.
 
 | Target | AUC, day ahead | AUC, inbound delay known |
 |---|---|---|
-| `late15_arr` | 0.720 | 0.762 |
-| `late30_arr` | 0.704 | 0.765 |
-| `late15_dep` | 0.676 | 0.744 |
-| `cancelled` | 0.723 | 0.791 |
+| `late15_arr` | 0.718 | 0.763 |
+| `late30_arr` | 0.703 | 0.765 |
+| `late15_dep` | 0.678 | 0.745 |
+| `cancelled` | 0.721 | 0.788 |
 
 Keys: `prediction.fixed.<target>.D-1` and `.H-1`. The target `cancelled` is the
 only one defined over the whole schedule, without the exclusions of ADR-0015
@@ -292,8 +295,20 @@ is read twice.
 
 | Stage | Measured time | Key |
 |---|---|---|
-| building the dataset, 14 years (`just predict-dataset`) | 24.73 s | `prediction.dataset_build_seconds` |
-| full evaluation: rolling origin, importances and fixed split (`just predict`) | 2,344.2 s | `prediction.runtime_seconds` |
+| building the dataset, 14 years (`just predict-dataset`) | 27.43 s | `prediction.dataset_build_seconds` |
+| full evaluation: rolling origin, importances and fixed split (`just predict`) | 1,309.5 s | `prediction.runtime_seconds` |
+
+The times are those of one run on one machine, on 2026-12-23. They are a
+measurement, not a promise: the run of 2026-09-05 recorded 2,344.2 s for the
+same fits.
+
+Two builds of the table give the same files, and `manifest.json` carries their
+digest, `table_sha256`. Until 2026-12-23 they did not: where two records of one
+flight number shared a scheduled minute, the build read either one first, and
+two builds differed in 584 of 10,200,560 rows
+(`reports/prediction/build_comparison.json`). Tied legs now share their
+position in the day, and a stated order chooses the inbound record (ADR-0033;
+`docs/notes/prediction.md`, section 2).
 
 The flight-level table, `data/derived/ml/`, is regenerated and not versioned
 (ADR-0004); its 65 columns (`registry.columns_by_layer.ml`) are declared in
@@ -342,6 +357,8 @@ before and once the inbound delay is known. Four limits of scope, each with its 
   `dataset.json`, `calibration.json`, `importance.json` and `results.md`:
   written by `airline-delays predict`; `rolling_reading_A.json` and
   `dataset_reading_A.json`, the sensitivity under the superseded reading.
+- `reports/prediction/run_comparison.md`: the scores of this run beside those of
+  the run it replaced.
 - `reports/exhibits/prediction_horizons.json`: the values of Exhibit 3, copied
   from `rolling.json` and `dataset.json` by `airline-delays exhibits`.
 - `reports/exhibits/prediction_calibration.json`: the values of Exhibit 4 and of

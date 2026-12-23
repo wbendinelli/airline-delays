@@ -1,8 +1,8 @@
 {
   "layer": "ml",
   "grain": "one row per scheduled flight of the replication universe (ADR-0002), pre-departure features only",
-  "generated_at": "2026-09-05T07:28:38+00:00",
-  "git_commit": "14d12b6",
+  "generated_at": "2026-12-23T10:56:34+00:00",
+  "git_commit": "a12597a",
   "tool_versions": {
     "python": "3.12.13",
     "duckdb": "1.5.5",
@@ -20,6 +20,7 @@
   "late_threshold_min": 15.0,
   "suspect_delay_min": 1440.0,
   "rows": 10200560,
+  "table_sha256": "4ea86dc4cc940d883b486e6d6b65bae00f359672c176d4464ddb3f583b739a3e",
   "years": [
     2000,
     2001,
@@ -36,7 +37,7 @@
     2012,
     2013
   ],
-  "seconds": 24.73,
+  "seconds": 27.43,
   "features_d1": [
     "month",
     "dow",
@@ -115,7 +116,8 @@
       "cancelled_rate": 0.10965282823119707,
       "prev_leg_share": 0.39124130326301115,
       "prev_arr_known_share": 0.8363837252127392,
-      "prev_arr_known_h1_share": 0.019551221281290054
+      "prev_arr_known_h1_share": 0.01953268051147461,
+      "sha256": "1c16e424c384daa56193c9e3ad62e7e974772ef6b08175c7801f6c4cd1ab6819"
     },
     {
       "year": 2001,
@@ -133,8 +135,9 @@
       "late15_arr_rate": 0.21900466084480286,
       "cancelled_rate": 0.11698752707576007,
       "prev_leg_share": 0.3941131730621853,
-      "prev_arr_known_share": 0.8413890519518639,
-      "prev_arr_known_h1_share": 0.02542199194431305
+      "prev_arr_known_share": 0.8414037276196067,
+      "prev_arr_known_h1_share": 0.025412827730178833,
+      "sha256": "a32e98453daf0d73b7c0d7092662ef50517ec0c21bfe86a2b3f58071b3a3689c"
     },
     {
       "year": 2002,
@@ -153,7 +156,8 @@
       "cancelled_rate": 0.168751997572719,
       "prev_leg_share": 0.3897597610424347,
       "prev_arr_known_share": 0.7958673907046522,
-      "prev_arr_known_h1_share": 0.02018916606903076
+      "prev_arr_known_h1_share": 0.02018916606903076,
+      "sha256": "26983488ed4c92a608fd1d77f3a01bcab271bc71b67114e6cb95e0e7ab590bbe"
     },
     {
       "year": 2003,
@@ -172,7 +176,8 @@
       "cancelled_rate": 0.23693822062094058,
       "prev_leg_share": 0.3825403335584399,
       "prev_arr_known_share": 0.7372947543059426,
-      "prev_arr_known_h1_share": 0.031239619478583336
+      "prev_arr_known_h1_share": 0.031239619478583336,
+      "sha256": "b614c36282e13f56025ef5d15fff3305fd4ee1b0d071bdb43bbc1458ca398cb5"
     },
     {
       "year": 2004,
@@ -191,7 +196,8 @@
       "cancelled_rate": 0.14953229224326395,
       "prev_leg_share": 0.3807210098536398,
       "prev_arr_known_share": 0.8110947390063492,
-      "prev_arr_known_h1_share": 0.027171552181243896
+      "prev_arr_known_h1_share": 0.027171552181243896,
+      "sha256": "8791048e66b778e00366c633294c90768bb2b61c326c6b670bda91b0d7d5f3eb"
     },
     {
       "year": 2005,
@@ -209,8 +215,9 @@
       "late15_arr_rate": 0.2564217448234558,
       "cancelled_rate": 0.13742109028991675,
       "prev_leg_share": 0.36659571962938475,
-      "prev_arr_known_share": 0.80714592773037,
-      "prev_arr_known_h1_share": 0.02629307471215725
+      "prev_arr_known_share": 0.8071558100809859,
+      "prev_arr_known_h1_share": 0.026292752474546432,
+      "sha256": "73488035833b5bc6a087a049adec05ef6adc5c3b4b4c02693d5e3a10c88ce431"
     },
     {
       "year": 2006,
@@ -229,7 +236,8 @@
       "cancelled_rate": 0.16102711334601794,
       "prev_leg_share": 0.3560342484370753,
       "prev_arr_known_share": 0.78066667939077,
-      "prev_arr_known_h1_share": 0.028439756482839584
+      "prev_arr_known_h1_share": 0.028439756482839584,
+      "sha256": "bb864bdc7528a06b32be25c5e74e13650357e6b1b9f53aadd09062a6465d9384"
     },
     {
       "year": 2007,
@@ -248,7 +256,8 @@
       "cancelled_rate": 0.2003491108582828,
       "prev_leg_share": 0.3480058600751212,
       "prev_arr_known_share": 0.7322820892915523,
-      "prev_arr_known_h1_share": 0.029019277542829514
+      "prev_arr_known_h1_share": 0.029019277542829514,
+      "sha256": "cd8304c71b23f760ca1522bf345c881899e2cc3cd52e21af8fd7eb58e5d58736"
     },
     {
       "year": 2008,
@@ -267,7 +276,8 @@
       "cancelled_rate": 0.09590512533501261,
       "prev_leg_share": 0.3065182643070531,
       "prev_arr_known_share": 0.8497746496871637,
-      "prev_arr_known_h1_share": 0.027866462245583534
+      "prev_arr_known_h1_share": 0.027866462245583534,
+      "sha256": "7fa4f88e82fe0d138d72d965dc9cb6af754dba50798a51393cda336ffd1e059b"
     },
     {
       "year": 2009,
@@ -286,7 +296,8 @@
       "cancelled_rate": 0.09253974509186796,
       "prev_leg_share": 0.29516764216589925,
       "prev_arr_known_share": 0.8698813641332592,
-      "prev_arr_known_h1_share": 0.05564969405531883
+      "prev_arr_known_h1_share": 0.05564969405531883,
+      "sha256": "627a2b9c72d592f744959eaea52215124fa6b5fd38cc4746a467b02881a6354b"
     },
     {
       "year": 2010,
@@ -305,7 +316,8 @@
       "cancelled_rate": 0.08843607446959402,
       "prev_leg_share": 0.2921053354014248,
       "prev_arr_known_share": 0.9178913650443085,
-      "prev_arr_known_h1_share": 0.029709771275520325
+      "prev_arr_known_h1_share": 0.029709771275520325,
+      "sha256": "2aba381e2eafe95f5e71035bff3d78caaa49e9a26a48aea6bf41f88d8f7d3880"
     },
     {
       "year": 2011,
@@ -324,7 +336,8 @@
       "cancelled_rate": 0.08560058755673645,
       "prev_leg_share": 0.28535563661813085,
       "prev_arr_known_share": 0.9213211179238557,
-      "prev_arr_known_h1_share": 0.03193279728293419
+      "prev_arr_known_h1_share": 0.03193279728293419,
+      "sha256": "1be78cb4aed93a0130a08493ba444d5b28abf2c93b8048855bf4378e4602aa76"
     },
     {
       "year": 2012,
@@ -343,7 +356,8 @@
       "cancelled_rate": 0.07948420716480936,
       "prev_leg_share": 0.2510613031347384,
       "prev_arr_known_share": 0.9142021386255694,
-      "prev_arr_known_h1_share": 0.03854074329137802
+      "prev_arr_known_h1_share": 0.03854074329137802,
+      "sha256": "7655376fe60f9816f53c6b0e402afb83cbb4508f8d0a068813781ee155dfd2b5"
     },
     {
       "year": 2013,
@@ -362,7 +376,8 @@
       "cancelled_rate": 0.09166399311238269,
       "prev_leg_share": 0.1985662303696815,
       "prev_arr_known_share": 0.9114680001431646,
-      "prev_arr_known_h1_share": 0.05472781881690025
+      "prev_arr_known_h1_share": 0.05472781881690025,
+      "sha256": "065fb0a70b826ea5d1be18567dfb61f61db4bb504a494f58f82d923a3080c4b7"
     }
   ],
   "accounting": {
@@ -675,16 +690,15 @@
     "reconciliation": {
       "against": "reports/prediction/null_actual_by_carrier.csv",
       "dropped_no_schedule": 28,
-      "note": "null_actual_by_carrier.csv counts the *staged* universe; this block counts the flight table built from it, which drops the flights whose schedule is unusable (a pre-departure feature set needs a scheduled departure and arrival). That is the whole difference: the CSV reports 24 more realised flights over 2000-2009. `on_time_no_bav` is also wider than the null-arrival counts beside it -- it flags a missing actual arrival *or* departure -- so the two are printed separately rather than reconciled."
+      "note": "null_actual_by_carrier.csv counts the *staged* universe; this block counts the flight table built from it, which drops the flights whose schedule is unusable (a pre-departure feature set needs a scheduled departure and arrival). That is the whole difference: the CSV reports 24 more realised flights over 2000-2009. `on_time_no_bav` is also wider than the null-arrival counts beside it (it flags a missing actual arrival *or* departure), so the two are printed separately rather than reconciled."
     }
   },
   "runtime": {
-    "total_seconds": 2344.2,
-    "dataset_build_seconds": 24.73,
-    "rolling_elapsed_seconds": 1142.5,
-    "rolling_fold_seconds": 1140.3,
-    "fixed_fold_seconds": 1001.4,
-    "note": "total_seconds is elapsed wall time for `uv run airline-delays predict`, measured by src/airline_delays/prediction/run.py itself; it exceeds the sum of the fold fits because permutation importance, calibration and I/O are inside it and are not separately timed. dataset_build_seconds is the separate `--rebuild` step recorded in data/derived/ml/manifest.json.",
-    "measured_by": "the run that produced rolling.json and fixed.json, read back from the last `meta.seconds` those artefacts carry -- not re-measured here"
+    "total_seconds": 1309.5,
+    "dataset_build_seconds": 27.43,
+    "rolling_elapsed_seconds": 657.5,
+    "rolling_fold_seconds": 652.1,
+    "fixed_fold_seconds": 526.5,
+    "note": "total_seconds is elapsed wall time for `uv run airline-delays predict`, measured by src/airline_delays/prediction/run.py itself; it exceeds the sum of the fold fits because permutation importance, calibration and I/O are inside it and are not separately timed. dataset_build_seconds is the separate `--rebuild` step recorded in data/derived/ml/manifest.json."
   }
 }

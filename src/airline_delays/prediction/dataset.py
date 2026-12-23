@@ -72,6 +72,7 @@ and a December file carries a few legs scheduled for 1 January.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from dataclasses import dataclass, field
@@ -86,9 +87,12 @@ from airline_delays.definitions import carriers as carriers_mod
 from airline_delays.definitions import congestion as congestion_mod
 from airline_delays.definitions import delays as delays_mod
 from airline_delays.definitions import universe as universe_mod
+from airline_delays.ingest import sha256_file
 from airline_delays.schema.writer import write_table
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
+    from collections.abc import Iterable
+
     import pandas as pd
 
 REPO_ROOT = paths.REPO_ROOT
@@ -720,6 +724,34 @@ not shared between Congonhas and Guarulhos.
 """
 
 
+LEG_ORDER_SQL = "sched_dep"
+"""What `leg_index` ranks by: the scheduled departure and nothing else (ADR-0033).
+
+Two records of one airline, flight number and day that are scheduled to leave at the same
+minute share the position, and the next leg counts both. The position is known the day before,
+and what tells two records of the same schedule apart is their outcome, so a tie-break would
+have to read it, which ADR-0009 forbids. `rank` needs none.
+"""
+
+INBOUND_ORDER_SQL = """
+    p.p_sched_arr DESC,
+    p.p_realized DESC NULLS LAST,
+    p.p_suspect ASC NULLS LAST,
+    p.p_written DESC,
+    p.p_actual_arr DESC NULLS LAST,
+    p.p_arr_delay DESC NULLS LAST,
+    p.p_status
+"""
+"""Which record is the inbound leg when more than one could be (ADR-0033).
+
+The leg scheduled to arrive last. Where two records share that minute: the one that flew
+before the one that was cancelled; a time that ADR-0015 does not mark as suspect before one it
+does; a written arrival before an empty one; then the later arrival. The last two terms only
+complete the order. Every column the table takes from the inbound leg is in this list, so
+records that still tie give the same row.
+"""
+
+
 def _flight_sql() -> str:
     """The one query that turns a materialised staged year into feature rows."""
     label = carriers_mod.label_sql("b.airline", "b.ym", alias="g")
@@ -761,20 +793,21 @@ labelled AS (
     FROM base b {label}
 ),
 chain AS (
-    SELECT *, CAST(row_number() OVER (
-                  PARTITION BY airline, flight_number, sched_date ORDER BY sched_dep
+    SELECT *, CAST(rank() OVER (
+                  PARTITION BY airline, flight_number, sched_date ORDER BY {LEG_ORDER_SQL}
               ) AS TINYINT) AS leg_index
     FROM labelled
 ),
 prev AS (
     SELECT flight_id AS p_id, airline, flight_number, sched_date,
            dest_icao AS icao, sched_arr AS p_sched_arr, eff_actual_arr AS p_actual_arr,
-           eff_arr_delay AS p_arr_delay, status AS p_status
+           eff_arr_delay AS p_arr_delay, status AS p_status, is_realized AS p_realized,
+           actual_arr IS NOT NULL AS p_written, actual_time_suspect AS p_suspect
     FROM labelled WHERE sched_arr IS NOT NULL
 ),
 linked AS (
     SELECT c.*, p.p_sched_arr, p.p_actual_arr, p.p_arr_delay, p.p_status,
-           row_number() OVER (PARTITION BY c.flight_id ORDER BY p.p_sched_arr DESC) AS rn
+           row_number() OVER (PARTITION BY c.flight_id ORDER BY {INBOUND_ORDER_SQL}) AS rn
     FROM chain c
     LEFT JOIN prev p
       ON p.airline = c.airline AND p.flight_number = c.flight_number
@@ -925,6 +958,7 @@ class YearSummary:
     prev_leg_share: float
     prev_arr_known_share: float | None
     prev_arr_known_h1_share: float | None
+    sha256: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         return {key: getattr(self, key) for key in self.__dataclass_fields__}
@@ -988,7 +1022,7 @@ def build_dataset(
             frame = _finalise(frame)
             counts = con.execute(UNIVERSE_COUNT_SQL).fetchone()
             summaries.append(_summarise(year, frame, int(counts[0]), int(counts[1])))
-            _write_year(frame, out_dir, year)
+            summaries[-1].sha256 = sha256_file(_write_year(frame, out_dir, year))
             total_rows += len(frame)
             con.execute("CREATE OR REPLACE TEMP TABLE p90_tbl AS " + P90_SQL)
             if verbose:
@@ -1175,6 +1209,18 @@ def _write_year(frame: pd.DataFrame, out_dir: Path, year: int) -> Path:
     return path
 
 
+def table_digest(by_year: Iterable[tuple[int, str]]) -> str:
+    """One sha256 for the whole table: the hash of the list of its files and their hashes.
+
+    The list is what ``shasum -a 256 year=*/part-0.parquet`` prints inside the table's folder,
+    one line per year in ascending order, so a reader can recompute the digest without this
+    package: ``shasum -a 256 year=*/part-0.parquet | shasum -a 256``. The bytes of a Parquet
+    file depend on the writer, so two digests compare under the same `tool_versions`.
+    """
+    lines = "".join(f"{sha}  year={year}/part-0.parquet\n" for year, sha in sorted(by_year))
+    return hashlib.sha256(lines.encode("ascii")).hexdigest()
+
+
 def _write_manifest(out_dir: Path, result: BuildResult, threshold: float) -> Path:
     path = Path(out_dir) / "manifest.json"
     document = {
@@ -1193,6 +1239,7 @@ def _write_manifest(out_dir: Path, result: BuildResult, threshold: float) -> Pat
         "late_threshold_min": LATE_MIN,
         "suspect_delay_min": SUSPECT_DELAY_MIN,
         "rows": result.rows,
+        "table_sha256": table_digest((row.year, row.sha256) for row in result.by_year),
         "years": list(result.years),
         "seconds": round(result.seconds, 2),
         "features_d1": list(FEATURES_D1),
@@ -1287,4 +1334,5 @@ __all__ = [
     "flight_number_months",
     "monthly_lags",
     "read_dataset",
+    "table_digest",
 ]

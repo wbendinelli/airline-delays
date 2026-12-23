@@ -125,7 +125,8 @@ file the run read and wrote, and says whether the tree had uncommitted changes;
 the fact and panel manifests give the row count of each file as well. The
 committed manifests of the fact table and of the reconstruction panel predate
 this and carry no hashes; `datapackage.json` has the hash of every committed
-table.
+table. The manifest of the modelling table gives the sha256 of each year's file
+and one digest of the whole table (ADR-0033).
 
 | Stage | Reads | Writes |
 |---|---|---|
@@ -188,3 +189,4 @@ force" means that no later record changes the decision.
 | 0030 | The five discussions stand in Appendix G; their sessions are archived under `discussions/` | in force; amends 0029 (1), (4) and (7) |
 | 0031 | The pilot on flexible controls stops at its first-stage gate and enters Appendix E as it stopped | in force |
 | 0032 | The work on carriers that learn stops at the second pilot's gate; its record enters Appendix G as it stopped | in force |
+| 0033 | Records that tie in a day's chain, and the digest of the modelling table | in force |

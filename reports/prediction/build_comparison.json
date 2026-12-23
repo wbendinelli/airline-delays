@@ -1,0 +1,320 @@
+{
+  "what": "rows of the first build of a pair with no equal row in the second, copies counted; both builds have the same number of rows, so the count is the same the other way",
+  "written_by": "scripts/compare_modelling_tables.py",
+  "builds": {
+    "before_1": {
+      "generated_at": "2026-12-23T04:10:07+00:00",
+      "tool_versions": {
+        "python": "3.12.13",
+        "duckdb": "1.5.5",
+        "pyarrow": "25.0.1",
+        "platform": "Darwin arm64"
+      },
+      "table_sha256": "d362bf4ff2116f08e16341056b14651cb2098775fb628e320ac2f697f5400998"
+    },
+    "before_2": {
+      "generated_at": "2026-12-23T09:58:31+00:00",
+      "tool_versions": {
+        "python": "3.12.13",
+        "duckdb": "1.5.5",
+        "pyarrow": "25.0.1",
+        "platform": "Darwin arm64"
+      },
+      "table_sha256": "2b08ccca6f3e241bb0fc1e49848d9a22c37e94afd4c387b15727e6acd0666546"
+    },
+    "with_rule": {
+      "generated_at": "2026-12-23T10:06:14+00:00",
+      "tool_versions": {
+        "python": "3.12.13",
+        "duckdb": "1.5.5",
+        "pyarrow": "25.0.1",
+        "platform": "Darwin arm64"
+      },
+      "table_sha256": "4ea86dc4cc940d883b486e6d6b65bae00f359672c176d4464ddb3f583b739a3e"
+    }
+  },
+  "pairs": [
+    {
+      "first": "before_1",
+      "second": "before_2",
+      "rows": 10200560,
+      "rows_unmatched": 584,
+      "rows_unmatched_without_leg_index": 24,
+      "years_that_differ": 11,
+      "by_year": [
+        {
+          "year": 2000,
+          "rows": 659299,
+          "rows_unmatched": 110,
+          "rows_unmatched_without_leg_index": 6
+        },
+        {
+          "year": 2001,
+          "rows": 691578,
+          "rows_unmatched": 68,
+          "rows_unmatched_without_leg_index": 10
+        },
+        {
+          "year": 2002,
+          "rows": 678949,
+          "rows_unmatched": 106,
+          "rows_unmatched_without_leg_index": 8
+        },
+        {
+          "year": 2003,
+          "rows": 565658,
+          "rows_unmatched": 70,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2004,
+          "rows": 536553,
+          "rows_unmatched": 58,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2005,
+          "rows": 552055,
+          "rows_unmatched": 4,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2006,
+          "rows": 588640,
+          "rows_unmatched": 0,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2007,
+          "rows": 641630,
+          "rows_unmatched": 54,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2008,
+          "rows": 663781,
+          "rows_unmatched": 88,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2009,
+          "rows": 756194,
+          "rows_unmatched": 8,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2010,
+          "rows": 874236,
+          "rows_unmatched": 14,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2011,
+          "rows": 983054,
+          "rows_unmatched": 0,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2012,
+          "rows": 1023977,
+          "rows_unmatched": 4,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2013,
+          "rows": 984956,
+          "rows_unmatched": 0,
+          "rows_unmatched_without_leg_index": 0
+        }
+      ]
+    },
+    {
+      "first": "before_1",
+      "second": "with_rule",
+      "rows": 10200560,
+      "rows_unmatched": 23879,
+      "rows_unmatched_without_leg_index": 32,
+      "years_that_differ": 14,
+      "by_year": [
+        {
+          "year": 2000,
+          "rows": 659299,
+          "rows_unmatched": 179,
+          "rows_unmatched_without_leg_index": 4
+        },
+        {
+          "year": 2001,
+          "rows": 691578,
+          "rows_unmatched": 112,
+          "rows_unmatched_without_leg_index": 16
+        },
+        {
+          "year": 2002,
+          "rows": 678949,
+          "rows_unmatched": 182,
+          "rows_unmatched_without_leg_index": 8
+        },
+        {
+          "year": 2003,
+          "rows": 565658,
+          "rows_unmatched": 142,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2004,
+          "rows": 536553,
+          "rows_unmatched": 131,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2005,
+          "rows": 552055,
+          "rows_unmatched": 17,
+          "rows_unmatched_without_leg_index": 4
+        },
+        {
+          "year": 2006,
+          "rows": 588640,
+          "rows_unmatched": 2,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2007,
+          "rows": 641630,
+          "rows_unmatched": 90,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2008,
+          "rows": 663781,
+          "rows_unmatched": 88,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2009,
+          "rows": 756194,
+          "rows_unmatched": 12811,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2010,
+          "rows": 874236,
+          "rows_unmatched": 9929,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2011,
+          "rows": 983054,
+          "rows_unmatched": 109,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2012,
+          "rows": 1023977,
+          "rows_unmatched": 4,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2013,
+          "rows": 984956,
+          "rows_unmatched": 83,
+          "rows_unmatched_without_leg_index": 0
+        }
+      ]
+    },
+    {
+      "first": "before_2",
+      "second": "with_rule",
+      "rows": 10200560,
+      "rows_unmatched": 23871,
+      "rows_unmatched_without_leg_index": 16,
+      "years_that_differ": 14,
+      "by_year": [
+        {
+          "year": 2000,
+          "rows": 659299,
+          "rows_unmatched": 178,
+          "rows_unmatched_without_leg_index": 2
+        },
+        {
+          "year": 2001,
+          "rows": 691578,
+          "rows_unmatched": 109,
+          "rows_unmatched_without_leg_index": 10
+        },
+        {
+          "year": 2002,
+          "rows": 678949,
+          "rows_unmatched": 178,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2003,
+          "rows": 565658,
+          "rows_unmatched": 142,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2004,
+          "rows": 536553,
+          "rows_unmatched": 131,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2005,
+          "rows": 552055,
+          "rows_unmatched": 17,
+          "rows_unmatched_without_leg_index": 4
+        },
+        {
+          "year": 2006,
+          "rows": 588640,
+          "rows_unmatched": 2,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2007,
+          "rows": 641630,
+          "rows_unmatched": 90,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2008,
+          "rows": 663781,
+          "rows_unmatched": 88,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2009,
+          "rows": 756194,
+          "rows_unmatched": 12811,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2010,
+          "rows": 874236,
+          "rows_unmatched": 9929,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2011,
+          "rows": 983054,
+          "rows_unmatched": 109,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2012,
+          "rows": 1023977,
+          "rows_unmatched": 4,
+          "rows_unmatched_without_leg_index": 0
+        },
+        {
+          "year": 2013,
+          "rows": 984956,
+          "rows_unmatched": 83,
+          "rows_unmatched_without_leg_index": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1812,9 +1812,9 @@
   "features_d1": 46,
   "features_h1_only": 3,
   "targets": 5,
-  "leakage_checks": 3,
+  "leakage_checks": 5,
   "integrity_checks": 6,
-  "checks_not_in_the_stored_run": 2,
+  "checks_not_in_the_stored_run": 0,
   "rolling": {
    "target": "late15_arr",
    "test_years": [
@@ -1830,22 +1830,22 @@
    "folds": 8,
    "horizons": {
     "D-1": {
-     "auc_min": 0.7149273965850342,
-     "auc_median": 0.7258507937091526,
-     "auc_max": 0.7411317401956993,
-     "pr_auc_median": 0.46215192157550045,
-     "brier_median": 0.16257217614490316,
-     "linked_subset_auc_min": 0.7049870659736495,
-     "linked_subset_auc_max": 0.7599531361182528
+     "auc_min": 0.715442613816495,
+     "auc_median": 0.7254870126691932,
+     "auc_max": 0.7415241578789196,
+     "pr_auc_median": 0.461946888919518,
+     "brier_median": 0.16265876971540036,
+     "linked_subset_auc_min": 0.7072611414645933,
+     "linked_subset_auc_max": 0.7595520990445682
     },
     "H-1": {
-     "auc_min": 0.7567742990192701,
-     "auc_median": 0.7879505203985055,
-     "auc_max": 0.8241598589608223,
-     "pr_auc_median": 0.6042223884712614,
-     "brier_median": 0.14250970128574733,
-     "linked_subset_auc_min": 0.8690858401338916,
-     "linked_subset_auc_max": 0.9340315346944257
+     "auc_min": 0.7553308921639836,
+     "auc_median": 0.7875811685572078,
+     "auc_max": 0.8260342152183294,
+     "pr_auc_median": 0.6040453249734259,
+     "brier_median": 0.1425008894889051,
+     "linked_subset_auc_min": 0.8692527738225044,
+     "linked_subset_auc_max": 0.93439243591416
     }
    },
    "baselines": {
@@ -1866,20 +1866,20 @@
   },
   "fixed": {
    "late15_arr": {
-    "D-1": 0.7200179775665343,
-    "H-1": 0.7616497673048487
+    "D-1": 0.7182304180454138,
+    "H-1": 0.763024448770325
    },
    "late30_arr": {
-    "D-1": 0.7036014009465972,
-    "H-1": 0.7646176550519471
+    "D-1": 0.7031833532940405,
+    "H-1": 0.7646162269114432
    },
    "late15_dep": {
-    "D-1": 0.6756963826229971,
-    "H-1": 0.7442871813364712
+    "D-1": 0.6777151901186912,
+    "H-1": 0.7446277004876589
    },
    "cancelled": {
-    "D-1": 0.7230630116220311,
-    "H-1": 0.7907435689698696
+    "D-1": 0.7214702014363344,
+    "H-1": 0.7881646475624325
    }
   },
   "inbound_landed_one_hour_before": {
@@ -1887,7 +1887,7 @@
     2000,
     2013
    ],
-   "share_min": 0.019551221281290054,
+   "share_min": 0.01953268051147461,
    "share_max": 0.05564969405531883
   },
   "legacy_window": {
@@ -1901,8 +1901,8 @@
    "null_arrival_rate_out_of_scope": 0.8303006707811313,
    "targets_available": 5156450
   },
-  "runtime_seconds": 2344.2,
-  "dataset_build_seconds": 24.73
+  "runtime_seconds": 1309.5,
+  "dataset_build_seconds": 27.43
  },
  "theory": {
   "unified": {
@@ -2017,8 +2017,8 @@
     }
    }
   },
-  "inbound_delay_known_gain_auc_min": 0.042,
-  "inbound_delay_known_gain_auc_max": 0.093
+  "inbound_delay_known_gain_auc_min": 0.04,
+  "inbound_delay_known_gain_auc_max": 0.094
  },
  "entry_event_study": {
   "variation": {
@@ -2103,11 +2103,11 @@
   ]
  },
  "decisions": {
-  "n_adrs": 32
+  "n_adrs": 33
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "aa6627d",
+  "git_commit": "a12597a",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
