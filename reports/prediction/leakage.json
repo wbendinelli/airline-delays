@@ -3,7 +3,7 @@
     2000,
     2013
   ],
-  "rows": 1644255,
+  "rows": 1644099,
   "checks": [
     {
       "name": "features_exclude_post_departure",
@@ -23,42 +23,42 @@
     {
       "name": "lag_windows_closed",
       "passed": true,
-      "detail": "over 1,535,464 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3)"
+      "detail": "over 1,535,377 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3)"
     },
     {
       "name": "lagged_features_use_earlier_months",
       "passed": true,
-      "detail": "14 lagged features of 1,644,255 rows in 24 months, rebuilt from earlier months only: at least 1.0000 of the rows match, 1.0000 for flight_no_late15_l3"
+      "detail": "14 lagged features of 1,644,099 rows in 24 months, rebuilt from earlier months only: at least 1.0000 of the rows match, 1.0000 for flight_no_late15_l3"
     },
     {
       "name": "movements_from_schedule",
       "passed": true,
-      "detail": "1.0000 of 1,644,255 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not)"
+      "detail": "1.0000 of 1,644,099 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not)"
     },
     {
       "name": "previous_leg_precedes_departure",
       "passed": true,
-      "detail": "453,524 linked legs, 0 with a negative turnaround, 0 with none, 0 turnarounds on unlinked flights"
+      "detail": "453,493 linked legs, 0 with a negative turnaround, 0 with none, 0 turnarounds on unlinked flights"
     },
     {
       "name": "inbound_delay_ignores_the_clock",
       "passed": true,
-      "detail": "393,221 inbound delays compared with the leg's own arrival, 0 differ; 379,909 of them are of legs that had not landed one hour before departure, and 0 readable delays are withheld"
+      "detail": "393,190 inbound delays compared with the leg's own arrival, 0 differ; 379,890 of them are of legs that had not landed one hour before departure, and 0 readable delays are withheld"
     },
     {
       "name": "targets_null_without_actual",
       "passed": true,
-      "detail": "33,250 realised flights out of scope for reading B keep no arrival target (ADR-0017), 437,035 are read as no alteration reported, and 1,232 suspect timestamps are excluded (ADR-0015); 0 rows disagreeing"
+      "detail": "33,250 realised flights out of scope for reading B keep no arrival target (ADR-0017), 436,964 are read as no alteration reported, and 1,232 suspect timestamps are excluded (ADR-0015); 0 rows disagreeing"
     },
     {
       "name": "first_year_has_no_p90",
       "passed": true,
-      "detail": "2000: 0 rows carry a p90 flag (must be 0); later years: 983,970 of 984,956"
+      "detail": "2000: 0 rows carry a p90 flag (must be 0); later years: 983,891 of 984,876"
     },
     {
       "name": "calendar_matches_the_table",
       "passed": true,
-      "detail": "92 dated holidays, 27,404 flagged flights, 0 wrong"
+      "detail": "92 dated holidays, 27,396 flagged flights, 0 wrong"
     }
   ]
 }

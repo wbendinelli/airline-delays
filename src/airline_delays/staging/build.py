@@ -14,6 +14,11 @@ positions to meanings.
 
 Cleaning decisions, all counted and reported in ``docs/notes/staging.md``:
 
+* A record equal to an earlier one in every field the source gives is the same
+  record and is kept once (ADR-0034), inside a file and across files. The raw
+  text is compared, before any field is typed, so two records that differ in a
+  field staging does not keep are two records. What was dropped is counted per
+  source file in the manifest.
 * ``DI``: digits become integers; the letters ``A`` and ``B`` become 10 and 11;
   anything else (the stray ``O``) becomes null.
 * ``Código Tipo Linha``: ``NA`` and ``N/I`` become null; other values are kept
@@ -34,8 +39,8 @@ Cleaning decisions, all counted and reported in ``docs/notes/staging.md``:
 
 **The partition is the flight's own year, not the source file's.** ``flight_date``
 comes from the scheduled departure, and a monthly file carries a handful of legs
-scheduled just outside its own month. 3,723 rows over the series do not match
-their file: 2,100 carry no date at all, and most of the other 1,623 lie across
+scheduled just outside its own month. 2,702 rows over the series do not match
+their file: 1,189 carry no date at all, and most of the other 1,513 lie across
 a 31 December / 1 January boundary, a few being outright typos (``2099``,
 ``2088``). ``airline_delays.fact.build_fact`` therefore selects each calendar year by
 its ``year`` column across the whole staged tree rather than trusting the
@@ -57,7 +62,7 @@ from typing import Any
 from airline_delays.ingest import layout_for, sha256_file
 from airline_delays.staging import provenance
 from airline_delays.staging.clean import AMBIGUOUS_CAUSE_TEXTS, CAUSE_TEXT_TO_CODE, normalise_text
-from airline_delays.staging.select import build_select
+from airline_delays.staging.select import build_select, mark_repeats_sql
 
 DEFAULT_MEMORY_LIMIT = "8GB"
 
@@ -68,6 +73,10 @@ DEFAULT_THREADS = 8
 """ADR-free convention from the brief: the two letter DI codes become 10 and 11."""
 
 """Raw line-type values that mean "not informed"."""
+
+
+SOURCE_COUNTS = ("rows_read", "repeats_in_file", "repeats_of_earlier_file")
+"""What the manifest says of each source file (ADR-0034)."""
 
 
 @dataclass
@@ -84,6 +93,8 @@ class YearResult:
     rows_year_mismatch: int
     rows_no_date: int
     layout: str
+    sources: list[dict[str, Any]]
+    """Per source file: rows read, repeats inside it, repeats of an earlier file (ADR-0034)."""
 
 
 def _register_helpers(con: Any) -> None:
@@ -178,10 +189,27 @@ def stage_year(
     try:
         _register_helpers(con)
         has_groups = _register_groups(con, groups_path)
-        select_sql = build_select(str(year_dir / "*.csv"), layout, with_groups=has_groups)
+        # The files of the years before are read again to find a record they already hold: what is
+        # kept depends on data/raw/ alone, not on which partitions were staged before.
+        earlier = [
+            path
+            for past in sorted((raw_dir / "vra").glob("[0-9]*"))
+            if int(past.name) < year and layout_for(int(past.name)) is layout
+            for path in sorted(past.glob("*.csv"))
+        ]
+        con.execute(
+            f"CREATE OR REPLACE TEMP TABLE raw_rows AS {mark_repeats_sql(sources, layout, earlier)}"
+        )
+        by_file = con.execute(
+            "SELECT parse_filename(filename), count(*), count(*) FILTER (WHERE repeat_in_file), "
+            "count(*) FILTER (WHERE repeat_of_earlier_file) FROM raw_rows GROUP BY 1 ORDER BY 1"
+        ).fetchall()
+        kept = "(SELECT * FROM raw_rows WHERE NOT repeat_in_file AND NOT repeat_of_earlier_file)"
+        select_sql = build_select("", layout, with_groups=has_groups, source=kept)
         target_dir = out_dir / f"year={year}"
         target = target_dir / "part-0.parquet"
         copy_query(con, select_sql, target, "staged", row_group_size=262144)
+        con.execute("DROP TABLE raw_rows")
         # hive_partitioning=false is load-bearing here: the directory name
         # "year=YYYY" would otherwise add a second `year` column that shadows
         # the one derived from flight_date, and the mismatch count below would
@@ -205,6 +233,7 @@ def stage_year(
         rows_year_mismatch=int(stats[1]),
         rows_no_date=int(stats[2]),
         layout=layout.name,
+        sources=[dict(zip(("file", *SOURCE_COUNTS), counts, strict=True)) for counts in by_file],
     )
 
 
@@ -303,10 +332,15 @@ def write_manifest(
         "compression": {"codec": "zstd", "level": 9},
         "groups_applied": groups_applied,
         "total_rows": sum(result.rows for result in results),
+        **{
+            f"total_{name}": sum(source[name] for result in results for source in result.sources)
+            for name in SOURCE_COUNTS
+        },
         "years": [
             {
                 "year": result.year,
                 "rows": result.rows,
+                **{name: sum(source[name] for source in result.sources) for name in SOURCE_COUNTS},
                 "source_files": result.files,
                 "raw_layout": result.layout,
                 "path": str(result.path.relative_to(out_dir.parent.parent)),
@@ -315,6 +349,7 @@ def write_manifest(
                 "rows_year_mismatch": result.rows_year_mismatch,
                 "rows_without_flight_date": result.rows_no_date,
                 "seconds": round(result.seconds, 2),
+                "sources": result.sources,
             }
             for result in sorted(results, key=lambda item: item.year)
         ],

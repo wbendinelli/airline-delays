@@ -54,7 +54,8 @@ the sha256 committed in `data/raw/manifest.json`, which also records the
 source URL and the retrieval timestamp of every file. No authentication. All
 168 files were retrieved on 2026-09-05; the download took about 17 minutes
 for 2,166,489,628 bytes (2.17 GB), and `just stage` parses them into
-13,652,322 flight legs over the 14 years.
+13,618,329 flight legs over the 14 years, each repeated record kept once
+(ADR-0034).
 
 **Composition.** The VRA is built from the HOTRAN (the approved schedule
 document, normed by IAC 1223 and Portaria DGAC nº 33/2000) plus the

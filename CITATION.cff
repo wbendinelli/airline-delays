@@ -42,7 +42,7 @@ abstract: >-
   article, and labels whatever goes beyond it. The data: the article's own
   estimation panel (24,589 route-months x 52 columns, 2002-2013) and the open
   reconstruction of the Voo Regular Ativo (VRA) flight-leg records that ANAC
-  publishes, 13,652,322 legs in 168 monthly files of 2000-2013, into a fact
+  publishes, 13,618,329 legs from 168 monthly files of 2000-2013, into a fact
   table, a route-month panel of 31,313 route-months x 228 columns and two city
   projections. The replication: Tables 2-7 re-estimated on the estimation
   panel track the published tables. Of 306 coefficients, 302 carry the

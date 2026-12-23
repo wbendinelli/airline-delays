@@ -10,6 +10,9 @@ tools around it, not stages of it:
 - `make_fixture.py`: cuts the deterministic slices committed under
   `tests/fixtures/` from `data/raw/` and `data/staged/`
   (`uv run airline-delays fixture`).
+- `profile_staged.py`: what staging read, dropped and kept, by year of the
+  source file; it needs `data/raw/` and `data/staged/` and writes
+  `reports/staging_profile.json`.
 - `null_actual_by_carrier.py`: the null actual-arrival rate by carrier and
   year behind the scope of ADR-0017, written to
   `reports/prediction/null_actual_by_carrier.csv`; it reads `data/staged/` and
@@ -22,6 +25,12 @@ tools around it, not stages of it:
   beside the run it replaced, read from the git history, and every value of
   `reports/summary.json` that moved; writes
   `reports/prediction/run_comparison.json` and `run_comparison.md`.
+- `measure_repeated_records.py`: the records of the raw VRA files that are
+  equal in every field, by file, month and universe, and what counting each
+  once would move in the reconstruction panel, beside the article's estimation
+  panel, before the rule of ADR-0034; it needs `data/raw/` and `data/staged/`, changes
+  no table and writes `reports/repeated_records.json`
+  (`docs/notes/repeated-records.md`).
 - `monograph_airports.py`: joins `data/external/monograph_airports.csv`
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that

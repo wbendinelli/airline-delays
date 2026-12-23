@@ -51,13 +51,13 @@ Three rules decide whether a flight has a delay target, and all three are record
    `actual_time_suspect`.
 3. **A cancelled flight has no delay.** Cancellation is a target of its own.
 
-The second rule removes 5,248 flights out of 10,200,560 (0.05%), with peaks in 2003 (1,032) and
-2013 (990). The first **includes** 3,720,757 flights that the previous reading left
-without a target, and leaves out 260,605 realised flights without a readable arrival:
-260,188 of carriers out of scope from 2000 to 2009, and 417 from 2010 to 2013.
-What remains is **8,686,697** flights with an arrival target, against 4,965,966 under reading A;
-the sum closes exactly with the 8,952,550 realised flights (8,686,697 + 260,605 +
-5,248).
+The second rule removes 5,218 flights out of 10,177,300 (0.05%), with peaks in 2003 (1,032) and
+2013 (990). The first **includes** 3,709,179 flights that the previous reading left
+without a target, and leaves out 260,387 realised flights without a readable arrival:
+260,004 of carriers out of scope from 2000 to 2009, and 383 from 2010 to 2013.
+What remains is **8,666,538** flights with an arrival target, against 4,965,966 under reading A,
+counted before ADR-0034; the sum closes exactly with the 8,932,143 realised flights (8,666,538 +
+260,387 + 5,218).
 
 Reading B is an **on-time performance floor**: an unreported delay counts as
 on time, so the rate before 2010 is a lower bound. The alternative is not
@@ -69,20 +69,20 @@ The effect, year by year:
 
 | year | scheduled flights | realised | with target | no alteration | % of realised | out of scope | suspect | rate > 15 min | cancellation | previous leg | previous arrival known |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2000 | 659,299 | 587,005 | 553,524 | 437,035 | 74.5% | 33,239 | 242 | 19.1% | 11.0% | 39.1% | 83.6% |
-| 2001 | 691,578 | 610,672 | 581,668 | 434,010 | 71.1% | 28,903 | 101 | 21.9% | 11.7% | 39.4% | 84.1% |
-| 2002 | 678,949 | 564,375 | 535,107 | 404,732 | 71.7% | 29,215 | 53 | 21.3% | 16.9% | 39.0% | 79.6% |
-| 2003 | 565,658 | 431,632 | 410,046 | 311,863 | 72.3% | 20,554 | 1,032 | 18.0% | 23.7% | 38.3% | 73.7% |
-| 2004 | 536,553 | 456,321 | 438,565 | 328,488 | 72.0% | 17,460 | 296 | 19.9% | 15.0% | 38.1% | 81.1% |
-| 2005 | 552,055 | 476,191 | 455,094 | 317,219 | 66.6% | 20,724 | 373 | 25.6% | 13.7% | 36.7% | 80.7% |
-| 2006 | 588,640 | 493,853 | 465,175 | 311,100 | 63.0% | 28,584 | 94 | 30.2% | 16.1% | 35.6% | 78.1% |
-| 2007 | 641,630 | 513,080 | 477,330 | 268,009 | 52.2% | 35,503 | 247 | 41.1% | 20.0% | 34.8% | 73.2% |
-| 2008 | 663,781 | 600,121 | 574,534 | 395,495 | 65.9% | 25,417 | 170 | 28.6% | 9.6% | 30.7% | 85.0% |
-| 2009 | 756,194 | 686,216 | 665,407 | 512,806 | 74.7% | 20,589 | 220 | 20.2% | 9.3% | 29.5% | 87.0% |
-| 2010 | 874,236 | 796,922 | 796,359 | 0 | 0.0% | 146 | 417 | 24.3% | 8.8% | 29.2% | 91.8% |
-| 2011 | 983,054 | 898,904 | 898,116 | 0 | 0.0% | 145 | 643 | 24.5% | 8.6% | 28.5% | 92.1% |
-| 2012 | 1,023,977 | 942,587 | 942,102 | 0 | 0.0% | 115 | 370 | 21.5% | 7.9% | 25.1% | 91.4% |
-| 2013 | 984,956 | 894,671 | 893,670 | 0 | 0.0% | 11 | 990 | 16.3% | 9.2% | 19.9% | 91.1% |
+| 2000 | 659,223 | 586,934 | 553,453 | 436,964 | 74.4% | 33,239 | 242 | 19.1% | 11.0% | 39.1% | 83.6% |
+| 2001 | 691,543 | 610,637 | 581,633 | 433,975 | 71.1% | 28,903 | 101 | 21.9% | 11.7% | 39.4% | 84.1% |
+| 2002 | 678,870 | 564,304 | 535,036 | 404,661 | 71.7% | 29,215 | 53 | 21.3% | 16.9% | 39.0% | 79.6% |
+| 2003 | 565,583 | 431,569 | 409,983 | 311,800 | 72.2% | 20,554 | 1,032 | 18.0% | 23.7% | 38.3% | 73.7% |
+| 2004 | 536,490 | 456,262 | 438,506 | 328,429 | 72.0% | 17,460 | 296 | 19.9% | 15.0% | 38.1% | 81.1% |
+| 2005 | 552,045 | 476,184 | 455,087 | 317,214 | 66.6% | 20,724 | 373 | 25.6% | 13.7% | 36.7% | 80.7% |
+| 2006 | 588,639 | 493,852 | 465,175 | 311,100 | 63.0% | 28,583 | 94 | 30.2% | 16.1% | 35.6% | 78.1% |
+| 2007 | 641,618 | 513,068 | 477,325 | 268,004 | 52.2% | 35,496 | 247 | 41.1% | 20.0% | 34.8% | 73.2% |
+| 2008 | 663,777 | 600,120 | 574,534 | 395,495 | 65.9% | 25,416 | 170 | 28.6% | 9.6% | 30.7% | 85.0% |
+| 2009 | 743,397 | 673,843 | 653,213 | 501,537 | 74.4% | 20,414 | 216 | 20.5% | 9.4% | 29.6% | 86.9% |
+| 2010 | 864,317 | 789,378 | 788,869 | 0 | 0.0% | 112 | 397 | 23.8% | 8.7% | 29.2% | 92.0% |
+| 2011 | 982,947 | 898,815 | 898,033 | 0 | 0.0% | 145 | 637 | 24.5% | 8.6% | 28.5% | 92.1% |
+| 2012 | 1,023,975 | 942,585 | 942,100 | 0 | 0.0% | 115 | 370 | 21.5% | 7.9% | 25.1% | 91.4% |
+| 2013 | 984,876 | 894,592 | 893,591 | 0 | 0.0% | 11 | 990 | 16.3% | 9.2% | 19.9% | 91.1% |
 
 Two columns change the reading of everything that follows. **"no alteration"** is
 what reading B admits: 52% to 75% of the realised flights of each year between 2000 and
@@ -138,7 +138,7 @@ before an empty one, and the later arrival before the earlier.
 
 **What was wrong until 2026-12-23.** The two steps sorted by the scheduled time alone, and DuckDB
 returned tied records in either order. Two builds from the same staged files and the same code differed
-in 584 of 10,200,560 rows, in 11 of the 14 years; with `leg_index` left out, 24 of them still differed.
+in 584 of 10,200,560 rows, the size of the table before ADR-0034, in 11 of the 14 years; with `leg_index` left out, 24 of them still differed.
 Sorting the rows before writing, the change of 2026-12-22, fixed their order and not their values. The
 table with the rule differs from those two builds in 23,871 and 23,879 rows, and in 16 and 32 with
 `leg_index` left out: the rest are duplicated records that now share a position. The counts by year are
@@ -162,11 +162,11 @@ The stored run holds 5 leakage checks:
 
 | leakage check | result |
 |---|---|
-| `lag_windows_closed` | ok: over 1,535,464 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3) |
-| `movements_from_schedule` | ok: 1.0000 of 1,644,255 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not) |
-| `first_year_has_no_p90` | ok: 2000: 0 rows carry a p90 flag (must be 0); later years: 983,970 of 984,956 |
-| `lagged_features_use_earlier_months` | ok: 14 lagged features of 1,644,255 rows in 24 months, rebuilt from earlier months only: at least 1.0000 of the rows match, 1.0000 for flight_no_late15_l3 |
-| `inbound_delay_ignores_the_clock` | ok: 393,221 inbound delays compared with the leg's own arrival, 0 differ; 379,909 of them are of legs that had not landed one hour before departure, and 0 readable delays are withheld |
+| `lag_windows_closed` | ok: over 1,535,377 rows where t-1 and t differ: 1.0000 match t-1, 0.0000 match t (pandas 2.3.3) |
+| `movements_from_schedule` | ok: 1.0000 of 1,644,099 rows match a recount from sched_dep/sched_arr (a dataset reusing the staged dep_hour, which falls back to actual_dep, would not) |
+| `first_year_has_no_p90` | ok: 2000: 0 rows carry a p90 flag (must be 0); later years: 983,891 of 984,876 |
+| `lagged_features_use_earlier_months` | ok: 14 lagged features of 1,644,099 rows in 24 months, rebuilt from earlier months only: at least 1.0000 of the rows match, 1.0000 for flight_no_late15_l3 |
+| `inbound_delay_ignores_the_clock` | ok: 393,190 inbound delays compared with the leg's own arrival, 0 differ; 379,890 of them are of legs that had not landed one hour before departure, and 0 readable delays are withheld |
 
 and 6 integrity checks:
 
@@ -175,9 +175,9 @@ and 6 integrity checks:
 | `features_exclude_post_departure` | ok: 49 features checked against 13 forbidden names and 3 prefixes |
 | `targets_are_not_features` | ok: 5 targets and 6 diagnostics kept out of both horizons |
 | `horizons_are_nested` | ok: H-1 adds ['prev_arr_delay_min', 'prev_late15', 'prev_cancelled'] to D-1's 46 features |
-| `previous_leg_precedes_departure` | ok: 453,524 linked legs, 0 with a negative turnaround, 0 with none, 0 turnarounds on unlinked flights |
-| `targets_null_without_actual` | ok: 33,250 realised flights out of scope for reading B keep no arrival target (ADR-0017), 437,035 are read as no alteration reported, and 1,232 suspect timestamps are excluded (ADR-0015); 0 rows disagreeing |
-| `calendar_matches_the_table` | ok: 92 dated holidays, 27,404 flagged flights, 0 wrong |
+| `previous_leg_precedes_departure` | ok: 453,493 linked legs, 0 with a negative turnaround, 0 with none, 0 turnarounds on unlinked flights |
+| `targets_null_without_actual` | ok: 33,250 realised flights out of scope for reading B keep no arrival target (ADR-0017), 436,964 are read as no alteration reported, and 1,232 suspect timestamps are excluded (ADR-0015); 0 rows disagreeing |
+| `calendar_matches_the_table` | ok: 92 dated holidays, 27,396 flagged flights, 0 wrong |
 
 The last two leakage checks were written after the run of 2026-09-05; the run of 2026-12-23 is the first
 to hold them on the real dataset. `lagged_features_use_earlier_months` rebuilds each of the 14 features read from earlier months,
@@ -224,24 +224,33 @@ with the rate of the test year itself would give the baseline a look at the answ
 
 | test year | n test | base rate | day ahead AUC | day ahead PR-AUC | day ahead Brier | inbound delay known AUC | inbound delay known PR-AUC | inbound delay known Brier | route t-1 AUC | route t-1 Brier | group t-1 AUC | group t-1 Brier |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2006 | 465,175 | 0.302 | 0.729 | 0.522 | 0.190 | 0.822 | 0.723 | 0.149 | 0.673 | 0.195 | 0.641 | 0.200 |
-| 2007 | 477,330 | 0.411 | 0.742 | 0.645 | 0.206 | 0.826 | 0.791 | 0.166 | 0.647 | 0.227 | 0.609 | 0.232 |
-| 2008 | 574,534 | 0.286 | 0.728 | 0.514 | 0.179 | 0.794 | 0.658 | 0.153 | 0.648 | 0.194 | 0.629 | 0.195 |
-| 2009 | 665,407 | 0.202 | 0.727 | 0.450 | 0.141 | 0.785 | 0.567 | 0.125 | 0.639 | 0.154 | 0.640 | 0.153 |
-| 2010 | 796,359 | 0.243 | 0.724 | 0.460 | 0.162 | 0.791 | 0.614 | 0.140 | 0.624 | 0.179 | 0.621 | 0.179 |
-| 2011 | 898,116 | 0.245 | 0.716 | 0.464 | 0.163 | 0.775 | 0.594 | 0.145 | 0.611 | 0.181 | 0.595 | 0.183 |
-| 2012 | 942,102 | 0.215 | 0.717 | 0.425 | 0.150 | 0.767 | 0.547 | 0.135 | 0.608 | 0.165 | 0.549 | 0.168 |
-| 2013 | 893,670 | 0.163 | 0.715 | 0.351 | 0.123 | 0.755 | 0.464 | 0.113 | 0.613 | 0.134 | 0.566 | 0.135 |
+| 2006 | 465,175 | 0.302 | 0.729 | 0.522 | 0.190 | 0.824 | 0.726 | 0.147 | 0.673 | 0.195 | 0.641 | 0.200 |
+| 2007 | 477,325 | 0.411 | 0.740 | 0.643 | 0.206 | 0.823 | 0.787 | 0.168 | 0.647 | 0.227 | 0.609 | 0.232 |
+| 2008 | 574,534 | 0.286 | 0.728 | 0.517 | 0.179 | 0.792 | 0.658 | 0.154 | 0.648 | 0.194 | 0.629 | 0.195 |
+| 2009 | 653,213 | 0.205 | 0.733 | 0.459 | 0.141 | 0.790 | 0.578 | 0.124 | 0.640 | 0.156 | 0.639 | 0.155 |
+| 2010 | 788,869 | 0.238 | 0.725 | 0.452 | 0.160 | 0.793 | 0.609 | 0.138 | 0.629 | 0.176 | 0.633 | 0.175 |
+| 2011 | 898,033 | 0.245 | 0.717 | 0.463 | 0.163 | 0.778 | 0.600 | 0.144 | 0.611 | 0.181 | 0.595 | 0.183 |
+| 2012 | 942,100 | 0.215 | 0.718 | 0.423 | 0.150 | 0.767 | 0.546 | 0.135 | 0.608 | 0.165 | 0.549 | 0.168 |
+| 2013 | 893,591 | 0.163 | 0.718 | 0.351 | 0.123 | 0.758 | 0.467 | 0.113 | 0.613 | 0.134 | 0.566 | 0.135 |
 
-The run is of 2026-12-23. The one it replaces, of 2026-09-05, was fitted on a table built before the fixed
-row order and the rule of ADR-0033. `reports/prediction/run_comparison.md`, written by
-`scripts/compare_prediction_runs.py`, sets every score of the two runs side by side: over the
-16 cells of this table the largest change is 0.0019 in AUC and 0.0010 in Brier.
+The run is of 2026-12-23, on a table without the repeated records (ADR-0034). It is the second correction
+of the stored scores. `reports/prediction/run_comparison.md`, written by
+`scripts/compare_prediction_runs.py`, sets every score before and after each one side by side. The largest
+change over the 16 cells of this table was:
+
+| Correction | Largest change in AUC | Largest change in Brier |
+|---|---|---|
+| ties and the order of the rows (ADR-0033), from the run of 2026-09-05 | 0.0019 in AUC | 0.0010 in Brier |
+| repeated records kept once (ADR-0034) | 0.0057 in AUC | 0.0023 in Brier |
+
+The second correction moves 2009 most, at both horizons. The test year itself changes there: it loses
+12,194 of its 665,407 flights with a target. The test flights of 2006 and 2008 are the same, and what moves
+their scores is the training and validation rows.
 
 Four readings.
 
 **The horizon with the inbound delay known gains in every year**, between 0.04 and 0.09 points of AUC: in
-2006 it goes from 0.729 to 0.822, in 2013 from 0.715 to 0.755. It is the same finding as in the
+2006 it goes from 0.729 to 0.824, in 2013 from 0.718 to 0.758. It is the same finding as in the
 recent literature (FlightSense, 2026: AUC 0.732 with the schedule, 0.875 with
 propagation), obtained here without a *tail number*, only with the flight number, and diluted
 by the 65% to 80% of flights without an identifiable link, for which the inbound delay adds
@@ -254,8 +263,8 @@ observed pattern, not a test.
 month returns an AUC of 0.61 to 0.67 and already ranks the flights well above chance. The
 model has to be read as a gain over it, not over 0.5.
 
-**The eight folds are now comparable with one another.** The day-ahead model lies between 0.715 and 0.742
-and the one with the inbound delay known between 0.755 and 0.826 in the eight years, without the collapse that reading A produced
+**The eight folds are now comparable with one another.** The day-ahead model lies between 0.717 and 0.740
+and the one with the inbound delay known between 0.758 and 0.824 in the eight years, without the collapse that reading A produced
 in 2010 and 2011 (0.638 and 0.636). That collapse did not belong to the model: it was the first
 test year whose sample was the complete schedule while the training set was still a
 sample selected on the outcome. With reading B, training and test measure the same
@@ -274,17 +283,17 @@ the population.
 
 | year | linked share | n linked | day ahead AUC | inbound delay known AUC | day ahead Brier | inbound delay known Brier |
 |---|---|---|---|---|---|---|
-| 2006 | 35.1% | 163,136 | 0.730 | 0.925 | 0.199 | 0.086 |
+| 2006 | 35.1% | 163,136 | 0.731 | 0.925 | 0.198 | 0.086 |
 | 2007 | 34.3% | 163,788 | 0.760 | 0.934 | 0.203 | 0.091 |
-| 2008 | 30.1% | 173,131 | 0.748 | 0.910 | 0.180 | 0.098 |
-| 2009 | 29.2% | 194,630 | 0.725 | 0.891 | 0.145 | 0.087 |
-| 2010 | 29.4% | 233,841 | 0.712 | 0.895 | 0.167 | 0.094 |
-| 2011 | 28.7% | 258,137 | 0.707 | 0.881 | 0.170 | 0.103 |
-| 2012 | 25.0% | 235,399 | 0.712 | 0.869 | 0.159 | 0.101 |
-| 2013 | 19.8% | 177,265 | 0.707 | 0.869 | 0.137 | 0.086 |
+| 2008 | 30.1% | 173,131 | 0.749 | 0.910 | 0.179 | 0.099 |
+| 2009 | 29.4% | 191,789 | 0.728 | 0.893 | 0.145 | 0.087 |
+| 2010 | 29.4% | 231,789 | 0.715 | 0.897 | 0.164 | 0.093 |
+| 2011 | 28.7% | 258,114 | 0.709 | 0.881 | 0.170 | 0.103 |
+| 2012 | 25.0% | 235,399 | 0.710 | 0.871 | 0.160 | 0.100 |
+| 2013 | 19.8% | 177,255 | 0.709 | 0.870 | 0.137 | 0.086 |
 
-Here the inbound delay appears for what it is: in 2013 the AUC rises from 0.707 to 0.869 and the Brier
-falls from 0.137 to 0.086 over the same 177,265 rows. Across the whole series the AUC
+Here the inbound delay appears for what it is: in 2013 the AUC rises from 0.709 to 0.870 and the Brier
+falls from 0.137 to 0.086 over the same 177,255 rows. Across the whole series the AUC
 gain in the linked subset lies between 0.16 and 0.19 points, in favour of the second horizon
 against the day before, measured on the same population.
 
@@ -295,15 +304,15 @@ uses. Reported because it is comparable, not because it answers better.
 
 | target | n test | base rate | day ahead AUC | day ahead PR-AUC | day ahead Brier | inbound delay known AUC | inbound delay known PR-AUC | inbound delay known Brier |
 |---|---|---|---|---|---|---|---|---|
-| `late15_arr` | 1,835,772 | 0.189 | 0.718 | 0.394 | 0.137 | 0.763 | 0.512 | 0.125 |
-| `late30_arr` | 1,835,772 | 0.090 | 0.703 | 0.208 | 0.078 | 0.765 | 0.374 | 0.070 |
-| `late15_dep` | 1,835,772 | 0.164 | 0.678 | 0.299 | 0.129 | 0.745 | 0.463 | 0.114 |
-| `cancelled` | 2,008,933 | 0.085 | 0.721 | 0.228 | 0.074 | 0.788 | 0.391 | 0.065 |
+| `late15_arr` | 1,835,691 | 0.189 | 0.719 | 0.393 | 0.137 | 0.764 | 0.512 | 0.125 |
+| `late30_arr` | 1,835,691 | 0.090 | 0.705 | 0.207 | 0.078 | 0.765 | 0.374 | 0.069 |
+| `late15_dep` | 1,835,691 | 0.164 | 0.680 | 0.300 | 0.129 | 0.744 | 0.458 | 0.115 |
+| `cancelled` | 2,008,851 | 0.085 | 0.724 | 0.228 | 0.074 | 0.790 | 0.388 | 0.065 |
 
 The target `cancelled` is the only one defined over the whole schedule, without the exclusions of
 ADR-0015 or ADR-0017; the second horizon on it must be read with care, because by then
 the cancellation has often already been decided. The fixed split returns, for
-`late15_arr`, an AUC of 0.718 on the day before against 0.715 to 0.742 for the eight folds of the
+`late15_arr`, an AUC of 0.719 on the day before against 0.717 to 0.740 for the eight folds of the
 rolling origin: a single number, without the information on how performance moves
 along the series, which is the reason why the rolling origin is the main result.
 
@@ -316,20 +325,21 @@ convention, because re-estimating gives the impression that the two are live alt
 
 | test year | n A | n B | base rate A | base rate B | day ahead AUC A | day ahead AUC B | inbound delay known AUC A | inbound delay known AUC B | day ahead Brier A | day ahead Brier B |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2006 | 154,073 | 465,175 | 0.911 | 0.302 | 0.810 | 0.729 | 0.864 | 0.822 | 0.065 | 0.190 |
-| 2007 | 209,328 | 477,330 | 0.936 | 0.411 | 0.788 | 0.742 | 0.840 | 0.826 | 0.050 | 0.206 |
-| 2008 | 179,046 | 574,534 | 0.918 | 0.286 | 0.761 | 0.728 | 0.803 | 0.794 | 0.067 | 0.179 |
-| 2009 | 152,604 | 665,407 | 0.883 | 0.202 | 0.767 | 0.727 | 0.804 | 0.785 | 0.086 | 0.141 |
-| 2010 | 796,389 | 796,359 | 0.243 | 0.243 | 0.638 | 0.724 | 0.736 | 0.791 | 0.250 | 0.162 |
-| 2011 | 898,100 | 898,116 | 0.245 | 0.245 | 0.636 | 0.716 | 0.735 | 0.775 | 0.203 | 0.163 |
-| 2012 | 942,104 | 942,102 | 0.215 | 0.215 | 0.698 | 0.717 | 0.754 | 0.767 | 0.153 | 0.150 |
-| 2013 | 893,657 | 893,670 | 0.163 | 0.163 | 0.711 | 0.715 | 0.749 | 0.755 | 0.124 | 0.123 |
+| 2006 | 154,073 | 465,175 | 0.911 | 0.302 | 0.810 | 0.729 | 0.864 | 0.824 | 0.065 | 0.190 |
+| 2007 | 209,328 | 477,325 | 0.936 | 0.411 | 0.788 | 0.740 | 0.840 | 0.823 | 0.050 | 0.206 |
+| 2008 | 179,046 | 574,534 | 0.918 | 0.286 | 0.761 | 0.728 | 0.803 | 0.792 | 0.067 | 0.179 |
+| 2009 | 152,604 | 653,213 | 0.883 | 0.205 | 0.767 | 0.733 | 0.804 | 0.790 | 0.086 | 0.141 |
+| 2010 | 796,389 | 788,869 | 0.243 | 0.238 | 0.638 | 0.725 | 0.736 | 0.793 | 0.250 | 0.160 |
+| 2011 | 898,100 | 898,033 | 0.245 | 0.245 | 0.636 | 0.717 | 0.735 | 0.778 | 0.203 | 0.163 |
+| 2012 | 942,104 | 942,100 | 0.215 | 0.215 | 0.698 | 0.718 | 0.754 | 0.767 | 0.153 | 0.150 |
+| 2013 | 893,657 | 893,591 | 0.163 | 0.163 | 0.711 | 0.718 | 0.749 | 0.758 | 0.124 | 0.123 |
 
 **From 2010 onwards the comparison is like for like** (the two readings
-see the same data, and the few rows of difference in `n` are the calendar-year adjustment
-of ADR-0016), and that is where the finding is: reading B gains 0.086 points of
-AUC in 2010 (0.638 → 0.724), 0.081 in 2011, 0.019 in 2012 and 0.004 in 2013, with the
-2010 Brier falling from 0.250 to 0.162. The gain comes entirely from the **training set**: under
+see the same data; the difference in `n` is the calendar-year adjustment of ADR-0016 and,
+in 2010 above all, the repeated records, which the run under reading A still counted), and that
+is where the finding is: reading B gains 0.087 points of
+AUC in 2010 (0.638 → 0.725), 0.081 in 2011, 0.020 in 2012 and 0.006 in 2013, with the
+2010 Brier falling from 0.250 to 0.160. The gain comes entirely from the **training set**: under
 reading A, a model tested on 2010 had been trained almost entirely on flights
 with a recorded occurrence, a sample selected on the outcome, and the effect
 shrinks as the new-layout years enter the training set, until it almost disappears
@@ -353,21 +363,21 @@ the two rankings can diverge.
 
 | # | day ahead feature | AUC drop | inbound delay known feature | AUC drop |
 |---|---|---|---|---|
-| 1 | `flight_no_late15_l3` | 0.1116 | `flight_no_late15_l3` | 0.0732 |
-| 2 | `sched_block_min` | 0.0589 | `sched_block_min` | 0.0658 |
-| 3 | `distance_km` | 0.0384 | `prev_arr_delay_min` | 0.0478 |
-| 4 | `origin_movements_hour` | 0.0113 | `distance_km` | 0.0470 |
-| 5 | `month` | 0.0113 | `prev_turnaround_min` | 0.0166 |
-| 6 | `dow` | 0.0085 | `origin_movements_hour` | 0.0159 |
-| 7 | `route_late15_l1` | 0.0064 | `month` | 0.0098 |
-| 8 | `sched_dep_hour` | 0.0050 | `dow` | 0.0065 |
-| 9 | `origin_icao` | 0.0045 | `sched_dep_hour` | 0.0052 |
-| 10 | `is_high_season` | 0.0029 | `dest_icao` | 0.0049 |
+| 1 | `flight_no_late15_l3` | 0.1047 | `flight_no_late15_l3` | 0.0742 |
+| 2 | `sched_block_min` | 0.0600 | `sched_block_min` | 0.0672 |
+| 3 | `distance_km` | 0.0401 | `prev_arr_delay_min` | 0.0479 |
+| 4 | `month` | 0.0158 | `distance_km` | 0.0462 |
+| 5 | `origin_movements_hour` | 0.0099 | `prev_turnaround_min` | 0.0143 |
+| 6 | `dow` | 0.0076 | `month` | 0.0119 |
+| 7 | `route_late15_l1` | 0.0071 | `origin_movements_hour` | 0.0111 |
+| 8 | `sched_dep_hour` | 0.0055 | `dow` | 0.0066 |
+| 9 | `origin_icao` | 0.0041 | `origin_icao` | 0.0052 |
+| 10 | `dest_icao` | 0.0028 | `route_late15_l1` | 0.0046 |
 
 The ranking says four things.
 
 The first: the history of the **flight number itself** over the three previous months is
-the strongest single feature in both horizons (a drop of 0.112 in the AUC of the day-ahead model and
+the strongest single feature in both horizons (a drop of 0.105 in the AUC of the day-ahead model and
 0.073 in that of the model with the inbound delay known). A schedule carries structural delay by time of day and by segment, and
 the flight number is the finest identifier available without aircraft type.
 
@@ -380,7 +390,7 @@ The third is methodological. `prev_arr_delay_min` appears 3rd at the second hori
 of 0.048, far below what section 4.1 shows (0.16 to 0.19 points of AUC in the
 linked subset). The reason is known: `prev_late15` is the same signal
 binarised, and shuffling one feature while leaving its substitute intact underestimates
-both: `prev_late15` alone drops 0.0008. **Permutation importance with
+both: `prev_late15` alone drops 0.0007. **Permutation importance with
 correlated features measures what is irreplaceable, not what matters**; for
 the value of the horizon, the comparison between the table in section 4 and the one in 4.1 is the
 right measure.
@@ -391,33 +401,33 @@ the hour (on the day ahead `origin_p90_hour` drops 0.0002, `origin_slot_coordina
 and `dest_p90_hour` about zero or negative). This is consistent with ADR-0007 (the
 p90 proxy is internal to the VRA and does not replace declared capacity) and with the fact that
 the origin ICAO already carries what is structural about that airport. Scheduled
-congestion does contribute, through `origin_movements_hour`: 4th on the day ahead (0.0113) and
-6th with the inbound delay known (0.0159).
+congestion does contribute, through `origin_movements_hour`: 5th on the day ahead (0.0099) and
+7th with the inbound delay known (0.0111).
 
 ### 5.1. Calibration
 
 The table below is the 2013 fold, one of the better ones. The eight folds are in
 `reports/prediction/results.md` and are read in Appendix A of the study, section 6: in 2006 the
-day-ahead model predicted 0.221 on average and observed 0.302.
+day-ahead model predicted 0.224 on average and observed 0.302.
 
 | bin | n | share | mean predicted | observed |
 |---|---|---|---|---|
-| 0.0-0.1 | 259,904 | 29.1% | 0.069 | 0.062 |
-| 0.1-0.2 | 354,392 | 39.7% | 0.145 | 0.131 |
-| 0.2-0.3 | 164,385 | 18.4% | 0.243 | 0.227 |
-| 0.3-0.4 | 66,105 | 7.4% | 0.343 | 0.328 |
-| 0.4-0.5 | 28,399 | 3.2% | 0.443 | 0.431 |
-| 0.5-0.6 | 11,936 | 1.3% | 0.543 | 0.525 |
-| 0.6-0.7 | 5,309 | 0.6% | 0.644 | 0.613 |
-| 0.7-0.8 | 2,480 | 0.3% | 0.740 | 0.699 |
-| 0.8-0.9 | 564 | 0.1% | 0.842 | 0.746 |
-| 0.9-1.0 | 196 | 0.0% | 0.923 | 0.566 |
+| 0.0-0.1 | 272,201 | 30.5% | 0.068 | 0.062 |
+| 0.1-0.2 | 347,919 | 38.9% | 0.145 | 0.133 |
+| 0.2-0.3 | 158,937 | 17.8% | 0.243 | 0.231 |
+| 0.3-0.4 | 65,562 | 7.3% | 0.343 | 0.332 |
+| 0.4-0.5 | 28,116 | 3.1% | 0.444 | 0.426 |
+| 0.5-0.6 | 12,375 | 1.4% | 0.543 | 0.531 |
+| 0.6-0.7 | 5,013 | 0.6% | 0.646 | 0.600 |
+| 0.7-0.8 | 2,579 | 0.3% | 0.742 | 0.699 |
+| 0.8-0.9 | 704 | 0.1% | 0.843 | 0.656 |
+| 0.9-1.0 | 185 | 0.0% | 0.931 | 0.568 |
 
-Test fold 2013, day-ahead horizon. Up to 0.6 of predicted probability (99.0% of the
-rows) the calibration is good: the difference between predicted and observed lies at 0.008
-to 0.018. Above that the model becomes overconfident, and increasingly so: it predicts 0.740
-where it observes 0.699 (2,480 flights), 0.842 where it observes 0.746 (564) and 0.923 where
-it observes 0.566 (196). It is not a practical problem at this volume (the three bins together
+Test fold 2013, day-ahead horizon. Up to 0.6 of predicted probability (99.1% of the
+rows) the calibration is good: the difference between predicted and observed lies at 0.006
+to 0.018. Above that the model becomes overconfident, and increasingly so: it predicts 0.742
+where it observes 0.699 (2,579 flights), 0.843 where it observes 0.656 (704) and 0.931 where
+it observes 0.568 (185). It is not a practical problem at this volume (the three bins together
 are 0.4% of the rows), and it is the kind of thing that the AUC alone does not show. The base rate
 of the training years does not explain the direction of the error across folds: it was below the test
 year's in 2008, when the model predicted too much, and above it in 2010, when it predicted too little. The bins of the second horizon are in
@@ -436,16 +446,16 @@ months carried from one iteration to the next. No year is read twice.
 
 | step | time | output |
 |---|---|---|
-| dataset build (14 years) | 27 s | 10,200,560 rows, 65 columns, 162 MB |
-| rolling origin, 8 folds x 2 horizons | 652 s | `reports/prediction/rolling.json` |
-| fixed split, 4 targets x 2 horizons | 526.5 s | `reports/prediction/fixed.json` |
-| permutation importances (2 horizons), by difference | 98 s | `reports/prediction/importance.json` |
-| **total `uv run airline-delays predict`** | **1,310 s** | 22 min on 8 threads, 16 GB |
+| dataset build (14 years) | 27 s | 10,177,300 rows, 65 columns, 162 MB |
+| rolling origin, 8 folds x 2 horizons | 747 s | `reports/prediction/rolling.json` |
+| fixed split, 4 targets x 2 horizons | 774.5 s | `reports/prediction/fixed.json` |
+| permutation importances (2 horizons), by difference | 105 s | `reports/prediction/importance.json` |
+| **total `uv run airline-delays predict`** | **1,658 s** | 28 min on 8 threads, 16 GB |
 
 These are the times of one run, on 2026-12-23, on one machine (Appendix B of the study, section 10;
 `reports/prediction/dataset.json`, `runtime`). They are a measurement, not a
-promise: the run of 2026-09-05 recorded 2,344 s for the same fits. The most expensive fold is 2013 (242 s): it trains on
-5,715,733 flights with a target, validates on 942,102 and tests on 893,670. Peak memory,
+promise: the runs before it recorded 1,310 s, earlier on the same day, and 2,344 s on 2026-09-05. The most expensive fold is 2013 (259 s): it trains on
+5,695,761 flights with a target, validates on 942,100 and tests on 893,591. Peak memory,
 not measured again in this run, was recorded as 1.8 GB before, because `src/airline_delays/prediction/split.py` reads and filters one year at a time.
 
 ## 7. Declared limits
@@ -459,7 +469,7 @@ not measured again in this run, was recorded as 1.8 GB before, because `src/airl
 2. **The second horizon is named for what it knows, not for a clock (ADR-0026).** The previous leg may
    land after the cut-off of one hour before the scheduled departure. The dataset carries
    `prev_arr_known_h1` (1 when the actual arrival of the previous leg occurred at
-   least 60 minutes before) and the manifest reports the fraction by year: 2.0% to 5.6% of the
+   least 60 minutes before) and the manifest reports the fraction by year: 2.0% to 5.5% of the
    links with a readable arrival over the fourteen years (`reports/prediction/dataset.json`,
    `by_year`, `prev_arr_known_h1_share`), and 3.0% to 5.5% over 2010-2013, the years in which
    the arrival is recorded for every flight. The result is therefore a bound on what the inbound
@@ -488,7 +498,7 @@ not measured again in this run, was recorded as 1.8 GB before, because `src/airl
 7. **A single set of hyperparameters.** Nothing was tuned by fold or by
    horizon, on purpose: the result is the design, and a model tuned by fold
    would bring the temptation to choose the fold.
-8. **Carriers of class `other` are left without a target before 2010.** They are 260,188 realised
+8. **Carriers of class `other` are left without a target before 2010.** They are 260,004 realised
    flights from 2000 to 2009 (foreign carriers, the non-operating side of a code-share,
    operators without a public profile). Reading B does not cover them, by recorded
    decision and not by omission (IAC 1504 art. 6.6); whether those segments should
@@ -511,5 +521,5 @@ it: `data/derived/ml/manifest.json` carries the sha256 of each year's file (`by_
 digest of the whole table (`table_sha256`), and a run copies both into `reports/prediction/dataset.json`.
 Inside `data/derived/ml/`, `shasum -a 256 year=*/part-0.parquet | shasum -a 256` prints the same digest.
 A Parquet file depends on the version that writes it, so the digests compare under the locked versions,
-which the manifest also records (`tool_versions`). The digest of the table under the rule of ADR-0033 is
+which the manifest also records (`tool_versions`). The digest of the table before ADR-0034 is
 `builds.with_rule.table_sha256` of `reports/prediction/build_comparison.json`.

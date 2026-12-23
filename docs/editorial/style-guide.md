@@ -73,11 +73,11 @@ review a change.
     are transcriptions marked "(monograph, outside document)"; its literal
     excerpts stay in Portuguese, in quotation marks, with an English gloss; the
     placeholder `[DOI-MONOGRAFIA]` stays verbatim until the Zenodo deposit.
-12. **Number and name conventions.** `13,652,322`, `0.715`, `-0.423` (an ASCII
+12. **Number and name conventions.** `13,618,329`, `0.715`, `-0.423` (an ASCII
     hyphen for the minus sign), `2000-2013`, "route x month", "2SGMM",
     "ADR-0001". Dates `YYYY-MM-DD`. No em-dash, no en-dash and no double hyphen
     as punctuation, on any page; an empty table cell may hold `--`. The one
-    Portuguese page, `README.pt-BR.md`, writes `13.652.322`
+    Portuguese page, `README.pt-BR.md`, writes `13.618.329`
     and `0,715`; column names, CLI commands and file paths are the same there.
 13. **Limits are scope, not confession.** "Use and limits" and each module's
     closing section say what the product covers and what the next step is.

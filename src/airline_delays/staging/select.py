@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from pathlib import Path
+
 from airline_delays.definitions import delays as delays_mod
 from airline_delays.definitions import nodes as nodes_mod
 from airline_delays.definitions import universe as universe_mod
@@ -44,13 +47,55 @@ def positions_for(layout: RawLayout) -> dict[str, str]:
     return dict(_LEGACY_POS) if layout is LAYOUT_LEGACY else dict(_WIDE_POS)
 
 
-def _read_csv_sql(glob: str, layout: RawLayout) -> str:
+def read_csv_sql(source: str | Sequence[Path], layout: RawLayout) -> str:
+    names = [source] if isinstance(source, str) else [str(path) for path in source]
+    files = "[" + ", ".join(f"'{name}'" for name in names) + "]"
     columns = "{" + ", ".join(f"'c{i}': 'VARCHAR'" for i in range(layout.n_columns)) + "}"
     return (
-        f"read_csv('{glob}', header=false, skip=1, delim='{layout.separator}', "
+        f"read_csv({files}, header=false, skip=1, delim='{layout.separator}', "
         f"quote='', escape='', encoding='{layout.encoding}', columns={columns}, "
         "ignore_errors=true, filename=true)"
     )
+
+
+def mark_repeats_sql(files: Sequence[Path], layout: RawLayout, earlier: Sequence[Path] = ()) -> str:
+    """Every row of `files` as text, with the file it came from and whether it is a repeat (ADR-0034).
+
+    A repeat is a row whose fields all equal, as the source writes them, those of a row already
+    read: ``repeat_in_file`` marks a second copy inside one file, and ``repeat_of_earlier_file``
+    the first copy in a file of a row that an earlier month has. `earlier` holds the files of the
+    years before, of the same layout; the two layouts do not have the same fields, so a row of one
+    never equals a row of the other. The kept copy is the one of the earliest month.
+    """
+    fields = "[" + ", ".join(f"c{i}" for i in range(layout.n_columns)) + "]"
+    # VRA_20093.csv and VRA_2010_03.csv: the month has no fixed width in the first pattern.
+    month = (
+        r"CAST(regexp_extract(parse_filename(filename), 'VRA_[0-9]{4}_?([0-9]{1,2})', 1) AS INT)"
+    )
+    seen = "SELECT NULL::VARCHAR[] AS fields WHERE false"
+    if earlier:
+        # The hash only narrows the read; the comparison below is on the fields themselves.
+        seen = (
+            f"SELECT DISTINCT {fields} AS fields FROM {read_csv_sql(earlier, layout)} "
+            f"WHERE hash({fields}) IN (SELECT hash(fields) FROM read_rows)"
+        )
+    return f"""
+WITH read_rows AS (
+    SELECT *, {fields} AS fields, {month} AS file_month FROM {read_csv_sql(files, layout)}
+),
+seen AS ({seen}),
+placed AS (
+    SELECT *,
+        row_number() OVER (PARTITION BY fields, filename)  AS copy_in_file,
+        min(file_month) OVER (PARTITION BY fields)         AS first_month,
+        fields IN (SELECT fields FROM seen)                AS seen_before
+    FROM read_rows
+)
+SELECT * EXCLUDE (fields, copy_in_file, first_month, seen_before),
+    copy_in_file > 1                                                AS repeat_in_file,
+    copy_in_file = 1 AND (file_month > first_month OR seen_before)  AS repeat_of_earlier_file
+FROM placed
+"""
 
 
 def _cause_case(pos: dict[str, str], layout: RawLayout) -> str:
@@ -64,8 +109,18 @@ def _cause_case(pos: dict[str, str], layout: RawLayout) -> str:
     return "cause_text_map.code"
 
 
-def build_select(glob: str, layout: RawLayout, with_groups: bool = False) -> str:
-    """The SELECT that turns one year of raw CSV into the staged schema.
+def build_select(
+    glob: str,
+    layout: RawLayout,
+    with_groups: bool = False,
+    source: str | None = None,
+    carried: Sequence[str] = (),
+) -> str:
+    """The SELECT that turns one year of raw CSV into the staged schema, a row for a row.
+
+    `source` is a relation to read in place of the files of `glob`: staging passes the rows of
+    `mark_repeats_sql` that are not repeats. `carried` names columns of it to pass through beside the
+    staged ones, for a script that needs the file of each row.
 
     With `with_groups`, `group` and `class` come from the temporary table
     `groups_tbl` that `_register_groups` builds; without it they are null and
@@ -125,7 +180,7 @@ def build_select(glob: str, layout: RawLayout, with_groups: bool = False) -> str
 
     return f"""
 WITH src AS (
-    SELECT * FROM {_read_csv_sql(glob, layout)}
+    SELECT * FROM {source or read_csv_sql(glob, layout)}
 ),
 typed AS (
     SELECT
@@ -140,7 +195,7 @@ typed AS (
         CAST({ts(pos["sched_dep"])} AS TIMESTAMP_S)                     AS sched_dep,
         CAST({ts(pos["actual_dep"])} AS TIMESTAMP_S)                    AS actual_dep,
         CAST({ts(pos["sched_arr"])} AS TIMESTAMP_S)                     AS sched_arr,
-        CAST({ts(pos["actual_arr"])} AS TIMESTAMP_S)                    AS actual_arr
+        CAST({ts(pos["actual_arr"])} AS TIMESTAMP_S)                    AS actual_arr{"".join(f", src.{name}" for name in carried)}
     FROM src{join}
 ),
 dated AS (
@@ -181,6 +236,6 @@ SELECT
     {universe_mod.UNIVERSE_REPL_SQL}                                        AS universe_repl,
     {universe_mod.UNIVERSE_ML_SQL}                                          AS universe_ml,
     dated.status = '{universe_mod.STATUS_REALIZED}'                               AS is_realized,
-    {suspect}                                                               AS actual_time_suspect
+    {suspect}                                                               AS actual_time_suspect{"".join(f", dated.{name}" for name in carried)}
 FROM dated{group_join}
 """

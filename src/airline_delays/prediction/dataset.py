@@ -433,7 +433,7 @@ def collapse_fact(fact: pd.DataFrame) -> pd.DataFrame:
     `airline_delays.fact.build_fact` now asserts it, so against a freshly built table
     this function returns the frame untouched. It stays as the compatibility
     path for an older committed fact table, where `build_fact` grouped within
-    each **file** year and concatenated: the 3,723 staged rows whose derived
+    each **file** year and concatenated: the staged rows whose derived
     year differs from the year of their source file (`docs/notes/staging.md`
     section 5) emitted the same cell twice, 844 rows over 422 keys. Joining a
     lag table with two rows for one key duplicates every flight in that cell:

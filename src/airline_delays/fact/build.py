@@ -30,7 +30,7 @@ under whichever convention the caller declares.
 **One calendar year per pass, not one directory per pass** (ADR-0016). The
 staged tree is partitioned by the year of the *source file*, and `flight_date`
 is the scheduled departure, so a December file carries a few legs scheduled for
-1 January and a handful of rows carry an outright typo: 3,723 rows over the
+1 January and a handful of rows carry an outright typo: 2,702 rows over the
 series whose ``year`` differs from the directory they sit in
 (`docs/notes/staging.md` section 5). Grouping inside each directory and
 concatenating therefore emitted the same ``group x route x month`` cell twice:
@@ -168,7 +168,7 @@ def year_source_sql(staged_dir: Path, year: int) -> str:
     """The staged rows of one **calendar year**, wherever they were partitioned.
 
     The directory name is the year of the *source file*; `year` is the year of
-    `flight_date`. They disagree on 3,723 rows, and reading the directory as if
+    `flight_date`. They disagree on 2,702 rows, and reading the directory as if
     it were the year is what produced the duplicated keys of ADR-0016. Parquet
     row-group statistics on `year` prune the partitions that cannot hold the
     target, so the filter costs a metadata read per partition rather than a

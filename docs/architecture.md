@@ -190,3 +190,4 @@ force" means that no later record changes the decision.
 | 0031 | The pilot on flexible controls stops at its first-stage gate and enters Appendix E as it stopped | in force |
 | 0032 | The work on carriers that learn stops at the second pilot's gate; its record enters Appendix G as it stopped | in force |
 | 0033 | Records that tie in a day's chain, and the digest of the modelling table | in force |
+| 0034 | A record repeated in every field is kept once | in force |
