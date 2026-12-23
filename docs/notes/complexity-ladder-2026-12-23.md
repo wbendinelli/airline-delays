@@ -163,4 +163,85 @@ any fit on the modelling table. No setting changed.
 
 ## Results
 
-None yet. No fit of this protocol had been made when this page was committed.
+Read on 2026-12-23 from `reports/prediction/complexity_ladder.json`. The page
+`reports/prediction/complexity_ladder.md` has every cell.
+
+**The plain linear model covers 0.927 of the distance in AUC from the simple rule to the boosted trees**,
+over the sixteen cells, and 0.922 of the distance in Brier.
+
+| Horizon | Share, AUC | Cells, AUC | Share, Brier | Cells, Brier |
+|---|---|---|---|---|
+| D-1 | 0.933 | 0.840 to 1.121 | 1.025 | 0.808 to 1.797 |
+| H-1 | 0.924 | 0.862 to 1.010 | 0.882 | 0.814 to 0.977 |
+| both | 0.927 | 0.840 to 1.121 | 0.922 | 0.808 to 1.797 |
+
+The ladder, from the smallest to the largest of the eight test years:
+
+| Step | AUC, D-1 | Brier, D-1 | AUC, H-1 | Brier, H-1 |
+|---|---|---|---|---|
+| 0, simple rule | 0.6079 to 0.6728 | 0.1335 to 0.2273 | 0.6079 to 0.6728 | 0.1335 to 0.2273 |
+| 1, linear model | 0.7003 to 0.7455 | 0.1243 to 0.2008 | 0.7378 to 0.8188 | 0.1166 to 0.1692 |
+| 2, one tree | 0.6898 to 0.7266 | 0.1273 to 0.2092 | 0.7285 to 0.8142 | 0.1183 to 0.1740 |
+| 3, boosted trees | 0.7170 to 0.7400 | 0.1233 to 0.2064 | 0.7578 to 0.8238 | 0.1128 to 0.1679 |
+
+The gain of each step over the one below. Positive is better, and the count is of test years:
+
+| Horizon | Step | AUC, median | AUC, better in | Brier, median | Brier, better in |
+|---|---|---|---|---|---|
+| D-1 | 1, linear model | 0.0896 | 8 of 8 | 0.0141 | 8 of 8 |
+| D-1 | 2, one tree | -0.0117 | 3 of 8 | -0.0038 | 1 of 8 |
+| D-1 | 3, boosted trees | 0.0166 | 8 of 8 | 0.0040 | 7 of 8 |
+| H-1 | 1, linear model | 0.1441 | 8 of 8 | 0.0318 | 8 of 8 |
+| H-1 | 2, one tree | -0.0058 | 2 of 8 | 0.0010 | 5 of 8 |
+| H-1 | 3, boosted trees | 0.0171 | 8 of 8 | 0.0050 | 8 of 8 |
+
+### What the readings show
+
+- **The linear model passes the boosted trees in some cells.** On the day before it has the higher
+  AUC in the test years 2007 and 2008, and the lower Brier score in 2006, 2007, 2008 and 2010. With
+  the inbound delay known it has the higher AUC in 2008 and the lower Brier score in no year.
+- **The boosted trees are ahead in every year from 2009 on in AUC**, at both horizons. The share of
+  the linear model is smallest in the last three test years.
+- **One tree is not a step up from the linear model.** Its AUC is lower in 5 of 8 years on the day
+  before and in 6 of 8 with the inbound delay known. Its Brier score is better than the linear
+  model's in 1 and in 5 of 8.
+- **In 2006, on the day before, the boosted trees have the highest Brier score of the three fitted
+  models**: 0.1898, against 0.1856 for the linear model and 0.1835 for one tree.
+- **At the predictor's rate the single tree says almost the same for every flight**, as the protocol
+  expected. Its AUC is that of step 2, and its Brier score is worse than step 2's in every cell.
+  With all rows and columns the single tree is within 0.0079 of step 2 in AUC in every cell, now
+  above and now below, so the draw of columns does not explain its place.
+- The writer expected the linear model to cover more than half of the distance, and it does. The
+  writer expected one tree to fall below the linear model on the day before. In AUC it does in 5 of
+  8 years.
+
+### What they do not show
+
+The pilot does not say why the linear model comes so close. Three readings are open, and no fit here
+tells them apart: many of the columns are already late shares of past months, so much of the work is
+done before any model; the boosted trees use hand-set values that were never tuned; and their number
+of trees is chosen on one year and applied to the next, when the late share moves a lot between
+years. Nor does it say that a linear model is as good as boosted trees: these are untuned settings
+on both sides.
+
+### The fits
+
+All sixteen linear fits converged, in 663 to 874 iterations, with 716 to 952 columns. The four
+cells fitted twice gave the same scores in every digit and the same probabilities, with a largest
+difference of zero.
+
+| Step | Shortest fit, seconds | Longest fit, seconds | All sixteen, seconds |
+|---|---|---|---|
+| 1, linear model | 64.8 | 946.6 | 4,208.4 |
+| 2, one tree | 4.7 | 11.7 | 112.0 |
+| 3, boosted trees | 11.2 | 138.2 | 729.1 |
+
+The boosted trees' seconds are those the stored run kept. They use 8 threads, and the linear fit
+uses one.
+
+### Departures from the protocol
+
+1. **The state of the machine.** No other fit was running. Everyday applications of the laptop were
+   open, a music player among them. That bears on the seconds and not on the scores, which repeat.
+2. **Comments and docstrings of the module were completed after the fits.** The code itself did not
+   change after commit `447c5fb`, on which every fit was made.

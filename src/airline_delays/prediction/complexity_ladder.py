@@ -1,17 +1,30 @@
 """A ladder of model complexity: the rule, a linear model, one tree, boosted trees.
 
+**[Extension]** on the flight-level predictor, and a pilot: it is not part of the
+article and reads none of its estimates. The predictor goes from a one-column rule
+straight to boosted trees. This module fits the two steps between them and reads
+how much of the distance each covers. Nothing passes or fails, and nothing is tuned.
+
 The protocol is `docs/notes/complexity-ladder-2026-12-23.md`, written before this
-module and before any fit. The two ends of the ladder, the rule and the boosted
-trees, are read from the stored run. This module fits what lies between them on
-the same folds, the same table and the same target, and scores it with the
-predictor's own code.
+module and before any fit. "Section" in the comments below is a heading of that note.
 
-Nothing here passes or fails, and nothing is tuned::
+The steps, on the eight test years of the rolling origin and both horizons:
 
-    python -m airline_delays.prediction.complexity_ladder
+0. the simple rule, the route's late share of the month before (read, not fitted);
+1. a logistic regression on every column the predictor reads (`LinearDesign`, `_linear`);
+2. one tree of the predictor's own kind (`_tree`), with two variants beside it;
+3. the boosted trees of the predictor (read, not fitted).
 
-Each fit is kept in the JSON report as it ends, so a second start fits only what
-is missing.
+Reads `data/derived/ml/` (the modelling table, whose digest is checked first), and
+`rolling.json` and `dataset.json` of the stored run under `reports/prediction/`.
+Writes `complexity_ladder.json`, which keeps each fit as it ends, and
+`complexity_ladder.md`, written from it, both under `reports/prediction/`.
+
+Run it with `just complexity-ladder`, which is::
+
+    uv run python -m airline_delays.prediction.complexity_ladder
+
+A second start fits only what the JSON does not hold yet.
 """
 
 from __future__ import annotations
@@ -50,18 +63,21 @@ REFERENCE_PATH = REPORT_DIR / "rolling.json"
 REPORT_NAME = "complexity_ladder"
 PROTOCOL = "docs/notes/complexity-ladder-2026-12-23.md"
 
+# Section "What every step shares": the table, the target, the horizons, the scores.
 TABLE_SHA256 = "270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb"
 """The digest of the table the protocol is frozen on, that of the stored run at 22abdfd."""
 
 TARGET = "late15_arr"
-RULE = "route_prevalence_l1"
+RULE = "route_prevalence_l1"  # section "The steps", step 0: its name in the stored run
 HORIZONS: tuple[str, ...] = ("D-1", "H-1")
 SCORES: tuple[str, ...] = ("auc", "pr_auc", "brier")
-THREADS = 8
+THREADS = 8  # threads of the single trees, the default of `airline-delays predict`
 
+# Section "The steps", the table of step 1.
 LINEAR_PARAMS: dict[str, Any] = {"C": 1.0, "solver": "lbfgs", "tol": 1e-5, "max_iter": 2000}
 """The logistic regression's settings. `C` is the library's default penalty."""
 
+# Section "The steps", step 2 and the two variants reported beside it.
 TREE_PARAMS: dict[str, dict[str, Any]] = {
     "one_tree": {"n_estimators": 1, "learning_rate": 1.0},
     "first_round": {"n_estimators": 1},
@@ -72,8 +88,13 @@ TREE_PARAMS: dict[str, dict[str, Any]] = {
         "colsample_bytree": 1.0,
     },
 }
-"""What each single tree changes in the predictor's settings. The first is step 2."""
+"""What each single tree changes in the predictor's settings (`prediction.train`).
 
+`one_tree` is step 2. `first_round` keeps the predictor's rate of 0.08 and so is the first
+tree of its model. `one_tree_all_data` draws no sample of rows or columns.
+"""
+
+# The ladder from below to above, what is reported beside it, and what this module fits.
 STEPS: tuple[str, ...] = ("rule", "linear", "one_tree", "boosted_trees")
 VARIANTS: tuple[str, ...] = ("first_round", "one_tree_all_data")
 FITTED: tuple[str, ...] = ("linear", *TREE_PARAMS)
@@ -111,6 +132,12 @@ class LinearDesign:
 
     @classmethod
     def fit(cls, train: pd.DataFrame, features: Sequence[str]) -> LinearDesign:
+        """Learn the means, the deviations, the flags and the levels from the training years.
+
+        A number is any feature the predictor does not declare categorical, the 0/1 columns
+        included. A column with a missing value in training gets a flag. A category keeps the
+        levels training has, none dropped. A column that never varies is divided by one.
+        """
         import numpy as np
 
         numeric = tuple(name for name in features if name not in ds.CATEGORICAL)
@@ -139,6 +166,12 @@ class LinearDesign:
         return cls(numeric, tuple(flagged), categorical, mean, scale, columns, position)
 
     def transform(self, frame: pd.DataFrame) -> Any:
+        """The rows of any frame in that design, as a compressed sparse row matrix.
+
+        A missing number becomes zero, the training mean after standardising, and sets its
+        flag if the column has one. Values and positions are written into two arrays of one
+        width, so the matrix is built without a second copy of the data.
+        """
         import numpy as np
         from scipy.sparse import csr_matrix
 
@@ -171,7 +204,7 @@ class LinearDesign:
 
 @dataclass(frozen=True)
 class Job:
-    """One fit: a step in one cell."""
+    """One fit: a step (`linear` or a key of `TREE_PARAMS`) in one cell, a fold and a horizon."""
 
     dataset_dir: Path
     step: str
@@ -180,11 +213,17 @@ class Job:
 
 
 def _read(job: Job, years: tuple[int, ...]) -> pd.DataFrame:
+    """The flights of `years` with a known target, and the columns of the job's horizon."""
     return sp.load_years(years, TARGET, tx.HORIZONS[job.horizon], dataset_dir=Path(job.dataset_dir))
 
 
 def _linear(job: Job, params: dict[str, Any]) -> tuple[Record, np.ndarray, np.ndarray]:
-    """The logistic regression on the training years; the validation year is not read."""
+    """Step 1: the logistic regression, fitted on the training years.
+
+    The validation year is not read. The design is learned from training alone and then
+    applied to the test year. A fit that reaches the limit of iterations keeps its scores and is
+    marked as not converged. Returns the record, the truth and the predicted probabilities.
+    """
     from sklearn.exceptions import ConvergenceWarning
     from sklearn.linear_model import LogisticRegression
 
@@ -215,7 +254,14 @@ def _linear(job: Job, params: dict[str, Any]) -> tuple[Record, np.ndarray, np.nd
 
 
 def _tree(job: Job, params: dict[str, Any], threads: int) -> tuple[Record, np.ndarray, np.ndarray]:
-    """One tree through the predictor's own fit. One round leaves early stopping no choice."""
+    """Step 2 and its variants: one tree, through the predictor's own `train`.
+
+    `params` overrides the predictor's settings with one round, so early stopping has nothing
+    to choose, though the predictor's code still asks for a validation frame. The tree starts
+    from the late share of training, and each leaf takes one Newton step in log-odds times the
+    learning rate. The record keeps the number of leaves, the first column cut and the columns
+    used. Returns the record, the truth and the predicted probabilities.
+    """
     years = (job.fold.train_years, (job.fold.valid_year,), job.fold.test_years)
     train, valid, test = ds.align_categories([_read(job, part) for part in years])
     fitted = tx.train(
@@ -291,6 +337,7 @@ def table_on_disk(dataset_dir: Path) -> str:
 
 
 def _versions() -> dict[str, str]:
+    """The version of Python and of every library a score depends on."""
     names = ("scikit-learn", "xgboost", "scipy", "numpy", "pandas", "pyarrow")
     return {
         "python": platform.python_version(),
@@ -317,7 +364,13 @@ def run(
     reference: Path = REFERENCE_PATH,
     folds: tuple[sp.Fold, ...] | None = None,
 ) -> dict[str, Any]:
-    """Every fit not yet kept, then the report. Refuses any table but the protocol's."""
+    """Every fit the JSON does not keep yet, one at a time, then the report and its page.
+
+    Stops before any fit if the table on the disk or that of the stored run is not the
+    protocol's, or if the JSON holds fits made under other settings or library versions. Stops
+    also if a fold has another number of flights than in the stored run. The linear fits of the
+    first and the last fold are made twice (section "What is reported", item 5).
+    """
     folds = sp.rolling_origin() if folds is None else folds
     stored = json.loads(Path(reference).read_text(encoding="utf-8"))
     described = json.loads(Path(reference).with_name("dataset.json").read_text(encoding="utf-8"))
@@ -469,6 +522,7 @@ def build_ladder(
 
 
 def _range(values: Sequence[float | None]) -> dict[str, float | None]:
+    """The smallest value, the median and the largest, without the undefined ones."""
     known = [float(value) for value in values if value is not None]
     if not known:
         return {"min": None, "median": None, "max": None}
@@ -481,10 +535,12 @@ def _range(values: Sequence[float | None]) -> dict[str, float | None]:
 
 
 def _num(value: float | None, digits: int = 4) -> str:
+    """A number at a fixed count of decimals, or `n/a`."""
     return "n/a" if value is None else f"{value:.{digits}f}"
 
 
 def _span(entry: dict[str, Any], digits: int = 4) -> str:
+    """The smallest and the largest value of a `_range`, as text."""
     return f"{_num(entry['min'], digits)} to {_num(entry['max'], digits)}"
 
 
@@ -623,6 +679,7 @@ def render(report: dict[str, Any]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """The command line: run what is missing, write both files, print the summary share."""
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
     )

@@ -1,6 +1,12 @@
-"""The ladder of model complexity: its design matrix, its arithmetic, and one run on the fixture.
+"""The ladder of model complexity (`src/airline_delays/prediction/complexity_ladder.py`).
 
-No score is asserted, for the fixture holds a few thousand legs.
+It covers the design matrix of the linear model (means and levels of the training years only,
+the flag of a missing number, a level never seen), the arithmetic of the share, the settings
+against the protocol, the whole ladder with its page, and a second start after a stop.
+
+It never fits a real fold: every fit is on the small fixture of `tests/fixtures/`, and the
+modelling table under `data/derived/ml/` is not read. The fixture holds a few thousand legs, so
+no score is asserted.
 """
 
 from __future__ import annotations
@@ -27,6 +33,7 @@ FOLDS = (
 
 
 def _frame(month: list[float], hour: list[float], airline: list[Any]) -> pd.DataFrame:
+    """Two numbers and one category of three levels, enough to read a design by eye."""
     return pd.DataFrame(
         {
             "month": np.array(month, dtype="float32"),
@@ -37,6 +44,7 @@ def _frame(month: list[float], hour: list[float], airline: list[Any]) -> pd.Data
 
 
 def test_the_design_reads_the_training_years_only() -> None:
+    """A later frame is scaled by the training statistics, and its new level is all zeros."""
     train = _frame([1, 3, np.nan], [5, 5, 5], ["x", "z", "z"])
     later = _frame([5, np.nan, 2], [6, np.nan, 5], ["z", "y", None])
     design = cl.LinearDesign.fit(train, ("month", "sched_dep_hour", "airline"))
@@ -55,11 +63,13 @@ def test_the_design_reads_the_training_years_only() -> None:
 
 
 def _cell(rule: float, linear: float, boosted: float) -> dict[str, Any]:
+    """A cell of the report with the given AUCs, and Brier scores that mirror them."""
     steps = {"rule": rule, "linear": linear, "boosted_trees": boosted}
     return {"steps": {k: {"auc": v, "brier": 1 - v} for k, v in steps.items()}}
 
 
 def test_the_share_is_a_ratio_of_sums_and_brier_turns_its_sign() -> None:
+    """Every number is a sum of powers of two, so the comparisons are exact."""
     long, short = _cell(0.5, 0.625, 0.75), _cell(0.5, 0.5625, 0.5625)
     assert cl.share("auc", [long]) == cl.share("brier", [long]) == 0.5
     assert cl.share("auc", [short]) == 1.0
@@ -69,6 +79,7 @@ def test_the_share_is_a_ratio_of_sums_and_brier_turns_its_sign() -> None:
 
 
 def test_the_settings_are_those_of_the_protocol() -> None:
+    """A change of a setting or of the stored run's table has to be made here too."""
     assert cl.LINEAR_PARAMS == {"C": 1.0, "solver": "lbfgs", "tol": 0.00001, "max_iter": 2000}
     assert cl.TREE_PARAMS["one_tree"] == {"n_estimators": 1, "learning_rate": 1.0}
     assert cl.TREE_PARAMS["first_round"] == {"n_estimators": 1}
@@ -110,6 +121,7 @@ def ladder(ml_dataset: Any, tmp_path_factory: pytest.TempPathFactory) -> Any:
 
 
 def test_the_ladder_on_the_fixture(ladder: Any) -> None:
+    """The two ends are the stored run's, the linear fit repeats, and a tree is one tree."""
     report = ladder["report"]
     assert len(report["fits"]) == 4 * len(cl.FITTED)
     assert len(report["cells"]) == 4
@@ -136,12 +148,14 @@ def test_the_ladder_on_the_fixture(ladder: Any) -> None:
 def test_a_second_start_fits_only_what_is_missing(
     ladder: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    """Nor does it mix fits: other settings or another table stop it."""
     kept = json.loads((ladder["out"] / "complexity_ladder.json").read_text(encoding="utf-8"))
     lost = kept["fits"].pop()
     (tmp_path / "complexity_ladder.json").write_text(json.dumps(kept), encoding="utf-8")
     calls = []
 
     def fit(job: cl.Job, *, repeat: bool) -> Any:
+        """Note the cell asked for and hand back the record that was taken out."""
         calls.append((job.step, job.fold.name, job.horizon))
         return lost
 
