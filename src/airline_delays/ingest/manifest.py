@@ -14,11 +14,19 @@ CHUNK_BYTES = 1 << 20
 
 
 class ManifestMismatchError(RuntimeError):
-    """Downloaded files whose size or sha256 is not the one the manifest records."""
+    """What the server gives is not what the manifest records.
 
-    def __init__(self, files: list[str]) -> None:
-        self.files = files
-        super().__init__(f"{len(files)} downloaded file(s) differ from the manifest: {files}")
+    `differing` are the files downloaded with another size or sha256, `missing`
+    the files with an entry that the server no longer lists.
+    """
+
+    def __init__(self, differing: list[str], missing: list[str]) -> None:
+        self.differing = differing
+        self.missing = missing
+        super().__init__(
+            f"{len(differing)} file(s) differ from the manifest: {differing}; "
+            f"{len(missing)} not listed by the server: {missing}"
+        )
 
 
 @dataclass
