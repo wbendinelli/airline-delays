@@ -279,6 +279,14 @@ order the flights alike, or they differ and tie by accident.
 | **F. Seed spread.** The stored settings under seeds 0 to 4 | 2007 day before, 2008 both horizons | Whether the linear lead is wider than the spread of XGBoost in the same cell |
 | **G. One setting at a time.** One-hot splits for every category; depth 4 in place of 7; rate 0.03 in place of 0.08 with room for 3000 trees | 2008 and 2011, day before | (2) predicts a better validation score by more than the seed spread. This is a probe of three settings, not a search, and none is adopted |
 
+**Added on 2026-12-24, after A to G were read and before the fits of H and I.** Two
+things that the first readings showed could not be settled by them.
+
+| Diagnostic | Where | What it would show |
+|---|---|---|
+| **H. The score the rule reads.** The validation log loss that the library logs during the fit did not agree with the one computed from the predictions of the same trees. The two are compared at every one of 300 rounds, and on a binned copy of the validation year made as the library makes it. The flights predicted apart are counted, and how many of them have a category level absent from training | 2008 day before, 2011 inbound delay known | If the gap is in the new levels, the rule stops on a score that is not that of the model. If the trees kept are nearly the same both ways, it is a defect to repair and not the reason of the near tie |
+| **I. Whole months held out.** As D, with 20% of the months of the training years held out to score and 10% to choose the number of trees | 2008 and 2011, day before | A day held out shares its month with training rows, and a lagged share has one value for a route or an airline in a month, so trees can know the month by it. If the lead of the trees in D goes away here, it was knowledge of particular months. If it stays, it is a relation that holds inside those years and not after them |
+
 Limits known in advance. The validation year is scored by the same model that stopped on it, so
 its score is a little favourable to the rule that chose. One seed for everything but F. The fold of 2011
 trains on years in which most arrivals are recorded only in alteration bulletins (ADR-0017) and
