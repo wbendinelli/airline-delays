@@ -91,14 +91,18 @@ def test_the_comparison_of_two_runs_ends_at_the_committed_run() -> None:
     document = json.loads((REPORT_DIR / "run_comparison.json").read_text(encoding="utf-8"))
     page = (REPORT_DIR / "run_comparison.md").read_text(encoding="utf-8")
     assert compare.render(document) == page
+    current = document["corrections"][-1]
     for name in ("rolling", "fixed"):
         folds = json.loads((REPORT_DIR / f"{name}.json").read_text(encoding="utf-8"))["folds"]
         stored = [fold["models"][key] for fold in folds for key in compare.HORIZONS]
-        assert len(stored) == len(document[name])
-        for cell, model in zip(document[name], stored, strict=True):
+        assert len(stored) == len(current[name])
+        for cell, model in zip(current[name], stored, strict=True):
             assert all(cell[key]["after"] == model[key] for key in compare.METRICS)
-    moves = document["largest_move_rolling"]
-    quoted = (f"{moves['auc']:.4f} in AUC", f"{moves['brier']:.4f} in Brier")
+    quoted = [
+        f"{correction['largest_move_rolling'][key]:.4f} in {label}"
+        for correction in document["corrections"]
+        for key, label in (("auc", "AUC"), ("brier", "Brier"))
+    ]
     for path in ("notes/prediction.md", "study/appendix-a-delay-prediction.md"):
         text = " ".join((REPORT_DIR.parents[1] / "docs" / path).read_text("utf-8").split())
         assert all(words in text for words in quoted), path

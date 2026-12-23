@@ -12,7 +12,7 @@
    "fetch_minutes": 17.0
   },
   "staged": {
-   "rows": 13652322,
+   "rows": 13618329,
    "years": 14,
    "partitions": 14
   },
@@ -22,7 +22,7 @@
    "route_months": 201055,
    "node_day_hours": 4269847,
    "outlier_threshold_min": 313.25,
-   "seconds": 10.97
+   "seconds": 8.95
   },
   "panel": {
    "rows": 31313,
@@ -34,9 +34,9 @@
     201312
    ],
    "nodes": 27,
-   "parquet_bytes": 9941210,
-   "csv_bytes": 11788959,
-   "seconds": 7.63
+   "parquet_bytes": 9937185,
+   "csv_bytes": 11776441,
+   "seconds": 7.3
   },
   "city_month": {
    "rows": 21231,
@@ -48,64 +48,64 @@
   },
   "flights_by_year": {
    "2000": {
-    "scheduled": 659301,
-    "realised": 587007
+    "scheduled": 659225,
+    "realised": 586936
    },
    "2001": {
-    "scheduled": 691582,
-    "realised": 610676
+    "scheduled": 691547,
+    "realised": 610641
    },
    "2002": {
-    "scheduled": 678949,
-    "realised": 564375
+    "scheduled": 678870,
+    "realised": 564304
    },
    "2003": {
-    "scheduled": 565672,
-    "realised": 431646
+    "scheduled": 565597,
+    "realised": 431583
    },
    "2004": {
-    "scheduled": 536555,
-    "realised": 456323
+    "scheduled": 536492,
+    "realised": 456264
    },
    "2005": {
-    "scheduled": 552056,
-    "realised": 476192
+    "scheduled": 552046,
+    "realised": 476185
    },
    "2006": {
-    "scheduled": 588640,
-    "realised": 493853
+    "scheduled": 588639,
+    "realised": 493852
    },
    "2007": {
-    "scheduled": 641635,
-    "realised": 513081
+    "scheduled": 641623,
+    "realised": 513069
    },
    "2008": {
-    "scheduled": 663781,
-    "realised": 600121
+    "scheduled": 663777,
+    "realised": 600120
    },
    "2009": {
-    "scheduled": 756194,
-    "realised": 686216
+    "scheduled": 743397,
+    "realised": 673843
    },
    "2010": {
-    "scheduled": 874236,
-    "realised": 796922
+    "scheduled": 864317,
+    "realised": 789378
    },
    "2011": {
-    "scheduled": 983073,
-    "realised": 898923
+    "scheduled": 982966,
+    "realised": 898834
    },
    "2012": {
-    "scheduled": 1023977,
-    "realised": 942587
+    "scheduled": 1023975,
+    "realised": 942585
    },
    "2013": {
-    "scheduled": 984956,
-    "realised": 894671
+    "scheduled": 984876,
+    "realised": 894592
    }
   },
-  "flights_scheduled_first_year": 659301,
-  "flights_scheduled_last_year": 984956,
+  "flights_scheduled_first_year": 659225,
+  "flights_scheduled_last_year": 984876,
   "flights_growth_pct": 49.4,
   "article_columns_missing": [
    "cshare",
@@ -1804,7 +1804,7 @@
   }
  },
  "prediction": {
-  "rows": 10200560,
+  "rows": 10177300,
   "years": [
    2000,
    2013
@@ -1830,56 +1830,56 @@
    "folds": 8,
    "horizons": {
     "D-1": {
-     "auc_min": 0.715442613816495,
-     "auc_median": 0.7254870126691932,
-     "auc_max": 0.7415241578789196,
-     "pr_auc_median": 0.461946888919518,
-     "brier_median": 0.16265876971540036,
-     "linked_subset_auc_min": 0.7072611414645933,
-     "linked_subset_auc_max": 0.7595520990445682
+     "auc_min": 0.7170350616336061,
+     "auc_median": 0.7263060036623152,
+     "auc_max": 0.7400081669869856,
+     "pr_auc_median": 0.4613735329400378,
+     "brier_median": 0.16150971731612787,
+     "linked_subset_auc_min": 0.7088969283814776,
+     "linked_subset_auc_max": 0.7597456059801794
     },
     "H-1": {
-     "auc_min": 0.7553308921639836,
-     "auc_median": 0.7875811685572078,
-     "auc_max": 0.8260342152183294,
-     "pr_auc_median": 0.6040453249734259,
-     "brier_median": 0.1425008894889051,
-     "linked_subset_auc_min": 0.8692527738225044,
-     "linked_subset_auc_max": 0.93439243591416
+     "auc_min": 0.7577630758757992,
+     "auc_median": 0.7913789468092084,
+     "auc_max": 0.8238364616929549,
+     "pr_auc_median": 0.6046388090033739,
+     "brier_median": 0.14104472904179677,
+     "linked_subset_auc_min": 0.8698907636277156,
+     "linked_subset_auc_max": 0.9341860281601773
     }
    },
    "baselines": {
     "route_prevalence_l1": {
-     "auc_min": 0.6079358659166793,
+     "auc_min": 0.6079370029690863,
      "auc_max": 0.672765590887621
     },
     "group_prevalence_l1": {
-     "auc_min": 0.5485410946107846,
+     "auc_min": 0.5485422581607156,
      "auc_max": 0.6412135143410647
     }
    },
-   "linked_share_min": 0.19835621650049795,
+   "linked_share_min": 0.19836256184316986,
    "linked_share_max": 0.3506981243617993,
    "inbound_landed_one_hour_before_share_min": 0.027866462245583534,
-   "inbound_landed_one_hour_before_share_max": 0.05564969405531883,
+   "inbound_landed_one_hour_before_share_max": 0.054702840745449066,
    "learner": "xgboost"
   },
   "fixed": {
    "late15_arr": {
-    "D-1": 0.7182304180454138,
-    "H-1": 0.763024448770325
+    "D-1": 0.7193787016371453,
+    "H-1": 0.7636302418390468
    },
    "late30_arr": {
-    "D-1": 0.7031833532940405,
-    "H-1": 0.7646162269114432
+    "D-1": 0.704553482543741,
+    "H-1": 0.7651327955233475
    },
    "late15_dep": {
-    "D-1": 0.6777151901186912,
-    "H-1": 0.7446277004876589
+    "D-1": 0.679988036388387,
+    "H-1": 0.7435405338707234
    },
    "cancelled": {
-    "D-1": 0.7214702014363344,
-    "H-1": 0.7881646475624325
+    "D-1": 0.7244486769511488,
+    "H-1": 0.7904040749210492
    }
   },
   "inbound_landed_one_hour_before": {
@@ -1887,22 +1887,22 @@
     2000,
     2013
    ],
-   "share_min": 0.01953268051147461,
-   "share_max": 0.05564969405531883
+   "share_min": 0.01950213313102722,
+   "share_max": 0.054702840745449066
   },
   "legacy_window": {
    "years": [
     2000,
     2009
    ],
-   "realised_in_scope": 5106100,
-   "realised_out_of_scope": 313366,
-   "null_arrival_rate_in_scope": 0.7286856896653023,
-   "null_arrival_rate_out_of_scope": 0.8303006707811313,
-   "targets_available": 5156450
+   "realised_in_scope": 5093663,
+   "realised_out_of_scope": 313110,
+   "null_arrival_rate_in_scope": 0.7281918729213142,
+   "null_arrival_rate_out_of_scope": 0.8303918750598831,
+   "targets_available": 5143945
   },
-  "runtime_seconds": 1309.5,
-  "dataset_build_seconds": 27.43
+  "runtime_seconds": 1658.1,
+  "dataset_build_seconds": 27.29
  },
  "theory": {
   "unified": {
@@ -1928,16 +1928,16 @@
  "exhibits": {
   "share_late_by_year": {
    "2000": 0.1804,
-   "2001": 0.2087,
-   "2002": 0.2024,
+   "2001": 0.2088,
+   "2002": 0.2025,
    "2003": 0.1715,
    "2004": 0.1916,
    "2005": 0.2457,
    "2006": 0.2843,
    "2007": 0.3824,
    "2008": 0.2741,
-   "2009": 0.1964,
-   "2010": 0.2432,
+   "2009": 0.1989,
+   "2010": 0.238,
    "2011": 0.2456,
    "2012": 0.2148,
    "2013": 0.1629
@@ -2018,7 +2018,7 @@
    }
   },
   "inbound_delay_known_gain_auc_min": 0.04,
-  "inbound_delay_known_gain_auc_max": 0.094
+  "inbound_delay_known_gain_auc_max": 0.095
  },
  "entry_event_study": {
   "variation": {
@@ -2037,31 +2037,31 @@
   "threat": {
    "routes": 153,
    "treated_routes": 122,
-   "b": 0.00988,
+   "b": 0.00995,
    "ci": [
-    -0.01649,
-    0.03624
+    -0.0164,
+    0.0363
    ],
    "ci_dyadic": [
-    -0.02798,
-    0.04774
+    -0.0279,
+    0.0478
    ],
-   "pre_trend_p": 0.00574,
+   "pre_trend_p": 0.0057,
    "verdict": "pre_trend_fails"
   },
   "entry": {
    "routes": 180,
    "treated_routes": 144,
-   "b": 0.01395,
+   "b": 0.01398,
    "ci": [
-    -0.006,
-    0.0339
+    -0.00597,
+    0.03392
    ],
    "ci_dyadic": [
     -0.01,
-    0.0379
+    0.03796
    ],
-   "pre_trend_p": 0.812,
+   "pre_trend_p": 0.81088,
    "verdict": "no_detectable_change"
   }
  },
@@ -2094,7 +2094,7 @@
   "slots": 2
  },
  "fixture": {
-  "legs": 19910,
+  "legs": 19715,
   "routes": 3,
   "years": [
    2004,
@@ -2103,11 +2103,11 @@
   ]
  },
  "decisions": {
-  "n_adrs": 33
+  "n_adrs": 34
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "a12597a",
+  "git_commit": "1f15d80",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

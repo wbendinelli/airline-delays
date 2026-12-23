@@ -32,7 +32,7 @@ hooks, `uv run pre-commit install`; the contribution policy is
 ## 2. The smallest reproduction: `just demo`
 
 It runs the chain end to end on the sample versioned in `tests/fixtures/`
-(19,910 flight legs of 3 routes in the years 2004, 2009 and 2012:
+(19,715 flight legs of 3 routes in the years 2004, 2009 and 2012:
 `fixture.legs`, `fixture.routes`, `fixture.years`), from the staged legs to the
 fact table, the reconstruction panel and Table 2, with no network, in about two
 seconds once the environment exists (the first run is slower), writing only under `data/derived/demo/`. It is `scripts/demo.py`, and
@@ -112,13 +112,13 @@ first author's machine.
 | # | Stage | Recipe | Reads → writes | Measured time | Key in `reports/summary.json` |
 |---|---|---|---|---|---|
 | 1 | ingestion | `just fetch` | ANAC's monthly CSV files → `data/raw/` (168 files, 2.17 GB), each checked against its size and sha256 in `data/raw/manifest.json` | 17.0 min | `reconstruction.raw.files`, `raw.gigabytes`, `raw.fetch_minutes` |
-| 2 | staging | `just stage` | `data/raw/` → `data/staged/year=YYYY/part-0.parquet`, 13,652,322 flight legs | one year at a time | `reconstruction.staged.rows` |
+| 2 | staging | `just stage` | `data/raw/` → `data/staged/year=YYYY/part-0.parquet`, 13,618,329 flight legs | one year at a time | `reconstruction.staged.rows` |
 | 3 | reference | `just reference` | validates every row of `data/external/*.csv`: source, URL, confidence grade and the sets of the ADRs | seconds | `external.*` |
-| 4 | fact table | `just fact` | staged legs → `data/analysis/fact_group_route_month.parquet` (165,763 × 87) and the two city projections | 10.97 s | `reconstruction.fact.rows`, `fact.columns`, `fact.seconds` |
-| 5 | panel | `just panel` | fact table → `data/analysis/panel_route_month.parquet` (31,313 × 228), then `docs/dictionary.md` and `datapackage.json` | 7.63 s | `reconstruction.panel.rows`, `panel.columns`, `panel.seconds` |
+| 4 | fact table | `just fact` | staged legs → `data/analysis/fact_group_route_month.parquet` (165,763 × 87) and the two city projections | 8.95 s | `reconstruction.fact.rows`, `fact.columns`, `fact.seconds` |
+| 5 | panel | `just panel` | fact table → `data/analysis/panel_route_month.parquet` (31,313 × 228), then `docs/dictionary.md` and `datapackage.json` | 7.3 s | `reconstruction.panel.rows`, `panel.columns`, `panel.seconds` |
 | 6 | article panel | `just article-panel` | the authors' final dataset → `data/analysis/article_panel_route_month.parquet` (24,589 × 52), once, on the first author's machine | n/a | `article_panel.rows`, `article_panel.columns` |
 | 7 | estimation | `just estimate` | the article's estimation panel → `reports/replication/` | section 10 | `estimation.seconds` |
-| 8 | prediction | `just predict-dataset`, `just predict` | staged legs → `data/derived/ml/` (10,200,560 rows) → `reports/prediction/` | 27.43 s; 1,309.5 s | `prediction.rows`, `prediction.dataset_build_seconds`, `prediction.runtime_seconds` |
+| 8 | prediction | `just predict-dataset`, `just predict` | staged legs → `data/derived/ml/` (10,177,300 rows) → `reports/prediction/` | 27.29 s; 1,658.1 s | `prediction.rows`, `prediction.dataset_build_seconds`, `prediction.runtime_seconds` |
 | 9 | theory | `just theory` | `src/airline_delays/theory/` → `reports/theory/` (29 identities, 11 figures) | section 10 | `theory.n_identities`, `theory.n_figures` |
 | 10 | reports | `just summary` | the artefacts → `reports/summary.json` | seconds | n/a |
 
@@ -235,7 +235,9 @@ report, give another directory:
 | `reports/prediction/null_actual_by_carrier.csv` | `scripts/null_actual_by_carrier.py` | `uv run python scripts/null_actual_by_carrier.py` | no: `data/staged/` |
 | `reports/prediction/rolling_reading_A.json`, `dataset_reading_A.json` | an earlier run, kept for comparison (`docs/notes/prediction.md`) | none: the current code does not rewrite them | no |
 | `reports/prediction/build_comparison.json`, how many rows differ between builds of the modelling table | `scripts/compare_modelling_tables.py` | none: two of its three builds came from code that did not repeat itself (ADR-0033) | no |
-| `reports/prediction/run_comparison.json`, `run_comparison.md`, the stored run beside the one it replaced | `scripts/compare_prediction_runs.py` | `uv run python scripts/compare_prediction_runs.py --render` | yes: the page from the JSON; the JSON reads the earlier run from the git history |
+| `reports/prediction/run_comparison.json`, `run_comparison.md`, the stored scores before and after each correction | `scripts/compare_prediction_runs.py` | `uv run python scripts/compare_prediction_runs.py --render` | yes: the page from the JSON; the JSON reads the earlier runs from the git history |
+| `reports/staging_profile.json`, what staging dropped and what stays, by year | `scripts/profile_staged.py` | `uv run python scripts/profile_staged.py` | no: `data/raw/` |
+| `reports/repeated_records.json`, the records equal in every field, before the rule of ADR-0034 | `scripts/measure_repeated_records.py` | `uv run python scripts/measure_repeated_records.py` | no: `data/raw/` and `data/staged/` |
 | `reports/requirements.json`, the measurements of section 10 | `scripts/measure_requirements.py` | `uv run python scripts/measure_requirements.py` | yes |
 | `reports/summary.json`, the numbers manifest | `src/airline_delays/reporting/summary.py` | `just summary` | yes |
 | `docs/dictionary.md` and `datapackage.json` | `src/airline_delays/schema/dictionary.py`, `datapackage.py` | `uv run airline-delays dictionary`; `uv run airline-delays datapackage` | yes |
@@ -269,7 +271,7 @@ before each run. The times in sections 3, 4 and 6
 come from inside the programs, on earlier runs, and leave out the start-up. The
 six recipes together take about four and a half minutes at their median
 times. The full chain is longer by its two
-slow stages, the download (17.0 min) and the prediction (1,309.5 s), both in
+slow stages, the download (17.0 min) and the prediction (1,658.1 s), both in
 section 6, each measured in one run.
 
 **Outside the table.** `just learning` and `just punishment`, the simulation
@@ -332,11 +334,11 @@ because records that tie on a scheduled minute were read in either order. The
 rule of ADR-0033 settles those ties, `tests/test_prediction_ties.py` holds it,
 and `table_sha256` in `data/derived/ml/manifest.json` lets two builds be
 compared. The scores committed in `reports/prediction/` are those of the run of
-2026-12-23, fitted on a table with both changes, whose digest is in
-`reports/prediction/dataset.json`. The run it replaced, of 2026-09-05, had the
-same settings and the same seed on an earlier table, and the AUC of a rolling
-cell moved by up to 0.0019 between the two
-(`reports/prediction/run_comparison.md`). Read the scores of Appendix A as one
+2026-12-23, fitted on a table with both changes and without the repeated records
+(ADR-0034), whose digest is in `reports/prediction/dataset.json`. Two earlier
+runs had the same settings and the same seed on earlier tables. The AUC of a
+rolling cell moved by up to 0.0019 with the first two changes and by up to 0.0057
+with the third (`reports/prediction/run_comparison.md`). Read the scores of Appendix A as one
 draw. A new fit needs `data/staged/`, which is not in git. Where the table built
 from it has the stored digest, `uv run pytest -k refit_repeats` fits the first
 fold again at both horizons and requires the stored AUC, PR-AUC, Brier score and

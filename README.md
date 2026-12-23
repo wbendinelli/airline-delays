@@ -174,12 +174,12 @@ Four products sit under those pages:
   `reports/replication/`.
 - **The open reconstruction panel**,
   `data/analysis/panel_route_month.parquet`: 31,313 route-months x 228
-  columns, 310 routes, 168 months, 27 nodes, built from 13,652,322 flight legs
-  in 168 monthly files of ANAC's records.
+  columns, 310 routes, 168 months, 27 nodes, built from 13,618,329 flight legs
+  from 168 monthly files of ANAC's records.
 - **The theory**, derived symbolically and checked by `just theory` into
   `reports/theory/`: the congestion model of chapters 1 to 3, the game of
   chapter 9 and its three extensions.
-- **The delay predictor**: gradient-boosted trees (XGBoost) on 10,200,560
+- **The delay predictor**: gradient-boosted trees (XGBoost) on 10,177,300
   scheduled flights and 46 day-ahead features, evaluated out of time in
   `reports/prediction/`.
 
@@ -190,7 +190,7 @@ the article states one and declares its own where it does not.
 ## Quickstart
 
 Python 3.12 through `uv`. The smallest reproduction runs offline on the
-committed fixture of 19,910 flight legs in about two seconds once the environment
+committed fixture of 19,715 flight legs in about two seconds once the environment
 exists (the first `uv run` builds it, which takes longer); the re-estimation
 of Tables 2-7 on the committed article panel takes under a minute.
 
@@ -212,15 +212,15 @@ year at a time. Each recipe wraps one command of `uv run airline-delays --help`;
 | Stage | Recipe | Reads -> writes | Wall time |
 |---|---|---|---|
 | Ingest | `just fetch` | ANAC's monthly CSVs -> `data/raw/` (168 files, 2.17 GB), each checked against `data/raw/manifest.json` | 17.0 min |
-| Staging | `just stage` | `data/raw/` -> `data/staged/year=YYYY/part-0.parquet`, 13,652,322 legs | one year at a time |
+| Staging | `just stage` | `data/raw/` -> `data/staged/year=YYYY/part-0.parquet`, 13,618,329 legs | one year at a time |
 | Reference | `just reference` | validates every row of `data/external/*.csv` | seconds |
-| Fact | `just fact` | staged legs -> `data/analysis/fact_group_route_month.parquet` and the two city projections | 11 s |
-| Panel | `just panel` | fact table -> `data/analysis/panel_route_month.parquet`, `docs/dictionary.md`, `datapackage.json` | 8 s |
+| Fact | `just fact` | staged legs -> `data/analysis/fact_group_route_month.parquet` and the two city projections | 9 s |
+| Panel | `just panel` | fact table -> `data/analysis/panel_route_month.parquet`, `docs/dictionary.md`, `datapackage.json` | 7 s |
 | Article panel | `just article-panel` | the authors' base -> `data/analysis/article_panel_route_month.parquet`, once, on the owner's machine | n/a |
 | Estimation | `just estimate` | article panel -> `reports/replication/` | under a minute |
 | Other choices, an extension | `just robustness` | article panel -> `reports/replication/`, Appendix E | see Appendix B |
 | Entry as an event, an extension | `just event-study` | reconstruction panel -> `reports/extensions/` | see Appendix B |
-| Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 27 s, then 1,310 s |
+| Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 27 s, then 1,658 s |
 | Theory | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | see Appendix B |
 | Reporting | `just exhibits`, `just summary` | the artefacts -> `reports/exhibits/`, `reports/summary.json` | seconds |
 
@@ -280,20 +280,20 @@ protocol fixed in advance closed at its second pilot.
 
 | Horizon | Information | AUC over the eight rolling folds, 2006-2013 |
 |---|---|---|
-| Day ahead (key `D-1`) | schedule, calendar, lagged route and airport aggregates | 0.715-0.742 |
-| Inbound delay known (key `H-1`), a bound | the day-ahead features plus the inbound leg's actual delay | 0.755-0.826 |
+| Day ahead (key `D-1`) | schedule, calendar, lagged route and airport aggregates | 0.717-0.740 |
+| Inbound delay known (key `H-1`), a bound | the day-ahead features plus the inbound leg's actual delay | 0.758-0.824 |
 
 The learner is XGBoost: gradient-boosted trees with native categorical
 features and early stopping on the validation year of each fold.
 The target is `late15_arr`, an arrival more than fifteen minutes late, over
-10,200,560 scheduled flights of 2000-2013, with 46 day-ahead features. The
+10,177,300 scheduled flights of 2000-2013, with 46 day-ahead features. The
 stored run passed 5 leakage checks, which test what a feature's values may
 know, and 6 integrity checks on names, keys, targets and the calendar. The
 previous month's route prevalence scores 0.608-0.673 on
 the same folds. On the 20-35% of flights with a linked inbound leg, the
 second model reaches 0.87-0.93. Its horizon is named for what it knows, not
 for a clock (ADR-0026): in the test years the inbound leg had landed an hour before
-departure in 2.8% to 5.6% of the links with a readable arrival. The row
+departure in 2.8% to 5.5% of the links with a readable arrival. The row
 measures what the inbound delay is worth once it is known. It is not the score
 of a forecast issued one hour ahead.
 

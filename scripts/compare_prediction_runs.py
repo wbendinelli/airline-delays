@@ -1,17 +1,18 @@
 #!/usr/bin/env python
-"""What moved between two stored runs of the predictor: before, after, difference.
+"""What moved each time the stored run of the predictor was replaced: before, after, difference.
 
-A run replaces the files of the one before it. This script reads the earlier files from the
-history, with `git show`, and the later ones from the working tree, and writes every score of
-the 16 rolling cells and of the fixed split side by side, with every value of
-`reports/summary.json` that comes from the predictor and moved. It fits nothing.
+A run replaces the files of the one before it. For each correction of `CORRECTIONS`, this script
+reads the earlier files from the history, with `git show`, and the later ones from the history or,
+for the last one, from the working tree. It writes every score of the 16 rolling cells and of the
+fixed split side by side, with every value of `reports/summary.json` that comes from the predictor
+and moved. It fits nothing.
 
 Outputs: ``reports/prediction/run_comparison.json`` and the same content as a page,
 ``reports/prediction/run_comparison.md``.
 
 Usage::
 
-    uv run python scripts/compare_prediction_runs.py --before 8df9bfb
+    uv run python scripts/compare_prediction_runs.py             # needs the git history
     uv run python scripts/compare_prediction_runs.py --render    # the page, from the JSON alone
 """
 
@@ -25,6 +26,20 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "prediction" / "run_comparison.json"
+CORRECTIONS = (
+    {
+        "name": "Ties in a day's chain, and the digest of the table (ADR-0033)",
+        "before": "8df9bfb",
+        "after": "929bd36",
+    },
+    {
+        "name": "Repeated records kept once (ADR-0034)",
+        "before": "929bd36",
+        "after": None,
+    },
+)
+"""Each correction, oldest first, by the revisions that hold its two runs; `None` is the tree."""
+
 METRICS = ("auc", "pr_auc", "brier", "best_iteration")
 HORIZONS = {"D-1": "day ahead", "H-1": "inbound delay known"}
 
@@ -57,32 +72,33 @@ def describe(revision: str | None) -> dict[str, Any]:
     }
 
 
-def cells(name: str, revision: str) -> list[dict[str, Any]]:
+def cells(name: str, earlier: str, later: str | None) -> list[dict[str, Any]]:
     """One entry per fold, target and horizon, with each metric before and after."""
     settings = [
         {key: load(name, side)["meta"][key] for key in ("params", "early_stopping_rounds")}
-        for side in (revision, None)
+        for side in (earlier, later)
     ]
     if settings[0] != settings[1]:
         raise ValueError(f"the two runs do not use the same settings: {settings}")
-    pairs = zip(load(name, revision)["folds"], load(name, None)["folds"], strict=True)
+    pairs = zip(load(name, earlier)["folds"], load(name, later)["folds"], strict=True)
     out = []
     for before, after in pairs:
-        same = [(fold["name"], fold["target"], fold["n_test"]) for fold in (before, after)]
+        same = [(fold["name"], fold["target"]) for fold in (before, after)]
         if same[0] != same[1]:
-            raise ValueError(f"the two runs do not test the same flights: {same}")
+            raise ValueError(f"the two runs do not test the same folds: {same}")
         for horizon in HORIZONS:
             old, new = before["models"][horizon], after["models"][horizon]
             entry = {"fold": after["name"], "target": after["target"], "horizon": horizon}
+            entry["test_flights"] = {"before": before["n_test"], "after": after["n_test"]}
             entry.update({key: {"before": old[key], "after": new[key]} for key in METRICS})
             out.append(entry)
     return out
 
 
-def summary_changes(revision: str) -> dict[str, dict[str, Any]]:
+def summary_changes(earlier: str, later: str | None) -> dict[str, dict[str, Any]]:
     """The values of `reports/summary.json` that come from the predictor and differ."""
     sides = []
-    for side in (load("summary.json", revision), load("summary.json", None)):
+    for side in (load("summary.json", earlier), load("summary.json", later)):
         found = leaves(side["prediction"], "prediction")
         gains = {k: v for k, v in side["exhibits"].items() if k.startswith("inbound_delay_known")}
         sides.append({**found, **leaves(gains, "exhibits")})
@@ -101,32 +117,34 @@ def largest_moves(rows: list[dict[str, Any]]) -> dict[str, float]:
     }
 
 
-def compare(revision: str) -> dict[str, Any]:
-    rolling = cells("prediction/rolling.json", revision)
+def compare(name: str, before: str, after: str | None) -> dict[str, Any]:
+    rolling = cells("prediction/rolling.json", before, after)
     return {
-        "written_by": "scripts/compare_prediction_runs.py",
-        "before": describe(revision),
-        "after": describe(None),
+        "name": name,
+        "before": describe(before),
+        "after": describe(after),
         "largest_move_rolling": largest_moves(rolling),
         "rolling": rolling,
-        "fixed": cells("prediction/fixed.json", revision),
-        "summary": summary_changes(revision),
+        "fixed": cells("prediction/fixed.json", before, after),
+        "summary": summary_changes(before, after),
     }
 
 
 def table(rows: list[dict[str, Any]], first: str) -> list[str]:
     lines = [
-        f"| {first} | horizon | AUC before | AUC after | change | PR-AUC before | PR-AUC after |"
+        f"| {first} | horizon | test flights before | test flights after | AUC before | AUC after | change | PR-AUC before | PR-AUC after |"
         + " Brier before | Brier after | trees before | trees after |",
-        "|" + "---|" * 11,
+        "|" + "---|" * 13,
     ]
     for row in rows:
         name = (
             row["fold"].removeprefix("rolling_") if first == "test year" else f"`{row['target']}`"
         )
         auc, pr, brier, trees = (row[key] for key in METRICS)
+        flights = row["test_flights"]
         lines.append(
-            f"| {name} | {HORIZONS[row['horizon']]} | {auc['before']:.4f} | {auc['after']:.4f} "
+            f"| {name} | {HORIZONS[row['horizon']]} "
+            f"| {flights['before']:,} | {flights['after']:,} | {auc['before']:.4f} | {auc['after']:.4f} "
             f"| {auc['after'] - auc['before']:+.4f} | {pr['before']:.4f} | {pr['after']:.4f} "
             f"| {brier['before']:.4f} | {brier['after']:.4f} "
             f"| {trees['before']} | {trees['after']} |"
@@ -135,13 +153,23 @@ def table(rows: list[dict[str, Any]], first: str) -> list[str]:
 
 
 def render(document: dict[str, Any]) -> str:
+    lines = [
+        "# The stored run of the predictor, before and after each correction",
+        "",
+        "Generated by `scripts/compare_prediction_runs.py` from the files of the runs. In every",
+        "comparison the folds, the learner's settings and the seed are the same. `trees` is the",
+        "round that early stopping kept. The seconds are what each run measured on one machine, not",
+        "a promise.",
+    ]
+    for number, correction in enumerate(document["corrections"], 1):
+        lines += ["", *section(number, correction)]
+    return "\n".join(lines) + "\n"
+
+
+def section(number: int, document: dict[str, Any]) -> list[str]:
     before, after, moves = (document[k] for k in ("before", "after", "largest_move_rolling"))
     lines = [
-        "# Two stored runs of the predictor, side by side",
-        "",
-        "Generated by `scripts/compare_prediction_runs.py` from the files of the two runs. The",
-        "folds, the test flights, the learner's settings and the seed are the same. `trees` is the",
-        "round that early stopping kept.",
+        f"## {number}. {document['name']}",
         "",
         "| | before | after |",
         "|---|---|---|",
@@ -160,41 +188,40 @@ def render(document: dict[str, Any]) -> str:
         lines.append(f"| {label} | " + " | ".join(str(c or "not recorded") for c in cells_) + " |")
     lines += [
         "",
-        "The seconds are what each run measured on one machine, not a promise.",
-        "",
-        "## Rolling origin",
+        f"### {number}.1 Rolling origin",
         "",
         f"The largest change over the {len(document['rolling'])} cells is {moves['auc']:.4f} in AUC, "
         + f"{moves['pr_auc']:.4f} in PR-AUC and {moves['brier']:.4f} in Brier.",
         "",
         *table(document["rolling"], "test year"),
         "",
-        "## Fixed split",
+        f"### {number}.2 Fixed split",
         "",
         *table(document["fixed"], "target"),
         "",
-        "## Values of `reports/summary.json` that moved",
+        f"### {number}.3 Values of `reports/summary.json` that moved",
         "",
         "| key | before | after |",
         "|---|---|---|",
     ]
     for key, value in document["summary"].items():
         old, new = (
-            v if not isinstance(v, float) else f"{v:.4f}" if v < 1 else f"{v:,}"
-            for v in value.values()
+            f"{v:.4f}" if isinstance(v, float) and v < 1 else f"{v:,}" for v in value.values()
         )
         lines.append(f"| `{key}` | {old} | {new} |")
-    return "\n".join(lines) + "\n"
+    return lines
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
-    choice = parser.add_mutually_exclusive_group(required=True)
-    choice.add_argument("--before", help="the revision that holds the earlier run")
-    choice.add_argument("--render", action="store_true", help="only rewrite the page")
+    parser.add_argument("--render", action="store_true", help="only rewrite the page")
     args = parser.parse_args(argv)
-    if args.before:
-        OUT.write_text(json.dumps(compare(args.before), indent=2) + "\n", encoding="utf-8")
+    if not args.render:
+        written = {
+            "written_by": "scripts/compare_prediction_runs.py",
+            "corrections": [compare(**correction) for correction in CORRECTIONS],
+        }
+        OUT.write_text(json.dumps(written, indent=2) + "\n", encoding="utf-8")
     document = json.loads(OUT.read_text(encoding="utf-8"))
     OUT.with_suffix(".md").write_text(render(document), encoding="utf-8")
     return 0

@@ -206,4 +206,4 @@ def test_the_calibration_covers_every_fold_and_adds_up() -> None:
             gap = cell[horizon]["observed"] - cell[horizon]["mean_predicted"]
             assert cell[horizon]["gap"] == pytest.approx(gap, abs=1e-7)
     first = data["years"]["2006"]["D-1"]
-    assert (round(first["mean_predicted"], 3), round(first["observed"], 3)) == (0.221, 0.302)
+    assert (round(first["mean_predicted"], 3), round(first["observed"], 3)) == (0.224, 0.302)

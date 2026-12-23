@@ -84,10 +84,63 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   `docs/notes/repeated-records.md`, with `scripts/measure_repeated_records.py`
   and `reports/repeated_records.json`: where they are, which reading of them
   the article's flight counts agree with, and what counting each once would
-  move. No table, score or definition changes.
+  move. It describes the state before ADR-0034 and is the evidence for it.
+- **ADR-0034: a record repeated in every field is kept once.** Staging compares
+  the raw text of all the fields of the layout, inside a file and across
+  files, keeps the copy of the earliest month, and writes to
+  `data/staged/manifest.json`, for each source file, the rows read, the
+  repeats inside it and the repeats of an earlier file. It is a declared rule:
+  the files carry no record number that could tell two flights apart. Three
+  tests in `tests/test_staging.py` hold it on a small fixture. What it moved is
+  under Fixed.
+- **A profile of the staged records by year**, `scripts/profile_staged.py` and
+  `reports/staging_profile.json`: what the rule dropped, and what stays
+  although it looks odd (dated outside the month of the file, without a date,
+  a second record of the same scheduled leg that differs in some field).
+  Chapter 5, section 1, has the table by year and `docs/notes/staging.md`,
+  section 4.4, the totals. Nothing in it is dropped.
 
 ### Fixed
 
+- **Everything built from the staged flights is built again without the
+  repeated records** (ADR-0034). `data/raw/` holds 13,652,322 records. Staging
+  now keeps 13,618,329: 25,651 repeats inside a file and 8,342 of an earlier
+  file are dropped. None of the article's tables reads these data, so Tables
+  2-7, Appendix E and the theory do not move. What moved, the largest relative
+  move first:
+
+  | Value | Before | Now |
+  |---|---|---|
+  | flights of the route-month that moves most, `MRSP-SBEG` in 2009-12 | 553 | 253 |
+  | realised flights of 2010 without a recorded arrival | 146 | 112 |
+  | share more than 15 minutes late, 2010 | 24.3% | 23.8% |
+  | realised flights of the universe, 2009 | 686,216 | 673,843 |
+  | share more than 15 minutes late, 2009 | 19.6% | 19.9% |
+  | legs of the versioned fixture | 19,910 | 19,715 |
+  | realised flights of the universe, 2010 | 796,922 | 789,378 |
+  | AUC, the 2009 fold, day ahead | 0.7270 | 0.7326 |
+  | AUC, the 2009 fold, inbound delay known | 0.7846 | 0.7903 |
+  | staged records | 13,652,322 | 13,618,329 |
+  | flights of the reconstruction panel | 7,163,359 | 7,145,728 |
+  | rows of the modelling table | 10,200,560 | 10,177,300 |
+
+  The panel keeps its 31,313 route-months and 228 columns; 1,077 of its
+  route-months hold fewer flights. The digest of the modelling table goes from `4ea86dc4` to
+  `270bb0bb` (first eight digits; both whole in the comparison below).
+- **The stored run of the predictor is refitted on that table.** Every score
+  before and after is in `reports/prediction/run_comparison.md`, section 2;
+  section 1 keeps the correction of ADR-0033. Over the 16 cells of the rolling
+  origin the largest change is 0.0057 in AUC and 0.0023 in Brier. On the entry
+  pages the AUC over the eight folds goes from 0.715-0.742 to 0.717-0.740 on
+  the day ahead and from 0.755-0.826 to 0.758-0.824 with the inbound delay
+  known. The run took 1,658 s, where the one before took 1,310 s.
+- **The event study is estimated again.** The two headline estimates and their
+  intervals keep their printed digits. In the sensitivities and the monthly
+  coefficients some cells move by 0.1 point, and the page that reads them
+  follows.
+- **`docs/notes/staging.md` said 494 rows were one year away from their file,
+  plus 18 more.** The staged data of that time give 481, the 18 included. The
+  page has the count after the rule, 453 with the 18 included.
 - **Chapter 9 and the derivation page say what `x` in (9.9) is a share of.**
   Both described it as a share of the incumbents' load. The equation applies
   it to all the flights of the congested period, the entrant's included, and
@@ -113,11 +166,12 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   `reports/prediction/dataset.json`.
 - **The stored run of the predictor is refitted on a table with that rule.**
   It was the run of 2026-09-05, commit `14d12b6`, fitted before the fixed row
-  order and before two of the leakage checks were written. It is now the run of
-  2026-12-23, commit `a12597a`, with all of them. The entry pages quote these
-  values, and the ones that moved in their printed digits are corrected:
+  order and before two of the leakage checks were written. It was replaced by the
+  run of 2026-12-23, commit `a12597a`, with all of them, and that one by the
+  run of the entry on repeated records above. The values the entry pages quoted
+  moved as follows:
 
-  | Value | Before | Now |
+  | Value | Before | After |
   |---|---|---|
   | AUC, day ahead | 0.715-0.741 | 0.715-0.742 |
   | AUC, inbound delay known | 0.757-0.824 | 0.755-0.826 |

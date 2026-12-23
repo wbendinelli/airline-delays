@@ -7,7 +7,7 @@
   "description": "Research compendium of Bendinelli, Bettini & Oliveira (2016, Transportation Research Part A 85, 39-52), the article that puts two literatures on airline delays in one equation: congestion internalisation at the airport, and competition and service quality on the route. Data: the article's estimation panel (24,589 route-months x 52 columns, curated from the authors' final base of December 2015) and the open reconstruction of ANAC's Voo Regular Ativo flight-leg records (2000-2013) into a fact table, a route-month panel and two city projections, with Frictionless Data Package metadata and a data dictionary. Code: ingestion, staging, the fact table and panel, the re-estimation of Tables 2-7 and the same columns under other inference choices, the standard model of airport congestion and the game that writes the article's argument formally, both derived symbolically, and a flight-level delay predictor. The game is this repository's exposition, written after the article was published; it is not part of the article. Code under MIT; curated data and text under CC BY 4.0; VRA-derived tables attributed to ANAC.",
   "homepage": "https://github.com/wbendinelli/airline-delays",
   "version": "2.0.0",
-  "created": "2026-09-05T19:23:09+00:00",
+  "created": "2026-12-23T16:07:58+00:00",
   "keywords": [
     "airline delays",
     "air transport",
@@ -81,8 +81,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "description": "The canonical fact table, one row per airline group x route x month over the replication universe (ADR-0002); every other grain is a projection of it (ADR-0004).",
-      "x-bytes": 8025273,
-      "hash": "sha256:a87d1a5ee89cddbfbc358045da58467a2acdf1a166505e25f0cbba77e621c15d",
+      "x-bytes": 8021173,
+      "hash": "sha256:34eb886637927cfa45946f67120f4d9090bb033f5b66f2fb24900ac4b8cb88a1",
       "x-rows": 165763,
       "licenses": [
         {
@@ -830,8 +830,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "description": "City-month projection of the fact table: departures and arrivals both counted, with the ADR-0007 congestion proxy.",
-      "x-bytes": 2321392,
-      "hash": "sha256:b1a9caa5450a4a7a37826270e4a1063577279436086f641b479cccf2cc4fd524",
+      "x-bytes": 2320343,
+      "hash": "sha256:7e10789fcdd40ef0a11855a54bec73b47dd4e141398439d0de03a75731fe0b9b",
       "x-rows": 21231,
       "licenses": [
         {
@@ -1679,8 +1679,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "description": "Airline group x city x month projection of the fact table, with the hub share, score and dummy.",
-      "x-bytes": 4171647,
-      "hash": "sha256:7bc9ccd6fa3477ab42ccfd380b20c5a5e6d55b87f7829f4ba0c75155d98f09cd",
+      "x-bytes": 4170367,
+      "hash": "sha256:acb5825c625cce8bc9c855a6ddf80b36b4bf2c9b05c98cd67c4092b1cac798ae",
       "x-rows": 49801,
       "licenses": [
         {
@@ -2428,8 +2428,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "description": "The open reconstruction panel: one row per directional route x month over the 27 nodes of ADR-0001, rebuilt from ANAC's VRA by this repository: the article's variables under the article's own names where the VRA can compute them, plus the new feature set. The csv.gz prints floats with six significant digits.",
-      "x-bytes": 9941210,
-      "hash": "sha256:b05e167ed01114c310fd63e93de2a5766c22820d9064f5768287339f83a9017f",
+      "x-bytes": 9937185,
+      "hash": "sha256:764dd5af1223e14cc00b4416e7c11686d81541b97e9548c6c4ffcd97a3189e56",
       "x-rows": 31313,
       "licenses": [
         {
@@ -4543,8 +4543,8 @@
       "encoding": "utf-8",
       "x-compression": "gz",
       "description": "The open reconstruction panel: one row per directional route x month over the 27 nodes of ADR-0001, rebuilt from ANAC's VRA by this repository: the article's variables under the article's own names where the VRA can compute them, plus the new feature set. The csv.gz prints floats with six significant digits.",
-      "bytes": 11788959,
-      "hash": "sha256:ec8c1af5138822159e63c7091070c0236304cf6270e918854fcdf5b1f9b6844d",
+      "bytes": 11776441,
+      "hash": "sha256:b19057e060ba1bb221f828cc18d8707952e937d296eaa15ef3f142b0e909bee4",
       "x-rows": 31313,
       "licenses": [
         {
@@ -8787,8 +8787,8 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "description": "Provenance of the fact table: commit, tool versions, threshold, convention, per-year accounting.",
-      "bytes": 4654,
-      "hash": "sha256:2f183dcde35a5bfb84f90d9b6f9cf49b6e311129a8821306f76687e2c950cc9e",
+      "bytes": 8333,
+      "hash": "sha256:e698340d83ffef4096b95b3374238d8f86df0b7c0f2ee7732a5f3f68c0049ee2",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -8805,8 +8805,8 @@
       "mediatype": "application/json",
       "encoding": "utf-8",
       "description": "Provenance of the reconstruction panel: commit, tool versions, shape and byte sizes.",
-      "bytes": 469,
-      "hash": "sha256:b510fdbf7cc6325b3dfc5c2df4b4e1e6abfb1c2c9db5fd6f592e4da2d33a6d20",
+      "bytes": 1709,
+      "hash": "sha256:1d08babf9da6f778ae378d772d3d6f618e2a97248a920e4e94c9ff2bcd154ad5",
       "licenses": [
         {
           "name": "CC-BY-4.0",
