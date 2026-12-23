@@ -152,3 +152,49 @@ For each cell and learner: mean, smallest and largest AUC, PR-AUC and Brier
 score over the seeds, the seconds per fit, the trees or epochs kept, and the
 reading of gate 1. Gate 0 is reported cell by cell. Every departure from this
 protocol is listed under its own heading, with its reason.
+
+## Readings fixed after the code was written and before any fit on the real table
+
+The code met points the text above leaves open. Each was settled here, before
+gate 0 was run, and none was chosen with a score in view. The text above is
+unchanged.
+
+1. **The 4 hours of TabM.** The text says that a fit not started by then is
+   not run. A fit that starts before the 4 hours runs to its own cap of 75
+   minutes, so the total can pass 4 hours by at most one fit.
+2. **What the 4 hours count.** Reading the table, training and scoring. A fit
+   killed midway is not counted.
+3. **Capped fits.** A capped fit that was scored counts as a completed seed.
+   An epoch cut by the cap is dropped. A fit with no finished epoch has no
+   score.
+4. **TabM, the default model.** `TabM.make` with the arch `tabm`, as the
+   library's README (version 0.0.3) gives it under "Default model": k of 32,
+   three blocks of 512, dropout 0.1, no embeddings of numeric features,
+   categories one-hot. AdamW with learning rate 0.002 and weight decay 0.0003.
+   The same README says that embeddings usually do better; they would be a
+   tuned model and are not used.
+5. **TabM, gradient clipping.** None. The library's example names a value and
+   applies it before the backward pass, where it has no effect.
+6. **TabM, missing values.** A missing number takes the mean of the training
+   years, with no indicator column. A missing category is its own level.
+7. **TabM, standardising.** Every feature that is not categorical, the 0/1
+   flags included.
+8. **CatBoost.** It has no column sampling per tree, so `rsm` 0.8, sampled per
+   level, is the nearest control. It has no minimum child weight on the
+   Hessian, which stays at the default. 128 bins are 127 borders.
+9. **One-hot threshold.** The reference's `max_cat_to_onehot` is not copied to
+   the candidates, since categories are left to each library.
+10. **Threads.** 8 for every tree learner, the default of the code that
+    produced the stored run. The stored run does not record its own count.
+11. **Seconds per fit.** They include each library's own preparation of the
+    data, and neither reading the table nor scoring.
+12. **Incomplete cells.** LightGBM and CatBoost get no reading of gate 1 in a
+    cell until its five seeds are in.
+13. **One process per fit.** Each fit runs in its own process, because two of
+    the libraries' threading runtimes block each other inside one process.
+    The parent process scores the predictions.
+
+One thing is known and not settled by a reading: the stored scores of seed 0
+were produced before the row order of the table was fixed, so the same seed
+may draw other rows now. Whether the differences stay inside the tolerances of
+gate 0 is what gate 0 measures.
