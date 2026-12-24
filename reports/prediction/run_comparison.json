@@ -1524,6 +1524,794 @@
           "after": 0.095
         }
       }
+    },
+    {
+      "name": "The settings chosen by the search are adopted (ADR-0035)",
+      "before": {
+        "git_commit": "1f15d80",
+        "generated_at": "2026-12-23T17:21:14+0100",
+        "table_sha256": "270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb",
+        "checks_stored": 11,
+        "total_seconds": 1658.1,
+        "dataset_build_seconds": 27.29
+      },
+      "after": {
+        "git_commit": "fd7b334",
+        "generated_at": "2026-12-24T11:09:25+0100",
+        "table_sha256": "270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb",
+        "checks_stored": 11,
+        "total_seconds": 6746.2,
+        "dataset_build_seconds": 27.72
+      },
+      "settings": {
+        "late15_arr D-1": {
+          "max_cat_to_onehot": {
+            "before": 4,
+            "after": 1000
+          },
+          "n_estimators": {
+            "before": 1200,
+            "after": 3000
+          },
+          "learning_rate": {
+            "before": 0.08,
+            "after": 0.04035
+          },
+          "max_depth": {
+            "before": 7,
+            "after": 8
+          },
+          "min_child_weight": {
+            "before": 20.0,
+            "after": 1241.0
+          },
+          "subsample": {
+            "before": 0.8,
+            "after": 0.7584
+          },
+          "colsample_bytree": {
+            "before": 0.8,
+            "after": 0.3029
+          },
+          "reg_lambda": {
+            "before": 1.0,
+            "after": 3.236
+          },
+          "gamma": {
+            "before": null,
+            "after": 5.414
+          }
+        },
+        "late15_arr H-1": {
+          "max_cat_to_onehot": {
+            "before": 4,
+            "after": 1000
+          },
+          "n_estimators": {
+            "before": 1200,
+            "after": 3000
+          },
+          "learning_rate": {
+            "before": 0.08,
+            "after": 0.03024
+          },
+          "max_depth": {
+            "before": 7,
+            "after": 9
+          },
+          "min_child_weight": {
+            "before": 20.0,
+            "after": 56.45
+          },
+          "subsample": {
+            "before": 0.8,
+            "after": 0.9155
+          },
+          "colsample_bytree": {
+            "before": 0.8,
+            "after": 0.3377
+          },
+          "reg_lambda": {
+            "before": 1.0,
+            "after": 1.765
+          },
+          "gamma": {
+            "before": null,
+            "after": 5.549
+          }
+        }
+      },
+      "largest_move_rolling": {
+        "auc": 0.011427096295020145,
+        "pr_auc": 0.02123696979805023,
+        "brier": 0.005160653186326025
+      },
+      "rolling": [
+        {
+          "fold": "rolling_2006",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 465175,
+            "after": 465175
+          },
+          "auc": {
+            "before": 0.7292478836826837,
+            "after": 0.7378457314598014
+          },
+          "pr_auc": {
+            "before": 0.5215604154311092,
+            "after": 0.5427973852291594
+          },
+          "brier": {
+            "before": 0.1897585153902724,
+            "after": 0.18459786220394636
+          },
+          "best_iteration": {
+            "before": 63,
+            "after": 265
+          }
+        },
+        {
+          "fold": "rolling_2006",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 465175,
+            "after": 465175
+          },
+          "auc": {
+            "before": 0.8238364616929549,
+            "after": 0.8236548564650562
+          },
+          "pr_auc": {
+            "before": 0.7259910269961003,
+            "after": 0.7226305423948393
+          },
+          "brier": {
+            "before": 0.14731717183420867,
+            "after": 0.14809484345545823
+          },
+          "best_iteration": {
+            "before": 62,
+            "after": 237
+          }
+        },
+        {
+          "fold": "rolling_2007",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 477325,
+            "after": 477325
+          },
+          "auc": {
+            "before": 0.7400081669869856,
+            "after": 0.7514352632820057
+          },
+          "pr_auc": {
+            "before": 0.6428183765172286,
+            "after": 0.6629121266892215
+          },
+          "brier": {
+            "before": 0.20644742944395986,
+            "after": 0.20147496699097
+          },
+          "best_iteration": {
+            "before": 50,
+            "after": 197
+          }
+        },
+        {
+          "fold": "rolling_2007",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 477325,
+            "after": 477325
+          },
+          "auc": {
+            "before": 0.8234710626774712,
+            "after": 0.8299488960446259
+          },
+          "pr_auc": {
+            "before": 0.7873753521728748,
+            "after": 0.7945167093213887
+          },
+          "brier": {
+            "before": 0.16785034822396588,
+            "after": 0.1646729996856602
+          },
+          "best_iteration": {
+            "before": 49,
+            "after": 238
+          }
+        },
+        {
+          "fold": "rolling_2008",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 574534,
+            "after": 574534
+          },
+          "auc": {
+            "before": 0.7275664754478777,
+            "after": 0.7322061990848736
+          },
+          "pr_auc": {
+            "before": 0.5174846364498895,
+            "after": 0.5325752122535803
+          },
+          "brier": {
+            "before": 0.17905770003184573,
+            "after": 0.17663245666125357
+          },
+          "best_iteration": {
+            "before": 77,
+            "after": 616
+          }
+        },
+        {
+          "fold": "rolling_2008",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 574534,
+            "after": 574534
+          },
+          "auc": {
+            "before": 0.792415091880084,
+            "after": 0.7961261983802232
+          },
+          "pr_auc": {
+            "before": 0.6583949920166426,
+            "after": 0.6660504096564906
+          },
+          "brier": {
+            "before": 0.1535666886874087,
+            "after": 0.1516338923403528
+          },
+          "best_iteration": {
+            "before": 107,
+            "after": 453
+          }
+        },
+        {
+          "fold": "rolling_2009",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 653213,
+            "after": 653213
+          },
+          "auc": {
+            "before": 0.7326313565918513,
+            "after": 0.7377157802739511
+          },
+          "pr_auc": {
+            "before": 0.45948812554140855,
+            "after": 0.4684768585800171
+          },
+          "brier": {
+            "before": 0.1407929369627272,
+            "after": 0.13948113220451083
+          },
+          "best_iteration": {
+            "before": 93,
+            "after": 315
+          }
+        },
+        {
+          "fold": "rolling_2009",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 653213,
+            "after": 653213
+          },
+          "auc": {
+            "before": 0.7903428017383328,
+            "after": 0.7993083643571648
+          },
+          "pr_auc": {
+            "before": 0.5776044180998621,
+            "after": 0.5953331849322624
+          },
+          "brier": {
+            "before": 0.12433230886594382,
+            "after": 0.12159333873664273
+          },
+          "best_iteration": {
+            "before": 203,
+            "after": 684
+          }
+        },
+        {
+          "fold": "rolling_2010",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 788869,
+            "after": 788869
+          },
+          "auc": {
+            "before": 0.7250455318767529,
+            "after": 0.7303684403749378
+          },
+          "pr_auc": {
+            "before": 0.4524112446046727,
+            "after": 0.4656221060377877
+          },
+          "brier": {
+            "before": 0.15990126911221345,
+            "after": 0.15861348420335444
+          },
+          "best_iteration": {
+            "before": 120,
+            "after": 560
+          }
+        },
+        {
+          "fold": "rolling_2010",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 788869,
+            "after": 788869
+          },
+          "auc": {
+            "before": 0.7928100923088672,
+            "after": 0.7963751717295373
+          },
+          "pr_auc": {
+            "before": 0.6093854589290423,
+            "after": 0.6150407055323859
+          },
+          "brier": {
+            "before": 0.13842022633644305,
+            "after": 0.13760945459380747
+          },
+          "best_iteration": {
+            "before": 149,
+            "after": 1072
+          }
+        },
+        {
+          "fold": "rolling_2011",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 898033,
+            "after": 898033
+          },
+          "auc": {
+            "before": 0.7170350616336061,
+            "after": 0.7198188691331469
+          },
+          "pr_auc": {
+            "before": 0.463258940338667,
+            "after": 0.47029969689448825
+          },
+          "brier": {
+            "before": 0.1631181655200423,
+            "after": 0.16244282988542014
+          },
+          "best_iteration": {
+            "before": 102,
+            "after": 328
+          }
+        },
+        {
+          "fold": "rolling_2011",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 898033,
+            "after": 898033
+          },
+          "auc": {
+            "before": 0.7781111478216338,
+            "after": 0.780920672097088
+          },
+          "pr_auc": {
+            "before": 0.5998921590777054,
+            "after": 0.6029649459052752
+          },
+          "brier": {
+            "before": 0.14366923174715046,
+            "after": 0.14299370291345267
+          },
+          "best_iteration": {
+            "before": 152,
+            "after": 702
+          }
+        },
+        {
+          "fold": "rolling_2012",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 942100,
+            "after": 942100
+          },
+          "auc": {
+            "before": 0.7179685142277191,
+            "after": 0.7223509458584896
+          },
+          "pr_auc": {
+            "before": 0.42268051412169205,
+            "after": 0.43082770037151447
+          },
+          "brier": {
+            "before": 0.15010030490995874,
+            "after": 0.14928457055866917
+          },
+          "best_iteration": {
+            "before": 257,
+            "after": 469
+          }
+        },
+        {
+          "fold": "rolling_2012",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 942100,
+            "after": 942100
+          },
+          "auc": {
+            "before": 0.7672909703551674,
+            "after": 0.7712623890967218
+          },
+          "pr_auc": {
+            "before": 0.5459259191217601,
+            "after": 0.5524600571967191
+          },
+          "brier": {
+            "before": 0.1352660062622379,
+            "after": 0.13415333939318708
+          },
+          "best_iteration": {
+            "before": 256,
+            "after": 959
+          }
+        },
+        {
+          "fold": "rolling_2013",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 893591,
+            "after": 893591
+          },
+          "auc": {
+            "before": 0.7175468216699793,
+            "after": 0.724751285826083
+          },
+          "pr_auc": {
+            "before": 0.35083886254383617,
+            "after": 0.3667298417583453
+          },
+          "brier": {
+            "before": 0.12329555882575972,
+            "after": 0.12196634522886941
+          },
+          "best_iteration": {
+            "before": 313,
+            "after": 715
+          }
+        },
+        {
+          "fold": "rolling_2013",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 893591,
+            "after": 893591
+          },
+          "auc": {
+            "before": 0.7577630758757992,
+            "after": 0.7636883928113176
+          },
+          "pr_auc": {
+            "before": 0.4672379305777394,
+            "after": 0.4763338907476681
+          },
+          "brier": {
+            "before": 0.11284977593342987,
+            "after": 0.11183806974861665
+          },
+          "best_iteration": {
+            "before": 364,
+            "after": 1250
+          }
+        }
+      ],
+      "fixed": [
+        {
+          "fold": "fixed",
+          "target": "late15_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 1835691,
+            "after": 1835691
+          },
+          "auc": {
+            "before": 0.7193787016371453,
+            "after": 0.7253571140457507
+          },
+          "pr_auc": {
+            "before": 0.3931215186222256,
+            "after": 0.4035224484522533
+          },
+          "brier": {
+            "before": 0.13735104159550465,
+            "after": 0.13629042018880735
+          },
+          "best_iteration": {
+            "before": 257,
+            "after": 469
+          }
+        },
+        {
+          "fold": "fixed",
+          "target": "late15_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 1835691,
+            "after": 1835691
+          },
+          "auc": {
+            "before": 0.7636302418390468,
+            "after": 0.7684522918358134
+          },
+          "pr_auc": {
+            "before": 0.5119363842178947,
+            "after": 0.5193047985267393
+          },
+          "brier": {
+            "before": 0.12478803526364124,
+            "after": 0.12362859364502704
+          },
+          "best_iteration": {
+            "before": 256,
+            "after": 959
+          }
+        },
+        {
+          "fold": "fixed",
+          "target": "late30_arr",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 1835691,
+            "after": 1835691
+          },
+          "auc": {
+            "before": 0.704553482543741,
+            "after": 0.704553482543741
+          },
+          "pr_auc": {
+            "before": 0.20730087265629218,
+            "after": 0.20730087265629218
+          },
+          "brier": {
+            "before": 0.07818719064426916,
+            "after": 0.07818719064426916
+          },
+          "best_iteration": {
+            "before": 178,
+            "after": 178
+          }
+        },
+        {
+          "fold": "fixed",
+          "target": "late30_arr",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 1835691,
+            "after": 1835691
+          },
+          "auc": {
+            "before": 0.7651327955233475,
+            "after": 0.7651327955233475
+          },
+          "pr_auc": {
+            "before": 0.374439688408693,
+            "after": 0.374439688408693
+          },
+          "brier": {
+            "before": 0.06934697909874746,
+            "after": 0.06934697909874746
+          },
+          "best_iteration": {
+            "before": 287,
+            "after": 287
+          }
+        },
+        {
+          "fold": "fixed",
+          "target": "late15_dep",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 1835691,
+            "after": 1835691
+          },
+          "auc": {
+            "before": 0.679988036388387,
+            "after": 0.679988036388387
+          },
+          "pr_auc": {
+            "before": 0.30043613035081057,
+            "after": 0.30043613035081057
+          },
+          "brier": {
+            "before": 0.12902910007094087,
+            "after": 0.12902910007094087
+          },
+          "best_iteration": {
+            "before": 158,
+            "after": 158
+          }
+        },
+        {
+          "fold": "fixed",
+          "target": "late15_dep",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 1835691,
+            "after": 1835691
+          },
+          "auc": {
+            "before": 0.7435405338707234,
+            "after": 0.7435405338707234
+          },
+          "pr_auc": {
+            "before": 0.45768097488206605,
+            "after": 0.45768097488206605
+          },
+          "brier": {
+            "before": 0.11493828875674082,
+            "after": 0.11493828875674082
+          },
+          "best_iteration": {
+            "before": 391,
+            "after": 391
+          }
+        },
+        {
+          "fold": "fixed",
+          "target": "cancelled",
+          "horizon": "D-1",
+          "test_flights": {
+            "before": 2008851,
+            "after": 2008851
+          },
+          "auc": {
+            "before": 0.7244486769511488,
+            "after": 0.7244486769511488
+          },
+          "pr_auc": {
+            "before": 0.22782422423868787,
+            "after": 0.22782422423868787
+          },
+          "brier": {
+            "before": 0.07410591125268919,
+            "after": 0.07410591125268919
+          },
+          "best_iteration": {
+            "before": 230,
+            "after": 230
+          }
+        },
+        {
+          "fold": "fixed",
+          "target": "cancelled",
+          "horizon": "H-1",
+          "test_flights": {
+            "before": 2008851,
+            "after": 2008851
+          },
+          "auc": {
+            "before": 0.7904040749210492,
+            "after": 0.7904040749210492
+          },
+          "pr_auc": {
+            "before": 0.3884095656283106,
+            "after": 0.3884095656283106
+          },
+          "brier": {
+            "before": 0.0647759546395742,
+            "after": 0.0647759546395742
+          },
+          "best_iteration": {
+            "before": 172,
+            "after": 172
+          }
+        }
+      ],
+      "summary": {
+        "prediction.rolling.horizons.D-1.auc_min": {
+          "before": 0.7170350616336061,
+          "after": 0.7198188691331469
+        },
+        "prediction.rolling.horizons.D-1.auc_median": {
+          "before": 0.7263060036623152,
+          "after": 0.7312873197299057
+        },
+        "prediction.rolling.horizons.D-1.auc_max": {
+          "before": 0.7400081669869856,
+          "after": 0.7514352632820057
+        },
+        "prediction.rolling.horizons.D-1.pr_auc_median": {
+          "before": 0.4613735329400378,
+          "after": 0.46938827773725267
+        },
+        "prediction.rolling.horizons.D-1.brier_median": {
+          "before": 0.16150971731612787,
+          "after": 0.16052815704438728
+        },
+        "prediction.rolling.horizons.D-1.linked_subset_auc_min": {
+          "before": 0.7088969283814776,
+          "after": 0.7099897846855255
+        },
+        "prediction.rolling.horizons.D-1.linked_subset_auc_max": {
+          "before": 0.7597456059801794,
+          "after": 0.767448333237396
+        },
+        "prediction.rolling.horizons.H-1.auc_min": {
+          "before": 0.7577630758757992,
+          "after": 0.7636883928113176
+        },
+        "prediction.rolling.horizons.H-1.auc_median": {
+          "before": 0.7913789468092084,
+          "after": 0.7962506850548803
+        },
+        "prediction.rolling.horizons.H-1.auc_max": {
+          "before": 0.8238364616929549,
+          "after": 0.8299488960446259
+        },
+        "prediction.rolling.horizons.H-1.pr_auc_median": {
+          "before": 0.6046388090033739,
+          "after": 0.6090028257188305
+        },
+        "prediction.rolling.horizons.H-1.brier_median": {
+          "before": 0.14104472904179677,
+          "after": 0.14030157875363009
+        },
+        "prediction.rolling.horizons.H-1.linked_subset_auc_min": {
+          "before": 0.8698907636277156,
+          "after": 0.8728712345069993
+        },
+        "prediction.rolling.horizons.H-1.linked_subset_auc_max": {
+          "before": 0.9341860281601773,
+          "after": 0.9374218383024819
+        },
+        "prediction.fixed.late15_arr.D-1": {
+          "before": 0.7193787016371453,
+          "after": 0.7253571140457507
+        },
+        "prediction.fixed.late15_arr.H-1": {
+          "before": 0.7636302418390468,
+          "after": 0.7684522918358134
+        },
+        "prediction.runtime_seconds": {
+          "before": 1658.1,
+          "after": 6746.2
+        },
+        "prediction.dataset_build_seconds": {
+          "before": 27.29,
+          "after": 27.72
+        },
+        "exhibits.inbound_delay_known_gain_auc_min": {
+          "before": 0.04,
+          "after": 0.039
+        },
+        "exhibits.inbound_delay_known_gain_auc_max": {
+          "before": 0.095,
+          "after": 0.086
+        }
+      }
     }
   ]
 }

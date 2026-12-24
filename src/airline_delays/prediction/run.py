@@ -23,7 +23,8 @@ Outputs, all under ``reports/prediction/``:
     sensitivity block in ``results.md`` can print both. Not regenerated.
 ``rolling_before_adr_0035.json``
     The same headline run with the settings before ADR-0035, on the same table.
-    The pilots made before that decision read it as "the stored run".
+    The pilots made before that decision read it as "the stored run", and the
+    sensitivity block compares it with reading A, which has the same settings.
     ``dataset_before_adr_0035.json`` is the accounting written with it. Not
     regenerated.
 ``leakage.json``
@@ -36,7 +37,7 @@ Outputs, all under ``reports/prediction/``:
 
 Usage::
 
-    uv run airline-delays predict                     # everything, about 28 minutes
+    uv run airline-delays predict                     # everything, about 1 h 50 min
     uv run airline-delays predict --rebuild           # rebuild the dataset first
     uv run airline-delays predict --test-years 2012,2013 --skip-fixed
     uv run airline-delays predict --render            # results.md from the JSON, no flight table
@@ -1126,7 +1127,9 @@ def _reading_sensitivity(rolling: dict[str, Any], out_dir: Path) -> list[str]:
     """The headline metrics under reading A next to reading B (ADR-0017).
 
     Reading A is read from the preserved `rolling_reading_A.json`; nothing is
-    retrained. The comparison is only *like for like* from 2010 on, where the
+    retrained. Reading B is read from the run before ADR-0035 where its copy
+    exists, because that run has the settings of reading A's, and otherwise from
+    `rolling`. The comparison is only *like for like* from 2010 on, where the
     layout writes an actual time on every realised flight and the two readings
     are the same data, which is exactly what makes the 2006-2009 rows worth
     printing: the base rate falls from 88-94% to 18-30% because the population
@@ -1139,6 +1142,9 @@ def _reading_sensitivity(rolling: dict[str, Any], out_dir: Path) -> list[str]:
     before = {entry["test_years"][0]: entry for entry in previous.get("folds", [])}
     if not before:
         return []
+    same_settings = Path(out_dir) / BEFORE_ADR_0035_NAME
+    if same_settings.exists():
+        rolling = json.loads(same_settings.read_text(encoding="utf-8"))
     lines = [
         "",
         "## Sensitivity: reading A against reading B (ADR-0017)",
@@ -1148,6 +1154,14 @@ def _reading_sensitivity(rolling: dict[str, Any], out_dir: Path) -> list[str]:
         "occurrence and 75-94% of them were late. Reading B reads the same empty field",
         "as *no alteration reported*. The A columns are the previous run, kept in",
         f"`reports/prediction/{READING_A_NAME}`; they are not re-estimated.",
+        *(
+            [
+                "The B columns are the run before ADR-0035, kept in",
+                f"`reports/prediction/{BEFORE_ADR_0035_NAME}`, which has the settings of the A run.",
+            ]
+            if same_settings.exists()
+            else []
+        ),
         "",
         "From 2010 the two readings see the same data, so those rows are a like-for-like",
         "comparison of the pipeline. Before 2010 they are not: the test population itself",

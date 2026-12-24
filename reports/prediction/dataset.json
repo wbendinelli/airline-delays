@@ -1,8 +1,8 @@
 {
   "layer": "ml",
   "grain": "one row per scheduled flight of the replication universe (ADR-0002), pre-departure features only",
-  "generated_at": "2026-12-23T16:08:43+00:00",
-  "git_commit": "1f15d80",
+  "generated_at": "2026-12-24T09:23:20+00:00",
+  "git_commit": "fd7b334",
   "tool_versions": {
     "python": "3.12.13",
     "duckdb": "1.5.5",
@@ -37,7 +37,7 @@
     2012,
     2013
   ],
-  "seconds": 27.29,
+  "seconds": 27.72,
   "features_d1": [
     "month",
     "dow",
@@ -694,11 +694,11 @@
     }
   },
   "runtime": {
-    "total_seconds": 1658.1,
-    "dataset_build_seconds": 27.29,
-    "rolling_elapsed_seconds": 751.7,
-    "rolling_fold_seconds": 746.6,
-    "fixed_fold_seconds": 774.5,
+    "total_seconds": 6746.2,
+    "dataset_build_seconds": 27.72,
+    "rolling_elapsed_seconds": 2765.2,
+    "rolling_fold_seconds": 2759.7,
+    "fixed_fold_seconds": 3117.6,
     "note": "total_seconds is elapsed wall time for `uv run airline-delays predict`, measured by src/airline_delays/prediction/run.py itself; it exceeds the sum of the fold fits because permutation importance, calibration and I/O are inside it and are not separately timed. dataset_build_seconds is the separate `--rebuild` step recorded in data/derived/ml/manifest.json."
   }
 }

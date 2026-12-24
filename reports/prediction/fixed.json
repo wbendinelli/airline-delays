@@ -11,29 +11,139 @@
       "H-1": "inbound delay known (adds the inbound leg's realised arrival)"
     },
     "params": {
-      "tree_method": "hist",
-      "enable_categorical": true,
-      "max_cat_to_onehot": 4,
-      "max_bin": 128,
-      "n_estimators": 1200,
-      "learning_rate": 0.08,
-      "max_depth": 7,
-      "min_child_weight": 20.0,
-      "subsample": 0.8,
-      "colsample_bytree": 0.8,
-      "reg_lambda": 1.0,
-      "random_state": 0
+      "late15_arr": {
+        "D-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 1000,
+          "max_bin": 128,
+          "n_estimators": 3000,
+          "learning_rate": 0.04035,
+          "max_depth": 8,
+          "min_child_weight": 1241.0,
+          "subsample": 0.7584,
+          "colsample_bytree": 0.3029,
+          "reg_lambda": 3.236,
+          "random_state": 0,
+          "gamma": 5.414
+        },
+        "H-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 1000,
+          "max_bin": 128,
+          "n_estimators": 3000,
+          "learning_rate": 0.03024,
+          "max_depth": 9,
+          "min_child_weight": 56.45,
+          "subsample": 0.9155,
+          "colsample_bytree": 0.3377,
+          "reg_lambda": 1.765,
+          "random_state": 0,
+          "gamma": 5.549
+        }
+      },
+      "late30_arr": {
+        "D-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 4,
+          "max_bin": 128,
+          "n_estimators": 1200,
+          "learning_rate": 0.08,
+          "max_depth": 7,
+          "min_child_weight": 20.0,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "random_state": 0
+        },
+        "H-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 4,
+          "max_bin": 128,
+          "n_estimators": 1200,
+          "learning_rate": 0.08,
+          "max_depth": 7,
+          "min_child_weight": 20.0,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "random_state": 0
+        }
+      },
+      "late15_dep": {
+        "D-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 4,
+          "max_bin": 128,
+          "n_estimators": 1200,
+          "learning_rate": 0.08,
+          "max_depth": 7,
+          "min_child_weight": 20.0,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "random_state": 0
+        },
+        "H-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 4,
+          "max_bin": 128,
+          "n_estimators": 1200,
+          "learning_rate": 0.08,
+          "max_depth": 7,
+          "min_child_weight": 20.0,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "random_state": 0
+        }
+      },
+      "cancelled": {
+        "D-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 4,
+          "max_bin": 128,
+          "n_estimators": 1200,
+          "learning_rate": 0.08,
+          "max_depth": 7,
+          "min_child_weight": 20.0,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "random_state": 0
+        },
+        "H-1": {
+          "tree_method": "hist",
+          "enable_categorical": true,
+          "max_cat_to_onehot": 4,
+          "max_bin": 128,
+          "n_estimators": 1200,
+          "learning_rate": 0.08,
+          "max_depth": 7,
+          "min_child_weight": 20.0,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "random_state": 0
+        }
+      }
     },
     "early_stopping_rounds": 40,
-    "git_commit": "1f15d80",
+    "git_commit": "fd7b334",
     "tool_versions": {
       "python": "3.12.13",
       "duckdb": "1.5.5",
       "pyarrow": "25.0.1",
       "platform": "Darwin arm64"
     },
-    "generated_at": "2026-12-23T17:36:21+0100",
-    "seconds": 1657.9
+    "generated_at": "2026-12-24T12:15:46+0100",
+    "seconds": 6746.0
   },
   "labels": {
     "late15_arr": "arrival more than 15 minutes late",
@@ -78,13 +188,13 @@
           "n_train": 4797728,
           "n_valid": 898033,
           "base_rate_train": 0.2531660795211792,
-          "best_iteration": 257,
-          "seconds": 89.24,
+          "best_iteration": 469,
+          "seconds": 312.72,
           "n": 1835691,
           "base_rate": 0.18943220836186483,
-          "auc": 0.7193787016371453,
-          "pr_auc": 0.3931215186222256,
-          "brier": 0.13735104159550465
+          "auc": 0.7253571140457507,
+          "pr_auc": 0.4035224484522533,
+          "brier": 0.13629042018880735
         },
         "H-1": {
           "learner": "xgboost",
@@ -94,29 +204,29 @@
           "n_train": 4797728,
           "n_valid": 898033,
           "base_rate_train": 0.2531660795211792,
-          "best_iteration": 256,
-          "seconds": 93.7,
+          "best_iteration": 959,
+          "seconds": 980.22,
           "n": 1835691,
           "base_rate": 0.18943220836186483,
-          "auc": 0.7636302418390468,
-          "pr_auc": 0.5119363842178947,
-          "brier": 0.12478803526364124
+          "auc": 0.7684522918358134,
+          "pr_auc": 0.5193047985267393,
+          "brier": 0.12362859364502704
         }
       },
       "linked_subset": {
         "D-1": {
           "n": 412654,
           "base_rate": 0.2120396264182584,
-          "auc": 0.7094287346667711,
-          "pr_auc": 0.40325851021853304,
-          "brier": 0.15032333432234712
+          "auc": 0.7179228002711013,
+          "pr_auc": 0.42330999082704146,
+          "brier": 0.14841346677800213
         },
         "H-1": {
           "n": 412654,
           "base_rate": 0.2120396264182584,
-          "auc": 0.8683400210132585,
-          "pr_auc": 0.753527441394078,
-          "brier": 0.09478703071321659
+          "auc": 0.8732869334884369,
+          "pr_auc": 0.761110161826559,
+          "brier": 0.09301656672159249
         }
       },
       "baselines": {
@@ -149,7 +259,7 @@
           }
         }
       },
-      "seconds": 189.6
+      "seconds": 1355.2
     },
     {
       "name": "fixed",
@@ -188,7 +298,7 @@
           "n_valid": 898033,
           "base_rate_train": 0.16296109557151794,
           "best_iteration": 178,
-          "seconds": 69.23,
+          "seconds": 231.55,
           "n": 1835691,
           "base_rate": 0.08985063390298258,
           "auc": 0.704553482543741,
@@ -204,7 +314,7 @@
           "n_valid": 898033,
           "base_rate_train": 0.16296109557151794,
           "best_iteration": 287,
-          "seconds": 104.34,
+          "seconds": 301.44,
           "n": 1835691,
           "base_rate": 0.08985063390298258,
           "auc": 0.7651327955233475,
@@ -258,7 +368,7 @@
           }
         }
       },
-      "seconds": 179.8
+      "seconds": 550.1
     },
     {
       "name": "fixed",
@@ -297,7 +407,7 @@
           "n_valid": 898035,
           "base_rate_train": 0.21774914860725403,
           "best_iteration": 158,
-          "seconds": 64.04,
+          "seconds": 197.49,
           "n": 1835691,
           "base_rate": 0.1642934459012982,
           "auc": 0.679988036388387,
@@ -313,7 +423,7 @@
           "n_valid": 898035,
           "base_rate_train": 0.21774914860725403,
           "best_iteration": 391,
-          "seconds": 138.45,
+          "seconds": 442.51,
           "n": 1835691,
           "base_rate": 0.1642934459012982,
           "auc": 0.7435405338707234,
@@ -367,7 +477,7 @@
           }
         }
       },
-      "seconds": 209.4
+      "seconds": 657.2
     },
     {
       "name": "fixed",
@@ -406,7 +516,7 @@
           "n_valid": 982947,
           "base_rate_train": 0.14330656826496124,
           "best_iteration": 230,
-          "seconds": 100.97,
+          "seconds": 286.87,
           "n": 2008851,
           "base_rate": 0.08545880207143287,
           "auc": 0.7244486769511488,
@@ -422,7 +532,7 @@
           "n_valid": 982947,
           "base_rate_train": 0.14330656826496124,
           "best_iteration": 172,
-          "seconds": 88.9,
+          "seconds": 255.23,
           "n": 2008851,
           "base_rate": 0.08545880207143287,
           "auc": 0.7904040749210492,
@@ -476,7 +586,7 @@
           }
         }
       },
-      "seconds": 195.7
+      "seconds": 555.1
     }
   ]
 }
