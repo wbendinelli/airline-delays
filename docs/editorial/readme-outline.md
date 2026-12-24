@@ -151,4 +151,7 @@ carry the article's passenger-weighted concentration terms, the codeshare
 dummy, the declared-capacity congestion counts or the instruments
 (`reconstruction.article_columns_missing`, rendered as a list); the game and
 its extensions are exposition and derivation, not estimates; every number on
-the page is printed by `airline-delays summary`.
+the page is printed by `airline-delays summary`. A closing paragraph, with no
+number, names what the predictor leaves for later: a neural network, boosting
+libraries beyond the closed comparison, calibrated probabilities, drift between
+years, and a second implementation of the pipeline in another language.

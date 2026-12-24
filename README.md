@@ -385,3 +385,8 @@ endpoint-city delay maximum (`maxprdel`) or the seven instruments
 panel. The game of chapter 9 and its extensions are exposition and derivation,
 not estimates. Every number on this page is printed by
 `airline-delays summary` into `reports/summary.json`.
+
+The predictor leaves five things for later: a neural network, with its training
+and tuning designed first; boosting libraries beyond the closed comparison;
+calibrated probabilities; drift between years; and a second implementation of
+the pipeline in another language.
