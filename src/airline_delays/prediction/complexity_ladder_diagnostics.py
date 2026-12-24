@@ -255,6 +255,13 @@ def _y(frame: pd.DataFrame) -> np.ndarray:
     return frame[TARGET].to_numpy("float64")
 
 
+def _trees(fitted: tx.Fitted) -> int:
+    """The number of trees kept: the best round counts from zero."""
+    if fitted.best_iteration is None:
+        raise ValueError("the fit reports no best round, so its trees cannot be counted")
+    return fitted.best_iteration + 1
+
+
 def fit_linear(
     train: pd.DataFrame, horizon: str, params: Record, tests: Sequence[pd.DataFrame]
 ) -> tuple[Record, list[np.ndarray]]:
@@ -419,7 +426,7 @@ def seeds(root: Path, year: int, horizon: str, settings: Record) -> Record:
         fits.append(
             {
                 "seed": seed,
-                "trees": fitted.best_iteration + 1,
+                "trees": _trees(fitted),
                 "seconds": round(fitted.seconds, 2),
                 "test": scores(_y(test), fitted.predict(test)),
             }
@@ -515,7 +522,7 @@ def window(root: Path, year: int, horizon: str, settings: Record) -> Record:
         record[name] = {
             "linear": fitted | {"test": scores(_y(test), p)},
             "trees": {
-                "trees": trees.best_iteration + 1,
+                "trees": _trees(trees),
                 "seconds": round(trees.seconds, 2),
                 "test": scores(_y(test), trees.predict(test)),
             },
@@ -540,7 +547,7 @@ def probes(root: Path, year: int, horizon: str, settings: Record) -> Record:
         )
         record[name] = {
             "changed": changed,
-            "trees": fitted.best_iteration + 1,
+            "trees": _trees(fitted),
             "seconds": round(fitted.seconds, 2),
             "validation": scores(_y(valid), fitted.predict(valid)),
             "test": scores(_y(test), fitted.predict(test)),
