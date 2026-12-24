@@ -14,14 +14,16 @@ is better in every score.
 | horizon | score | gain | within | loss | smallest | mean | largest |
 |---|---|---|---|---|---|---|---|
 | D-1 | AUC | 7 of 8 | 1 of 8 | 0 of 8 | +0.0036 | +0.0065 | +0.0121 |
+| D-1 | PR-AUC | 7 of 8 | 1 of 8 | 0 of 8 | +0.0059 | +0.0141 | +0.0254 |
 | D-1 | Brier | 7 of 8 | 1 of 8 | 0 of 8 | +0.0006 | +0.0022 | +0.0067 |
 | D-1 | log loss | 7 of 8 | 1 of 8 | 0 of 8 | +0.0018 | +0.0057 | +0.0162 |
 | H-1 | AUC | 6 of 8 | 2 of 8 | 0 of 8 | -0.0010 | +0.0042 | +0.0093 |
+| H-1 | PR-AUC | 7 of 8 | 0 of 8 | 1 of 8 | -0.0038 | +0.0067 | +0.0174 |
 | H-1 | Brier | 7 of 8 | 1 of 8 | 0 of 8 | -0.0013 | +0.0011 | +0.0027 |
 | H-1 | log loss | 7 of 8 | 1 of 8 | 0 of 8 | -0.0033 | +0.0033 | +0.0076 |
 
 The criterion asks for a gain in AUC in more than half of the years and a loss in Brier in
-none.
+none. PR-AUC is a score of the protocol and is not part of the criterion.
 
 | horizon | criterion |
 |---|---|
@@ -65,6 +67,21 @@ log loss is the mean over the seeds and the scored years 2004 and 2005. The firs
 | H-1 | `trial-32` | 3 | 0.39774 | 0.8180 | 92 to 248 |
 | H-1 | `trial-00` | 50 | 0.40569 | 0.8102 | 63 to 141 |
 
+## The first pass, by the handling of categories
+
+Every trial of the first pass under seed 0, split by `max_cat_to_onehot`: 1000 gives one-hot
+splits for every category and 4 is the predictor's value. The log loss is the mean over the
+scored years 2004 and 2005.
+
+| horizon | group | trials | ranks | best log loss | median | worst |
+|---|---|---|---|---|---|---|
+| D-1 | stored setting | 1 | 49 to 49 | 0.47922 | 0.47922 | 0.47922 |
+| D-1 | 4 | 24 | 26 to 50 | 0.47273 | 0.47464 | 0.47965 |
+| D-1 | 1000 | 25 | 1 to 25 | 0.46888 | 0.47041 | 0.47247 |
+| H-1 | stored setting | 1 | 50 to 50 | 0.40638 | 0.40638 | 0.40638 |
+| H-1 | 4 | 24 | 26 to 49 | 0.40193 | 0.40397 | 0.40595 |
+| H-1 | 1000 | 25 | 1 to 25 | 0.39502 | 0.39838 | 0.40151 |
+
 ## AUC, cell by cell
 
 | horizon | test year | stored | chosen | better by | spread, stored | spread, chosen | reading |
@@ -85,6 +102,27 @@ log loss is the mean over the seeds and the scored years 2004 and 2005. The firs
 | H-1 | 2011 | 0.7776 | 0.7811 | +0.0035 | 0.0011 | 0.0011 | gain |
 | H-1 | 2012 | 0.7668 | 0.7713 | +0.0045 | 0.0008 | 0.0015 | gain |
 | H-1 | 2013 | 0.7582 | 0.7636 | +0.0055 | 0.0011 | 0.0004 | gain |
+
+## PR-AUC, cell by cell
+
+| horizon | test year | stored | chosen | better by | spread, stored | spread, chosen | reading |
+|---|---|---|---|---|---|---|---|
+| D-1 | 2006 | 0.5205 | 0.5459 | +0.0254 | 0.0074 | 0.0063 | gain |
+| D-1 | 2007 | 0.6431 | 0.6606 | +0.0175 | 0.0042 | 0.0046 | gain |
+| D-1 | 2008 | 0.5179 | 0.5334 | +0.0155 | 0.0028 | 0.0021 | gain |
+| D-1 | 2009 | 0.4581 | 0.4709 | +0.0128 | 0.0033 | 0.0045 | gain |
+| D-1 | 2010 | 0.4532 | 0.4671 | +0.0139 | 0.0149 | 0.0026 | within |
+| D-1 | 2011 | 0.4630 | 0.4711 | +0.0080 | 0.0039 | 0.0015 | gain |
+| D-1 | 2012 | 0.4249 | 0.4308 | +0.0059 | 0.0022 | 0.0029 | gain |
+| D-1 | 2013 | 0.3529 | 0.3663 | +0.0135 | 0.0013 | 0.0008 | gain |
+| H-1 | 2006 | 0.7248 | 0.7210 | -0.0038 | 0.0024 | 0.0067 | loss |
+| H-1 | 2007 | 0.7892 | 0.7941 | +0.0049 | 0.0031 | 0.0018 | gain |
+| H-1 | 2008 | 0.6586 | 0.6660 | +0.0074 | 0.0039 | 0.0023 | gain |
+| H-1 | 2009 | 0.5782 | 0.5955 | +0.0174 | 0.0058 | 0.0008 | gain |
+| H-1 | 2010 | 0.6085 | 0.6155 | +0.0071 | 0.0034 | 0.0016 | gain |
+| H-1 | 2011 | 0.5987 | 0.6036 | +0.0049 | 0.0023 | 0.0012 | gain |
+| H-1 | 2012 | 0.5454 | 0.5526 | +0.0072 | 0.0017 | 0.0015 | gain |
+| H-1 | 2013 | 0.4673 | 0.4763 | +0.0090 | 0.0030 | 0.0007 | gain |
 
 ## Brier, cell by cell
 

@@ -257,6 +257,30 @@ def test_a_batch_on_the_fixture_is_kept_and_not_made_twice(ml_dataset: Any, tmp_
         xt.read_fits(path)
 
 
+def test_the_first_pass_is_split_by_the_handling_of_categories() -> None:
+    """The stored setting stands alone, and each group has its own ranks and log losses."""
+    trials: dict[str, Any] = {
+        "trial-00": {},
+        "trial-01": {"max_cat_to_onehot": 4},
+        "trial-02": {"max_cat_to_onehot": 1000},
+        "trial-03": {"max_cat_to_onehot": 4},
+        "trial-04": {"max_cat_to_onehot": 4},
+    }
+    order = ("trial-02", "trial-04", "trial-00", "trial-01", "trial-03")
+    ranking = [
+        {"rank": place, "setting": name, "mean_log_loss": place / 10}
+        for place, name in enumerate(order, start=1)
+    ]
+    stored, four, onehot = xt.by_categories(ranking, trials)
+    assert (stored["group"], stored["trials"], stored["best_rank"]) == ("stored", 1, 3)
+    assert (four["group"], four["trials"]) == ("4", 3)
+    assert (four["best_rank"], four["worst_rank"]) == (2, 5)
+    assert (four["best_log_loss"], four["median_log_loss"], four["worst_log_loss"]) == (
+        0.2, 0.4, 0.5,
+    )  # fmt: skip
+    assert (onehot["group"], onehot["trials"], onehot["worst_rank"]) == ("1000", 1, 1)
+
+
 def test_the_page_is_written_from_the_report() -> None:
     """Every section of the page, from made-up fits that need no model."""
     fits = _search()
@@ -271,6 +295,31 @@ def test_the_page_is_written_from_the_report() -> None:
     assert len(report["gate_0"]) == 16
     assert report["seconds"]["final"]["minutes_on_the_clock"] == pytest.approx(10.0)
     page = xt.render(report, choice)
-    for heading in ("The counts", "The chosen settings", "AUC, cell by cell", "Gate 0"):
+    for heading in (
+        "The counts",
+        "AUC, cell by cell",
+        "Gate 0",
+        "The first pass, by the handling of categories",
+    ):
         assert f"## {heading}" in page
     assert "| D-1 | met |" in page
+
+
+def test_the_page_prints_every_score_of_the_protocol() -> None:
+    """PR-AUC has its counts and its cells, and a loss in it leaves the criterion alone."""
+    fits = _search()
+    choice = xt.choose(fits, STORED_RUN)
+    for year in sp.ROLLING_TEST_YEARS:
+        for horizon in xt.HORIZONS:
+            for seed in xt.SEEDS:
+                fits.append(_fit("final", horizon, year, "stored", seed))
+                fits.append(_fit("final", horizon, year, "chosen", seed, auc=0.71, pr_auc=0.49))
+    report = xt.build_report(fits, choice, STORED_RUN)
+    page = xt.render(report, choice)
+    assert {score for score, _ in xt.PRINTED} == {*cl.SCORES, "log_loss"}
+    for heading in ("AUC", "PR-AUC", "Brier", "Log loss"):
+        assert f"## {heading}, cell by cell\n" in page
+    assert "| D-1 | PR-AUC | 0 of 8 | 0 of 8 | 8 of 8 | -0.0100 | -0.0100 | -0.0100 |" in page
+    assert "| D-1 | 2006 | 0.5000 | 0.4900 | -0.0100 | 0.0000 | 0.0000 | loss |" in page
+    assert "PR-AUC is a score of the protocol and is not part of the criterion." in page
+    assert report["summary"]["D-1"]["criterion_met"]

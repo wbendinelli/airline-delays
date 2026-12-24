@@ -100,6 +100,14 @@ HORIZONS = cl.HORIZONS
 SETTINGS: tuple[str, str] = ("stored", "chosen")
 JUDGED: tuple[str, str] = ("auc", "brier")
 
+PRINTED: tuple[tuple[str, str], ...] = (
+    ("auc", "AUC"),
+    ("pr_auc", "PR-AUC"),
+    ("brier", "Brier"),
+    ("log_loss", "log loss"),
+)
+"""The scores of the protocol as the page prints them. The criterion reads only `JUDGED`."""
+
 Record = dict[str, Any]
 """A piece of a JSON file."""
 
@@ -644,6 +652,36 @@ def _seconds_between(first: str, last: str) -> float:
     return moments[1] - moments[0]
 
 
+def by_categories(ranking: Sequence[Record], trials: Mapping[str, Record]) -> list[Record]:
+    """The first pass split by how a trial cuts the categories, the stored setting on its own.
+
+    The two values of `max_cat_to_onehot` were drawn at random, so the two groups of trials differ
+    by chance alone in everything else.
+    """
+    import statistics
+
+    groups: dict[str, list[Record]] = {"stored": [], **{str(value): [] for value in ONEHOT}}
+    for row in ranking:
+        name = row["setting"]
+        group = "stored" if name == STORED else str(trials[name]["max_cat_to_onehot"])
+        groups[group].append(row)
+    rows = []
+    for group, own in groups.items():
+        losses = [row["mean_log_loss"] for row in own]
+        rows.append(
+            {
+                "group": group,
+                "trials": len(own),
+                "best_rank": min(row["rank"] for row in own),
+                "worst_rank": max(row["rank"] for row in own),
+                "best_log_loss": min(losses),
+                "median_log_loss": statistics.median(losses),
+                "worst_log_loss": max(losses),
+            }
+        )
+    return rows
+
+
 def build_report(fits: Sequence[Record], choice: Record, stored: Record) -> Record:
     """Everything the page says, from the kept fits, the choice and the stored run."""
     years = sorted({fit["year"] for fit in fits if fit["stage"] == "final"})
@@ -659,6 +697,10 @@ def build_report(fits: Sequence[Record], choice: Record, stored: Record) -> Reco
         "largest_stopping_gap": max(abs(fit["stop_log_loss_gap"]) for fit in fits),
         "chosen": {
             horizon: {name: entry[name] for name in ("chosen", "changes", "second_pass")}
+            for horizon, entry in choice["horizons"].items()
+        },
+        "first_pass_by_categories": {
+            horizon: by_categories(entry["ranking"], choice["trials"])
             for horizon, entry in choice["horizons"].items()
         },
         "gate_0": gate(fits, stored),
@@ -701,10 +743,10 @@ def _settings_table(choice: Record) -> list[str]:
 
 
 def _score_tables(report: Record) -> list[str]:
-    """The cells of each judged score."""
+    """The cells of each score of the protocol."""
     lines: list[str] = []
-    for score, name in (("auc", "AUC"), ("brier", "Brier"), ("log_loss", "Log loss")):
-        lines += [f"## {name}, cell by cell"]
+    for score, name in PRINTED:
+        lines += [f"## {name[0].upper()}{name[1:]}, cell by cell"]
         rows = []
         for cell in report["cells"]:
             entry = cell["scores"][score]
@@ -751,12 +793,12 @@ def render(report: Record, choice: Record) -> str:
                 *(_signed(entry[score][v]) for v in ("smallest", "mean", "largest")),
             )
             for horizon, entry in report["summary"].items()
-            for score, name in (("auc", "AUC"), ("brier", "Brier"), ("log_loss", "log loss"))
+            for score, name in PRINTED
         ],
     )
     lines += [
         "The criterion asks for a gain in AUC in more than half of the years and a loss in Brier in",
-        "none.",
+        "none. PR-AUC is a score of the protocol and is not part of the criterion.",
     ]
     lines += cd._table(
         ("horizon", "criterion"),
@@ -786,6 +828,27 @@ def render(report: Record, choice: Record) -> str:
             )
             for horizon, entry in choice["horizons"].items()
             for row in entry["second_pass"]
+        ],
+    )
+    lines += [
+        "## The first pass, by the handling of categories",
+        "",
+        "Every trial of the first pass under seed 0, split by `max_cat_to_onehot`: 1000 gives one-hot",
+        "splits for every category and 4 is the predictor's value. The log loss is the mean over the",
+        "scored years 2004 and 2005.",
+    ]
+    lines += cd._table(
+        ("horizon", "group", "trials", "ranks", "best log loss", "median", "worst"),
+        [
+            (
+                horizon,
+                "stored setting" if row["group"] == "stored" else row["group"],
+                row["trials"],
+                f"{row['best_rank']} to {row['worst_rank']}",
+                *(cd._f(row[f"{which}_log_loss"], 5) for which in ("best", "median", "worst")),
+            )
+            for horizon, rows in report["first_pass_by_categories"].items()
+            for row in rows
         ],
     )
     lines += _score_tables(report)
