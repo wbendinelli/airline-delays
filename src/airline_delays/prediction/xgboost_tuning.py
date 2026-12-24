@@ -100,6 +100,14 @@ HORIZONS = cl.HORIZONS
 SETTINGS: tuple[str, str] = ("stored", "chosen")
 JUDGED: tuple[str, str] = ("auc", "brier")
 
+PRINTED: tuple[tuple[str, str], ...] = (
+    ("auc", "AUC"),
+    ("pr_auc", "PR-AUC"),
+    ("brier", "Brier"),
+    ("log_loss", "log loss"),
+)
+"""The scores of the protocol as the page prints them. The criterion reads only `JUDGED`."""
+
 Record = dict[str, Any]
 """A piece of a JSON file."""
 
@@ -735,10 +743,10 @@ def _settings_table(choice: Record) -> list[str]:
 
 
 def _score_tables(report: Record) -> list[str]:
-    """The cells of each judged score."""
+    """The cells of each score of the protocol."""
     lines: list[str] = []
-    for score, name in (("auc", "AUC"), ("brier", "Brier"), ("log_loss", "Log loss")):
-        lines += [f"## {name}, cell by cell"]
+    for score, name in PRINTED:
+        lines += [f"## {name[0].upper()}{name[1:]}, cell by cell"]
         rows = []
         for cell in report["cells"]:
             entry = cell["scores"][score]
@@ -785,12 +793,12 @@ def render(report: Record, choice: Record) -> str:
                 *(_signed(entry[score][v]) for v in ("smallest", "mean", "largest")),
             )
             for horizon, entry in report["summary"].items()
-            for score, name in (("auc", "AUC"), ("brier", "Brier"), ("log_loss", "log loss"))
+            for score, name in PRINTED
         ],
     )
     lines += [
         "The criterion asks for a gain in AUC in more than half of the years and a loss in Brier in",
-        "none.",
+        "none. PR-AUC is a score of the protocol and is not part of the criterion.",
     ]
     lines += cd._table(
         ("horizon", "criterion"),

@@ -303,3 +303,23 @@ def test_the_page_is_written_from_the_report() -> None:
     ):
         assert f"## {heading}" in page
     assert "| D-1 | met |" in page
+
+
+def test_the_page_prints_every_score_of_the_protocol() -> None:
+    """PR-AUC has its counts and its cells, and a loss in it leaves the criterion alone."""
+    fits = _search()
+    choice = xt.choose(fits, STORED_RUN)
+    for year in sp.ROLLING_TEST_YEARS:
+        for horizon in xt.HORIZONS:
+            for seed in xt.SEEDS:
+                fits.append(_fit("final", horizon, year, "stored", seed))
+                fits.append(_fit("final", horizon, year, "chosen", seed, auc=0.71, pr_auc=0.49))
+    report = xt.build_report(fits, choice, STORED_RUN)
+    page = xt.render(report, choice)
+    assert {score for score, _ in xt.PRINTED} == {*cl.SCORES, "log_loss"}
+    for heading in ("AUC", "PR-AUC", "Brier", "Log loss"):
+        assert f"## {heading}, cell by cell\n" in page
+    assert "| D-1 | PR-AUC | 0 of 8 | 0 of 8 | 8 of 8 | -0.0100 | -0.0100 | -0.0100 |" in page
+    assert "| D-1 | 2006 | 0.5000 | 0.4900 | -0.0100 | 0.0000 | 0.0000 | loss |" in page
+    assert "PR-AUC is a score of the protocol and is not part of the criterion." in page
+    assert report["summary"]["D-1"]["criterion_met"]

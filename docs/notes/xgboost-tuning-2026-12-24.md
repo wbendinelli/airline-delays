@@ -146,19 +146,22 @@ interpretation is left to a separate reviewer.
 ### The counts
 
 Mean over five seeds of the chosen setting against that of the stored one, over the eight test
-years. Positive is better in both scores.
+years. Positive is better in every score.
 
 | horizon | score | gain | within the spread | loss | smallest | largest |
 |---|---|---|---|---|---|---|
 | D-1 | AUC | 7 of 8 | 1 of 8 | 0 of 8 | +0.0036 | +0.0121 |
+| D-1 | PR-AUC | 7 of 8 | 1 of 8 | 0 of 8 | +0.0059 | +0.0254 |
 | D-1 | Brier | 7 of 8 | 1 of 8 | 0 of 8 | +0.0006 | +0.0067 |
 | H-1 | AUC | 6 of 8 | 2 of 8 | 0 of 8 | -0.0010 | +0.0093 |
+| H-1 | PR-AUC | 7 of 8 | 0 of 8 | 1 of 8 | -0.0038 | +0.0174 |
 | H-1 | Brier | 7 of 8 | 1 of 8 | 0 of 8 | -0.0013 | +0.0027 |
 
 The criterion is met for D-1 and met for H-1.
 
-D-1 2010 and H-1 2006 are within the spread in both scores, and H-1 2008 in AUC only. The chosen
-setting has the worse mean in one of the sixteen cells, H-1 2006, in both scores.
+D-1 2010 and H-1 2006 are within the spread in AUC and in Brier, and H-1 2008 in AUC only. The chosen
+setting has the worse mean in one of the sixteen cells, H-1 2006, in both of these scores. By the rule
+of the pilot H-1 2006 is a loss in PR-AUC, -0.0038 against a spread of 0.0024, outside the criterion.
 
 ### The chosen settings
 
@@ -209,6 +212,9 @@ differs. The difference is this code minus the stored run.
 3. **One table was added to the report after the readings.** It splits the first pass of the search
    by the handling of categories, and the discussion below needs it. The step that writes the report
    makes no fit, and it was run again alone. No number that was already in the report changed.
+4. **The PR-AUC readings were printed late.** The final fits stored them, but at first neither the page
+   nor "Results" showed them. They were added to both after the review, on 2026-12-24. No stored number
+   changed.
 
 ## Discussion
 
@@ -248,8 +254,8 @@ between 70 and 224 trees.
 
 H-1 2006 needs more attention than the counts give it. `xgboost_tuning.json` also holds PR-AUC, a
 score that looks only at how well the late flights are found. The protocol names it, but neither the
-page nor the section "Results" shows it. In that cell PR-AUC changes by -0.0038 against a spread of
-0.0024. **By the rule of this pilot that is a loss, the only one in any score.** It does not enter the
+page nor the section "Results" showed it when this review was written (departure 4). In that
+cell PR-AUC changes by -0.0038 against a spread of 0.0024. **By the rule of this pilot that is a loss, the only one in any score.** It does not enter the
 criterion. PR-AUC gains in the other seven years of H-1 and in seven of eight years of D-1.
 
 **My reading.** The gain is not seed noise. The rule asks a difference of two means to be wider than
