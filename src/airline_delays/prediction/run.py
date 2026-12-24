@@ -21,6 +21,11 @@ Outputs, all under ``reports/prediction/``:
 ``rolling_reading_A.json``
     The same headline run under the superseded reading A, kept so the
     sensitivity block in ``results.md`` can print both. Not regenerated.
+``rolling_before_adr_0035.json``
+    The same headline run with the settings before ADR-0035, on the same table.
+    The pilots made before that decision read it as "the stored run".
+    ``dataset_before_adr_0035.json`` is the accounting written with it. Not
+    regenerated.
 ``leakage.json``
     The leakage and integrity checks of `prediction.leakage`, run against the real
     dataset, not only the fixture.
@@ -56,8 +61,6 @@ REPO_ROOT = paths.REPO_ROOT
 REPORT_DIR = REPO_ROOT / "reports" / "prediction"
 
 READING_A_NAME = "rolling_reading_A.json"
-CALIBRATION_NAME = "calibration.json"
-LEAKAGE_NAME = "leakage.json"
 """The rolling-origin run made before ADR-0017, kept for the sensitivity block.
 
 Reading A treated an empty actual time as unknown, so a pre-2010 target existed
@@ -67,6 +70,17 @@ not retrained under a superseded reading, and the block says which numbers are
 comparable (the 2010-2013 folds, where the two readings coincide) and which are
 not (2006-2009, where the population itself changes).
 """
+
+BEFORE_ADR_0035_NAME = "rolling_before_adr_0035.json"
+"""The rolling-origin run that ADR-0035 replaced: a copy of its `rolling.json`, not a re-estimate.
+
+The ladder of model complexity, its diagnostics, the comparison of libraries, the search and the
+two checks before the adoption were read against that run. They read this copy, so that writing
+one of their reports again cannot set the new run in the place of the old one.
+"""
+
+CALIBRATION_NAME = "calibration.json"
+LEAKAGE_NAME = "leakage.json"
 
 MAIN_TARGET = "late15_arr"
 FIXED_TARGETS: tuple[str, ...] = ("late15_arr", "late30_arr", "late15_dep", "cancelled")
@@ -94,6 +108,11 @@ RECORDED_ARRIVALS_FROM = 2010
 Before it, an actual time exists only where an alteration bulletin was filed (ADR-0017), so the
 share of inbound legs landed one hour before departure is printed for these years apart.
 """
+
+
+def dataset_beside(rolling: Path) -> Path:
+    """The accounting written with a rolling run, kept under the same ending as the run."""
+    return Path(rolling).with_name(Path(rolling).name.replace("rolling", "dataset", 1))
 
 
 # --------------------------------------------------------------------- one fold
@@ -149,6 +168,7 @@ def run_fold(
         "models": {},
         "linked_subset": {},
         "calibration": {},
+        "params": {},
     }
     fitted: dict[str, tx.Fitted] = {}
     for horizon in horizons:
@@ -158,6 +178,7 @@ def run_fold(
             horizon=horizon,
             target=target,
             learner=learner,
+            params=tx.settings_for(target, horizon),
             n_jobs=jobs,
         )
         predicted = model.predict(test_frame)
@@ -165,6 +186,7 @@ def run_fold(
             **model.as_dict(),
             **ev.binary_metrics(y_test, predicted),
         }
+        entry["params"][horizon] = _reported(model.params)
         entry["linked_subset"][horizon] = ev.binary_metrics(y_test[linked], predicted[linked])
         if calibrate:
             entry["calibration"][horizon] = ev.calibration_table(y_test, predicted)
@@ -241,8 +263,11 @@ def run(
             last_test = entry.pop("_test")
         rolling.append(entry)
     calibration = {entry["name"]: entry.pop("calibration") for entry in rolling}
+    params = [entry.pop("params") for entry in rolling]
+    if any(other != params[0] for other in params):
+        raise RuntimeError(f"the settings differ between folds: {params}")
     rolling_doc = {
-        "meta": _meta(learner, sample_rate, horizons, started),
+        "meta": _meta(learner, sample_rate, horizons, params[0], started),
         "target": MAIN_TARGET,
         "target_label": TARGET_LABEL[MAIN_TARGET],
         "folds": rolling,
@@ -285,7 +310,13 @@ def run(
         for entry in entries:
             entry.pop("calibration", None)
         fixed_doc = {
-            "meta": _meta(learner, sample_rate, horizons, started),
+            "meta": _meta(
+                learner,
+                sample_rate,
+                horizons,
+                {entry["target"]: entry.pop("params") for entry in entries},
+                started,
+            ),
             "labels": TARGET_LABEL,
             "folds": entries,
         }
@@ -373,9 +404,24 @@ def render(out_dir: Path = REPORT_DIR) -> Path:
     )
 
 
+def _reported(params: dict[str, Any]) -> dict[str, Any]:
+    """The settings of a fit as `meta.params` keeps them."""
+    left_out = {"objective", "eval_metric", "n_jobs"}
+    return {key: value for key, value in params.items() if key not in left_out}
+
+
 def _meta(
-    learner: str, sample_rate: float, horizons: tuple[str, ...], started: float
+    learner: str,
+    sample_rate: float,
+    horizons: tuple[str, ...],
+    params: dict[str, Any],
+    started: float,
 ) -> dict[str, Any]:
+    """The conditions of a run.
+
+    `params` is what the fits really used: by horizon in the rolling origin, and by target and then
+    by horizon in the fixed split.
+    """
     from airline_delays import staging as staging_mod
 
     return {
@@ -383,11 +429,7 @@ def _meta(
         "sample_rate": sample_rate,
         "horizons": list(horizons),
         "horizon_labels": tx.HORIZON_LABEL,
-        "params": {
-            key: value
-            for key, value in tx.DEFAULT_PARAMS.items()
-            if key not in {"objective", "eval_metric"}
-        },
+        "params": params,
         "early_stopping_rounds": tx.EARLY_STOPPING_ROUNDS,
         "git_commit": staging_mod.git_commit(REPO_ROOT, short=True),
         "tool_versions": staging_mod.tool_versions(),
@@ -726,7 +768,7 @@ def write_markdown(
     lines += _calibration_block(rolling, out_dir)
     lines += _reading_sensitivity(rolling, out_dir)
     lines += _leakage_block(rolling, out_dir)
-    lines += _model_block(rolling)
+    lines += _model_block(rolling, fixed)
     lines += _accounting_block(manifest)
     lines += [
         "",
@@ -887,25 +929,37 @@ def _importance_design(out_dir: Path) -> tuple[int, int | None]:
     return int(doc.get("repeats", ev.PERMUTATION_REPEATS)), doc.get("sample")
 
 
-def _model_block(rolling: dict[str, Any]) -> list[str]:
-    """The learner and its hyperparameters, identical in every fold and horizon."""
-    meta = rolling.get("meta", {})
-    params = meta.get("params") or {}
-    if not params:
-        return []
+def _model_block(rolling: dict[str, Any], fixed: dict[str, Any]) -> list[str]:
+    """The learner and its settings: one column for each horizon, one for the other targets."""
+    meta = rolling["meta"]
+    columns = {HORIZON_NAMES[horizon]: params for horizon, params in meta["params"].items()}
+    others = {
+        json.dumps(params, sort_keys=True): params
+        for target, by_horizon in ((fixed.get("meta") or {}).get("params") or {}).items()
+        if target != MAIN_TARGET
+        for params in by_horizon.values()
+    }
+    if len(others) > 1:
+        raise ValueError("the other targets of the fixed split do not share one setting")
+    if others:
+        columns["the other targets"] = next(iter(others.values()))
+    names = list(dict.fromkeys(name for params in columns.values() for name in params))
     lines = [
         "",
         "## Learner and hyperparameters",
         "",
-        f"`{meta.get('learner', 'xgboost')}`, the same values in every fold and in both",
-        "horizons: the result of this phase is the evaluation design, not a tuned",
-        f"model. Training stops after {meta.get('early_stopping_rounds')} rounds without",
-        "improvement on the validation year.",
+        f"`{meta['learner']}`, the same values in every fold. For `{MAIN_TARGET}` there is one",
+        "setting for each horizon, chosen by a search on the years 2002 to 2005 and adopted by",
+        "ADR-0035. The other targets of the fixed split keep the settings before that decision,",
+        "because the search did not read them. Training stops after",
+        f"{meta['early_stopping_rounds']} rounds without improvement on the validation year.",
         "",
-        "| parameter | value |",
-        "|---|---|",
+        f"| parameter | {' | '.join(columns)} |",
+        "|---|" + "---|" * len(columns),
     ]
-    lines += [f"| `{name}` | {value} |" for name, value in params.items()]
+    for name in names:
+        cells = (params.get(name, "library default") for params in columns.values())
+        lines.append(f"| `{name}` | {' | '.join(str(cell) for cell in cells)} |")
     return lines
 
 

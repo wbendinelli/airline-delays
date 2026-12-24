@@ -1,12 +1,13 @@
 """Two checks before the searched settings of XGBoost are adopted by the predictor.
 
 **[Extension]** on the flight-level predictor, and a pilot. It estimates nothing of the article
-and changes no setting of `prediction.train`.
+and changes no setting of `prediction.train`. The adoption that followed is ADR-0035.
 
 **What it follows.** The protocol is `docs/notes/xgboost-adoption-checks-2026-12-24.md`, committed
 before this module and before any fit. "Section" in the comments below is a heading of that note.
 
-**The three settings.** `stored` is the predictor's own. `single` is the stored one with one-hot
+**The three settings.** `stored` is the predictor's own before ADR-0035
+(`train.settings_before_adr_0035`). `single` is the stored one with one-hot
 splits for every category and nothing else changed. `chosen` is what the search of
 `prediction.xgboost_tuning` froze for each horizon.
 
@@ -23,8 +24,8 @@ splits for every category and nothing else changed. `chosen` is what the search 
 4. `report` reads the kept fits and writes the readings. `path` ends with it.
 
 **What it reads.** The modelling table under `data/derived/ml/`, whose digest is checked before any
-fit, and, under `reports/prediction/`, the stored run `rolling.json` and the files of the search:
-its fits, its choice and its report.
+fit, and, under `reports/prediction/`, the stored run of the time, kept as
+`rolling_before_adr_0035.json`, and the files of the search: its fits, its choice and its report.
 
 **What it writes**, under `reports/prediction/`: `xgboost_adoption_fits.jsonl`, one line for each
 fit, added as the fit ends, so that a second start makes only the missing ones;
@@ -66,7 +67,7 @@ LABEL: dict[str, str] = {"stored": "stored", "single": "single change", "chosen"
 """The names of the settings as the page prints them."""
 
 SINGLE: dict[str, Any] = {"max_cat_to_onehot": xt.ONEHOT[1]}
-"""What the single change alters in the predictor's settings."""
+"""What the single change alters in the settings before ADR-0035."""
 
 # Section "What is judged".
 FEWEST_GAINS = 5
@@ -151,7 +152,7 @@ def candidate(
 
 
 def changes(choice: Record, horizon: str, setting: str) -> Record:
-    """What a setting alters in the predictor's settings at one horizon."""
+    """What a setting alters, at one horizon, in the settings before ADR-0035."""
     if setting == "chosen":
         return dict(choice["horizons"][horizon]["changes"])
     return dict(SINGLE) if setting == "single" else {}
@@ -236,7 +237,14 @@ def fit_path(
     the library logs on `stop`. The record keeps the trees kept and grown, the limit, the scores,
     the top of the ranking and the seconds of the fit.
     """
-    fitted = tx.train(train, stop, horizon=horizon, target=cl.TARGET, params=params, n_jobs=threads)
+    fitted = tx.train(
+        train,
+        stop,
+        horizon=horizon,
+        target=cl.TARGET,
+        params=tx.settings_before_adr_0035(params),
+        n_jobs=threads,
+    )
     y, p = cd._y(scored), fitted.predict(scored)
     return {
         "n_train": fitted.n_train,
@@ -467,7 +475,7 @@ def build_report(
         "estimated_hours_of_check_2": None,
         "settings": {
             setting: {
-                horizon: {**tx.DEFAULT_PARAMS, **changes(choice, horizon, setting)}
+                horizon: tx.settings_before_adr_0035(changes(choice, horizon, setting))
                 for horizon in HORIZONS
             }
             for setting in SETTINGS

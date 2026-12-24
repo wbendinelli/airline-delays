@@ -1,7 +1,9 @@
 """A search over the settings of the predictor's XGBoost, chosen on early years only.
 
 **[Extension]** on the flight-level predictor, and a pilot. It estimates nothing of the article
-and changes no setting of `prediction.train`.
+and changes no setting of `prediction.train`. ADR-0035 adopted what it chose, later. "Stored" here
+means the settings and the run before that decision: `train.settings_before_adr_0035` and the copy
+`rolling_before_adr_0035.json`.
 
 **What it follows.** The protocol is `docs/notes/xgboost-tuning-2026-12-24.md`, committed before
 this module and before any fit. "Section" in the comments below is a heading of that note.
@@ -15,7 +17,8 @@ this module and before any fit. "Section" in the comments below is a heading of 
 3. `report` reads the kept fits and writes the readings. `final` ends with it.
 
 **What it reads.** The modelling table under `data/derived/ml/`, whose digest is checked before
-any fit, and `rolling.json`, the stored run, under `reports/prediction/`.
+any fit, and `rolling_before_adr_0035.json`, the stored run of the time, under
+`reports/prediction/`.
 
 **What it writes**, under `reports/prediction/`: `xgboost_tuning_trials.jsonl`, one line for each
 fit, added as the fit ends, so that a second start makes only the missing ones;
@@ -209,14 +212,14 @@ def fit_one(
 ) -> Record:
     """Fit one setting, stop it on `stop` and score it on `scored`.
 
-    `params` is what changes in the predictor's settings, the seed included. The record keeps the
+    `params` is what changes in the settings before ADR-0035, the seed included. The record keeps the
     trees kept and grown, the log loss on the stop year as the rule saw it, how far a plain
     prediction is from it at the kept round, the scores and the seconds of the fit.
     """
     import xgboost as xgb
 
     features = list(tx.HORIZONS[horizon])
-    settings = {**tx.DEFAULT_PARAMS, **params, "n_jobs": threads, "verbosity": 0}
+    settings = {**tx.settings_before_adr_0035(params), "n_jobs": threads, "verbosity": 0}
     started = time.perf_counter()
     stopper = make_stopper(stop[features], cd._y(stop))
     model = xgb.XGBClassifier(**settings, callbacks=[stopper])
@@ -450,7 +453,7 @@ def choose(fits: Sequence[Record], stored: Record) -> Record:
         "target": cl.TARGET,
         "table_sha256": cl.TABLE_SHA256,
         "versions": cl._versions(),
-        "stored_settings": tx.DEFAULT_PARAMS,
+        "stored_settings": tx.settings_before_adr_0035(),
         "space": SPACE,
         "draw_seed": DRAW_SEED,
         "steps": [
@@ -506,7 +509,7 @@ def run_search(root: Path, out_dir: Path) -> Record:
 
 
 def _stored() -> Record:
-    """The stored run of the predictor."""
+    """The stored run of the time of the search, which ADR-0035 replaced."""
     return json.loads(cl.REFERENCE_PATH.read_text(encoding="utf-8"))
 
 

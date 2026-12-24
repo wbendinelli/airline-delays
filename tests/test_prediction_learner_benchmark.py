@@ -313,6 +313,7 @@ def test_a_cut_line_is_skipped_and_the_next_record_is_whole(tmp_path: Path) -> N
 def _shrink(patch: pytest.MonkeyPatch) -> None:
     """Few and shallow trees, a small network and two epochs."""
     patch.setattr(tx, "DEFAULT_PARAMS", {**tx.DEFAULT_PARAMS, "n_estimators": 8, "max_depth": 3})
+    patch.setattr(tx, "ADOPTED_CHANGES", {})  # the run of the pilot's time, before ADR-0035
     patch.setattr(lb, "THREADS", 2)
     patch.setattr(lb, "TABM_MODEL", {"k": 4, "d_block": 16, "n_blocks": 2})
     patch.setattr(lb, "TABM_TRAINING", {"batch_size": 256, "max_epochs": 2, "patience": 3})

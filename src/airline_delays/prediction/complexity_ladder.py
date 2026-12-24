@@ -15,8 +15,11 @@ The steps, on the eight test years of the rolling origin and both horizons:
 2. one tree of the predictor's own kind (`_tree`), with two variants beside it;
 3. the boosted trees of the predictor (read, not fitted).
 
+"The predictor" and "the stored run" are those of the time, before ADR-0035: the settings are
+`train.settings_before_adr_0035` and the run is the copy kept as `rolling_before_adr_0035.json`.
+
 Reads `data/derived/ml/` (the modelling table, whose digest is checked first), and
-`rolling.json` and `dataset.json` of the stored run under `reports/prediction/`.
+`rolling_before_adr_0035.json` and `dataset_before_adr_0035.json` under `reports/prediction/`.
 Writes `complexity_ladder.json`, which keeps each fit as it ends, and
 `complexity_ladder.md`, written from it, both under `reports/prediction/`.
 
@@ -52,6 +55,7 @@ from airline_delays.prediction import dataset as ds
 from airline_delays.prediction import evaluate as ev
 from airline_delays.prediction import split as sp
 from airline_delays.prediction import train as tx
+from airline_delays.prediction.run import BEFORE_ADR_0035_NAME, dataset_beside
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import numpy as np
@@ -59,7 +63,8 @@ if TYPE_CHECKING:  # pragma: no cover - typing only
 
 REPO_ROOT = paths.REPO_ROOT
 REPORT_DIR = REPO_ROOT / "reports" / "prediction"
-REFERENCE_PATH = REPORT_DIR / "rolling.json"
+REFERENCE_PATH = REPORT_DIR / BEFORE_ADR_0035_NAME
+"""The stored run of the time of the protocol: the one ADR-0035 replaced, kept as a copy."""
 REPORT_NAME = "complexity_ladder"
 PROTOCOL = "docs/notes/complexity-ladder-2026-12-23.md"
 
@@ -256,7 +261,7 @@ def _linear(job: Job, params: dict[str, Any]) -> tuple[Record, np.ndarray, np.nd
 def _tree(job: Job, params: dict[str, Any], threads: int) -> tuple[Record, np.ndarray, np.ndarray]:
     """Step 2 and its variants: one tree, through the predictor's own `train`.
 
-    `params` overrides the predictor's settings with one round, so early stopping has nothing
+    `params` overrides the settings before ADR-0035 with one round, so early stopping has nothing
     to choose, though the predictor's code still asks for a validation frame. The tree starts
     from the late share of training, and each leaf takes one Newton step in log-odds times the
     learning rate. The record keeps the number of leaves, the first column cut and the columns
@@ -265,7 +270,12 @@ def _tree(job: Job, params: dict[str, Any], threads: int) -> tuple[Record, np.nd
     years = (job.fold.train_years, (job.fold.valid_year,), job.fold.test_years)
     train, valid, test = ds.align_categories([_read(job, part) for part in years])
     fitted = tx.train(
-        train, valid, horizon=job.horizon, target=TARGET, params=params, n_jobs=threads
+        train,
+        valid,
+        horizon=job.horizon,
+        target=TARGET,
+        params=tx.settings_before_adr_0035(params),
+        n_jobs=threads,
     )
     predicted = fitted.predict(test)
     trees = fitted.model.get_booster().trees_to_dataframe()
@@ -352,7 +362,9 @@ def _meta() -> dict[str, Any]:
         "target": TARGET,
         "table_sha256": TABLE_SHA256,
         "linear": LINEAR_PARAMS,
-        "trees": {name: {**tx.DEFAULT_PARAMS, **changed} for name, changed in TREE_PARAMS.items()},
+        "trees": {
+            name: tx.settings_before_adr_0035(changed) for name, changed in TREE_PARAMS.items()
+        },
         "threads_of_the_trees": THREADS,
         "versions": _versions(),
     }
@@ -373,7 +385,7 @@ def run(
     """
     folds = sp.rolling_origin() if folds is None else folds
     stored = json.loads(Path(reference).read_text(encoding="utf-8"))
-    described = json.loads(Path(reference).with_name("dataset.json").read_text(encoding="utf-8"))
+    described = json.loads(dataset_beside(reference).read_text(encoding="utf-8"))
     for name, found in (
         ("the table on the disk", table_on_disk(dataset_dir)),
         ("the table of the stored run", described["table_sha256"]),

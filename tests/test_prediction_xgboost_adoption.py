@@ -289,7 +289,8 @@ def test_a_fit_on_the_path_is_the_predictors_own(ml_dataset: Any, tmp_path: Path
     (fit,) = xt.read_fits(path)
     assert (fit["trees_grown"], fit["limit"]) == (4, 4)
     train, stop, scored = xt.cd._frames(ml_dataset["dir"], "D-1", (2004, 2005), (2009,), (2012,))
-    own = tx.train(train, stop, horizon="D-1", params={"n_estimators": 4}, n_jobs=2)
+    params = tx.settings_before_adr_0035({"n_estimators": 4})
+    own = tx.train(train, stop, horizon="D-1", params=params, n_jobs=2)
     assert fit["scores"] == xt.cd.scores(xt.cd._y(scored), own.predict(scored))
     assert fit["top"]["20"]["flights"] == -(-len(scored) * 20 // 100)
     assert xt.make([task], ml_dataset["dir"], path, start, xa.fit_path) == [fit]

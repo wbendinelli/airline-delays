@@ -265,9 +265,9 @@ class TestARefitRepeatsTheStoredScores:
 
         rolling = json.loads((reports / "rolling.json").read_text("utf-8"))
         meta = rolling["meta"]
-        # The report leaves out two entries, the objective and the metric of early stopping.
-        reported = {k: v for k, v in tx.DEFAULT_PARAMS.items() if k in meta["params"]}
-        assert meta["params"] == reported, "the settings changed; run `just predict`"
+        for horizon, used in meta["params"].items():
+            now = prediction_run._reported(tx.settings_for(rolling["target"], horizon))
+            assert used == now, f"the settings of {horizon} changed; run `just predict`"
         assert meta["early_stopping_rounds"] == tx.EARLY_STOPPING_ROUNDS
         stored = next(fold for fold in rolling["folds"] if fold["name"] == self.FOLD)
         again = prediction_run.run_fold(
