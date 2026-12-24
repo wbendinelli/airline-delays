@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
 title: "airline-delays: two literatures on airline delays in one equation and one game, with the data, code and theory around Bendinelli, Bettini and Oliveira (2016)"
 type: software
-version: 2.1.0
+version: 2.2.0
 date-released: '2026-12-24'
 authors:
   - family-names: "Bendinelli"

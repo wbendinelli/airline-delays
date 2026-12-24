@@ -394,7 +394,7 @@ data, `data/analysis/` the analysis data, `src/` the command files, and
   author  = {Bendinelli, William Eduardo},
   year    = {2026},
   url     = {https://github.com/wbendinelli/airline-delays},
-  version = {2.1.0}
+  version = {2.2.0}
 }
 ```
 
