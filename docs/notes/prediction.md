@@ -497,7 +497,8 @@ not measured again in this run, was recorded as 1.8 GB before, because `src/airl
    actual propagation explains.
 7. **A single set of hyperparameters.** Nothing was tuned by fold or by
    horizon, on purpose: the result is the design, and a model tuned by fold
-   would bring the temptation to choose the fold.
+   would bring the temptation to choose the fold. A later pilot searched the settings on years
+   before the first test year (section 9). The stored run keeps its own.
 8. **Carriers of class `other` are left without a target before 2010.** They are 260,004 realised
    flights from 2000 to 2009 (foreign carriers, the non-operating side of a code-share,
    operators without a public profile). Reading B does not cover them, by recorded
@@ -526,7 +527,7 @@ which the manifest also records (`tool_versions`). The digest of the table befor
 
 ## 9. Pilots around the predictor
 
-**[Extension]** Three pieces of work ask questions about this predictor and leave its stored run as it is.
+**[Extension]** Four pieces of work ask questions about this predictor and leave its stored run as it is.
 Each has its protocol in a note of its own, and each reads the table by its digest.
 
 | Pilot | What it asks | Note | Page | Command |
@@ -534,9 +535,9 @@ Each has its protocol in a note of its own, and each reads the table by its dige
 | ladder of model complexity | how much of the distance from the route's rule to XGBoost a linear model and one tree cover | `docs/notes/complexity-ladder-2026-12-23.md` | `reports/prediction/complexity_ladder.md` | `just complexity-ladder` |
 | diagnostics of the ladder | why the linear model scores close to the boosted trees | the same note, "Diagnostics after the ladder" and "Discussion" | `reports/prediction/complexity_ladder_diagnostics.md` | `just ladder-diagnostics` |
 | comparison of boosting libraries, closed | whether another library does better than this XGBoost at matched settings | `docs/notes/learners-first-protocol-2026-12-23.md`, `docs/notes/learners-second-protocol-2026-12-23.md` | `reports/prediction/learner_benchmark_second.md` | `just learners-report` for the page; for the fits, the docstring of `src/airline_delays/prediction/learner_benchmark.py`, in a separate environment |
+| search over the settings of XGBoost | what settings chosen on 2002 to 2005 give on the eight test years, against the stored ones | `docs/notes/xgboost-tuning-2026-12-24.md` | `reports/prediction/xgboost_tuning.md` | `just xgboost-tuning` with the stage: `search`, `final` or `report` |
 
 The linear model of the ladder is a logistic regression on the columns of section 2. It is not the
 estimator of the article. Appendix A of the study, section 9, gives the reading of the first two, and
-Appendix D, section 8, the outcome of the third.
-
-<!-- Place of the tuning of XGBoost: one row in the table above, and limit 7 of section 7. -->
+Appendix D, section 8, the outcome of the third. The readings of the fourth are in Appendix A,
+section 10. Its criterion is met at both horizons, and the settings of this predictor are unchanged.

@@ -20,6 +20,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
 | Prediction, a ladder of model complexity (extension, a pilot) | `prediction/complexity_ladder.md` | `prediction/complexity_ladder.json` | `just complexity-ladder` |
 | Prediction, why the linear model of the ladder scores close to the boosted trees (extension) | `prediction/complexity_ladder_diagnostics.md` | `prediction/complexity_ladder_diagnostics.json` | `just ladder-diagnostics` |
+| Prediction, a search over the settings of XGBoost (extension, a pilot) | `prediction/xgboost_tuning.md` | `prediction/xgboost_tuning.json`, `prediction/xgboost_tuning_choice.json`, `prediction/xgboost_tuning_trials.jsonl` | `just xgboost-tuning report`, from the stored fits; the stages `search` and `final` make them |
 | Prediction, a comparison of boosting libraries (extension, a pilot closed with part of its fits) | `prediction/learner_benchmark_second.md` | `prediction/learner_benchmark_second.{json,jsonl}` | `just learners-report`, from the stored fits; the fits need a separate environment |
 | Evidence exhibits | `exhibits/results.md` | `exhibits/{delay_by_year,magnitudes,prediction_horizons,prediction_calibration,market_structure}.json`, `exhibits/figures/*.svg` | `just exhibits` |
 | Extension: low-cost entry as an event | `extensions/entry_event_study.md` | `extensions/entry_event_study.json`, `extensions/figures/entry_event_study.svg` | `just event-study` |
@@ -61,6 +62,9 @@ matplotlib in the SAPIANS figure style
   and change none of the above. `complexity_ladder.json` keeps each fit of the
   linear model and of the single trees, and `complexity_ladder_diagnostics.json`
   each reading of the diagnostics; each has its page beside it.
+  `xgboost_tuning_trials.jsonl` keeps one line for each fit of the search over
+  the settings, `xgboost_tuning_choice.json` the choice as frozen before any test
+  year, and `xgboost_tuning.{json,md}` the readings.
   `learner_benchmark.{jsonl,json,md}` are the record of the first protocol of
   the comparison of libraries, which stopped at its gate 0, and
   `learner_benchmark_second.{jsonl,json,md}` that of the second. In both the

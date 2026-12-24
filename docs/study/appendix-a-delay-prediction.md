@@ -159,7 +159,8 @@ $`y`$: eight folds (`prediction.rolling.folds`, `test_years`). The learner is
 XGBoost (`prediction.rolling.learner`) with `hist` trees and native
 categoricals; the hyperparameters are identical in all folds and at both
 horizons (`reports/prediction/rolling.json`, `meta.params`). The result is the
-evaluation design, not a tuned model. The target is `late15_arr`.
+evaluation design, not a tuned model. Section 10 reads a search over those
+settings, which leaves this run as it is. The target is `late15_arr`.
 
 | Horizon | Information | AUC over the eight folds | Median AUC | Median PR-AUC | Median Brier |
 |---|---|---|---|---|---|
@@ -376,14 +377,85 @@ Three other explanations were read. Both models, fitted again on one frame,
 return the stored scores, so the rows and the columns are the same (section A).
 Four rules for the number of trees give nearly the same test AUC, so the stopping
 rule is not the handicap (section B). Changing one setting of XGBoost at a time
-moves the test AUC a little (section G), which is a probe and not a search.
+moves the test AUC a little (section G), which is a probe and not a search. The
+search came after, and section 10 reads it.
 
 These readings do not say that a linear model is as good as XGBoost. The table is of
 the day ahead only, few months were held out, and that noise was not measured. The
 discussion, with each explanation and its standing, is in
 `docs/notes/complexity-ladder-2026-12-23.md`.
 
-<!-- Place of the tuning of XGBoost: a short section 10 here, and a pointer to it from the paragraph on section G above and from section 4 ("not a tuned model"). -->
+## 10. A search over the settings of XGBoost
+
+**[Extension]** The settings of the predictor were set by hand. A pilot searched
+nine of them, under a protocol committed before its code
+(`docs/notes/xgboost-tuning-2026-12-24.md`).
+
+**The search.** It tried 50 settings at each horizon, the stored one and 49 drawn at
+random. Each was fitted on 2002, and then on 2002 and 2003, and scored two years
+later, on 2004 and 2005. The best five and the stored one were fitted again under
+five seeds, and the lowest mean log loss was kept, one setting for each horizon. No
+test year entered the choice. It was committed before any fit on one.
+
+**The comparison.** The stored and the chosen settings were then fitted on the
+eight test years, with the same code, the same stopping rule and five seeds each.
+
+| Boosted trees | Fits behind each year | AUC, day ahead | AUC, inbound delay known |
+|---|---|---|---|
+| the stored run of section 4 | one seed | 0.7170 to 0.7400 | 0.7578 to 0.8238 |
+| the stored settings, fitted again here | mean of five seeds | 0.7162 to 0.7400 | 0.7582 to 0.8248 |
+| the chosen settings | mean of five seeds | 0.7199 to 0.7499 | 0.7636 to 0.8296 |
+
+*The smallest and the largest of the eight test years. First row:
+`reports/prediction/rolling.json`. The others: `reports/prediction/xgboost_tuning.md`,
+"AUC, cell by cell".*
+
+The last two rows are the ones to compare. The first differs from the second in
+two things: it has one seed, and its number of trees follows the library's own
+stopping score, where the pilot reads the log loss of the model's own predictions.
+With seed 0 the pilot returns the stored scores in 11 of the 16 cells. In the other
+five it keeps fewer trees, and the largest difference in AUC is 0.0015 (same page,
+"Gate 0").
+
+**The counts.** A year counts as a gain or a loss when the two means differ by more
+than the spread of the stored setting's five seeds.
+
+| Horizon | Score | Gain | Within the spread | Loss |
+|---|---|---|---|---|
+| day ahead | AUC | 7 | 1 | 0 |
+| day ahead | Brier | 7 | 1 | 0 |
+| inbound delay known | AUC | 6 | 2 | 0 |
+| inbound delay known | Brier | 7 | 1 | 0 |
+
+*Test years out of eight (`prediction.tuning.horizons` in `reports/summary.json`).*
+
+The criterion fixed in advance asks for a gain in AUC in more than half of the
+years and a loss in Brier in none. It is met at both horizons. In one of the
+sixteen cells, 2006 with the inbound delay known, the chosen setting has the worse
+mean in both scores, within the spread.
+
+**The cost.** The chosen settings keep more trees and take longer to fit.
+
+| Horizon | Settings | Trees kept | Minutes of fitting, 40 fits |
+|---|---|---|---|
+| day ahead | stored | 45 to 288 | 26.1 |
+| day ahead | chosen | 152 to 1334 | 71.5 |
+| inbound delay known | stored | 50 to 397 | 34.1 |
+| inbound delay known | chosen | 238 to 1549 | 120.3 |
+
+*`prediction.tuning.horizons`, `trees_min`, `trees_max` and `minutes_fitting`. The
+search itself took 78.6 minutes on the clock and the final fits 263.6.*
+
+The pilot departed from its protocol in two ways, both before any final fit: the
+ceiling on their duration went from five hours to six, and the module changed in
+that ceiling and in two type annotations (the note, "Departures").
+
+Two limits bear on the counts. The eight test years share most of their training
+years, so they are not eight independent readings. The spread of five seeds
+measures the noise of the fit, not that of the year. The chosen settings are not the
+predictor's: the stored run and every score in the other sections are unchanged.
+
+<!-- Place of the reviewer's discussion of the tuning -->
 
 ## Scope and next steps
 
@@ -434,6 +506,10 @@ before and once the inbound delay is known. Four limits of scope, each with its 
   `reports/prediction/complexity_ladder_diagnostics.md`: every value of section 9,
   each with its JSON beside it, written by `just complexity-ladder` and
   `just ladder-diagnostics`.
+- `reports/prediction/xgboost_tuning.md`: every value of section 10, with its JSON,
+  the frozen choice (`xgboost_tuning_choice.json`) and the fits
+  (`xgboost_tuning_trials.jsonl`) beside it, written by `just xgboost-tuning`; the
+  block `prediction.tuning` of `reports/summary.json` has the ranges and the counts.
 - `reports/exhibits/prediction_horizons.json`: the values of Exhibit 3, copied
   from `rolling.json` and `dataset.json` by `airline-delays exhibits`.
 - `reports/exhibits/prediction_calibration.json`: the values of Exhibit 4 and of

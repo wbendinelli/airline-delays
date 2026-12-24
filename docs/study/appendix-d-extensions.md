@@ -130,7 +130,7 @@ month; in the subset with a linked inbound leg, the second horizon reaches 0.870
 does not support a national panel) and the audit of the code-share legs of the
 non-operating carrier, a candidate for ADR-0018.
 
-**What was done since.** Three pieces of work, each an **[Extension]**, ask
+**What was done since.** Four pieces of work, each an **[Extension]**, ask
 questions about the predictor. None changes its stored run.
 
 - **[Extension] A ladder of model complexity.** A linear model and one tree were
@@ -154,8 +154,14 @@ questions about the predictor. None changes its stored run.
   XGBoost stays by the owner's decision. It was taken with those readings in view, as
   `docs/notes/learners-second-protocol-2026-12-23.md` records. The scores are in
   `reports/prediction/learner_benchmark_second.md`.
-
-<!-- Place of the tuning of XGBoost: a fourth item in the list above, and "Three pieces" becomes "Four". -->
+- **[Extension] A search over the settings of XGBoost.** Settings were drawn at
+  random, one was chosen for each horizon on 2002 to 2005, and the choice was frozen
+  before any test year was read. Against the stored settings, fitted again under the
+  same rule and five seeds, the chosen ones gain in AUC in 7 of the eight test years
+  on the day ahead and in 6 with the inbound delay known. They lose in Brier in none.
+  The criterion fixed in advance is met at both horizons. The predictor keeps its
+  stored settings. [Appendix A](appendix-a-delay-prediction.md), section 10, has the
+  readings and `docs/notes/xgboost-tuning-2026-12-24.md` the protocol.
 
 ## 9. The question of the 2013 monograph
 
@@ -205,8 +211,9 @@ can be run on both panels.
   `external.capacity`, `external.slots`, `external.monograph_airports`,
   `prediction.rolling`.
 - `reports/prediction/complexity_ladder.md`,
-  `reports/prediction/complexity_ladder_diagnostics.md` and
-  `reports/prediction/learner_benchmark_second.md`: the three pilots of section 8.
+  `reports/prediction/complexity_ladder_diagnostics.md`,
+  `reports/prediction/learner_benchmark_second.md` and
+  `reports/prediction/xgboost_tuning.md`: the four pilots of section 8.
 - `docs/data-availability.md`: sources 3, 4, 6, 9 and 13, with holder, form of
   access and what depends on each one.
 - `ROADMAP.md`, "Open items": the state of each open item.
