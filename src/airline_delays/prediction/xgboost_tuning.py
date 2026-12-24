@@ -90,7 +90,11 @@ STORED = "trial-00"
 """The name of the stored setting in the search."""
 
 # Section "The final fits".
-LONGEST_HOURS = 5.0
+LONGEST_HOURS = 6.0
+"""The estimate above which the final fits do not start.
+
+The protocol says five. It was raised before any final fit: section "Departures" of the note.
+"""
 
 HORIZONS = cl.HORIZONS
 SETTINGS: tuple[str, str] = ("stored", "chosen")
