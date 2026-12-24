@@ -26,7 +26,8 @@ any fit, and `rolling.json` and `dataset.json` of the stored run under `reports/
 **What it writes.** `learner_benchmark_second.jsonl`, one line for each fit as it is scored, and
 from it `learner_benchmark_second.json` and `.md`, under `reports/prediction/`.
 
-**The report, in the repository's own environment.** It reads the stored fits and fits nothing::
+**The report, in the repository's own environment.** It reads the stored fits and fits
+nothing. `just learners-report` is::
 
     uv run python -m airline_delays.prediction.learner_benchmark report
 

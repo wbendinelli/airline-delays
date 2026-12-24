@@ -523,3 +523,20 @@ Inside `data/derived/ml/`, `shasum -a 256 year=*/part-0.parquet | shasum -a 256`
 A Parquet file depends on the version that writes it, so the digests compare under the locked versions,
 which the manifest also records (`tool_versions`). The digest of the table before ADR-0034 is
 `builds.with_rule.table_sha256` of `reports/prediction/build_comparison.json`.
+
+## 9. Pilots around the predictor
+
+**[Extension]** Three pieces of work ask questions about this predictor and leave its stored run as it is.
+Each has its protocol in a note of its own, and each reads the table by its digest.
+
+| Pilot | What it asks | Note | Page | Command |
+|---|---|---|---|---|
+| ladder of model complexity | how much of the distance from the route's rule to XGBoost a linear model and one tree cover | `docs/notes/complexity-ladder-2026-12-23.md` | `reports/prediction/complexity_ladder.md` | `just complexity-ladder` |
+| diagnostics of the ladder | why the linear model scores close to the boosted trees | the same note, "Diagnostics after the ladder" and "Discussion" | `reports/prediction/complexity_ladder_diagnostics.md` | `just ladder-diagnostics` |
+| comparison of boosting libraries, closed | whether another library does better than this XGBoost at matched settings | `docs/notes/learners-first-protocol-2026-12-23.md`, `docs/notes/learners-second-protocol-2026-12-23.md` | `reports/prediction/learner_benchmark_second.md` | `just learners-report` for the page; for the fits, the docstring of `src/airline_delays/prediction/learner_benchmark.py`, in a separate environment |
+
+The linear model of the ladder is a logistic regression on the columns of section 2. It is not the
+estimator of the article. Appendix A of the study, section 9, gives the reading of the first two, and
+Appendix D, section 8, the outcome of the third.
+
+<!-- Place of the tuning of XGBoost: one row in the table above, and limit 7 of section 7. -->

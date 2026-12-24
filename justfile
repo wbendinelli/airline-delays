@@ -95,6 +95,14 @@ complexity-ladder *args:
 ladder-diagnostics:
     uv run python -m airline_delays.prediction.complexity_ladder_diagnostics
 
+# The fits of the comparison are closed and have no recipe. They need LightGBM and CatBoost,
+# which uv.lock does not have; the docstring of learner_benchmark.py gives the commands for a
+# separate environment.
+[group('7-prediction')]
+[doc('[Extension] The closed comparison of boosting libraries: its page from the stored fits, a few seconds, no fit; the fits need a separate environment -> reports/prediction/')]
+learners-report:
+    uv run python -m airline_delays.prediction.learner_benchmark report
+
 [group('8-theory')]
 [doc('The congestion model, the game of chapter 9, its three extensions and five discussions, derived and checked, with their figures -> reports/theory/')]
 theory:

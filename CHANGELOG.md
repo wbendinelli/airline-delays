@@ -99,6 +99,29 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   a second record of the same scheduled leg that differs in some field).
   Chapter 5, section 1, has the table by year and `docs/notes/staging.md`,
   section 4.4, the totals. Nothing in it is dropped.
+- **A ladder of model complexity for the flight-level predictor**, a pilot
+  marked **[Extension]**: a simple rule, a linear model (a logistic regression
+  on the predictor's own columns), one tree and the stored XGBoost, on the eight
+  test years and both horizons. `src/airline_delays/prediction/complexity_ladder.py`
+  fits the two middle steps, `just complexity-ladder` runs it,
+  `reports/prediction/complexity_ladder.json` and `.md` hold the readings and
+  `docs/notes/complexity-ladder-2026-12-23.md` the protocol, committed before
+  the code. Appendix A, section 9, reads it. The stored run does not change.
+- **Diagnostics of why the linear model scores close to the boosted trees**,
+  marked **[Extension]**: nine readings, with a written discussion in the same
+  note. `src/airline_delays/prediction/complexity_ladder_diagnostics.py` makes
+  them, `just ladder-diagnostics` runs it and
+  `reports/prediction/complexity_ladder_diagnostics.json` and `.md` hold them.
+  No setting of the predictor changes.
+- **A comparison of boosting libraries, closed by the owner's decision**, marked
+  **[Extension]**. The first protocol stopped at its gate 0. Under the second,
+  53 of 80 fits were made: XGBoost and LightGBM in full, CatBoost in part, and
+  TabM not at all. XGBoost stays. `src/airline_delays/prediction/learner_benchmark.py`
+  is the code, `just learners-report` writes its page from the stored fits,
+  `docs/notes/learners-first-protocol-2026-12-23.md` and
+  `docs/notes/learners-second-protocol-2026-12-23.md` the notes, and the
+  readings are under `reports/prediction/`. The other libraries are not
+  dependencies of the repository, and `uv.lock` does not change.
 
 ### Fixed
 
