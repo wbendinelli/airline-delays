@@ -161,8 +161,10 @@ questions about the predictor. None changes its stored run.
   on the day ahead and in 6 with the inbound delay known. They lose in Brier in none.
   The criterion fixed in advance is met at both horizons. PR-AUC, which it does not
   read, has one loss, in 2006 with the inbound delay known. The predictor keeps its
-  stored settings. [Appendix A](appendix-a-delay-prediction.md), section 10, has the
-  readings and `docs/notes/xgboost-tuning-2026-12-24.md` the protocol.
+  stored settings. The pilot's reviewer would propose the change as a separate decision,
+  after two checks. [Appendix A](appendix-a-delay-prediction.md), section 10, has the
+  readings, the checks and what must not be claimed, and
+  `docs/notes/xgboost-tuning-2026-12-24.md` the protocol and the discussion.
 
 ## 9. The question of the 2013 monograph
 

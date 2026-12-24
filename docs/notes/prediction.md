@@ -541,3 +541,5 @@ The linear model of the ladder is a logistic regression on the columns of sectio
 estimator of the article. Appendix A of the study, section 9, gives the reading of the first two, and
 Appendix D, section 8, the outcome of the third. The readings of the fourth are in Appendix A,
 section 10. Its criterion is met at both horizons, and the settings of this predictor are unchanged.
+Whether the chosen ones replace them is a separate decision. The discussion in the pilot's note names
+two checks to make before it.

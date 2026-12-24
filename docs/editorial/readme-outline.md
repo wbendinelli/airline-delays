@@ -151,7 +151,8 @@ rows of the search over the settings, the stored ones fitted again and the chose
 ones (`prediction.tuning.horizons.{D-1,H-1}.{stored,chosen}.auc_{min,max}`), kept
 apart in words from the stored run; where the settings were chosen, the counts
 (`prediction.tuning.horizons.{D-1,H-1}.{auc,brier,pr_auc}.{gain,loss}`), the criterion, and
-that the predictor's settings do not change, with Appendix A, section 10; the
+that the predictor's settings do not change, with Appendix A, section 10; then at
+most three sentences, with no number, on the reviewer's discussion, with the note; the
 linked
 inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
 `prediction.rolling.linked_share_min/max`); the horizon named for what it
@@ -199,6 +200,7 @@ dummy, the declared-capacity congestion counts or the instruments
 (`reconstruction.article_columns_missing`, rendered as a list); the game and
 its extensions are exposition and derivation, not estimates; every number on
 the page is printed by `airline-delays summary`. A closing paragraph, with no
-number, names what the predictor leaves for later: a neural network, boosting
+number, names what the predictor leaves for later: the decision on the settings the
+search chose, with the two checks that come before it, a neural network, boosting
 libraries beyond the closed comparison, calibrated probabilities, drift between
 years, and a second implementation of the pipeline in another language.

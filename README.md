@@ -328,7 +328,13 @@ horizons, and worse by that much in none. The criterion fixed in advance is met 
 both. It does not read PR-AUC, which has one loss, in 2006 with the inbound delay
 known. The predictor still has its stored settings, and the stored run is unchanged.
 Section 10 of the same appendix has the readings.
-<!-- Place of the reviewer's discussion of the tuning -->
+
+By the pilot's own rule the difference is wider than the noise of the seeds in most
+test years, and it is small. The search points at one setting above the others, how
+the trees split categories such as the airline and the airport, and that is evidence
+from the search years only. Adopting the chosen settings is a separate decision, and
+the reviewer of the pilot would make two checks before it, named in
+`docs/notes/xgboost-tuning-2026-12-24.md`.
 
 The second horizon is named for what it knows, not for a clock (ADR-0026). In the
 test years the inbound leg had landed an hour before departure in only 2.8% to
@@ -431,7 +437,9 @@ The game of chapter 9 and its extensions are exposition and derivation, not
 estimates. Every number on this page is printed by `airline-delays summary` into
 `reports/summary.json`.
 
-The predictor leaves five things for later: a neural network, with its training
-and tuning designed first; boosting libraries beyond the closed comparison;
-calibrated probabilities; drift between years; and a second implementation of the
-pipeline in another language.
+The predictor leaves six things for later. The first is the decision on the chosen
+settings, after two checks: the change in how categories are split, fitted alone on
+the search years, and the chosen settings fitted through the predictor's own code.
+The others are a neural network, with its training and tuning designed first;
+boosting libraries beyond the closed comparison; calibrated probabilities; drift
+between years; and a second implementation of the pipeline in another language.

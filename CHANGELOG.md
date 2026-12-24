@@ -139,8 +139,9 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   its stored run do not change.
   `src/airline_delays/prediction/xgboost_tuning.py` is the code, `just xgboost-tuning`
   runs it, `reports/prediction/xgboost_tuning.md` has the readings with the choice
-  and every fit beside it, `docs/notes/xgboost-tuning-2026-12-24.md` is the note and
-  Appendix A, section 10, reads it. `reports/summary.json` has the ranges, the
+  and every fit beside it. `docs/notes/xgboost-tuning-2026-12-24.md` is the note, with
+  the protocol, four departures and a reviewer's discussion, which names two checks to
+  make before the settings are adopted. Appendix A, section 10, reads it. `reports/summary.json` has the ranges, the
   counts and the cost under `prediction.tuning`.
 - **A comparison of boosting libraries, closed by the owner's decision**, marked
   **[Extension]**. The first protocol stopped at its gate 0. Under the second,

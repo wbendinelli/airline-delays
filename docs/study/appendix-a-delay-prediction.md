@@ -449,16 +449,97 @@ Brier, and a loss in PR-AUC.
 *`prediction.tuning.horizons`, `trees_min`, `trees_max` and `minutes_fitting`. The
 search itself took 78.6 minutes on the clock and the final fits 263.6.*
 
-The pilot departed from its protocol in two ways, both before any final fit: the
-ceiling on their duration went from five hours to six, and the module changed in
-that ceiling and in two type annotations (the note, "Departures").
+The note lists four departures from the protocol ("Departures"). Two came before any
+final fit: the ceiling on their duration went from five hours to six, and the module
+changed in that ceiling and in two type annotations. Two came after the readings: a
+table that splits the search by the handling of categories was added to the report,
+and the PR-AUC readings, stored from the start, were printed late. No stored number
+changed.
 
 Two limits bear on the counts. The eight test years share most of their training
 years, so they are not eight independent readings. The spread of five seeds
 measures the noise of the fit, not that of the year. The chosen settings are not the
 predictor's: the stored run and every score in the other sections are unchanged.
 
-<!-- Place of the reviewer's discussion of the tuning -->
+### The reviewer's reading
+
+A separate reviewer read the stored files and wrote the discussion in the note. What
+follows is a short account of it. It is the reviewer's judgement and not a reading of
+the files, except where a page is named.
+
+**How sure.** The gain is small, and it is not seed noise: the mean over the test years is +0.0065 in
+AUC on the day ahead and +0.0042 with the inbound delay known
+(`reports/prediction/xgboost_tuning.md`, "The counts"). The reviewer is confident of
+the direction on the day ahead, and a little less with the inbound delay known.
+
+**What carries it.** The stored settings let a split put any group of airlines or
+airports on one side. Both chosen settings separate one level from all the others, a
+one-hot split. In the first pass of the search the 25 trials with one-hot splits rank
+ahead of the 24 random trials without them, at both horizons and with no overlap. The
+reviewer takes this as the main carrier, confidently for the search years and only fairly
+confidently for the test years. There only the whole bundle of settings was compared,
+so the final fits cannot say what any one part is worth. Which of the other settings
+matter, and how much, is open.
+
+**The ladder of section 9.** Its readings stand, because they describe the stored
+settings. Part of the near tie with the linear model came from those settings, more
+than the ladder's probes suggested. The linear model is still ahead of the chosen
+settings in two cells, both on the day ahead: AUC in 2008 (0.7372 against 0.7320) and
+Brier in 2007 (0.2008 against 0.2023). In Brier in 2010 the two are level.
+
+**Gate 0.** The eleven equal cells show that the data and the model are the same. The
+other five are consistent with the one intended change, the score the stopping rule
+reads. The stored run must therefore not be subtracted from the chosen scores: that
+mixes the settings, the stopping rule, and one seed against a mean of five. The
+chosen settings have never been fitted under the predictor's own stopping rule, so
+their scores there are unknown.
+
+**The size.** Information is worth more than settings. In 2013 the stored settings
+go from 0.7182 to 0.7582 in AUC when the inbound delay is known, and no setting here
+comes near that. Nobody would notice the gain on a single flight. The level of the
+probabilities is still off when the share of late flights jumps, as in 2007.
+
+**The cost.** Training takes roughly two to five times as long, depending on the cell,
+which the reviewer finds acceptable for a model refitted once a year. The size of the
+model on disk and its time to score were not measured.
+
+**Limits the review found.**
+
+- Some chosen values sit at the edge of the search space: the share of columns at both
+  horizons, and the learning rate with the inbound delay known. Better values may lie
+  outside.
+- One target was searched. Nothing here speaks for the predictor's other targets.
+- The gain is not split by airline, airport or month, nor by whether the inbound leg is
+  linked.
+- The eight test years are now used. A later choice between settings made on these
+  scores would no longer be a clean test.
+
+**The recommendation.** The reviewer would propose the chosen settings to the owner, at
+both horizons, as a separate recorded decision, with the loss in PR-AUC in 2006 stated
+beside the second. Two checks come first:
+
+1. One-hot splits alone: the stored settings with that single change, five seeds, on
+   the two steps of the search. If it comes level with the chosen settings, the single
+   change is the one to propose. This is decided on the search years. A run on the test
+   years may then describe the result and must not choose.
+2. The predictor's own path: decide which score the stopping rule reads, raise the
+   limit of 1200 trees, fit the chosen settings through
+   `src/airline_delays/prediction/train.py`, and compare them with the scores here.
+
+If the change is adopted, the stored run and every page that quotes it must be
+produced again together. Until then the stored settings remain the predictor's.
+
+**What must not be claimed from this pilot:**
+
+- that these are the best settings for this predictor: they are the best of 50 trials;
+- that the gain comes from depth, leaf weight, learning rate or any other single
+  setting: one-hot splits have strong support on the search years only;
+- that boosted trees beat linear models in general: one side was searched and the
+  other was not;
+- that the probabilities are now right in level;
+- that the gain holds for other targets, or for years after 2013;
+- anything about the article: it asks another question, and no score here can be set
+  beside its estimates.
 
 ## Scope and next steps
 

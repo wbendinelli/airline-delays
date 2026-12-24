@@ -2213,7 +2213,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "293aca5",
+  "git_commit": "ceeef7a",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
