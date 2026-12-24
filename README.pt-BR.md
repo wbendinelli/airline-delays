@@ -39,7 +39,10 @@ explica como o atraso acompanha a concentração, e nunca recebe nota de previs�
 Um segundo modelo, voo a voo, prevê quem vai atrasar, e foi montado em degraus:
 uma regra simples, um modelo linear, uma árvore e muitas árvores combinadas
 (XGBoost). O modelo linear já cobre a maior parte do caminho entre a regra e as
-árvores combinadas, e a página principal mostra os números.
+árvores combinadas. Os parâmetros das árvores foram depois escolhidos por uma busca
+nos anos de 2002 a 2005 e passaram por duas checagens antes de serem adotados, só
+para o atraso de chegada acima de quinze minutos (ADR-0035). O ganho é pequeno, e a
+página principal mostra os números e os limites.
 
 ## O que há aqui
 

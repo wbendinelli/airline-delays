@@ -496,3 +496,5 @@ together. Until then the stored settings remain the predictor's.
 - That the gain holds for other targets, or for years after 2013.
 - Anything about the article. It asks another question, and no score here can be set beside its
   estimates.
+
+**Added 2026-12-24.** The chosen settings were adopted for `late15_arr`, by ADR-0035 in `DECISIONS.md`.

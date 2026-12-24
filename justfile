@@ -1,7 +1,7 @@
 # airline-delays: task runner. `just` lists the recipes by pipeline stage.
 # `just pipeline` runs stages 3-9 from data/staged/ (no network, nothing
 # refitted, about two minutes); `just pipeline-full` adds the download, the
-# parse and the 28-minute prediction step. Every recipe is a thin wrapper over
+# parse and the prediction step of almost two hours. Every recipe is a thin wrapper over
 # `uv run airline-delays <stage>`; see `uv run airline-delays --help`.
 
 default:
@@ -10,8 +10,8 @@ default:
 # Stages 3-9 from data/staged/: reference, fact, panel, estimate, robustness, event-study, theory, exhibits, summary, check.
 pipeline: reference fact panel estimate robustness event-study theory exhibits summary check-analysis
 
-# Everything, from ANAC's servers to the numbers manifest (17 minutes of download and 28 of
-# prediction, plus the stages between, Appendix B of the study, section 6).
+# Everything, from ANAC's servers to the numbers manifest (17 minutes of download and almost
+# two hours of prediction, plus the stages between, Appendix B of the study, section 6).
 pipeline-full: fetch stage reference fact panel estimate robustness event-study predict theory exhibits summary
 
 [group('1-ingest')]
@@ -76,7 +76,7 @@ predict-dataset:
     uv run airline-delays predict-dataset
 
 [group('7-prediction')]
-[doc('Rolling-origin XGBoost, both horizons, about 28 minutes -> reports/prediction/')]
+[doc('Rolling-origin XGBoost, both horizons, about 1 h 50 min in its last run -> reports/prediction/')]
 predict *args:
     uv run airline-delays predict --rebuild {{args}}
 

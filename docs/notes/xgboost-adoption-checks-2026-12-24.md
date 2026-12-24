@@ -386,10 +386,10 @@ After the first test year check 2 was estimated at 1.67 hours. The limit was six
 
 None from the protocol. Two notes on the code:
 
-1. Two functions of `src/airline_delays/prediction/xgboost_tuning.py` took one optional argument each,
-   so that this module could use them: the function that makes a fit, and the names of the stages to
-   time. Without the argument they do what they did, and the report of the search, written again, is
-   the same.
+1. Three functions of `src/airline_delays/prediction/xgboost_tuning.py` took one optional argument each,
+   so that this module could use them: `make` and `_batch`, which now take the function that makes a
+   fit, and `clock`, which now takes the names of the stages to time. Without the argument they do what
+   they did, and the report of the search, written again, is the same.
 2. After the fits one blank line was added to the page of readings. The page was written again from
    the stored fits, and `xgboost_adoption.json` is the same.
 
@@ -587,3 +587,5 @@ An adoption should be recorded as a separate decision, with these statements:
 - That the probabilities are right in level.
 - That the gain holds for other targets, or for years after 2013.
 - Anything about the article, which asks another question.
+
+**Added 2026-12-24.** The chosen settings were adopted for `late15_arr`, by ADR-0035 in `DECISIONS.md`.

@@ -1830,22 +1830,22 @@
    "folds": 8,
    "horizons": {
     "D-1": {
-     "auc_min": 0.7170350616336061,
-     "auc_median": 0.7263060036623152,
-     "auc_max": 0.7400081669869856,
-     "pr_auc_median": 0.4613735329400378,
-     "brier_median": 0.16150971731612787,
-     "linked_subset_auc_min": 0.7088969283814776,
-     "linked_subset_auc_max": 0.7597456059801794
+     "auc_min": 0.7198188691331469,
+     "auc_median": 0.7312873197299057,
+     "auc_max": 0.7514352632820057,
+     "pr_auc_median": 0.46938827773725267,
+     "brier_median": 0.16052815704438728,
+     "linked_subset_auc_min": 0.7099897846855255,
+     "linked_subset_auc_max": 0.767448333237396
     },
     "H-1": {
-     "auc_min": 0.7577630758757992,
-     "auc_median": 0.7913789468092084,
-     "auc_max": 0.8238364616929549,
-     "pr_auc_median": 0.6046388090033739,
-     "brier_median": 0.14104472904179677,
-     "linked_subset_auc_min": 0.8698907636277156,
-     "linked_subset_auc_max": 0.9341860281601773
+     "auc_min": 0.7636883928113176,
+     "auc_median": 0.7962506850548803,
+     "auc_max": 0.8299488960446259,
+     "pr_auc_median": 0.6090028257188305,
+     "brier_median": 0.14030157875363009,
+     "linked_subset_auc_min": 0.8728712345069993,
+     "linked_subset_auc_max": 0.9374218383024819
     }
    },
    "baselines": {
@@ -1970,10 +1970,82 @@
     "fewer_trees": 5
    }
   },
+  "adoption": {
+   "target": "late15_arr",
+   "horizons": {
+    "D-1": {
+     "candidate": "chosen",
+     "setting": "trial-18",
+     "check_1": {
+      "single_change_is_level": false,
+      "lead_of_chosen_log_loss": 0.002442228347745601,
+      "larger_spread_log_loss": 0.0014326195241134432
+     },
+     "check_2": {
+      "criterion_met": true,
+      "mean_gain_auc": 0.006180337896979166,
+      "auc": {
+       "gain": 7,
+       "within": 1,
+       "loss": 0
+      },
+      "brier": {
+       "gain": 7,
+       "within": 1,
+       "loss": 0
+      }
+     },
+     "before": {
+      "auc_min": 0.7170350616336061,
+      "auc_max": 0.7400081669869856
+     },
+     "after": {
+      "auc_min": 0.7198188691331469,
+      "auc_max": 0.7514352632820057
+     }
+    },
+    "H-1": {
+     "candidate": "chosen",
+     "setting": "trial-11",
+     "check_1": {
+      "single_change_is_level": false,
+      "lead_of_chosen_log_loss": 0.0019357809960431904,
+      "larger_spread_log_loss": 0.000933817451820973
+     },
+     "check_2": {
+      "criterion_met": true,
+      "mean_gain_auc": 0.0044055295789280635,
+      "auc": {
+       "gain": 7,
+       "within": 1,
+       "loss": 0
+      },
+      "brier": {
+       "gain": 7,
+       "within": 1,
+       "loss": 0
+      }
+     },
+     "before": {
+      "auc_min": 0.7577630758757992,
+      "auc_max": 0.8238364616929549
+     },
+     "after": {
+      "auc_min": 0.7636883928113176,
+      "auc_max": 0.8299488960446259
+     }
+    }
+   },
+   "fits": {
+    "check_1": 20,
+    "check_2": 48
+   },
+   "linear_share_of_auc_gain": 0.8895652924730392
+  },
   "fixed": {
    "late15_arr": {
-    "D-1": 0.7193787016371453,
-    "H-1": 0.7636302418390468
+    "D-1": 0.7253571140457507,
+    "H-1": 0.7684522918358134
    },
    "late30_arr": {
     "D-1": 0.704553482543741,
@@ -2007,8 +2079,8 @@
    "null_arrival_rate_out_of_scope": 0.8303918750598831,
    "targets_available": 5143945
   },
-  "runtime_seconds": 1658.1,
-  "dataset_build_seconds": 27.29
+  "runtime_seconds": 6746.2,
+  "dataset_build_seconds": 27.72
  },
  "theory": {
   "unified": {
@@ -2123,8 +2195,8 @@
     }
    }
   },
-  "inbound_delay_known_gain_auc_min": 0.04,
-  "inbound_delay_known_gain_auc_max": 0.095
+  "inbound_delay_known_gain_auc_min": 0.039,
+  "inbound_delay_known_gain_auc_max": 0.086
  },
  "entry_event_study": {
   "variation": {
@@ -2209,11 +2281,11 @@
   ]
  },
  "decisions": {
-  "n_adrs": 34
+  "n_adrs": 35
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "951e023",
+  "git_commit": "4e88544",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

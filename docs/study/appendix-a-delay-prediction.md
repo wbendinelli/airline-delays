@@ -12,8 +12,8 @@ and the same definitions, and answers another question: will this flight be
 delayed? Every number comes from `reports/summary.json` (block `prediction`)
 or from `reports/prediction/*.json`, written by `airline-delays predict`; the
 research note is `docs/notes/prediction.md` and the generated page is
-`reports/prediction/results.md`. Section 9 alone reads two other pages, which it
-names, written by two pilots.
+`reports/prediction/results.md`. Sections 9 to 11 read other pages, which they
+name, written by pilots.
 
 ## 1. The unit and the targets
 
@@ -157,15 +157,15 @@ For each test year $`y`$ from 2006 to 2013, the model trains up to $`y-2`$,
 chooses the number of trees on $`y-1`$ by early stopping and tests on
 $`y`$: eight folds (`prediction.rolling.folds`, `test_years`). The learner is
 XGBoost (`prediction.rolling.learner`) with `hist` trees and native
-categoricals; the hyperparameters are identical in all folds and at both
-horizons (`reports/prediction/rolling.json`, `meta.params`). The result is the
-evaluation design, not a tuned model. Section 10 reads a search over those
-settings, which leaves this run as it is. The target is `late15_arr`.
+categoricals. The settings are the same in all folds, with one set for each
+horizon (`reports/prediction/rolling.json`, `meta.params`). A search chose them on
+2002 to 2005, two checks followed, and ADR-0035 adopted them: sections 10 and 11
+have the readings and the limits. The target is `late15_arr`.
 
 | Horizon | Information | AUC over the eight folds | Median AUC | Median PR-AUC | Median Brier |
 |---|---|---|---|---|---|
-| Day ahead (`D-1`) | schedule, calendar, lagged route and airport aggregates | 0.717-0.740 | 0.726 | 0.461 | 0.162 |
-| Inbound delay known (`H-1`), a bound: limit 2 below | the day-ahead features plus the realised arrival of the previous leg | 0.758-0.824 | 0.791 | 0.605 | 0.141 |
+| Day ahead (`D-1`) | schedule, calendar, lagged route and airport aggregates | 0.720-0.751 | 0.731 | 0.469 | 0.161 |
+| Inbound delay known (`H-1`), a bound: limit 2 below | the day-ahead features plus the realised arrival of the previous leg | 0.764-0.830 | 0.796 | 0.609 | 0.140 |
 | baseline: route prevalence at t-1 | the rate of the route in the previous month | 0.608-0.673 | n/a | n/a | n/a |
 | baseline: group prevalence at t-1 | the rate of the group in the previous month | 0.549-0.641 | n/a | n/a | n/a |
 
@@ -174,14 +174,21 @@ Keys: `prediction.rolling.horizons.D-1` and `.H-1` (`auc_min`, `auc_max`,
 `prediction.rolling.baselines.route_prevalence_l1` and `.group_prevalence_l1`
 (`auc_min`, `auc_max`).
 
-The run is of 2026-12-23. The stored scores were corrected twice, and
+The run is of 2026-12-24. The stored scores were replaced three times, and
 `reports/prediction/run_comparison.md` sets every score before and after each
-correction side by side. The first settled the order of tied records (ADR-0033):
+time side by side. The first settled the order of tied records (ADR-0033):
 over the 16 cells of the rolling origin the largest change was 0.0019 in AUC and
-0.0010 in Brier. The second is this run, on a table where a record repeated in
-every field is kept once (ADR-0034): the largest change is 0.0057 in AUC and
-0.0023 in Brier. The second horizon stays above the first by at least 0.040 of
-AUC in every year.
+0.0010 in Brier. The second used a table where a record repeated in
+every field is kept once (ADR-0034): the largest change was 0.0057 in AUC and
+0.0023 in Brier. The third is this run, with the settings of ADR-0035 on the same
+table: the largest change is 0.0114 in AUC and 0.0052 in Brier. Before it the AUC
+went from 0.717 to 0.740 on the day ahead and from 0.758 to 0.824 with the inbound
+delay known (`prediction.adoption.horizons`, `before`). The second horizon stays
+above the first by at least 0.039 of AUC in every year.
+
+These scores have limits of their own. They come from one seed, on test years that had
+been read before the settings were adopted. In 2006, with the inbound delay known, the
+new settings are behind the earlier ones in every score. Section 11 has the rest.
 
 Three readings. The second horizon beats the first in every year, and the gain
 is the value of the inbound delay once it is known, which is rarely one hour
@@ -204,7 +211,7 @@ because it uses the inbound leg's delay even where that leg had not landed: only
 before the scheduled departure in the eight test years, and 3.0% to 5.5% in
 2010-2013 (`inbound_landed_one_hour_before_recorded_years`; limit 2 below).*
 
-Knowing the inbound delay adds between 0.040 and 0.095 of AUC to the day-ahead forecast
+Knowing the inbound delay adds between 0.039 and 0.086 of AUC to the day-ahead forecast
 (`gain_auc_min`, `gain_auc_max`), and the gain is smallest in 2013 and largest
 in 2006. The PR-AUC falls with the share of late flights, so it is read against
 the dashed line of its own year and not across years.
@@ -217,8 +224,8 @@ not the population.
 
 | Horizon | AUC on the linked subset, eight folds | Key |
 |---|---|---|
-| Day ahead | 0.709-0.760 | `prediction.rolling.horizons.D-1.linked_subset_auc_min`, `linked_subset_auc_max` |
-| Inbound delay known | 0.870-0.934 | `prediction.rolling.horizons.H-1.linked_subset_auc_min`, `linked_subset_auc_max` |
+| Day ahead | 0.710-0.767 | `prediction.rolling.horizons.D-1.linked_subset_auc_min`, `linked_subset_auc_max` |
+| Inbound delay known | 0.873-0.937 | `prediction.rolling.horizons.H-1.linked_subset_auc_min`, `linked_subset_auc_max` |
 
 Measured on the same population, the inbound delay is worth a good deal more
 than the table of section 4 suggests: there it is diluted by the flights with
@@ -226,9 +233,8 @@ no identifiable link, to which it adds nothing. Permutation importance tells the
 same story from the other side: in the 2013 fold, `flight_no_late15_l3` (the
 history of the flight number itself over the three previous months) is the
 strongest single feature at both horizons, followed by `sched_block_min`
-(`reports/prediction/importance.json`). `distance_km` is third on the day ahead.
-At the second horizon `prev_arr_delay_min` is third and `distance_km` fourth:
-the inbound delay ranks no higher because `prev_late15` is the same signal in binary
+(`reports/prediction/importance.json`) and by `distance_km`. At the second horizon
+`prev_arr_delay_min` is fourth: the inbound delay ranks no higher because `prev_late15` is the same signal in binary
 form, and shuffling one while leaving the other intact underestimates both.
 
 ## 6. Calibration, year by year
@@ -239,27 +245,29 @@ of the eight folds. The gap is observed minus predicted, in percentage points.
 
 | Test year | Late in the training years | Observed | Predicted, day ahead | Gap | Predicted, inbound delay known | Gap |
 |---|---|---|---|---|---|---|
-| 2006 | 0.199 | 0.302 | 0.224 | +7.7 | 0.253 | +4.9 |
-| 2007 | 0.213 | 0.411 | 0.347 | +6.3 | 0.367 | +4.3 |
-| 2008 | 0.231 | 0.286 | 0.324 | -3.8 | 0.306 | -2.0 |
-| 2009 | 0.262 | 0.205 | 0.218 | -1.3 | 0.209 | -0.4 |
-| 2010 | 0.266 | 0.238 | 0.216 | +2.2 | 0.211 | +2.7 |
-| 2011 | 0.256 | 0.245 | 0.248 | -0.2 | 0.243 | +0.2 |
-| 2012 | 0.253 | 0.215 | 0.229 | -1.4 | 0.225 | -1.0 |
-| 2013 | 0.252 | 0.163 | 0.174 | -1.1 | 0.169 | -0.6 |
+| 2006 | 0.199 | 0.302 | 0.234 | +6.8 | 0.250 | +5.1 |
+| 2007 | 0.213 | 0.411 | 0.353 | +5.8 | 0.370 | +4.0 |
+| 2008 | 0.231 | 0.286 | 0.314 | -2.8 | 0.303 | -1.7 |
+| 2009 | 0.262 | 0.205 | 0.212 | -0.6 | 0.202 | +0.3 |
+| 2010 | 0.266 | 0.238 | 0.209 | +2.9 | 0.208 | +2.9 |
+| 2011 | 0.256 | 0.245 | 0.250 | -0.4 | 0.244 | +0.1 |
+| 2012 | 0.253 | 0.215 | 0.231 | -1.6 | 0.223 | -0.8 |
+| 2013 | 0.252 | 0.163 | 0.172 | -1.0 | 0.168 | -0.5 |
 
 Calibration depends on the year, and 2013 is among the good ones. In 2006 the
-day-ahead model expected 22.4% of the flights to be late and 30.2% were; in 2007,
-the peak of the air traffic crisis, 34.7% against 41.1%. In 2006 the miss runs
-through the bins that hold most of the flights: where the model said 0.247, 0.349
-were late, and where it said 0.344, 0.482 were. In 2008 it erred the other way,
-32.4% against 28.6%. From 2009 on the yearly gap stays within 2.2 points, and in
-2011 it closes to 0.2. Knowing the inbound delay narrows the gap in seven of the
-eight years and widens it in 2010. The late rate of the training years
+day-ahead model expected 23.4% of the flights to be late and 30.2% were; in 2007,
+the peak of the air traffic crisis, 35.3% against 41.1%. In 2006 the miss runs
+through the bins that hold most of the flights: where the model said 0.246, 0.333
+were late, and where it said 0.346, 0.454 were. In 2008 it erred the other way,
+31.4% against 28.6%. From 2009 on the yearly gap stays within 2.9 points, and in
+2011 it closes to 0.4. Knowing the inbound delay narrows the gap in seven of the
+eight years and does not in 2010. The settings of ADR-0035 do not repair the level:
+on the day ahead the gap is wider than with the earlier ones in 2010, 2011 and 2012
+(`docs/notes/xgboost-adoption-checks-2026-12-24.md`). The late rate of the training years
 does not account for the sign: it was below the test year's in 2008, when the
 model expected too many late flights, and above it in 2010, when it expected too
-few. The highest day-ahead bins hold few flights and can be far off: in 2013,
-185 flights were given a mean probability of 0.931 and a share of 0.568 were late. A
+few. The highest day-ahead bins hold few flights and can be off: in 2013,
+557 flights were given a mean probability of 0.829 and a share of 0.763 were late. A
 user of these probabilities, and not only of the ranking, would have to
 recalibrate them on recent months; this repository does not.
 
@@ -280,12 +288,14 @@ why the rolling origin is the main result.
 
 | Target | AUC, day ahead | AUC, inbound delay known |
 |---|---|---|
-| `late15_arr` | 0.719 | 0.764 |
+| `late15_arr` | 0.725 | 0.768 |
 | `late30_arr` | 0.705 | 0.765 |
 | `late15_dep` | 0.680 | 0.744 |
 | `cancelled` | 0.724 | 0.790 |
 
-Keys: `prediction.fixed.<target>.D-1` and `.H-1`. The target `cancelled` is the
+Keys: `prediction.fixed.<target>.D-1` and `.H-1`. The first row has the settings of
+ADR-0035. The other three keep the earlier ones, because the search and its checks read
+`late15_arr` only, and their scores are those of the run before. The target `cancelled` is the
 only one defined over the whole schedule, without the exclusions of ADR-0015
 and ADR-0017; its second column calls for caution, because by the time the
 inbound delay is known the cancellation has often already been decided.
@@ -300,12 +310,15 @@ is read twice.
 
 | Stage | Measured time | Key |
 |---|---|---|
-| building the dataset, 14 years (`just predict-dataset`) | 27.29 s | `prediction.dataset_build_seconds` |
-| full evaluation: rolling origin, importances and fixed split (`just predict`) | 1,658.1 s | `prediction.runtime_seconds` |
+| building the dataset, 14 years (`just predict-dataset`) | 27.72 s | `prediction.dataset_build_seconds` |
+| full evaluation: rolling origin, importances and fixed split (`just predict`) | 6,746.2 s | `prediction.runtime_seconds` |
 
-The times are those of one run on one machine, on 2026-12-23. They are a
-measurement, not a promise: the runs before it recorded 1,309.5 s, earlier on
-the same day, and 2,344.2 s on 2026-09-05.
+The times are those of one run on one machine, on 2026-12-24. They are a
+measurement, not a promise: the runs before it recorded 1,658.1 s and 1,309.5 s on
+2026-12-23, and 2,344.2 s on 2026-09-05. Two things made this one longer. The
+settings of ADR-0035 keep more trees. The machine was also slower in the second half
+of the run: the last fit of the rolling origin took 825.0 s here
+(`rolling.json`) and 491.2 s in check 2 of section 11, with the same trees.
 
 Two builds of the table give the same files, and `manifest.json` carries their
 digest, `table_sha256`. Until 2026-12-23 they did not: where two records of one
@@ -324,8 +337,10 @@ The flight-level table, `data/derived/ml/`, is regenerated and not versioned
 **[Extension]** The predictor goes from a rule with one column straight to
 boosted trees. A pilot put two steps between them, on the same flights, the same
 eight test years and the same two horizons, and read how much of the distance
-each step covers. It has no gate and chooses no model, and the stored run does
-not change.
+each step covers. It has no gate and chooses no model. Its boosted trees are the run
+stored at the time, with the settings before ADR-0035
+(`reports/prediction/rolling_before_adr_0035.json`), and so are those of the
+diagnostics below.
 
 The linear step is a logistic regression on the predictor's own columns. **It is
 not the estimator of the article.** The article's two-step GMM, on route-months,
@@ -337,14 +352,17 @@ place in the table below, and nothing in this section speaks for or against it.
 | 0, simple rule: the route's late share of the month before | 0.6079 to 0.6728 | 0.1335 to 0.2273 | 0.6079 to 0.6728 | 0.1335 to 0.2273 |
 | 1, linear model | 0.7003 to 0.7455 | 0.1243 to 0.2008 | 0.7378 to 0.8188 | 0.1166 to 0.1692 |
 | 2, one tree | 0.6898 to 0.7266 | 0.1273 to 0.2092 | 0.7285 to 0.8142 | 0.1183 to 0.1740 |
-| 3, boosted trees, the stored run | 0.7170 to 0.7400 | 0.1233 to 0.2064 | 0.7578 to 0.8238 | 0.1128 to 0.1679 |
+| 3, boosted trees, the run before the search | 0.7170 to 0.7400 | 0.1233 to 0.2064 | 0.7578 to 0.8238 | 0.1128 to 0.1679 |
 
 *The smallest and the largest of the eight test years
 (`reports/prediction/complexity_ladder.md`, "The ladder over the test years").*
 
 **The linear model covers most of the distance.** Over the sixteen cells it
 covers 0.927 of the way from the rule to the boosted trees in AUC, and 0.922 in
-Brier (same page, "The share the linear model covers"). On the day ahead it has the
+Brier (same page, "The share the linear model covers"). Set against the run stored
+now, which has the settings of section 11, the share in AUC is 0.890
+(`prediction.adoption.linear_share_of_auc_gain`). The rest of this section reads the
+earlier run. On the day ahead it has the
 higher AUC in 2007 and 2008, and with the inbound delay known in 2008. From 2009
 on the boosted trees are ahead in AUC in every year, at both horizons. One tree is
 not a step up from the linear model: on the day ahead its AUC is higher in three
@@ -374,7 +392,7 @@ the route, the airline, the airport and the flight number as late shares, and
 adding those up takes a model most of the way.
 
 Three other explanations were read. Both models, fitted again on one frame,
-return the stored scores, so the rows and the columns are the same (section A).
+return the scores of that run, so the rows and the columns are the same (section A).
 Four rules for the number of trees give nearly the same test AUC, so the stopping
 rule is not the handicap (section B). Changing one setting of XGBoost at a time
 moves the test AUC a little (section G), which is a probe and not a search. The
@@ -387,9 +405,10 @@ discussion, with each explanation and its standing, is in
 
 ## 10. A search over the settings of XGBoost
 
-**[Extension]** The settings of the predictor were set by hand. A pilot searched
+**[Extension]** The settings of the predictor were first set by hand. A pilot searched
 nine of them, under a protocol committed before its code
-(`docs/notes/xgboost-tuning-2026-12-24.md`).
+(`docs/notes/xgboost-tuning-2026-12-24.md`). In this section "stored" means the
+settings and the run of that time. Section 11 says what replaced them.
 
 **The search.** It tried 50 settings at each horizon, the stored one and 49 drawn at
 random. Each was fitted on 2002, and then on 2002 and 2003, and scored two years
@@ -402,12 +421,12 @@ eight test years, with the same code, the same stopping rule and five seeds each
 
 | Boosted trees | Fits behind each year | AUC, day ahead | AUC, inbound delay known |
 |---|---|---|---|
-| the stored run of section 4 | one seed | 0.7170 to 0.7400 | 0.7578 to 0.8238 |
+| the stored run of the time | one seed | 0.7170 to 0.7400 | 0.7578 to 0.8238 |
 | the stored settings, fitted again here | mean of five seeds | 0.7162 to 0.7400 | 0.7582 to 0.8248 |
 | the chosen settings | mean of five seeds | 0.7199 to 0.7499 | 0.7636 to 0.8296 |
 
 *The smallest and the largest of the eight test years. First row:
-`reports/prediction/rolling.json`. The others: `reports/prediction/xgboost_tuning.md`,
+`reports/prediction/rolling_before_adr_0035.json`. The others: `reports/prediction/xgboost_tuning.md`,
 "AUC, cell by cell".*
 
 The last two rows are the ones to compare. The first differs from the second in
@@ -458,8 +477,7 @@ changed.
 
 Two limits bear on the counts. The eight test years share most of their training
 years, so they are not eight independent readings. The spread of five seeds
-measures the noise of the fit, not that of the year. The chosen settings are not the
-predictor's: the stored run and every score in the other sections are unchanged.
+measures the noise of the fit, not that of the year.
 
 ### The reviewer's reading
 
@@ -491,8 +509,8 @@ Brier in 2007 (0.2008 against 0.2023). In Brier in 2010 the two are level.
 other five are consistent with the one intended change, the score the stopping rule
 reads. The stored run must therefore not be subtracted from the chosen scores: that
 mixes the settings, the stopping rule, and one seed against a mean of five. The
-chosen settings have never been fitted under the predictor's own stopping rule, so
-their scores there are unknown.
+chosen settings had not yet been fitted under the predictor's own stopping rule. The
+second check of section 11 did that.
 
 **The size.** Information is worth more than settings. In 2013 the stored settings
 go from 0.7182 to 0.7582 in AUC when the inbound delay is known, and no setting here
@@ -516,7 +534,7 @@ model on disk and its time to score were not measured.
 
 **The recommendation.** The reviewer would propose the chosen settings to the owner, at
 both horizons, as a separate recorded decision, with the loss in PR-AUC in 2006 stated
-beside the second. Two checks come first:
+beside the second. The reviewer asked for two checks first, and section 11 has their outcome:
 
 1. One-hot splits alone: the stored settings with that single change, five seeds, on
    the two steps of the search. If it comes level with the chosen settings, the single
@@ -525,9 +543,6 @@ beside the second. Two checks come first:
 2. The predictor's own path: decide which score the stopping rule reads, raise the
    limit of 1200 trees, fit the chosen settings through
    `src/airline_delays/prediction/train.py`, and compare them with the scores here.
-
-If the change is adopted, the stored run and every page that quotes it must be
-produced again together. Until then the stored settings remain the predictor's.
 
 **What must not be claimed from this pilot:**
 
@@ -540,6 +555,77 @@ produced again together. Until then the stored settings remain the predictor's.
 - that the gain holds for other targets, or for years after 2013;
 - anything about the article: it asks another question, and no score here can be set
   beside its estimates.
+
+## 11. Two checks, and the adoption
+
+**[Extension]** The two checks were made under a protocol with its rule fixed before
+any fit (`docs/notes/xgboost-adoption-checks-2026-12-24.md`). Their readings are in
+`reports/prediction/xgboost_adoption.md`.
+
+**Check 1: is one change enough?** The earlier settings with one-hot splits alone were
+fitted on the search years, with five seeds. The rule calls this level with the chosen
+settings if they lead by no more than the spread of the seeds. They lead by more, at both
+horizons, so the chosen settings are the candidate.
+
+| Horizon | Lead of the chosen settings in log loss | Larger spread of the seeds | Level |
+|---|---|---|---|
+| day ahead | 0.00244 | 0.00143 | no |
+| inbound delay known | 0.00194 | 0.00093 | no |
+
+**Check 2: does the gain hold in the predictor's own code?** The candidate was fitted
+there on the eight test years, with the predictor's stopping rule and one seed. A gain or
+a loss is again wider than the spread of the earlier settings' five seeds in the search.
+
+| Horizon | Score | Gain | Within the spread | Loss | Mean difference |
+|---|---|---|---|---|---|
+| day ahead | AUC | 7 | 1 | 0 | +0.0062 |
+| day ahead | Brier | 7 | 1 | 0 | +0.0022 |
+| inbound delay known | AUC | 7 | 1 | 0 | +0.0044 |
+| inbound delay known | Brier | 7 | 1 | 0 | +0.0013 |
+
+*Test years out of eight; a positive difference is better in both scores.*
+
+The criterion is the one of the search, and it is met at both horizons.
+
+**The decision.** ADR-0035 in `DECISIONS.md` gives the predictor the chosen settings for
+`late15_arr`, one set for each horizon. The stopping rule and the seed stay. The other
+targets of section 7 keep the earlier settings, because no check read them. The run was
+fitted again, and sections 4 to 8 read the new one. In all 16 cells of the rolling origin
+it gives the trees and the scores of check 2, in every digit
+(`tests/test_prediction_settings.py`).
+
+| Setting | Before | Day ahead | Inbound delay known |
+|---|---|---|---|
+| `max_depth` | 7 | 8 | 9 |
+| `min_child_weight` | 20.0 | 1241.0 | 56.45 |
+| `learning_rate` | 0.08 | 0.04035 | 0.03024 |
+| `subsample` | 0.8 | 0.7584 | 0.9155 |
+| `colsample_bytree` | 0.8 | 0.3029 | 0.3377 |
+| `reg_lambda` | 1.0 | 3.236 | 1.765 |
+| `gamma` | library default | 5.414 | 5.549 |
+| `max_cat_to_onehot` | 4 | 1000 | 1000 |
+| `n_estimators`, the limit of trees | 1200 | 3000 | 3000 |
+
+**What supports it, and what does not.**
+
+- The settings were chosen on 2002 to 2005 only. The evidence for the gain is the search,
+  with its five seeds.
+- Check 2 shows that the gain holds under the predictor's own code with one seed. Its fits
+  of the chosen settings are the same as the search's fits with seed 0. It is not an
+  independent confirmation.
+- The new scores come from test years that were read before the decision. Those years can
+  describe the predictor and can no longer choose between settings.
+- In 2006, with the inbound delay known, the new settings are behind in all four scores:
+  AUC, PR-AUC, Brier and log loss.
+- The gain is small beside what the inbound delay adds.
+- The level of the probabilities is not repaired. Section 6 shows how far it is off in
+  each year.
+- On the day ahead in 2008 the linear model of section 9 still has the higher AUC, 0.7372
+  against 0.7322.
+
+What section 10 says must not be claimed holds here too. Each horizon now has its own
+settings, so the distance between the two is one between two models and not the effect of
+three columns alone.
 
 ## Scope and next steps
 
@@ -584,8 +670,11 @@ before and once the inbound delay is known. Four limits of scope, each with its 
   `dataset.json`, `calibration.json`, `importance.json` and `results.md`:
   written by `airline-delays predict`; `rolling_reading_A.json` and
   `dataset_reading_A.json`, the sensitivity under the superseded reading.
+- `reports/prediction/rolling_before_adr_0035.json` and
+  `dataset_before_adr_0035.json`: the run before the searched settings were adopted,
+  a copy, which the pilots of sections 9 to 11 read.
 - `reports/prediction/run_comparison.md`: the scores before and after
-  each correction of the stored run.
+  each time the stored run was replaced.
 - `reports/prediction/complexity_ladder.md` and
   `reports/prediction/complexity_ladder_diagnostics.md`: every value of section 9,
   each with its JSON beside it, written by `just complexity-ladder` and
@@ -594,6 +683,11 @@ before and once the inbound delay is known. Four limits of scope, each with its 
   the frozen choice (`xgboost_tuning_choice.json`) and the fits
   (`xgboost_tuning_trials.jsonl`) beside it, written by `just xgboost-tuning`; the
   block `prediction.tuning` of `reports/summary.json` has the ranges and the counts.
+- `reports/prediction/xgboost_adoption.md`: the readings of section 11, with its JSON,
+  the frozen candidates (`xgboost_adoption_candidates.json`) and the fits
+  (`xgboost_adoption_fits.jsonl`) beside it, written by `just xgboost-adoption`; the
+  block `prediction.adoption` of `reports/summary.json` has the counts, and the ranges
+  before and after.
 - `reports/exhibits/prediction_horizons.json`: the values of Exhibit 3, copied
   from `rolling.json` and `dataset.json` by `airline-delays exhibits`.
 - `reports/exhibits/prediction_calibration.json`: the values of Exhibit 4 and of

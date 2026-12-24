@@ -22,7 +22,8 @@ tools around it, not stages of it:
   `reports/prediction/build_comparison.json`, the evidence of ADR-0033, and
   compares a reader's build with another.
 - `compare_prediction_runs.py`: every score of the stored run of the predictor
-  beside the run it replaced, read from the git history, and every value of
+  beside the run it replaced, read from the git history, for each of the three
+  times it was replaced, with the settings that changed and every value of
   `reports/summary.json` that moved; writes
   `reports/prediction/run_comparison.json` and `run_comparison.md`.
 - `measure_repeated_records.py`: the records of the raw VRA files that are

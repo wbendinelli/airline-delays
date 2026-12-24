@@ -121,21 +121,22 @@ rolling-origin evaluation from 2006 to 2013, the leakage and integrity checks) i
 in ADR-0009 and described in
 [`appendix-a-delay-prediction.md`](appendix-a-delay-prediction.md). The
 headline numbers (`reports/summary.json`, block `prediction.rolling`): AUC of
-0.717 to 0.740 on the day ahead and of 0.758 to 0.824 with the inbound delay
+0.720 to 0.751 on the day ahead and of 0.764 to 0.830 with the inbound delay
 known, a bound on what that feature adds, over the eight folds, against 0.608 to 0.673 for the route's prevalence in the previous
-month; in the subset with a linked inbound leg, the second horizon reaches 0.870-0.934.
+month; in the subset with a linked inbound leg, the second horizon reaches 0.873-0.937.
 
 **What is missing.** Meteorology (section 4), declared capacity by airport
 (`data/external/capacity.csv` has one row, `external.capacity`, and one row
 does not support a national panel) and the audit of the code-share legs of the
 non-operating carrier, a candidate for ADR-0018.
 
-**What was done since.** Four pieces of work, each an **[Extension]**, ask
-questions about the predictor. None changes its stored run.
+**What was done since.** Five pieces of work, each an **[Extension]**, ask
+questions about the predictor. The last two led to new settings for it (ADR-0035).
 
 - **[Extension] A ladder of model complexity.** A linear model and one tree were
   fitted between the simple rule and XGBoost. The linear model covers 0.927 of
-  the distance in AUC (`reports/prediction/complexity_ladder.md`). It is a
+  the distance in AUC to the boosted trees of that time
+  (`reports/prediction/complexity_ladder.md`). It is a
   logistic regression on the predictor's columns, not the article's estimator.
   [Appendix A](appendix-a-delay-prediction.md), section 9, reads it.
 - **[Extension] Why the linear model scores close to the boosted trees.** Nine
@@ -160,11 +161,17 @@ questions about the predictor. None changes its stored run.
   same rule and five seeds, the chosen ones gain in AUC in 7 of the eight test years
   on the day ahead and in 6 with the inbound delay known. They lose in Brier in none.
   The criterion fixed in advance is met at both horizons. PR-AUC, which it does not
-  read, has one loss, in 2006 with the inbound delay known. The predictor keeps its
-  stored settings. The pilot's reviewer would propose the change as a separate decision,
-  after two checks. [Appendix A](appendix-a-delay-prediction.md), section 10, has the
-  readings, the checks and what must not be claimed, and
+  read, has one loss, in 2006 with the inbound delay known.
+  [Appendix A](appendix-a-delay-prediction.md), section 10, has the
+  readings and what must not be claimed, and
   `docs/notes/xgboost-tuning-2026-12-24.md` the protocol and the discussion.
+- **[Extension] Two checks, and the adoption.** On the search years, one-hot splits alone
+  were not level with the chosen settings. Fitted by the predictor's own code, with one
+  seed, the chosen ones gain in AUC in 7 of the eight test years at each horizon and lose
+  in Brier in none. ADR-0035 adopts them for arrivals more than 15 minutes late, and the
+  stored run was fitted again. The other targets keep the earlier settings and are left
+  for later. [Appendix A](appendix-a-delay-prediction.md), section 11, has the readings
+  and the limits.
 
 ## 9. The question of the 2013 monograph
 

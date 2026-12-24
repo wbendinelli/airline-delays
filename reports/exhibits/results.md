@@ -67,31 +67,31 @@ The result with the inbound delay known is a bound on what this feature adds in 
 
 | Test year | Share late | AUC, day ahead | AUC, inbound delay known | PR-AUC, day ahead | PR-AUC, inbound delay known | Inbound landed one hour before |
 |---|---|---|---|---|---|---|
-| 2006 | 30.2% | 0.729 | 0.824 | 0.522 | 0.726 | 2.8% |
-| 2007 | 41.1% | 0.740 | 0.823 | 0.643 | 0.787 | 2.9% |
-| 2008 | 28.6% | 0.728 | 0.792 | 0.517 | 0.658 | 2.8% |
-| 2009 | 20.5% | 0.733 | 0.790 | 0.459 | 0.578 | 5.2% |
-| 2010 | 23.8% | 0.725 | 0.793 | 0.452 | 0.609 | 3.0% |
-| 2011 | 24.5% | 0.717 | 0.778 | 0.463 | 0.600 | 3.2% |
-| 2012 | 21.5% | 0.718 | 0.767 | 0.423 | 0.546 | 3.9% |
-| 2013 | 16.3% | 0.718 | 0.758 | 0.351 | 0.467 | 5.5% |
+| 2006 | 30.2% | 0.738 | 0.824 | 0.543 | 0.723 | 2.8% |
+| 2007 | 41.1% | 0.751 | 0.830 | 0.663 | 0.795 | 2.9% |
+| 2008 | 28.6% | 0.732 | 0.796 | 0.533 | 0.666 | 2.8% |
+| 2009 | 20.5% | 0.738 | 0.799 | 0.468 | 0.595 | 5.2% |
+| 2010 | 23.8% | 0.730 | 0.796 | 0.466 | 0.615 | 3.0% |
+| 2011 | 24.5% | 0.720 | 0.781 | 0.470 | 0.603 | 3.2% |
+| 2012 | 21.5% | 0.722 | 0.771 | 0.431 | 0.552 | 3.9% |
+| 2013 | 16.3% | 0.725 | 0.764 | 0.367 | 0.476 | 5.5% |
 
 ## 4. Calibration by test year
 
-![In 2006 the day-ahead forecast expected 22% of flights to be late and 30% were: how far a probability can be trusted depends on the year](figures/prediction_calibration.svg)
+![In 2006 the day-ahead forecast expected 23% of flights to be late and 30% were: how far a probability can be trusted depends on the year](figures/prediction_calibration.svg)
 
 Gap: observed minus predicted, in percentage points; positive where the model expected too few late flights. The bins of each year are in `prediction_calibration.json` and in `reports/prediction/results.md`.
 
 | Test year | Late in the training years | Observed | Predicted, day ahead | Gap | Predicted, inbound delay known | Gap |
 |---|---|---|---|---|---|---|
-| 2006 | 19.9% | 30.2% | 22.4% | +7.7 | 25.3% | +4.9 |
-| 2007 | 21.3% | 41.1% | 34.7% | +6.3 | 36.7% | +4.3 |
-| 2008 | 23.1% | 28.6% | 32.4% | -3.8 | 30.6% | -2.0 |
-| 2009 | 26.2% | 20.5% | 21.8% | -1.3 | 20.9% | -0.4 |
-| 2010 | 26.6% | 23.8% | 21.6% | +2.2 | 21.1% | +2.7 |
-| 2011 | 25.6% | 24.5% | 24.8% | -0.2 | 24.3% | +0.2 |
-| 2012 | 25.3% | 21.5% | 22.9% | -1.4 | 22.5% | -1.0 |
-| 2013 | 25.2% | 16.3% | 17.4% | -1.1 | 16.9% | -0.6 |
+| 2006 | 19.9% | 30.2% | 23.4% | +6.8 | 25.0% | +5.1 |
+| 2007 | 21.3% | 41.1% | 35.3% | +5.8 | 37.0% | +4.0 |
+| 2008 | 23.1% | 28.6% | 31.4% | -2.8 | 30.3% | -1.7 |
+| 2009 | 26.2% | 20.5% | 21.2% | -0.6 | 20.2% | +0.3 |
+| 2010 | 26.6% | 23.8% | 20.9% | +2.9 | 20.8% | +2.9 |
+| 2011 | 25.6% | 24.5% | 25.0% | -0.4 | 24.4% | +0.1 |
+| 2012 | 25.3% | 21.5% | 23.1% | -1.6 | 22.3% | -0.8 |
+| 2013 | 25.2% | 16.3% | 17.2% | -1.0 | 16.8% | -0.5 |
 
 ## 5. The market-structure coefficients under each choice
 

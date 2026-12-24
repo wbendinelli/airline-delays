@@ -95,8 +95,7 @@
     "prediction.rolling.horizons.D-1.auc_min",
     "prediction.rolling.horizons.D-1.auc_max",
     "prediction.ladder.horizons.D-1.",
-    "prediction.tuning.horizons.D-1.chosen.auc_min",
-    "prediction.tuning.horizons.D-1.chosen.auc_max",
+    "prediction.adoption.horizons.D-1.before.",
 ]
 "What is here" = [
     "article_panel.rows",

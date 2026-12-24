@@ -17,7 +17,7 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Replication, the controls entered flexibly (extension, a pilot that stopped at its first stage) | `replication/flexible_controls.md` | `replication/flexible_controls.json` | `just flexible-controls` |
-| Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
+| Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` `rolling_before_adr_0035.json` and `rolling_reading_A.json` | `just predict` |
 | Prediction, a ladder of model complexity (extension, a pilot) | `prediction/complexity_ladder.md` | `prediction/complexity_ladder.json` | `just complexity-ladder` |
 | Prediction, why the linear model of the ladder scores close to the boosted trees (extension) | `prediction/complexity_ladder_diagnostics.md` | `prediction/complexity_ladder_diagnostics.json` | `just ladder-diagnostics` |
 | Prediction, a search over the settings of XGBoost (extension, a pilot) | `prediction/xgboost_tuning.md` | `prediction/xgboost_tuning.json`, `prediction/xgboost_tuning_choice.json`, `prediction/xgboost_tuning_trials.jsonl` | `just xgboost-tuning report`, from the stored fits; the stages `search` and `final` make them |
@@ -51,14 +51,18 @@ matplotlib in the SAPIANS figure style
   targets), `calibration.json`, `importance.json`, `dataset.json` (the
   per-year accounting of the modelling table), `leakage.json` (the
   checks run against the real dataset), the sensitivity files
-  `rolling_reading_A.json` and `dataset_reading_A.json`,
+  `rolling_reading_A.json` and `dataset_reading_A.json`, the run before the
+  searched settings were adopted (ADR-0035), kept as
+  `rolling_before_adr_0035.json` and `dataset_before_adr_0035.json`,
   `null_actual_by_carrier.csv` and `results.md`. Written by
-  `airline-delays predict`, except the CSV, which `just null-actual-by-carrier`
-  writes from `data/staged/`. Two comparisons sit beside them:
+  `airline-delays predict`, except the four files of earlier runs, which are
+  copies that no code rewrites, and the CSV, which `just null-actual-by-carrier`
+  writes from `data/staged/`. The pilots read the copy of the run before
+  ADR-0035, because that is the run they were compared with. Two comparisons sit beside them:
   `build_comparison.json`, two builds of the modelling table (ADR-0033),
   written by `scripts/compare_modelling_tables.py`; and
   `run_comparison.json` with `run_comparison.md`, the stored run before
-  and after it was refitted, written by `scripts/compare_prediction_runs.py`.
+  and after each time it was refitted, written by `scripts/compare_prediction_runs.py`.
   The pilots on the predictor, each an **[Extension]**, write their own files
   and change none of the above. `complexity_ladder.json` keeps each fit of the
   linear model and of the single trees, and `complexity_ladder_diagnostics.json`

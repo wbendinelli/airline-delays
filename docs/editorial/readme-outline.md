@@ -95,9 +95,10 @@ To predict, **[Extension]**, the ladder, each with its AUC range of the day ahea
 1. the simple rule (`prediction.rolling.baselines.route_prevalence_l1.*`);
 2. the linear model (`prediction.ladder.horizons.D-1.linear.*`);
 3. one tree (`prediction.ladder.horizons.D-1.one_tree.*`);
-4. boosted trees, the stored run (`prediction.rolling.horizons.D-1.*`);
-5. boosted trees with settings from a search, each year the mean of five seeds
-   (`prediction.tuning.horizons.D-1.chosen.auc_{min,max}`).
+4. boosted trees, the run before the search
+   (`prediction.adoption.horizons.D-1.before.auc_{min,max}`);
+5. boosted trees with settings from the search, the stored run
+   (`prediction.rolling.horizons.D-1.auc_{min,max}`).
 
 ## What is here
 
@@ -144,17 +145,16 @@ their sessions under `discussions/`.
 over the rolling folds at each horizon
 (`prediction.rolling.baselines.route_prevalence_l1.*`,
 `prediction.ladder.horizons.{D-1,H-1}.{linear,one_tree}.*`,
-`prediction.rolling.horizons.{D-1,H-1}.auc_{min,max}`); that the linear model is
-not the article's estimator; why it scores close to the trees
-(`prediction.ladder.linear_share_of_auc_gain`), with Appendix A, section 9; the two
-rows of the search over the settings, the stored ones fitted again and the chosen
-ones (`prediction.tuning.horizons.{D-1,H-1}.{stored,chosen}.auc_{min,max}`), kept
-apart in words from the stored run; where the settings were chosen, the counts
-(`prediction.tuning.horizons.{D-1,H-1}.{auc,brier,pr_auc}.{gain,loss}`), the criterion, and
-that the predictor's settings do not change, with Appendix A, section 10; then at
-most three sentences, with no number, on the reviewer's discussion, with the note; the
-linked
-inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
+`prediction.adoption.horizons.{D-1,H-1}.before.auc_{min,max}` for the run before the
+search, `prediction.rolling.horizons.{D-1,H-1}.auc_{min,max}` for the stored one); that
+the linear model is not the article's estimator; why it scores close to the trees, with
+its share of the distance to each of the two runs
+(`prediction.ladder.linear_share_of_auc_gain`,
+`prediction.adoption.linear_share_of_auc_gain`), with Appendix A, section 9; where the
+settings were chosen, the two checks and what they showed
+(`prediction.adoption.horizons.{D-1,H-1}.check_2.{auc,brier}.{gain,loss}`,
+`check_2.mean_gain_auc`), the adoption for one target (ADR-0035) and its limits, with
+Appendix A, sections 10 and 11; the linked inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
 `prediction.rolling.linked_share_min/max`); the horizon named for what it
 knows (ADR-0026).
 
@@ -200,7 +200,6 @@ dummy, the declared-capacity congestion counts or the instruments
 (`reconstruction.article_columns_missing`, rendered as a list); the game and
 its extensions are exposition and derivation, not estimates; every number on
 the page is printed by `airline-delays summary`. A closing paragraph, with no
-number, names what the predictor leaves for later: the decision on the settings the
-search chose, with the two checks that come before it, a neural network, boosting
-libraries beyond the closed comparison, calibrated probabilities, drift between
+number, names what the predictor leaves for later: settings for its other targets, a
+neural network, boosting libraries beyond the closed comparison, calibrated probabilities, drift between
 years, and a second implementation of the pipeline in another language.
