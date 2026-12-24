@@ -139,7 +139,59 @@ separate reviewer from the stored results.
 
 ## Results
 
-The final fits had not started when this heading was added.
+Read from `reports/prediction/xgboost_tuning.json`, which the module wrote. The page
+`reports/prediction/xgboost_tuning.md` has every cell. This section gives readings. The
+interpretation is left to a separate reviewer.
+
+### The counts
+
+Mean over five seeds of the chosen setting against that of the stored one, over the eight test
+years. Positive is better in both scores.
+
+| horizon | score | gain | within the spread | loss | smallest | largest |
+|---|---|---|---|---|---|---|
+| D-1 | AUC | 7 of 8 | 1 of 8 | 0 of 8 | +0.0036 | +0.0121 |
+| D-1 | Brier | 7 of 8 | 1 of 8 | 0 of 8 | +0.0006 | +0.0067 |
+| H-1 | AUC | 6 of 8 | 2 of 8 | 0 of 8 | -0.0010 | +0.0093 |
+| H-1 | Brier | 7 of 8 | 1 of 8 | 0 of 8 | -0.0013 | +0.0027 |
+
+The criterion is met for D-1 and met for H-1.
+
+D-1 2010 and H-1 2006 are within the spread in both scores, and H-1 2008 in AUC only. The chosen
+setting has the worse mean in one of the sixteen cells, H-1 2006, in both scores.
+
+### The chosen settings
+
+The log loss and the AUC are means over five seeds and the scored years 2004 and 2005.
+
+| horizon | chosen | log loss, chosen | log loss, stored | AUC, chosen | AUC, stored |
+|---|---|---|---|---|---|
+| D-1 | `trial-18` | 0.46888 | 0.47997 | 0.7407 | 0.7274 |
+| H-1 | `trial-11` | 0.39553 | 0.40569 | 0.8207 | 0.8102 |
+
+The values of the settings and the whole ranking are in
+`reports/prediction/xgboost_tuning_choice.json`.
+
+### Gate 0
+
+In eleven of the sixteen cells seed 0 of the stored setting keeps the same number of trees as the
+stored run and gives the same AUC and Brier in every digit. In the others the number of trees
+differs. The difference is this code minus the stored run.
+
+| horizon | test year | trees, stored run | trees, here | AUC | Brier |
+|---|---|---|---|---|---|
+| D-1 | 2011 | 103 | 81 | -0.000289 | +0.000015 |
+| D-1 | 2012 | 258 | 143 | +0.001470 | -0.000434 |
+| D-1 | 2013 | 314 | 269 | +0.000421 | -0.000082 |
+| H-1 | 2006 | 63 | 62 | -0.000005 | -0.000066 |
+| H-1 | 2013 | 365 | 258 | +0.000387 | -0.000134 |
+
+### The time
+
+| stage | fits | minutes fitting | minutes on the clock |
+|---|---|---|---|
+| search | 296 | 71.7 | 78.6 |
+| final | 160 | 252.0 | 263.6 |
 
 ### Departures
 
@@ -151,3 +203,6 @@ The final fits had not started when this heading was added.
    by the orchestrating session, not by the owner, and is reported to him. A second estimate of
    about 4.6 hours was computed after the first one was seen, with a script that is not committed,
    and was not used for this decision.
+2. **The module changed twice between the search and the final fits.** One change is the ceiling
+   above. The other corrects two type annotations and changes nothing the code does. The search
+   ran at commit `d76b392` and the final fits at `598bfe1`.
