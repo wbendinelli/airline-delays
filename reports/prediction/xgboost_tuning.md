@@ -65,6 +65,21 @@ log loss is the mean over the seeds and the scored years 2004 and 2005. The firs
 | H-1 | `trial-32` | 3 | 0.39774 | 0.8180 | 92 to 248 |
 | H-1 | `trial-00` | 50 | 0.40569 | 0.8102 | 63 to 141 |
 
+## The first pass, by the handling of categories
+
+Every trial of the first pass under seed 0, split by `max_cat_to_onehot`: 1000 gives one-hot
+splits for every category and 4 is the predictor's value. The log loss is the mean over the
+scored years 2004 and 2005.
+
+| horizon | group | trials | ranks | best log loss | median | worst |
+|---|---|---|---|---|---|---|
+| D-1 | stored setting | 1 | 49 to 49 | 0.47922 | 0.47922 | 0.47922 |
+| D-1 | 4 | 24 | 26 to 50 | 0.47273 | 0.47464 | 0.47965 |
+| D-1 | 1000 | 25 | 1 to 25 | 0.46888 | 0.47041 | 0.47247 |
+| H-1 | stored setting | 1 | 50 to 50 | 0.40638 | 0.40638 | 0.40638 |
+| H-1 | 4 | 24 | 26 to 49 | 0.40193 | 0.40397 | 0.40595 |
+| H-1 | 1000 | 25 | 1 to 25 | 0.39502 | 0.39838 | 0.40151 |
+
 ## AUC, cell by cell
 
 | horizon | test year | stored | chosen | better by | spread, stored | spread, chosen | reading |
