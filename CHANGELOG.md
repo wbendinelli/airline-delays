@@ -11,10 +11,15 @@ yet (`ROADMAP.md`).
 
 ## [2.1.0] - 2026-12-24
 
-This edition adds, on the track that predicts, a ladder of model complexity for
-the flight predictor and a search over the settings of its boosted trees, each
-with a reviewer's discussion, and rewrites the main page around how the work
-evolved. The release notes on GitHub give the short account.
+This edition keeps the article's estimator as it is and shows what was tried
+after it. On the game it adds five discussions of what the game leaves out and
+two pilots on carriers that learn (Appendix G). On the estimates it records a
+pilot on flexible controls that stopped at its first gate (Appendix E, section
+13). On the data it keeps once a record repeated in every field (ADR-0034), and
+the stored run of the predictor is refitted. On the track that predicts it adds
+a ladder of model complexity and a search over the settings of the boosted
+trees, each with a reviewer's discussion. The main page is rewritten around how
+the work evolved. The release notes on GitHub give the short account.
 
 ### Added
 
