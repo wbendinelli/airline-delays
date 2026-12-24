@@ -19,6 +19,7 @@ profile of the docs lint requires.
 - One bold tagline: two literatures on airline delays, one equation, one game;
   the same sentence as the `description` of `.sapians-repo.yml` and of
   `pyproject.toml`.
+- One line with the address of the study page, studies.sapians.com.br/airline-delays.
 
 ## Overview
 
@@ -165,8 +166,8 @@ ANAC attribution string; TIER Protocol in four lines.
 
 `docs/study/` (the study: an overview, nine chapters in four parts, seven
 appendices), `docs/extensions/`, `docs/notes/`, `DECISIONS.md`, `reports/` (the
-generated results of each stage). The sibling repositories `citation-audit`
-and `sapians-research`.
+generated results of each stage). The study page comes first in the list. The
+sibling repository `citation-audit`.
 
 ## Citation
 

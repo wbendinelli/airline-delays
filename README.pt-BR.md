@@ -6,6 +6,9 @@ Esta é a única página em português do repositório: um resumo para o leitor
 brasileiro. Todo o resto está em inglês, a começar pela página principal,
 `README.md`. A decisão está em `DECISIONS.md`, ADR-0024.
 
+A página do estudo, em inglês e pensada para quem chega pela primeira vez,
+está em [studies.sapians.com.br/airline-delays](https://studies.sapians.com.br/airline-delays/).
+
 ## O que é
 
 Duas literaturas estudavam o atraso aéreo em separado. Uma olha o aeroporto: a

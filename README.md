@@ -13,6 +13,8 @@
 internalised at the airport, competition on the route. Brazil's scheduled
 domestic flights 2000-2013: open data, code, theory.**
 
+**Study page:** [studies.sapians.com.br/airline-delays](https://studies.sapians.com.br/airline-delays/), the study told for a first reader.
+
 ## Overview
 
 Two literatures studied airline delays apart. One looks at the airport. A
@@ -351,15 +353,16 @@ data, `data/analysis/` the analysis data, `src/` the command files, and
 
 ## Learn more
 
+- [The study page](https://studies.sapians.com.br/airline-delays/): the same study told for a first reader, a main
+  page and three chapters, on the game, the other choices and the predictor.
 - `docs/study/`: the long form, an overview, nine chapters in four parts and seven
   appendices, indexed by `docs/study/README.md`.
 - `docs/extensions/`: the pages that go beyond the article.
 - `docs/notes/`: the research notes and the protocols, and `DECISIONS.md`, the
   decisions they led to.
 - `reports/`: the generated results of each stage.
-- Sibling repositories:
-  [citation-audit](https://github.com/wbendinelli/citation-audit) and
-  [sapians-research](https://github.com/wbendinelli/sapians-research).
+- Sibling repository:
+  [citation-audit](https://github.com/wbendinelli/citation-audit).
 
 ## Citation
 

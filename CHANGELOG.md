@@ -11,6 +11,11 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Added
 
+- **The study page is cited.** `README.md` and `README.pt-BR.md` link the study
+  page that SAPIANS publishes at <https://studies.sapians.com.br/airline-delays/>: a main page on
+  the article and three chapters, on the game, the other choices and the
+  predictor. The page is built outside this repository from the stored results,
+  so it adds no file here (ADR-0023 keeps the repository in Markdown).
 - **A new main page.** Every section of `README.md` is rewritten, still led by
   the unification of the two literatures (ADR-0028). A new section, "How the work
   evolved", states the two tracks, one that explains and one that predicts, and
@@ -136,6 +141,10 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Fixed
 
+- **`README.md` linked a sibling repository that does not open.** The address
+  `github.com/wbendinelli/sapians-research` answers 404 to a reader who is not
+  signed in (checked on 2026-12-24). The link is removed from "Learn more" and
+  from the outline, which now name `citation-audit` alone.
 - **Appendix D, section 8, gave 0.869 as the lowest AUC of the second horizon on
   the flights with a linked inbound leg.** The stored run has 0.870
   (`prediction.rolling.horizons.H-1.linked_subset_auc_min`), as Appendix A says.
