@@ -395,4 +395,195 @@ None from the protocol. Two notes on the code:
 
 ## Discussion
 
-A separate reviewer writes it.
+**[Extension]** Written on 2026-12-24 by the data science reviewer of these checks, from the protocol,
+the code and the stored files. No model was fitted for it. What the reviewer concludes comes after the
+words "My reading".
+
+Unless another file is named, the numbers are in `reports/prediction/xgboost_adoption.md`. "The search"
+is the pilot of `docs/notes/xgboost-tuning-2026-12-24.md`, and its numbers are in
+`reports/prediction/xgboost_tuning.md`.
+
+### The short answer
+
+- **The rule was applied as written, and it yields the chosen settings at both horizons.** I
+  recomputed the candidates, the counts and gate 0 from the file of fits and found no error.
+- **The gain reaches the predictor's own path in full.** With seed 0, the chosen settings give the same
+  model scores there as in the search, in all 16 cells and in every digit.
+- **For the same reason, check 2 is not new evidence of the gain.** It shows that the gain survives the
+  change of path. It does not show the gain a second time.
+- **One-hot splits alone bring most of the gain on the search years, and less of it on the test years.**
+
+### Was the protocol followed
+
+**The files.** The commits are in the order promised: protocol, code, candidates, results. Check 2
+started at commit `b68ad2d`, which holds the candidates, and its fits were made in the stated order.
+Nothing above "Results" has changed since the first commit. All 16 cells of gate 0 are equal.
+
+**My reading.** I found no rule changed after a result. Git shows when a file was committed and not
+when it was written, so it proves the order of the commits and no more. Three features of the design
+limit what the checks can show: the search years were used twice, the test years were already read,
+and check 2 has one seed. Each is taken up below.
+
+### Check 1: is one change enough
+
+**The files.** The single change is not level at either horizon. The chosen settings lead by 0.00244
+at D-1, where the larger spread is 0.00143, and by 0.00194 at H-1, where it is 0.00093.
+
+It still covers most of the distance from the stored setting. In log loss it brings 0.00865 of 0.01109
+at D-1, about 78%, and 0.00823 of 0.01016 at H-1, about 81%. These are differences between the log
+losses under "Results".
+
+**The rule is sound for its purpose.** It favours the simpler option, since a lead inside the noise of
+five seeds counts as level. It was fixed before the fits. It has two weaknesses:
+
+- **The comparison leans towards the chosen settings.** They were picked for having the lowest log loss
+  on these same years and seeds. The single change was not picked that way. Part of the lead may be
+  that advantage, and the files cannot say how much.
+- **At D-1 the lead comes from one year.** `xgboost_adoption_fits.jsonl` and
+  `xgboost_tuning_trials.jsonl` hold the five seeds of each year:
+
+| horizon | scored year | log loss, single change | log loss, chosen | the two ranges |
+|---|---|---|---|---|
+| D-1 | 2004 | 0.4372 to 0.4384 | 0.4378 to 0.4382 | overlap |
+| D-1 | 2005 | 0.5033 to 0.5059 | 0.4995 to 0.5001 | apart |
+| H-1 | 2004 | 0.3648 to 0.3654 | 0.3639 to 0.3651 | overlap |
+| H-1 | 2005 | 0.4291 to 0.4308 | 0.4260 to 0.4274 | apart |
+
+**On the test years**, which do not choose, the single change is worth less. Its mean gain in AUC is
++0.0017 against +0.0062 at D-1, and +0.0024 against +0.0044 at H-1. The D-1 mean is pulled down by one
+cell, 2006, where the single change is 0.0166 behind the stored setting. At D-1 it is ahead of the
+chosen settings in 2009, 2011 and 2012. At H-1 it is behind them in all eight years. Taken as a
+candidate it would have failed the criterion at both horizons, because its Brier score is a loss in
+2006.
+
+**My reading.** On the search years one-hot splits bring most of the gain. The other settings add
+something, steadily at H-1 and unevenly at D-1. They may also protect against a bad year such as 2006,
+but that rests on one fit in each cell.
+
+### Check 2: does the gain reach the predictor
+
+**The files.** The candidate gains in AUC in seven of eight years at each horizon and loses in Brier in
+none. The criterion is met at both. The mean gains in AUC sit close to those of the search:
+
+| horizon | search, mean of five seeds | here, one seed |
+|---|---|---|
+| D-1 | +0.0065 | +0.0062 |
+| H-1 | +0.0042 | +0.0044 |
+
+**What lies behind the agreement.** I set each fit here beside the fit with seed 0 in the search's file.
+
+- **Chosen settings:** the trees and every score are identical in 16 of 16 cells.
+- **Stored setting:** they are identical in 11 of 16. The other five are the cells that the search's own
+  gate 0 listed. There the library's score lets the stored setting grow longer, as in D-1 2012, with
+  258 trees and not 143.
+
+So, with this seed, the two stopping rules end at the same tree for the chosen settings, and sometimes another one for the
+stored setting. The choice of rule can be left as it is. I cannot say from the files why only one
+setting is touched, nor whether other seeds would behave the same.
+
+**The status of this evidence.** The stored setting's scores were already in `rolling.json`, and gate 0
+requires them to repeat. The chosen settings' scores turned out to be already in the search's file. The
+only judged scores new to the repository are those of the single change, in fourteen cells. The question
+of check 2, whether the gain survives the predictor's rule, had an open answer and now has a clear one.
+The question of whether the gain is real rests where it did, on the search and its five seeds.
+
+**One seed against a spread of five.** The spread is the range of the stored setting's seeds on the
+other path. The search compared two means with it. Here two single fits are compared, and these move
+more. A "gain" here is therefore a weaker statement than the same word in the search.
+
+- It allows this: the differences are of the size the search found, and no cell contradicts it. All
+  fourteen AUC gains are also wider than the spread of the chosen settings in the search.
+- It does not allow a claim about any one cell. H-1 2008 is "within" in the search and a "gain" here.
+  The chosen model is the same one. Only the averaging over seeds has gone. The step from six gains to
+  seven at H-1 is not an improvement.
+
+### The cells that are not gains
+
+- **D-1 2010 is "within" in AUC and in Brier.** The difference in AUC, +0.0053, is like that of other
+  years. The spread is the widest of all, 0.0057, because the stored setting is unstable there. In the
+  search every seed of the chosen settings was above every seed of the stored one. I read it as a
+  probable gain that the rule cannot confirm.
+- **H-1 2006 is the one cell where the candidate is behind, in all four scores.** AUC is -0.0002 and
+  Brier -0.0008, both "within". PR-AUC is -0.0034. No rule reads PR-AUC here, but the search's spread for
+  that cell is 0.0024, and there it was a loss. This is the same model as in the search, so it is the
+  same warning and not a second one. It should be stated beside the H-1 result.
+
+### What matters to someone who uses the predictor
+
+**The top of the list gets a little better.** Among the 10% of flights with the highest risk, the share
+that were late is higher with the chosen settings in all 16 cells.
+
+| horizon | smallest step | largest step | 2013 |
+|---|---|---|---|
+| D-1 | 0.5739 to 0.5768, in 2011 | 0.6172 to 0.6514, in 2006 | 0.4264 to 0.4393 |
+| H-1 | 0.9716 to 0.9725, in 2007 | 0.6909 to 0.7125, in 2009 | 0.5282 to 0.5373 |
+
+In 2013 that is about 13 more late flights in every 1000 flagged the day before, and about 9 with the
+inbound delay known. The exception is again H-1 2006, where the first 5% and the first 20% are slightly
+worse. Ties cannot matter, since at most 8 flights share a cut. This is the most useful reading for
+practice. It has no spread, so small steps should not be read one by one.
+
+**The scores agree.** PR-AUC and log loss improve in every year at D-1 and in all but 2006 at H-1. The
+Brier skill, the improvement over always answering the year's late share, goes in 2013 from 0.0955 to
+0.1052 at D-1 and from 0.1721 to 0.1795 at H-1. The step is small beside what the inbound delay brings.
+
+**The level of the probabilities is not repaired.** In 2006 the chosen settings predict on average 0.0678
+too little at D-1, and 0.0514 at H-1. At D-1 they are further from the late share than the stored
+setting in 2010, 2011 and 2012, and at H-1 in 2006 and 2010. Anyone who needs the risk as a number, and
+not as an order, still has to correct it for the year.
+
+**The cost is real and bearable.** The longest fit takes 491.2 seconds and not 144.4. No fit ended near
+its limit of trees. The higher limit is part of the setting: H-1 2013 kept 1251 trees, more than the
+stored limit of 1200. The size of the model was not measured.
+
+### What an adoption must carry
+
+- **The whole setting.** One set of values for each horizon, with the limit of 3000 trees. The code now
+  holds one set for both. The stopping rule stays.
+- **The old values under a name of their own.** The code of the ladder, of the search and of these checks
+  reads `DEFAULT_PARAMS` and `rolling.json` as "the stored setting". If both are overwritten in place, a
+  report written again would call the new setting the stored one.
+- **Everything made from the run, produced again together:** the rolling and the fixed split, the
+  calibration, the importance of the features, the results page, the exhibits, the summary, and each page
+  that quotes them.
+- **A decision on the other targets.** The fixed split also fits delays above 30 minutes, departures and
+  cancellations with the same settings. None of them was tested. Keep the old values there until they are.
+
+### Limits
+
+- The eight years share most of their training rows, and both horizons score the same flights. "Seven of
+  eight" is a count and not a probability.
+- The range of seeds measures the noise of the fit. How much the gain would move with other days of the
+  same year is still unknown.
+- The test years have now been read several times. They can describe the adopted predictor. They can no
+  longer choose between settings.
+
+## Recommendation
+
+**The rule fixed in the protocol yields the chosen settings at both horizons:** `trial-18` for D-1 and
+`trial-11` for H-1. The criterion is met at both, so the protocol proposes them to the owner. The
+decision is his.
+
+**I see no reason in the evidence not to follow the rule.** I am confident for D-1. I am a little less
+confident for H-1, because of 2006. The strongest argument against is simplicity: the single change is
+one line and brings most of the gain on the search years. It was not level there, and on the test years
+it would not have met the criterion.
+
+An adoption should be recorded as a separate decision, with these statements:
+
+1. The settings were chosen on 2002 to 2005. The evidence for the gain is the search, with five seeds.
+   Check 2 shows that it holds under the predictor's own code, with one seed.
+2. The mean gain in AUC on that path is +0.0062 at D-1 and +0.0044 at H-1.
+3. In H-1 2006 the new settings are behind in all four scores.
+4. The decision covers `late15_arr` only.
+5. The new scores come from test years that were read before the decision.
+
+**What must not be claimed in any case:**
+
+- That these are the best settings, or that check 2 is an independent confirmation.
+- That one-hot splits, or any other single setting, explain the whole gain.
+- That boosted trees beat linear models in general. In D-1 2008 the linear model of the ladder has an AUC
+  of 0.7372 (`reports/prediction/complexity_ladder.md`), and the chosen settings have 0.7322.
+- That the probabilities are right in level.
+- That the gain holds for other targets, or for years after 2013.
+- Anything about the article, which asks another question.
