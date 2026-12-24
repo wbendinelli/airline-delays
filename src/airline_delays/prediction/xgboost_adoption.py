@@ -660,6 +660,7 @@ def _top_lines(report: Record) -> list[str]:
         "",
         f"In {len(split)} of the {len(tops)} cuts the last probability taken is shared by flights that",
         f"were left out. At most {max((t['tied'] for t in split), default=0)} flights share it.",
+        "",
     ]
     for percent in TOP:
         lines += [f"### The first {percent}%"]

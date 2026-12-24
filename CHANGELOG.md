@@ -9,6 +9,20 @@ yet (`ROADMAP.md`).
 
 ## [Unreleased]
 
+### Added
+
+- **Two checks before the searched settings of XGBoost are adopted**, a pilot marked
+  **[Extension]**. On 2002 to 2005, one-hot splits alone are not level with the settings
+  the search chose, at either horizon, so the chosen settings are the candidate at both.
+  Fitted by the predictor's own code on the eight test years, one seed, the candidate gains
+  on the stored setting in AUC in 7 years at each horizon and loses in Brier in none. The
+  criterion fixed in advance is met at both horizons. The stored setting fitted again
+  repeats the stored run in every cell. The predictor's settings and its stored run do
+  not change. `src/airline_delays/prediction/xgboost_adoption.py` is the code,
+  `just xgboost-adoption` runs it, `reports/prediction/xgboost_adoption.md` has the
+  readings and `docs/notes/xgboost-adoption-checks-2026-12-24.md` the protocol and the
+  results.
+
 ## [2.1.0] - 2026-12-24
 
 This edition keeps the article's estimator as it is and shows what was tried

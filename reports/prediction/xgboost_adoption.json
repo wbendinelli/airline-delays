@@ -1,0 +1,3529 @@
+{
+  "protocol": "docs/notes/xgboost-adoption-checks-2026-12-24.md",
+  "target": "late15_arr",
+  "table_sha256": "270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb",
+  "versions": {
+    "python": "3.12.13",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.4.1",
+    "scipy": "1.18.1",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1"
+  },
+  "starts": [
+    {
+      "started_at": "2026-12-24T08:48:12+0100",
+      "git_commit": "e1f2022",
+      "load_average": 1.99,
+      "table_sha256": "270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb",
+      "versions": {
+        "python": "3.12.13",
+        "scikit-learn": "1.9.0",
+        "xgboost": "3.4.1",
+        "scipy": "1.18.1",
+        "numpy": "2.5.2",
+        "pandas": "2.3.3",
+        "pyarrow": "25.0.1"
+      }
+    },
+    {
+      "started_at": "2026-12-24T08:51:11+0100",
+      "git_commit": "b68ad2d",
+      "load_average": 3.74,
+      "table_sha256": "270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb",
+      "versions": {
+        "python": "3.12.13",
+        "scikit-learn": "1.9.0",
+        "xgboost": "3.4.1",
+        "scipy": "1.18.1",
+        "numpy": "2.5.2",
+        "pandas": "2.3.3",
+        "pyarrow": "25.0.1"
+      }
+    }
+  ],
+  "seconds": {
+    "search": {
+      "fits": 20,
+      "minutes_fitting": 2.4508333333333336,
+      "minutes_with_scoring": 2.7743333333333333,
+      "minutes_on_the_clock": 2.8333333333333335
+    },
+    "path": {
+      "fits": 48,
+      "minutes_fitting": 70.764,
+      "minutes_with_scoring": 72.10449999999999,
+      "minutes_on_the_clock": 72.78333333333333
+    }
+  },
+  "estimated_hours_of_check_2": 1.6687494567693852,
+  "settings": {
+    "stored": {
+      "D-1": {
+        "tree_method": "hist",
+        "enable_categorical": true,
+        "max_cat_to_onehot": 4,
+        "max_bin": 128,
+        "n_estimators": 1200,
+        "learning_rate": 0.08,
+        "max_depth": 7,
+        "min_child_weight": 20.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "random_state": 0
+      },
+      "H-1": {
+        "tree_method": "hist",
+        "enable_categorical": true,
+        "max_cat_to_onehot": 4,
+        "max_bin": 128,
+        "n_estimators": 1200,
+        "learning_rate": 0.08,
+        "max_depth": 7,
+        "min_child_weight": 20.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "random_state": 0
+      }
+    },
+    "single": {
+      "D-1": {
+        "tree_method": "hist",
+        "enable_categorical": true,
+        "max_cat_to_onehot": 1000,
+        "max_bin": 128,
+        "n_estimators": 1200,
+        "learning_rate": 0.08,
+        "max_depth": 7,
+        "min_child_weight": 20.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "random_state": 0
+      },
+      "H-1": {
+        "tree_method": "hist",
+        "enable_categorical": true,
+        "max_cat_to_onehot": 1000,
+        "max_bin": 128,
+        "n_estimators": 1200,
+        "learning_rate": 0.08,
+        "max_depth": 7,
+        "min_child_weight": 20.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "random_state": 0
+      }
+    },
+    "chosen": {
+      "D-1": {
+        "tree_method": "hist",
+        "enable_categorical": true,
+        "max_cat_to_onehot": 1000,
+        "max_bin": 128,
+        "n_estimators": 3000,
+        "learning_rate": 0.04035,
+        "max_depth": 8,
+        "min_child_weight": 1241.0,
+        "subsample": 0.7584,
+        "colsample_bytree": 0.3029,
+        "reg_lambda": 3.236,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "random_state": 0,
+        "gamma": 5.414
+      },
+      "H-1": {
+        "tree_method": "hist",
+        "enable_categorical": true,
+        "max_cat_to_onehot": 1000,
+        "max_bin": 128,
+        "n_estimators": 3000,
+        "learning_rate": 0.03024,
+        "max_depth": 9,
+        "min_child_weight": 56.45,
+        "subsample": 0.9155,
+        "colsample_bytree": 0.3377,
+        "reg_lambda": 1.765,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "random_state": 0,
+        "gamma": 5.549
+      }
+    }
+  },
+  "check_1": {
+    "D-1": {
+      "settings": {
+        "stored": {
+          "trial": "trial-00",
+          "mean_log_loss": 0.47997306979692655,
+          "by_seed": {
+            "0": 0.4792245351908162,
+            "1": 0.48023611618720685,
+            "2": 0.4802659761086283,
+            "3": 0.480237226359002,
+            "4": 0.47990149513897945
+          },
+          "spread": 0.0010414409178121087,
+          "mean_auc": 0.7273880689142703,
+          "mean_pr_auc": 0.4226098605006481,
+          "mean_brier": 0.1563055852524497,
+          "trees": [
+            58,
+            59,
+            61,
+            63,
+            63,
+            70,
+            70,
+            80,
+            89,
+            102
+          ]
+        },
+        "single": {
+          "trial": "single",
+          "mean_log_loss": 0.471318467831826,
+          "by_seed": {
+            "0": 0.471381816063,
+            "1": 0.4706249843742686,
+            "2": 0.47071255846999077,
+            "3": 0.472057603898382,
+            "4": 0.4718153763534888
+          },
+          "spread": 0.0014326195241134432,
+          "mean_auc": 0.7387630045494402,
+          "mean_pr_auc": 0.4551908102620693,
+          "mean_brier": 0.15276612659002553,
+          "trees": [
+            60,
+            78,
+            107,
+            110,
+            117,
+            182,
+            190,
+            197,
+            209,
+            228
+          ]
+        },
+        "chosen": {
+          "trial": "trial-18",
+          "mean_log_loss": 0.4688762394840804,
+          "by_seed": {
+            "0": 0.4690345815476855,
+            "1": 0.4688139816773088,
+            "2": 0.46887302174797396,
+            "3": 0.4688306185813884,
+            "4": 0.4688289938660456
+          },
+          "spread": 0.00022059987037670314,
+          "mean_auc": 0.7406581821480417,
+          "mean_pr_auc": 0.46157137857457187,
+          "mean_brier": 0.15181252152164967,
+          "trees": [
+            207,
+            220,
+            245,
+            300,
+            393,
+            479,
+            541,
+            572,
+            643,
+            777
+          ]
+        }
+      },
+      "lead_of_chosen": 0.002442228347745601,
+      "single_is_level": false,
+      "candidate": "chosen",
+      "changes": {
+        "n_estimators": 3000,
+        "max_depth": 8,
+        "min_child_weight": 1241.0,
+        "learning_rate": 0.04035,
+        "subsample": 0.7584,
+        "colsample_bytree": 0.3029,
+        "reg_lambda": 3.236,
+        "gamma": 5.414,
+        "max_cat_to_onehot": 1000
+      }
+    },
+    "H-1": {
+      "settings": {
+        "stored": {
+          "trial": "trial-00",
+          "mean_log_loss": 0.4056905010006332,
+          "by_seed": {
+            "0": 0.4063778544134596,
+            "1": 0.4056208494882113,
+            "2": 0.405844364503988,
+            "3": 0.40504831067813746,
+            "4": 0.40556112591936966
+          },
+          "spread": 0.0013295437353221251,
+          "mean_auc": 0.810240668268411,
+          "mean_pr_auc": 0.6351588840287071,
+          "mean_brier": 0.12743346154797258,
+          "trees": [
+            63,
+            66,
+            67,
+            74,
+            91,
+            114,
+            123,
+            131,
+            135,
+            141
+          ]
+        },
+        "single": {
+          "trial": "single",
+          "mean_log_loss": 0.3974637024383326,
+          "by_seed": {
+            "0": 0.39714955616156367,
+            "1": 0.39725645552565136,
+            "2": 0.39760480068958676,
+            "3": 0.397975354478843,
+            "4": 0.3973323453360184
+          },
+          "spread": 0.0008257983172793582,
+          "mean_auc": 0.8183188765153616,
+          "mean_pr_auc": 0.6503293867577693,
+          "mean_brier": 0.12460266297632483,
+          "trees": [
+            125,
+            130,
+            161,
+            168,
+            201,
+            214,
+            247,
+            256,
+            257,
+            354
+          ]
+        },
+        "chosen": {
+          "trial": "trial-11",
+          "mean_log_loss": 0.39552792144228943,
+          "by_seed": {
+            "0": 0.3950237398874582,
+            "1": 0.39567970089749266,
+            "2": 0.3952556632812941,
+            "3": 0.39572294580592315,
+            "4": 0.3959575573392792
+          },
+          "spread": 0.000933817451820973,
+          "mean_auc": 0.8207478622083924,
+          "mean_pr_auc": 0.6541158877559226,
+          "mean_brier": 0.12394213928843804,
+          "trees": [
+            377,
+            383,
+            461,
+            487,
+            504,
+            594,
+            619,
+            626,
+            638,
+            827
+          ]
+        }
+      },
+      "lead_of_chosen": 0.0019357809960431904,
+      "single_is_level": false,
+      "candidate": "chosen",
+      "changes": {
+        "n_estimators": 3000,
+        "max_depth": 9,
+        "min_child_weight": 56.45,
+        "learning_rate": 0.03024,
+        "subsample": 0.9155,
+        "colsample_bytree": 0.3377,
+        "reg_lambda": 1.765,
+        "gamma": 5.549,
+        "max_cat_to_onehot": 1000
+      }
+    }
+  },
+  "gate_0": [
+    {
+      "horizon": "D-1",
+      "test_year": 2006,
+      "trees_stored": 64,
+      "trees_here": 64,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2007,
+      "trees_stored": 51,
+      "trees_here": 51,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2008,
+      "trees_stored": 78,
+      "trees_here": 78,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2009,
+      "trees_stored": 94,
+      "trees_here": 94,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2010,
+      "trees_stored": 121,
+      "trees_here": 121,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2011,
+      "trees_stored": 103,
+      "trees_here": 103,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2012,
+      "trees_stored": 258,
+      "trees_here": 258,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2013,
+      "trees_stored": 314,
+      "trees_here": 314,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2006,
+      "trees_stored": 63,
+      "trees_here": 63,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2007,
+      "trees_stored": 50,
+      "trees_here": 50,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2008,
+      "trees_stored": 108,
+      "trees_here": 108,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2009,
+      "trees_stored": 204,
+      "trees_here": 204,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2010,
+      "trees_stored": 150,
+      "trees_here": 150,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2011,
+      "trees_stored": 153,
+      "trees_here": 153,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2012,
+      "trees_stored": 257,
+      "trees_here": 257,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2013,
+      "trees_stored": 365,
+      "trees_here": 365,
+      "differences": {
+        "auc": 0.0,
+        "pr_auc": 0.0,
+        "brier": 0.0
+      },
+      "equal": true
+    }
+  ],
+  "judged": {
+    "D-1": {
+      "candidate": "chosen",
+      "criterion_met": true,
+      "counts": {
+        "single": {
+          "years": 8,
+          "auc": {
+            "above_zero": 7,
+            "smallest": -0.016609075067405055,
+            "mean": 0.0017051867460860515,
+            "largest": 0.005668633653964528,
+            "gain": 6,
+            "within": 1,
+            "loss": 1
+          },
+          "pr_auc": {
+            "above_zero": 7,
+            "smallest": -0.016695281280112217,
+            "mean": 0.006832119091219432,
+            "largest": 0.013952486840456024
+          },
+          "brier": {
+            "above_zero": 7,
+            "smallest": -0.00298131081856734,
+            "mean": 0.0007266858130393402,
+            "largest": 0.0027485192589087326,
+            "gain": 5,
+            "within": 2,
+            "loss": 1
+          },
+          "log_loss": {
+            "above_zero": 7,
+            "smallest": -0.00956413295658598,
+            "mean": 0.0018067504468147963,
+            "largest": 0.006828290230750822
+          },
+          "meets_criterion": false
+        },
+        "chosen": {
+          "years": 8,
+          "auc": {
+            "above_zero": 8,
+            "smallest": 0.002783807499540769,
+            "mean": 0.006180337896979166,
+            "largest": 0.011427096295020145,
+            "gain": 7,
+            "within": 1,
+            "loss": 0
+          },
+          "pr_auc": {
+            "above_zero": 8,
+            "smallest": 0.007040756555821259,
+            "mean": 0.013712476533201276,
+            "largest": 0.02123696979805023
+          },
+          "brier": {
+            "above_zero": 8,
+            "smallest": 0.0006753356346221595,
+            "mean": 0.0022472790324731817,
+            "largest": 0.005160653186326025,
+            "gain": 7,
+            "within": 1,
+            "loss": 0
+          },
+          "log_loss": {
+            "above_zero": 8,
+            "smallest": 0.0017251279187945334,
+            "mean": 0.005536709666079984,
+            "largest": 0.011524314495843457
+          },
+          "meets_criterion": true
+        }
+      }
+    },
+    "H-1": {
+      "candidate": "chosen",
+      "criterion_met": true,
+      "counts": {
+        "single": {
+          "years": 8,
+          "auc": {
+            "above_zero": 7,
+            "smallest": -0.003404093946204667,
+            "mean": 0.0024112176444778255,
+            "largest": 0.0077124731130310265,
+            "gain": 5,
+            "within": 2,
+            "loss": 1
+          },
+          "pr_auc": {
+            "above_zero": 7,
+            "smallest": -0.005800405176014656,
+            "mean": 0.003894652847554622,
+            "largest": 0.014322015283764866
+          },
+          "brier": {
+            "above_zero": 6,
+            "smallest": -0.0021573127443140494,
+            "mean": 0.0006033441149161916,
+            "largest": 0.0024414520192762024,
+            "gain": 5,
+            "within": 2,
+            "loss": 1
+          },
+          "log_loss": {
+            "above_zero": 6,
+            "smallest": -0.006079661021092919,
+            "mean": 0.0018573807835302672,
+            "largest": 0.007329694463630521
+          },
+          "meets_criterion": false
+        },
+        "chosen": {
+          "years": 8,
+          "auc": {
+            "above_zero": 7,
+            "smallest": -0.0001816052278986735,
+            "mean": 0.0044055295789280635,
+            "largest": 0.008965562618831968,
+            "gain": 7,
+            "within": 1,
+            "loss": 0
+          },
+          "pr_auc": {
+            "above_zero": 7,
+            "smallest": -0.003360484601261038,
+            "mean": 0.0066903985869127755,
+            "largest": 0.017728766832400322
+          },
+          "brier": {
+            "above_zero": 7,
+            "smallest": -0.0007776716212495594,
+            "mean": 0.0013352646279513134,
+            "largest": 0.0031773485383056743,
+            "gain": 7,
+            "within": 1,
+            "loss": 0
+          },
+          "log_loss": {
+            "above_zero": 7,
+            "smallest": -0.0015381517654939891,
+            "mean": 0.004028908092795734,
+            "largest": 0.008413488319072848
+          },
+          "meets_criterion": true
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "horizon": "D-1",
+      "test_year": 2006,
+      "settings": {
+        "stored": {
+          "auc": 0.7292478836826837,
+          "pr_auc": 0.5215604154311092,
+          "brier": 0.1897585153902724,
+          "log_loss": 0.5603789584192138,
+          "trees": 64,
+          "trees_grown": 104,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 12.04,
+          "late": 0.301703659912936,
+          "mean_predicted": 0.22434102829641436,
+          "level_difference": -0.07736263161652165,
+          "brier_skill": 0.09929840971028836,
+          "top": {
+            "5": {
+              "flights": 23259,
+              "late": 15432,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.6634851025409519,
+              "held": 0.10995760447468737,
+              "times_the_year": 2.1991284518471432
+            },
+            "10": {
+              "flights": 46518,
+              "late": 28710,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.6171804462788598,
+              "held": 0.20456731625636823,
+              "times_the_year": 2.045651174589537
+            },
+            "20": {
+              "flights": 93035,
+              "late": 52083,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5598215725264686,
+              "held": 0.3711069151020699,
+              "times_the_year": 1.8555345755103494
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7126388086152786,
+          "pr_auc": 0.504865134150997,
+          "brier": 0.19273982620883973,
+          "log_loss": 0.5699430913757998,
+          "trees": 119,
+          "trees_grown": 159,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 17.31,
+          "late": 0.301703659912936,
+          "mean_predicted": 0.2232759183257023,
+          "level_difference": -0.07842774158723373,
+          "brier_skill": 0.08514741685545502,
+          "top": {
+            "5": {
+              "flights": 23259,
+              "late": 15286,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.6572079625091363,
+              "held": 0.10891731091239445,
+              "times_the_year": 2.178322804233763
+            },
+            "10": {
+              "flights": 46518,
+              "late": 27942,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.6006707081129885,
+              "held": 0.1990950871067726,
+              "times_the_year": 1.990929471277633
+            },
+            "20": {
+              "flights": 93035,
+              "late": 50092,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.5384210243456764,
+              "held": 0.35692044604367806,
+              "times_the_year": 1.7846022302183904
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7378457314598014,
+          "pr_auc": 0.5427973852291594,
+          "brier": 0.18459786220394636,
+          "log_loss": 0.5489274094488766,
+          "trees": 266,
+          "trees_grown": 306,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 30.17,
+          "late": 0.301703659912936,
+          "mean_predicted": 0.23390173718956894,
+          "level_difference": -0.06780192272336708,
+          "brier_skill": 0.12379379808481084,
+          "top": {
+            "5": {
+              "flights": 23259,
+              "late": 16424,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.7061352594694527,
+              "held": 0.11702590045958175,
+              "times_the_year": 2.3404928520695614
+            },
+            "10": {
+              "flights": 46518,
+              "late": 30301,
+              "tied": 5,
+              "tied_inside": 4,
+              "late_share": 0.6513822606302937,
+              "held": 0.21590366596601232,
+              "times_the_year": 2.1590134531953176
+            },
+            "20": {
+              "flights": 93035,
+              "late": 53925,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.579620572902671,
+              "held": 0.3842317147030532,
+              "times_the_year": 1.9211585735152656
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": -0.016609075067405055,
+            "spread": 0.004579087498026935,
+            "verdict": "loss"
+          },
+          "pr_auc": {
+            "better_by": -0.016695281280112217
+          },
+          "brier": {
+            "better_by": -0.00298131081856734,
+            "spread": 0.00214306791324545,
+            "verdict": "loss"
+          },
+          "log_loss": {
+            "better_by": -0.00956413295658598
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.008597847777117695,
+            "spread": 0.004579087498026935,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.02123696979805023
+          },
+          "brier": {
+            "better_by": 0.005160653186326025,
+            "spread": 0.00214306791324545,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.011451548970337178
+          }
+        }
+      }
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2007,
+      "settings": {
+        "stored": {
+          "auc": 0.7400081669869856,
+          "pr_auc": 0.6428183765172286,
+          "brier": 0.20644742944395986,
+          "log_loss": 0.596822423187947,
+          "trees": 51,
+          "trees_grown": 91,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 16.67,
+          "late": 0.4106028387367098,
+          "mean_predicted": 0.34736850844377254,
+          "level_difference": -0.06323433029293724,
+          "brier_skill": 0.14694016905184282,
+          "top": {
+            "5": {
+              "flights": 23867,
+              "late": 18455,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7732433904554405,
+              "held": 0.09416248705297692,
+              "times_the_year": 1.8831905615520261
+            },
+            "10": {
+              "flights": 47733,
+              "late": 35543,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.7446211216558775,
+              "held": 0.1813501640381446,
+              "times_the_year": 1.8134826440723897
+            },
+            "20": {
+              "flights": 95465,
+              "late": 66299,
+              "tied": 6,
+              "tied_inside": 1,
+              "late_share": 0.6944848897501702,
+              "held": 0.33827573715119574,
+              "times_the_year": 1.6913786857559785
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7439305318964754,
+          "pr_auc": 0.6519060531457493,
+          "brier": 0.20369891018505112,
+          "log_loss": 0.5899941329571962,
+          "trees": 53,
+          "trees_grown": 93,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 13.17,
+          "late": 0.4106028387367098,
+          "mean_predicted": 0.3561568658387635,
+          "level_difference": -0.05444597289794628,
+          "brier_skill": 0.15829730428320643,
+          "top": {
+            "5": {
+              "flights": 23867,
+              "late": 19032,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.7974190304604685,
+              "held": 0.09710649978825558,
+              "times_the_year": 1.9420689659961077
+            },
+            "10": {
+              "flights": 47733,
+              "late": 36104,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.7563739970251189,
+              "held": 0.18421254037175178,
+              "times_the_year": 1.8421061075764442
+            },
+            "20": {
+              "flights": 95465,
+              "late": 66917,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.7009584664536741,
+              "held": 0.3414289431657576,
+              "times_the_year": 1.707144715828788
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7514352632820057,
+          "pr_auc": 0.6629121266892215,
+          "brier": 0.20147496699097,
+          "log_loss": 0.5852981086921035,
+          "trees": 198,
+          "trees_grown": 238,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 28.8,
+          "late": 0.4106028387367098,
+          "mean_predicted": 0.35300725739103717,
+          "level_difference": -0.05759558134567261,
+          "brier_skill": 0.16748684280296855,
+          "top": {
+            "5": {
+              "flights": 23867,
+              "late": 19555,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.81933213223279,
+              "held": 0.09977498966789292,
+              "times_the_year": 1.9954370864887494
+            },
+            "10": {
+              "flights": 47733,
+              "late": 36834,
+              "tied": 4,
+              "tied_inside": 3,
+              "late_share": 0.7716673999120106,
+              "held": 0.1879372011980142,
+              "times_the_year": 1.8793523256833247
+            },
+            "20": {
+              "flights": 95465,
+              "late": 67928,
+              "tied": 3,
+              "tied_inside": 2,
+              "late_share": 0.7115487351385325,
+              "held": 0.34658734329637586,
+              "times_the_year": 1.7329367164818794
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.003922364909489828,
+            "spread": 0.0010352633236749842,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.009087676628520724
+          },
+          "brier": {
+            "better_by": 0.0027485192589087326,
+            "spread": 0.0020164066249306056,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.006828290230750822
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.011427096295020145,
+            "spread": 0.0010352633236749842,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.020093750171992886
+          },
+          "brier": {
+            "better_by": 0.004972462452989851,
+            "spread": 0.0020164066249306056,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.011524314495843457
+          }
+        }
+      }
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2008,
+      "settings": {
+        "stored": {
+          "auc": 0.7275664754478777,
+          "pr_auc": 0.5174846364498895,
+          "brier": 0.17905770003184573,
+          "log_loss": 0.5337615075200811,
+          "trees": 78,
+          "trees_grown": 118,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 18.72,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.32414301288616437,
+          "level_difference": 0.037958035147684144,
+          "brier_skill": 0.12348271465704452,
+          "top": {
+            "5": {
+              "flights": 28727,
+              "late": 19811,
+              "tied": 3,
+              "tied_inside": 2,
+              "late_share": 0.6896299648414383,
+              "held": 0.12048800958503372,
+              "times_the_year": 2.40973502624457
+            },
+            "10": {
+              "flights": 57454,
+              "late": 35870,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.6243255473944372,
+              "held": 0.21815682720787238,
+              "times_the_year": 2.1815454896621254
+            },
+            "20": {
+              "flights": 114907,
+              "late": 62395,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.5430043426423108,
+              "held": 0.37947854010691934,
+              "times_the_year": 1.8973893980505
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7296270254154344,
+          "pr_auc": 0.5298366075003272,
+          "brier": 0.17849055187807925,
+          "log_loss": 0.5319439143986555,
+          "trees": 89,
+          "trees_grown": 129,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 19.08,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.3265229086459094,
+          "level_difference": 0.040337930907429154,
+          "brier_skill": 0.12625899939675833,
+          "top": {
+            "5": {
+              "flights": 28727,
+              "late": 20996,
+              "tied": 5,
+              "tied_inside": 2,
+              "late_share": 0.7308803564590803,
+              "held": 0.12769503050059908,
+              "times_the_year": 2.5538739392777243
+            },
+            "10": {
+              "flights": 57454,
+              "late": 36700,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.6387718870748773,
+              "held": 0.22320478278586328,
+              "times_the_year": 2.232024518277112
+            },
+            "20": {
+              "flights": 114907,
+              "late": 62831,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.5467987154829558,
+              "held": 0.38213023725391215,
+              "times_the_year": 1.9106478607085657
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7322061990848736,
+          "pr_auc": 0.5325752122535803,
+          "brier": 0.17663245666125357,
+          "log_loss": 0.5268760057790662,
+          "trees": 617,
+          "trees_grown": 657,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 83.13,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.3143439194996005,
+          "level_difference": 0.02815894176112027,
+          "brier_skill": 0.13535468517330473,
+          "top": {
+            "5": {
+              "flights": 28727,
+              "late": 21030,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7320639119991645,
+              "held": 0.12790181422307098,
+              "times_the_year": 2.558009570537747
+            },
+            "10": {
+              "flights": 57454,
+              "late": 36642,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.6377623838200995,
+              "held": 0.22285203408282298,
+              "times_the_year": 2.228497068084739
+            },
+            "20": {
+              "flights": 114907,
+              "late": 63067,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5488525503233049,
+              "held": 0.3835655595628349,
+              "times_the_year": 1.9178244597620142
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.0020605499675567795,
+            "spread": 0.001418985344095125,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.012351971050437727
+          },
+          "brier": {
+            "better_by": 0.0005671481537664891,
+            "spread": 0.0012889839235166456,
+            "verdict": "within"
+          },
+          "log_loss": {
+            "better_by": 0.001817593121425598
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.0046397236369959405,
+            "spread": 0.001418985344095125,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.015090575803690776
+          },
+          "brier": {
+            "better_by": 0.0024252433705921617,
+            "spread": 0.0012889839235166456,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.006885501741014877
+          }
+        }
+      }
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2009,
+      "settings": {
+        "stored": {
+          "auc": 0.7326313565918513,
+          "pr_auc": 0.45948812554140855,
+          "brier": 0.1407929369627272,
+          "log_loss": 0.44491249219324974,
+          "trees": 94,
+          "trees_grown": 134,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 25.29,
+          "late": 0.20506327951219586,
+          "mean_predicted": 0.21763893257684175,
+          "level_difference": 0.012575653064645892,
+          "brier_skill": 0.13630498883992725,
+          "top": {
+            "5": {
+              "flights": 32661,
+              "late": 21513,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.6586754845228254,
+              "held": 0.1606047032474804,
+              "times_the_year": 3.2120596436850195
+            },
+            "10": {
+              "flights": 65322,
+              "late": 36142,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.5532898564036619,
+              "held": 0.26981709593131764,
+              "times_the_year": 2.698142045322921
+            },
+            "20": {
+              "flights": 130643,
+              "late": 58192,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.44542761571611184,
+              "held": 0.4344307577454274,
+              "times_the_year": 2.1721471380721806
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7382999902458158,
+          "pr_auc": 0.46762519515629036,
+          "brier": 0.13950399739952618,
+          "log_loss": 0.4411344189782284,
+          "trees": 103,
+          "trees_grown": 143,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 25.3,
+          "late": 0.20506327951219586,
+          "mean_predicted": 0.20746355991003565,
+          "level_difference": 0.0024002803978397935,
+          "brier_skill": 0.1442119953591413,
+          "top": {
+            "5": {
+              "flights": 32661,
+              "late": 21557,
+              "tied": 5,
+              "tied_inside": 4,
+              "late_share": 0.660022656991519,
+              "held": 0.1609331840238895,
+              "times_the_year": 3.2186291888122516
+            },
+            "10": {
+              "flights": 65322,
+              "late": 36542,
+              "tied": 3,
+              "tied_inside": 2,
+              "late_share": 0.5594133676249962,
+              "held": 0.2728032848077641,
+              "times_the_year": 2.7280036140830655
+            },
+            "20": {
+              "flights": 130643,
+              "late": 59152,
+              "tied": 3,
+              "tied_inside": 2,
+              "late_share": 0.45277588542822805,
+              "held": 0.44159761104889883,
+              "times_the_year": 2.207981294872931
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7377157802739511,
+          "pr_auc": 0.4684768585800171,
+          "brier": 0.13948113220451083,
+          "log_loss": 0.4413626501755822,
+          "trees": 316,
+          "trees_grown": 356,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 60.01,
+          "late": 0.20506327951219586,
+          "mean_predicted": 0.2115127088948334,
+          "level_difference": 0.006449429382637539,
+          "brier_skill": 0.14435226201803764,
+          "top": {
+            "5": {
+              "flights": 32661,
+              "late": 21833,
+              "tied": 5,
+              "tied_inside": 5,
+              "late_share": 0.6684731024769602,
+              "held": 0.16299365434863755,
+              "times_the_year": 3.2598381537012515
+            },
+            "10": {
+              "flights": 65322,
+              "late": 36771,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.56291907779921,
+              "held": 0.27451287793952966,
+              "times_the_year": 2.7450993621982485
+            },
+            "20": {
+              "flights": 130643,
+              "late": 59148,
+              "tied": 4,
+              "tied_inside": 3,
+              "late_share": 0.4527452676377609,
+              "held": 0.44156774916013436,
+              "times_the_year": 2.2078319858862616
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.005668633653964528,
+            "spread": 0.0014973311835123626,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.008137069614881809
+          },
+          "brier": {
+            "better_by": 0.0012889395632010303,
+            "spread": 0.00036785269685796207,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.003778073215021327
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.005084423682099826,
+            "spread": 0.0014973311835123626,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.008988733038608532
+          },
+          "brier": {
+            "better_by": 0.0013118047582163783,
+            "spread": 0.00036785269685796207,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0035498420176675594
+          }
+        }
+      }
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2010,
+      "settings": {
+        "stored": {
+          "auc": 0.7250455318767529,
+          "pr_auc": 0.4524112446046727,
+          "brier": 0.15990126911221345,
+          "log_loss": 0.4911724617892743,
+          "trees": 121,
+          "trees_grown": 161,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 34.15,
+          "late": 0.23787599715542124,
+          "mean_predicted": 0.2159317071448715,
+          "level_difference": -0.021944290010549733,
+          "brier_skill": 0.11798565388773519,
+          "top": {
+            "5": {
+              "flights": 39444,
+              "late": 24788,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.6284352499746476,
+              "held": 0.13209487724683325,
+              "times_the_year": 2.641860706795257
+            },
+            "10": {
+              "flights": 78887,
+              "late": 44252,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5609542763699976,
+              "held": 0.235818238983656,
+              "times_the_year": 2.358179400519702
+            },
+            "20": {
+              "flights": 157774,
+              "late": 75774,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.4802692458833521,
+              "held": 0.4037985004236543,
+              "times_the_year": 2.018989942770721
+            }
+          }
+        },
+        "single": {
+          "auc": 0.730221633084136,
+          "pr_auc": 0.46265600306323545,
+          "brier": 0.15866988404345922,
+          "log_loss": 0.48787920225187115,
+          "trees": 127,
+          "trees_grown": 167,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 33.73,
+          "late": 0.23787599715542124,
+          "mean_predicted": 0.21428639664833798,
+          "level_difference": -0.023589600507083253,
+          "brier_skill": 0.12477796580783296,
+          "top": {
+            "5": {
+              "flights": 39444,
+              "late": 25469,
+              "tied": 4,
+              "tied_inside": 3,
+              "late_share": 0.6457002332420647,
+              "held": 0.13572391595125044,
+              "times_the_year": 2.714440468830418
+            },
+            "10": {
+              "flights": 78887,
+              "late": 45355,
+              "tied": 5,
+              "tied_inside": 1,
+              "late_share": 0.574936301291721,
+              "held": 0.2416961093081379,
+              "times_the_year": 2.416958029254521
+            },
+            "20": {
+              "flights": 157774,
+              "late": 76814,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.486860953008734,
+              "held": 0.409340644700591,
+              "times_the_year": 2.046700629028297
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7303684403749378,
+          "pr_auc": 0.4656221060377877,
+          "brier": 0.15861348420335444,
+          "log_loss": 0.48807818373042205,
+          "trees": 561,
+          "trees_grown": 601,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 114.19,
+          "late": 0.23787599715542124,
+          "mean_predicted": 0.20920661368321253,
+          "level_difference": -0.02866938347220871,
+          "brier_skill": 0.12508906695397803,
+          "top": {
+            "5": {
+              "flights": 39444,
+              "late": 25738,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.6525200283946861,
+              "held": 0.13715741288441965,
+              "times_the_year": 2.7431100077253636
+            },
+            "10": {
+              "flights": 78887,
+              "late": 45503,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.5768124025504836,
+              "held": 0.24248479907062503,
+              "times_the_year": 2.4248449168816775
+            },
+            "20": {
+              "flights": 157774,
+              "late": 77017,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.48814760353416914,
+              "held": 0.41042242863156997,
+              "times_the_year": 2.052109541826651
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.005176101207383099,
+            "spread": 0.005713708901060599,
+            "verdict": "within"
+          },
+          "pr_auc": {
+            "better_by": 0.010244758458562764
+          },
+          "brier": {
+            "better_by": 0.001231385068754226,
+            "spread": 0.0021837616401092497,
+            "verdict": "within"
+          },
+          "log_loss": {
+            "better_by": 0.0032932595374031703
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.005322908498184842,
+            "spread": 0.005713708901060599,
+            "verdict": "within"
+          },
+          "pr_auc": {
+            "better_by": 0.013210861433115006
+          },
+          "brier": {
+            "better_by": 0.001287784908859002,
+            "spread": 0.0021837616401092497,
+            "verdict": "within"
+          },
+          "log_loss": {
+            "better_by": 0.0030942780588522623
+          }
+        }
+      }
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2011,
+      "settings": {
+        "stored": {
+          "auc": 0.7170350616336061,
+          "pr_auc": 0.463258940338667,
+          "brier": 0.1631181655200423,
+          "log_loss": 0.49940727491812487,
+          "trees": 103,
+          "trees_grown": 143,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 44.28,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.24778860308829648,
+          "level_difference": 0.0024234550369442442,
+          "brier_skill": 0.11904729224885979,
+          "top": {
+            "5": {
+              "flights": 44902,
+              "late": 28667,
+              "tied": 5,
+              "tied_inside": 4,
+              "late_share": 0.6384348135940493,
+              "held": 0.13009993374057163,
+              "times_the_year": 2.6019783928744107
+            },
+            "10": {
+              "flights": 89804,
+              "late": 51535,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.5738608525232729,
+              "held": 0.23388216713713886,
+              "times_the_year": 2.338803440834108
+            },
+            "20": {
+              "flights": 179607,
+              "late": 87710,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.48834399550128893,
+              "held": 0.3980557849926933,
+              "times_the_year": 1.990274492443743
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7207533290555532,
+          "pr_auc": 0.47065954023099754,
+          "brier": 0.1623527396611433,
+          "log_loss": 0.49731238323328997,
+          "trees": 134,
+          "trees_grown": 174,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 43.71,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.25172386758896165,
+          "level_difference": 0.006358719537609414,
+          "brier_skill": 0.12318112970853234,
+          "top": {
+            "5": {
+              "flights": 44902,
+              "late": 29055,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.6470758540822235,
+              "held": 0.13186080074065334,
+              "times_the_year": 2.637195458365577
+            },
+            "10": {
+              "flights": 89804,
+              "late": 51689,
+              "tied": 4,
+              "tied_inside": 1,
+              "late_share": 0.5755756981871631,
+              "held": 0.23458106795675893,
+              "times_the_year": 2.3457923945527157
+            },
+            "20": {
+              "flights": 179607,
+              "late": 88298,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.49161780999626964,
+              "held": 0.40072431539487896,
+              "times_the_year": 2.0036171147394555
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7198188691331469,
+          "pr_auc": 0.47029969689448825,
+          "brier": 0.16244282988542014,
+          "log_loss": 0.49768214699933033,
+          "trees": 329,
+          "trees_grown": 369,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 93.32,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.24964099031716494,
+          "level_difference": 0.004275842265812707,
+          "brier_skill": 0.1226945791961136,
+          "top": {
+            "5": {
+              "flights": 44902,
+              "late": 29140,
+              "tied": 4,
+              "tied_inside": 3,
+              "late_share": 0.648968865529375,
+              "held": 0.13224655768654753,
+              "times_the_year": 2.6449105371458583
+            },
+            "10": {
+              "flights": 89804,
+              "late": 51802,
+              "tied": 4,
+              "tied_inside": 1,
+              "late_share": 0.5768339940314463,
+              "held": 0.23509389777894765,
+              "times_the_year": 2.3509206528007853
+            },
+            "20": {
+              "flights": 179607,
+              "late": 88187,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.49099979399466614,
+              "held": 0.40022056220671126,
+              "times_the_year": 2.001098354408122
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.003718267421947141,
+            "spread": 0.0016764321822309025,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.0074005998923305505
+          },
+          "brier": {
+            "better_by": 0.0007654258588989937,
+            "spread": 0.00038621298475713384,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0020948916848348986
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.002783807499540769,
+            "spread": 0.0016764321822309025,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.007040756555821259
+          },
+          "brier": {
+            "better_by": 0.0006753356346221595,
+            "spread": 0.00038621298475713384,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0017251279187945334
+          }
+        }
+      }
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2012,
+      "settings": {
+        "stored": {
+          "auc": 0.7179685142277191,
+          "pr_auc": 0.42268051412169205,
+          "brier": 0.15010030490995874,
+          "log_loss": 0.467636237403534,
+          "trees": 258,
+          "trees_grown": 298,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 108.59,
+          "late": 0.21467890882071966,
+          "mean_predicted": 0.22912290966744825,
+          "level_difference": 0.014444000846728589,
+          "brier_skill": 0.10968245074784377,
+          "top": {
+            "5": {
+              "flights": 47105,
+              "late": 27629,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5865407069313237,
+              "held": 0.13660883366543222,
+              "times_the_year": 2.7321766733086443
+            },
+            "10": {
+              "flights": 94210,
+              "late": 48949,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.5195732937055514,
+              "held": 0.24202344634584103,
+              "times_the_year": 2.42023446345841
+            },
+            "20": {
+              "flights": 188420,
+              "late": 82493,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.43781445706400596,
+              "held": 0.4078784073098013,
+              "times_the_year": 2.0393920365490064
+            }
+          }
+        },
+        "single": {
+          "auc": 0.722744368124565,
+          "pr_auc": 0.43285818564637013,
+          "brier": 0.14902800329058694,
+          "log_loss": 0.4646701382901867,
+          "trees": 259,
+          "trees_grown": 299,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 80.92,
+          "late": 0.21467890882071966,
+          "mean_predicted": 0.22837315578633485,
+          "level_difference": 0.013694246965615192,
+          "brier_skill": 0.1160427905911966,
+          "top": {
+            "5": {
+              "flights": 47105,
+              "late": 28231,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.5993206665959028,
+              "held": 0.1395853625975901,
+              "times_the_year": 2.7917072519518022
+            },
+            "10": {
+              "flights": 94210,
+              "late": 49712,
+              "tied": 4,
+              "tied_inside": 1,
+              "late_share": 0.5276722216325231,
+              "held": 0.24579602371334344,
+              "times_the_year": 2.457960237133435
+            },
+            "20": {
+              "flights": 188420,
+              "late": 83557,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.44346141598556416,
+              "held": 0.4131392491433827,
+              "times_the_year": 2.0656962457169135
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7223509458584896,
+          "pr_auc": 0.43082770037151447,
+          "brier": 0.14928457055866917,
+          "log_loss": 0.4653072040105634,
+          "trees": 470,
+          "trees_grown": 510,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 145.36,
+          "late": 0.21467890882071966,
+          "mean_predicted": 0.23092172223600688,
+          "level_difference": 0.016242813415287216,
+          "brier_skill": 0.11452096595883277,
+          "top": {
+            "5": {
+              "flights": 47105,
+              "late": 28014,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.5947139369493685,
+              "held": 0.1385124277499518,
+              "times_the_year": 2.770248554999036
+            },
+            "10": {
+              "flights": 94210,
+              "late": 49384,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.5241906379365248,
+              "held": 0.24417426044133717,
+              "times_the_year": 2.4417426044133714
+            },
+            "20": {
+              "flights": 188420,
+              "late": 83295,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.44207090542405264,
+              "held": 0.4118438162858654,
+              "times_the_year": 2.0592190814293274
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.004775853896845872,
+            "spread": 0.001657453025286748,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.010177671524678078
+          },
+          "brier": {
+            "better_by": 0.0010723016193718016,
+            "spread": 0.0003291547314260568,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.002966099113347276
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.004382431630770456,
+            "spread": 0.001657453025286748,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.008147186249822413
+          },
+          "brier": {
+            "better_by": 0.0008157343512895654,
+            "spread": 0.0003291547314260568,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.002329033392970581
+          }
+        }
+      }
+    },
+    {
+      "horizon": "D-1",
+      "test_year": 2013,
+      "settings": {
+        "stored": {
+          "auc": 0.7175468216699793,
+          "pr_auc": 0.35083886254383617,
+          "brier": 0.12329555882575972,
+          "log_loss": 0.4011743456172273,
+          "trees": 314,
+          "trees_grown": 354,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 124.72,
+          "late": 0.16281497911236797,
+          "mean_predicted": 0.17350701405299776,
+          "level_difference": 0.010692034940629785,
+          "brier_skill": 0.09545198219090112,
+          "top": {
+            "5": {
+              "flights": 44680,
+              "late": 22307,
+              "tied": 4,
+              "tied_inside": 1,
+              "late_share": 0.4992614145031334,
+              "held": 0.15332325245721357,
+              "times_the_year": 3.0664341648722897
+            },
+            "10": {
+              "flights": 89360,
+              "late": 38104,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.42641002685765445,
+              "held": 0.261901161591862,
+              "times_the_year": 2.61898523822777
+            },
+            "20": {
+              "flights": 178719,
+              "late": 62489,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.34964944969477224,
+              "held": 0.4295071826242353,
+              "times_the_year": 2.1475263001044826
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7224756196488855,
+          "pr_auc": 0.3647913493842922,
+          "brier": 0.12217448102577894,
+          "log_loss": 0.39793441598890605,
+          "trees": 458,
+          "trees_grown": 498,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 145.74,
+          "late": 0.16281497911236797,
+          "mean_predicted": 0.1691844731546921,
+          "level_difference": 0.00636949404232412,
+          "brier_skill": 0.10367667991270213,
+          "top": {
+            "5": {
+              "flights": 44680,
+              "late": 23151,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.5181512981199642,
+              "held": 0.15912433844250465,
+              "times_the_year": 3.182454716051391
+            },
+            "10": {
+              "flights": 89360,
+              "late": 39000,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.43643688451208595,
+              "held": 0.2680596604577634,
+              "times_the_year": 2.6805696066261557
+            },
+            "20": {
+              "flights": 178719,
+              "late": 63548,
+              "tied": 3,
+              "tied_inside": 2,
+              "late_share": 0.35557495285895735,
+              "held": 0.4367860334043577,
+              "times_the_year": 2.183920391093467
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.724751285826083,
+          "pr_auc": 0.3667298417583453,
+          "brier": 0.12196634522886941,
+          "log_loss": 0.3974403148840679,
+          "trees": 716,
+          "trees_grown": 756,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 239.26,
+          "late": 0.16281497911236797,
+          "mean_predicted": 0.17244848502373883,
+          "level_difference": 0.009633505911370854,
+          "brier_skill": 0.10520365155971567,
+          "top": {
+            "5": {
+              "flights": 44680,
+              "late": 23228,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.5198746642793196,
+              "held": 0.15965358443879304,
+              "times_the_year": 3.1930395293698637
+            },
+            "10": {
+              "flights": 89360,
+              "late": 39254,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.43927931960608774,
+              "held": 0.26980548491305245,
+              "times_the_year": 2.6980276753462333
+            },
+            "20": {
+              "flights": 178719,
+              "late": 63974,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.3579585830269865,
+              "held": 0.43971406969551174,
+              "times_the_year": 2.1985605070153817
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.004928797978906219,
+            "spread": 0.0006980184698964775,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.013952486840456024
+          },
+          "brier": {
+            "better_by": 0.001121077799980788,
+            "spread": 0.00013282093916901216,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0032399296283212586
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.0072044641561036515,
+            "spread": 0.0006980184698964775,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.015890979214509104
+          },
+          "brier": {
+            "better_by": 0.0013292135968903107,
+            "spread": 0.00013282093916901216,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0037340307331594214
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2006,
+      "settings": {
+        "stored": {
+          "auc": 0.8238364616929549,
+          "pr_auc": 0.7259910269961003,
+          "brier": 0.14731717183420867,
+          "log_loss": 0.45299973858633613,
+          "trees": 63,
+          "trees_grown": 103,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 12.48,
+          "late": 0.301703659912936,
+          "mean_predicted": 0.25311345050485706,
+          "level_difference": -0.048590209408078955,
+          "brier_skill": 0.3007491090707779,
+          "top": {
+            "5": {
+              "flights": 23259,
+              "late": 23029,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9901113547444,
+              "held": 0.16408849620577862,
+              "times_the_year": 3.2817346499214524
+            },
+            "10": {
+              "flights": 46518,
+              "late": 42125,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9055634378090202,
+              "held": 0.3001531939149952,
+              "times_the_year": 3.0014996771015063
+            },
+            "20": {
+              "flights": 93035,
+              "late": 68745,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7389154619229322,
+              "held": 0.48982863657415654,
+              "times_the_year": 2.4491431828707824
+            }
+          }
+        },
+        "single": {
+          "auc": 0.8204323677467502,
+          "pr_auc": 0.7201906218200856,
+          "brier": 0.14947448457852272,
+          "log_loss": 0.45907939960742905,
+          "trees": 127,
+          "trees_grown": 167,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 21.46,
+          "late": 0.301703659912936,
+          "mean_predicted": 0.24349446319043835,
+          "level_difference": -0.058209196722497664,
+          "brier_skill": 0.2905092786444089,
+          "top": {
+            "5": {
+              "flights": 23259,
+              "late": 22994,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9886065609011565,
+              "held": 0.1638391107627632,
+              "times_the_year": 3.276746994671669
+            },
+            "10": {
+              "flights": 46518,
+              "late": 42353,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9104647663270132,
+              "held": 0.3017777619437814,
+              "times_the_year": 3.017745182772228
+            },
+            "20": {
+              "flights": 93035,
+              "late": 67579,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7263825442037942,
+              "held": 0.4815205386725569,
+              "times_the_year": 2.4076026933627843
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.8236548564650562,
+          "pr_auc": 0.7226305423948393,
+          "brier": 0.14809484345545823,
+          "log_loss": 0.4545378903518301,
+          "trees": 238,
+          "trees_grown": 278,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 34.63,
+          "late": 0.301703659912936,
+          "mean_predicted": 0.2502601451122997,
+          "level_difference": -0.0514435148006363,
+          "brier_skill": 0.29705783827567267,
+          "top": {
+            "5": {
+              "flights": 23259,
+              "late": 22984,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.988176619803087,
+              "held": 0.16376785777904448,
+              "times_the_year": 3.2753219503145887
+            },
+            "10": {
+              "flights": 46518,
+              "late": 42228,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9077776344640784,
+              "held": 0.3008870996472977,
+              "times_the_year": 3.008838655540473
+            },
+            "20": {
+              "flights": 93035,
+              "late": 67908,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7299188477454721,
+              "held": 0.4838647618369019,
+              "times_the_year": 2.4193238091845095
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": -0.003404093946204667,
+            "spread": 0.0016399780247402518,
+            "verdict": "loss"
+          },
+          "pr_auc": {
+            "better_by": -0.005800405176014656
+          },
+          "brier": {
+            "better_by": -0.0021573127443140494,
+            "spread": 0.0014584601357712224,
+            "verdict": "loss"
+          },
+          "log_loss": {
+            "better_by": -0.006079661021092919
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": -0.0001816052278986735,
+            "spread": 0.0016399780247402518,
+            "verdict": "within"
+          },
+          "pr_auc": {
+            "better_by": -0.003360484601261038
+          },
+          "brier": {
+            "better_by": -0.0007776716212495594,
+            "spread": 0.0014584601357712224,
+            "verdict": "within"
+          },
+          "log_loss": {
+            "better_by": -0.0015381517654939891
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2007,
+      "settings": {
+        "stored": {
+          "auc": 0.8234710626774712,
+          "pr_auc": 0.7873753521728748,
+          "brier": 0.16785034822396588,
+          "log_loss": 0.4997789258787953,
+          "trees": 50,
+          "trees_grown": 90,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 15.11,
+          "late": 0.4106028387367098,
+          "mean_predicted": 0.3674936341896781,
+          "level_difference": -0.043109204547031654,
+          "brier_skill": 0.306426870675115,
+          "top": {
+            "5": {
+              "flights": 23867,
+              "late": 23599,
+              "tied": 7,
+              "tied_inside": 5,
+              "late_share": 0.9887711065487912,
+              "held": 0.12040859019036589,
+              "times_the_year": 2.4080961290743033
+            },
+            "10": {
+              "flights": 47733,
+              "late": 46375,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9715500806569878,
+              "held": 0.2366180079697537,
+              "times_the_year": 2.366155294118591
+            },
+            "20": {
+              "flights": 95465,
+              "late": 80614,
+              "tied": 6,
+              "tied_inside": 5,
+              "late_share": 0.8444351332949248,
+              "held": 0.41131480527167064,
+              "times_the_year": 2.056574026358353
+            }
+          }
+        },
+        "single": {
+          "auc": 0.8275624434467714,
+          "pr_auc": 0.7903858489865533,
+          "brier": 0.16540889620468968,
+          "log_loss": 0.4924492314151648,
+          "trees": 83,
+          "trees_grown": 123,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 16.78,
+          "late": 0.4106028387367098,
+          "mean_predicted": 0.37308727352314847,
+          "level_difference": -0.03751556521356131,
+          "brier_skill": 0.31651517573389576,
+          "top": {
+            "5": {
+              "flights": 23867,
+              "late": 23620,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.989650982528177,
+              "held": 0.12051573796755974,
+              "times_the_year": 2.410239017277641
+            },
+            "10": {
+              "flights": 47733,
+              "late": 46396,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9719900278633231,
+              "held": 0.23672515574694755,
+              "times_the_year": 2.367226760666871
+            },
+            "20": {
+              "flights": 95465,
+              "late": 80710,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.8454407374430419,
+              "held": 0.4118046236816997,
+              "times_the_year": 2.0590231184084984
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.8299488960446259,
+          "pr_auc": 0.7945167093213887,
+          "brier": 0.1646729996856602,
+          "log_loss": 0.49136543755972245,
+          "trees": 239,
+          "trees_grown": 279,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 40.89,
+          "late": 0.4106028387367098,
+          "mean_predicted": 0.37032898221805105,
+          "level_difference": -0.040273856518658724,
+          "brier_skill": 0.3195559680644635,
+          "top": {
+            "5": {
+              "flights": 23867,
+              "late": 23655,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.99111744249382,
+              "held": 0.12069431759621616,
+              "times_the_year": 2.4138104976165367
+            },
+            "10": {
+              "flights": 47733,
+              "late": 46421,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9725137745375317,
+              "held": 0.2368527126245593,
+              "times_the_year": 2.36850231608149
+            },
+            "20": {
+              "flights": 95465,
+              "late": 81685,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.8556539045723563,
+              "held": 0.41677934190855703,
+              "times_the_year": 2.083896709542785
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.004091380769300268,
+            "spread": 0.0021292128130588894,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.003010496813678487
+          },
+          "brier": {
+            "better_by": 0.0024414520192762024,
+            "spread": 0.0010715517128987717,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.007329694463630521
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.006477833367154684,
+            "spread": 0.0021292128130588894,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.007141357148513938
+          },
+          "brier": {
+            "better_by": 0.0031773485383056743,
+            "spread": 0.0010715517128987717,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.008413488319072848
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2008,
+      "settings": {
+        "stored": {
+          "auc": 0.792415091880084,
+          "pr_auc": 0.6583949920166426,
+          "brier": 0.1535666886874087,
+          "log_loss": 0.46943857354399654,
+          "trees": 108,
+          "trees_grown": 148,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 24.86,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.30590316947625007,
+          "level_difference": 0.01971819173776984,
+          "brier_skill": 0.24826546379488468,
+          "top": {
+            "5": {
+              "flights": 28727,
+              "late": 27356,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9522748633689561,
+              "held": 0.16637575035122823,
+              "times_the_year": 3.327480257329083
+            },
+            "10": {
+              "flights": 57454,
+              "late": 47334,
+              "tied": 8,
+              "tied_inside": 1,
+              "late_share": 0.8238590872698158,
+              "held": 0.2878794329260505,
+              "times_the_year": 2.8787642656165886
+            },
+            "20": {
+              "flights": 114907,
+              "late": 75435,
+              "tied": 5,
+              "tied_inside": 5,
+              "late_share": 0.6564874202616029,
+              "held": 0.45878617954908985,
+              "times_the_year": 2.293926905071552
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7945545652101431,
+          "pr_auc": 0.6632739995170729,
+          "brier": 0.1530714808879008,
+          "log_loss": 0.46722546485345307,
+          "trees": 181,
+          "trees_grown": 221,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 31.67,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.31010401416069083,
+          "level_difference": 0.023919036422210604,
+          "brier_skill": 0.25068958851014755,
+          "top": {
+            "5": {
+              "flights": 28727,
+              "late": 27400,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.9538065234796533,
+              "held": 0.16664335281560366,
+              "times_the_year": 3.332832250724407
+            },
+            "10": {
+              "flights": 57454,
+              "late": 47872,
+              "tied": 5,
+              "tied_inside": 1,
+              "late_share": 0.8332231002193059,
+              "held": 0.2911514812404591,
+              "times_the_year": 2.9114844070561827
+            },
+            "20": {
+              "flights": 114907,
+              "late": 75717,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.6589415788420201,
+              "held": 0.4605012680707687,
+              "times_the_year": 2.302502332754062
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7961261983802232,
+          "pr_auc": 0.6660504096564906,
+          "brier": 0.1516338923403528,
+          "log_loss": 0.46337425837273577,
+          "trees": 454,
+          "trees_grown": 494,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 81.29,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.3031277459920031,
+          "level_difference": 0.016942768253522866,
+          "brier_skill": 0.25772682405440384,
+          "top": {
+            "5": {
+              "flights": 28727,
+              "late": 27470,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.9562432554739444,
+              "held": 0.1670690840089282,
+              "times_the_year": 3.341346785671513
+            },
+            "10": {
+              "flights": 57454,
+              "late": 48189,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.8387405576635221,
+              "held": 0.29307943535880016,
+              "times_the_year": 2.930763746900701
+            },
+            "20": {
+              "flights": 114907,
+              "late": 75999,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.6613957374224373,
+              "held": 0.46221635659244753,
+              "times_the_year": 2.311077760436573
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.0021394733300591495,
+            "spread": 0.002803960539435213,
+            "verdict": "within"
+          },
+          "pr_auc": {
+            "better_by": 0.0048790075004302436
+          },
+          "brier": {
+            "better_by": 0.0004952077995079018,
+            "spread": 0.0010270851827607341,
+            "verdict": "within"
+          },
+          "log_loss": {
+            "better_by": 0.002213108690543475
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.003711106500139283,
+            "spread": 0.002803960539435213,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.007655417639848006
+          },
+          "brier": {
+            "better_by": 0.0019327963470558984,
+            "spread": 0.0010270851827607341,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.00606431517126077
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2009,
+      "settings": {
+        "stored": {
+          "auc": 0.7903428017383328,
+          "pr_auc": 0.5776044180998621,
+          "brier": 0.12433230886594382,
+          "log_loss": 0.4000024629511668,
+          "trees": 204,
+          "trees_grown": 244,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 43.29,
+          "late": 0.20506327951219586,
+          "mean_predicted": 0.20900473806186717,
+          "level_difference": 0.003941458549671317,
+          "brier_skill": 0.23728279834124388,
+          "top": {
+            "5": {
+              "flights": 32661,
+              "late": 28060,
+              "tied": 5,
+              "tied_inside": 2,
+              "late_share": 0.8591286243532041,
+              "held": 0.20948114968271744,
+              "times_the_year": 4.189578097048373
+            },
+            "10": {
+              "flights": 65322,
+              "late": 45133,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.6909310798812038,
+              "held": 0.3369391564016424,
+              "times_the_year": 3.369355457129084
+            },
+            "20": {
+              "flights": 130643,
+              "late": 68131,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.5215051705793652,
+              "held": 0.5086300858529302,
+              "times_the_year": 2.5431426426999546
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7980552748513638,
+          "pr_auc": 0.5919264333836269,
+          "brier": 0.12208462422015959,
+          "log_loss": 0.3937755871299078,
+          "trees": 196,
+          "trees_grown": 236,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 41.35,
+          "late": 0.20506327951219586,
+          "mean_predicted": 0.20352123856282017,
+          "level_difference": -0.0015420409493756837,
+          "brier_skill": 0.2510712316043334,
+          "top": {
+            "5": {
+              "flights": 32661,
+              "late": 28512,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.8729677597134197,
+              "held": 0.2128555431131019,
+              "times_the_year": 4.257065242446301
+            },
+            "10": {
+              "flights": 65322,
+              "late": 46180,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.7069593705030465,
+              "held": 0.34475550578574093,
+              "times_the_year": 3.4475181133587647
+            },
+            "20": {
+              "flights": 130643,
+              "late": 69962,
+              "tied": 2,
+              "tied_inside": 2,
+              "late_share": 0.5355204641657035,
+              "held": 0.5222993654348638,
+              "times_the_year": 2.611488831348053
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7993083643571648,
+          "pr_auc": 0.5953331849322624,
+          "brier": 0.12159333873664273,
+          "log_loss": 0.3924461003814212,
+          "trees": 685,
+          "trees_grown": 725,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 141.07,
+          "late": 0.20506327951219586,
+          "mean_predicted": 0.2022139611371486,
+          "level_difference": -0.0028493183750472606,
+          "brier_skill": 0.25408502498291174,
+          "top": {
+            "5": {
+              "flights": 32661,
+              "late": 28753,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.8803465907351276,
+              "held": 0.2146547219111609,
+              "times_the_year": 4.293048432802276
+            },
+            "10": {
+              "flights": 65322,
+              "late": 46541,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.7124858393803006,
+              "held": 0.34745054124673386,
+              "times_the_year": 3.4744681791647953
+            },
+            "20": {
+              "flights": 130643,
+              "late": 70205,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.5373804949365829,
+              "held": 0.524113475177305,
+              "times_the_year": 2.620559352288243
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.0077124731130310265,
+            "spread": 0.0026264879175306177,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.014322015283764866
+          },
+          "brier": {
+            "better_by": 0.0022476846457842314,
+            "spread": 0.0009918858350997095,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.006226875821259026
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.008965562618831968,
+            "spread": 0.0026264879175306177,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.017728766832400322
+          },
+          "brier": {
+            "better_by": 0.002738970129301091,
+            "spread": 0.0009918858350997095,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.007556362569745623
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2010,
+      "settings": {
+        "stored": {
+          "auc": 0.7928100923088672,
+          "pr_auc": 0.6093854589290423,
+          "brier": 0.13842022633644305,
+          "log_loss": 0.43474968277563275,
+          "trees": 150,
+          "trees_grown": 190,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 42.32,
+          "late": 0.23787599715542124,
+          "mean_predicted": 0.2105923748961937,
+          "level_difference": -0.027283622259227536,
+          "brier_skill": 0.23647494420340254,
+          "top": {
+            "5": {
+              "flights": 39444,
+              "late": 34450,
+              "tied": 3,
+              "tied_inside": 2,
+              "late_share": 0.8733901227056079,
+              "held": 0.18358352917352774,
+              "times_the_year": 3.671619386360198
+            },
+            "10": {
+              "flights": 78887,
+              "late": 58511,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7417064915638825,
+              "held": 0.311804234411387,
+              "times_the_year": 3.1180383915711896
+            },
+            "20": {
+              "flights": 157774,
+              "late": 92137,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.5839808840493363,
+              "held": 0.4909966800424187,
+              "times_the_year": 2.4549802881867913
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7931596197497166,
+          "pr_auc": 0.6121968530215867,
+          "brier": 0.13846945654097262,
+          "log_loss": 0.43578560230291835,
+          "trees": 495,
+          "trees_grown": 535,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 102.97,
+          "late": 0.23787599715542124,
+          "mean_predicted": 0.20363283084529057,
+          "level_difference": -0.03424316631013066,
+          "brier_skill": 0.23620339071981733,
+          "top": {
+            "5": {
+              "flights": 39444,
+              "late": 34858,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.8837339012270561,
+              "held": 0.18575775500524905,
+              "times_the_year": 3.7151032966543913
+            },
+            "10": {
+              "flights": 78887,
+              "late": 58871,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7462699811122239,
+              "held": 0.31372266896878814,
+              "times_the_year": 3.1372227128264347
+            },
+            "20": {
+              "flights": 157774,
+              "late": 92225,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5845386438830226,
+              "held": 0.49146563071200566,
+              "times_the_year": 2.4573250385624323
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7963751717295373,
+          "pr_auc": 0.6150407055323859,
+          "brier": 0.13760945459380747,
+          "log_loss": 0.43200037723257767,
+          "trees": 1073,
+          "trees_grown": 1113,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 233.08,
+          "late": 0.23787599715542124,
+          "mean_predicted": 0.20844968276819673,
+          "level_difference": -0.02942631438722451,
+          "brier_skill": 0.2409471557899484,
+          "top": {
+            "5": {
+              "flights": 39444,
+              "late": 34960,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.8863198458574181,
+              "held": 0.18630131146317938,
+              "times_the_year": 3.72597427422794
+            },
+            "10": {
+              "flights": 78887,
+              "late": 58929,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.7470052099839011,
+              "held": 0.31403175009192497,
+              "times_the_year": 3.1403135201397796
+            },
+            "20": {
+              "flights": 157774,
+              "late": 92429,
+              "tied": 5,
+              "tied_inside": 2,
+              "late_share": 0.5858316325883859,
+              "held": 0.49255274362786633,
+              "times_the_year": 2.4627605962514183
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.00034952744084937315,
+            "spread": 0.0019014078180147331,
+            "verdict": "within"
+          },
+          "pr_auc": {
+            "better_by": 0.0028113940925443837
+          },
+          "brier": {
+            "better_by": -4.9230204529571164e-05,
+            "spread": 0.0006609610881071759,
+            "verdict": "within"
+          },
+          "log_loss": {
+            "better_by": -0.0010359195272856003
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.003565079420670081,
+            "spread": 0.0019014078180147331,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.0056552466033436
+          },
+          "brier": {
+            "better_by": 0.0008107717426355798,
+            "spread": 0.0006609610881071759,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0027493055430550806
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2011,
+      "settings": {
+        "stored": {
+          "auc": 0.7781111478216338,
+          "pr_auc": 0.5998921590777054,
+          "brier": 0.14366923174715046,
+          "log_loss": 0.4490969038682728,
+          "trees": 153,
+          "trees_grown": 193,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 64.44,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.24326740767832364,
+          "level_difference": -0.002097740373028595,
+          "brier_skill": 0.22408520029225587,
+          "top": {
+            "5": {
+              "flights": 44902,
+              "late": 39331,
+              "tied": 5,
+              "tied_inside": 2,
+              "late_share": 0.8759298026813951,
+              "held": 0.17849654634075499,
+              "times_the_year": 3.5699031000852353
+            },
+            "10": {
+              "flights": 89804,
+              "late": 65795,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.7326511068549285,
+              "held": 0.2985985677071515,
+              "times_the_year": 2.9859624020506477
+            },
+            "20": {
+              "flights": 179607,
+              "late": 104297,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5806956299030661,
+              "held": 0.47333284924618557,
+              "times_the_year": 2.3666589754692176
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7799671392385995,
+          "pr_auc": 0.6017337530916897,
+          "brier": 0.14323894157693376,
+          "log_loss": 0.4475830589435207,
+          "trees": 179,
+          "trees_grown": 219,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 54.22,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.24469216050399079,
+          "level_difference": -0.0006729875473614477,
+          "brier_skill": 0.22640906955208107,
+          "top": {
+            "5": {
+              "flights": 44902,
+              "late": 39471,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.8790477038884682,
+              "held": 0.17913191072222778,
+              "times_the_year": 3.582610288664522
+            },
+            "10": {
+              "flights": 89804,
+              "late": 65941,
+              "tied": 4,
+              "tied_inside": 3,
+              "late_share": 0.7342768696271881,
+              "held": 0.29926116199068736,
+              "times_the_year": 2.9925882932384185
+            },
+            "20": {
+              "flights": 179607,
+              "late": 104399,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.5812635364991342,
+              "held": 0.4737957575812586,
+              "times_the_year": 2.368973511989902
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.780920672097088,
+          "pr_auc": 0.6029649459052752,
+          "brier": 0.14299370291345267,
+          "log_loss": 0.44686089543610447,
+          "trees": 703,
+          "trees_grown": 743,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 212.28,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.2441512591023259,
+          "level_difference": -0.001213888949026326,
+          "brier_skill": 0.22773353065026813,
+          "top": {
+            "5": {
+              "flights": 44902,
+              "late": 39480,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.8792481403946372,
+              "held": 0.17917275557532245,
+              "times_the_year": 3.5834271793589045
+            },
+            "10": {
+              "flights": 89804,
+              "late": 66111,
+              "tied": 4,
+              "tied_inside": 3,
+              "late_share": 0.7361698810743397,
+              "held": 0.30003267588247573,
+              "times_the_year": 3.0003033720187
+            },
+            "20": {
+              "flights": 179607,
+              "late": 104570,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5822156152043072,
+              "held": 0.4745718097900575,
+              "times_the_year": 2.372853764392227
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.0018559914169656855,
+            "spread": 0.001051367681000115,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.0018415940139843157
+          },
+          "brier": {
+            "better_by": 0.0004302901702167017,
+            "spread": 0.00039124442477975196,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0015138449247520946
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.0028095242754542227,
+            "spread": 0.001051367681000115,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.003072786827569729
+          },
+          "brier": {
+            "better_by": 0.000675528833697786,
+            "spread": 0.00039124442477975196,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0022360084321683127
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2012,
+      "settings": {
+        "stored": {
+          "auc": 0.7672909703551674,
+          "pr_auc": 0.5459259191217601,
+          "brier": 0.1352660062622379,
+          "log_loss": 0.4291583105848933,
+          "trees": 257,
+          "trees_grown": 297,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 98.05,
+          "late": 0.21467890882071966,
+          "mean_predicted": 0.22451039008443174,
+          "level_difference": 0.009831481263712083,
+          "brier_skill": 0.19767185506541707,
+          "top": {
+            "5": {
+              "flights": 47105,
+              "late": 37684,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.8,
+              "held": 0.18632477787282015,
+              "times_the_year": 3.726495557456403
+            },
+            "10": {
+              "flights": 94210,
+              "late": 61282,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.6504829635919753,
+              "held": 0.3030027342533214,
+              "times_the_year": 3.030027342533214
+            },
+            "20": {
+              "flights": 188420,
+              "late": 95731,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5080723914658741,
+              "held": 0.4733323774159576,
+              "times_the_year": 2.366661887079788
+            }
+          }
+        },
+        "single": {
+          "auc": 0.7703487875763982,
+          "pr_auc": 0.5503537932354717,
+          "brier": 0.13450587658732704,
+          "log_loss": 0.4265063128087719,
+          "trees": 573,
+          "trees_grown": 613,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 167.57,
+          "late": 0.21467890882071966,
+          "mean_predicted": 0.22335138817695327,
+          "level_difference": 0.008672479356233609,
+          "brier_skill": 0.20218055203099905,
+          "top": {
+            "5": {
+              "flights": 47105,
+              "late": 38190,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.8107419594522874,
+              "held": 0.188826644383903,
+              "times_the_year": 3.7765328876780604
+            },
+            "10": {
+              "flights": 94210,
+              "late": 61702,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.6549410890563634,
+              "held": 0.30507938234552456,
+              "times_the_year": 3.0507938234552454
+            },
+            "20": {
+              "flights": 188420,
+              "late": 96091,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5099830166648975,
+              "held": 0.47511236149498887,
+              "times_the_year": 2.375561807474944
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7712623890967218,
+          "pr_auc": 0.5524600571967191,
+          "brier": 0.13415333939318708,
+          "log_loss": 0.4255800402938757,
+          "trees": 960,
+          "trees_grown": 1000,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 333.2,
+          "late": 0.21467890882071966,
+          "mean_predicted": 0.22283325936664794,
+          "level_difference": 0.00815435054592828,
+          "brier_skill": 0.20427162073932192,
+          "top": {
+            "5": {
+              "flights": 47105,
+              "late": 38313,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.8133531472242862,
+              "held": 0.18943480561090537,
+              "times_the_year": 3.7886961122181075
+            },
+            "10": {
+              "flights": 94210,
+              "late": 61872,
+              "tied": 2,
+              "tied_inside": 1,
+              "late_share": 0.6567455684109967,
+              "held": 0.30591993038284493,
+              "times_the_year": 3.0591993038284495
+            },
+            "20": {
+              "flights": 188420,
+              "late": 96292,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.511049782401019,
+              "held": 0.47610618593911463,
+              "times_the_year": 2.3805309296955732
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.003057817221230885,
+            "spread": 0.000811925361825172,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.004427874113711594
+          },
+          "brier": {
+            "better_by": 0.0007601296749108477,
+            "spread": 0.00025936702675968815,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0026519977761214064
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.003971418741554489,
+            "spread": 0.000811925361825172,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.006534138074958951
+          },
+          "brier": {
+            "better_by": 0.0011126668690508157,
+            "spread": 0.00025936702675968815,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0035782702910175934
+          }
+        }
+      }
+    },
+    {
+      "horizon": "H-1",
+      "test_year": 2013,
+      "settings": {
+        "stored": {
+          "auc": 0.7577630758757992,
+          "pr_auc": 0.4672379305777394,
+          "brier": 0.11284977593342987,
+          "log_loss": 0.3727012785539832,
+          "trees": 365,
+          "trees_grown": 405,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 144.39,
+          "late": 0.16281497911236797,
+          "mean_predicted": 0.1687702255326387,
+          "level_difference": 0.005955246420270732,
+          "brier_skill": 0.17208663391484524,
+          "top": {
+            "5": {
+              "flights": 44680,
+              "late": 30125,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.6742390331244404,
+              "held": 0.20705890439205443,
+              "times_the_year": 4.14113637946733
+            },
+            "10": {
+              "flights": 89360,
+              "late": 47202,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.5282229185317816,
+              "held": 0.3244346690494192,
+              "times_the_year": 3.244314014665841
+            },
+            "20": {
+              "flights": 178719,
+              "late": 71293,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.39891113983404114,
+              "held": 0.49001993264141863,
+              "times_the_year": 2.4500886958240473
+            }
+          }
+        },
+        "single": {
+          "auc": 0.76125024768639,
+          "pr_auc": 0.4729031767160771,
+          "brier": 0.1121912443749526,
+          "log_loss": 0.3706621734136691,
+          "trees": 711,
+          "trees_grown": 751,
+          "limit": 1200,
+          "near_limit": false,
+          "seconds": 239.58,
+          "late": 0.16281497911236797,
+          "mean_predicted": 0.16698180395257942,
+          "level_difference": 0.004166824840211442,
+          "brier_skill": 0.17691789808655112,
+          "top": {
+            "5": {
+              "flights": 44680,
+              "late": 30619,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.6852954341987466,
+              "held": 0.21045432675785278,
+              "times_the_year": 4.209044142835192
+            },
+            "10": {
+              "flights": 89360,
+              "late": 47641,
+              "tied": 4,
+              "tied_inside": 4,
+              "late_share": 0.5331356311548792,
+              "held": 0.32745205856072584,
+              "times_the_year": 3.2744876058788894
+            },
+            "20": {
+              "flights": 178719,
+              "late": 71844,
+              "tied": 3,
+              "tied_inside": 1,
+              "late_share": 0.4019941919997314,
+              "held": 0.493807134510963,
+              "times_the_year": 2.4690246204084954
+            }
+          }
+        },
+        "chosen": {
+          "auc": 0.7636883928113176,
+          "pr_auc": 0.4763338907476681,
+          "brier": 0.11183806974861665,
+          "log_loss": 0.3695296123724436,
+          "trees": 1251,
+          "trees_grown": 1291,
+          "limit": 3000,
+          "near_limit": false,
+          "seconds": 491.2,
+          "late": 0.16281497911236797,
+          "mean_predicted": 0.16769453636497272,
+          "level_difference": 0.004879557252604749,
+          "brier_skill": 0.17950893551916558,
+          "top": {
+            "5": {
+              "flights": 44680,
+              "late": 30805,
+              "tied": 3,
+              "tied_inside": 3,
+              "late_share": 0.6894583706356312,
+              "held": 0.21173276513849748,
+              "times_the_year": 4.234612652929165
+            },
+            "10": {
+              "flights": 89360,
+              "late": 48017,
+              "tied": 4,
+              "tied_inside": 2,
+              "late_share": 0.5373433303491495,
+              "held": 0.33003642862052374,
+              "times_the_year": 3.300331046188926
+            },
+            "20": {
+              "flights": 178719,
+              "late": 72238,
+              "tied": 1,
+              "tied_inside": 1,
+              "late_share": 0.4041987701363593,
+              "held": 0.49651522441404905,
+              "times_the_year": 2.482565009312801
+            }
+          }
+        }
+      },
+      "against_stored": {
+        "single": {
+          "auc": {
+            "better_by": 0.0034871718105908833,
+            "spread": 0.0011218439271569736,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.005665246138337743
+          },
+          "brier": {
+            "better_by": 0.0006585315584772683,
+            "spread": 0.0003127828016449147,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.0020391051403141347
+          }
+        },
+        "chosen": {
+          "auc": {
+            "better_by": 0.005925316935518454,
+            "spread": 0.0011218439271569736,
+            "verdict": "gain"
+          },
+          "pr_auc": {
+            "better_by": 0.009095960169928696
+          },
+          "brier": {
+            "better_by": 0.0010117061848132214,
+            "spread": 0.0003127828016449147,
+            "verdict": "gain"
+          },
+          "log_loss": {
+            "better_by": 0.003171666181539634
+          }
+        }
+      }
+    }
+  ]
+}

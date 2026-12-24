@@ -96,7 +96,7 @@ xgboost-tuning *args:
     uv run python -m airline_delays.prediction.xgboost_tuning {{args}}
 
 [group('7-prediction')]
-[doc('[Extension] Two checks before the searched settings are adopted: single, freeze, then a commit of the candidates, then path; makes only the fits the file of fits lacks -> reports/prediction/')]
+[doc('[Extension] Two checks before the searched settings are adopted: single, freeze, then a commit of the candidates, then path, about 75 minutes in all; makes only the fits the file of fits lacks -> reports/prediction/')]
 xgboost-adoption *args:
     uv run python -m airline_delays.prediction.xgboost_adoption {{args}}
 

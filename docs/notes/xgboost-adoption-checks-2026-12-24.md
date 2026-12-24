@@ -164,7 +164,234 @@ matter.
 
 ## Results
 
-Not yet run.
+Read from `reports/prediction/xgboost_adoption.json`, which the module wrote. The page
+`reports/prediction/xgboost_adoption.md` has every table that the protocol names. This section
+gives readings and no interpretation.
+
+### Check 1 and the candidates
+
+Means over five seeds and the scored years 2004 and 2005.
+
+| horizon | setting | log loss | spread | AUC | PR-AUC | Brier | trees kept |
+|---|---|---|---|---|---|---|---|
+| D-1 | stored, `trial-00` | 0.47997 | 0.00104 | 0.7274 | 0.4226 | 0.1563 | 58 to 102 |
+| D-1 | single change | 0.47132 | 0.00143 | 0.7388 | 0.4552 | 0.1528 | 60 to 228 |
+| D-1 | chosen, `trial-18` | 0.46888 | 0.00022 | 0.7407 | 0.4616 | 0.1518 | 207 to 777 |
+| H-1 | stored, `trial-00` | 0.40569 | 0.00133 | 0.8102 | 0.6352 | 0.1274 | 63 to 141 |
+| H-1 | single change | 0.39746 | 0.00083 | 0.8183 | 0.6503 | 0.1246 | 125 to 354 |
+| H-1 | chosen, `trial-11` | 0.39553 | 0.00093 | 0.8207 | 0.6541 | 0.1239 | 377 to 827 |
+
+| horizon | lead of the chosen | larger spread | single change is level | candidate |
+|---|---|---|---|---|
+| D-1 | +0.00244 | 0.00143 | no | chosen |
+| H-1 | +0.00194 | 0.00093 | no | chosen |
+
+The single change is not level at either horizon. The candidate is the chosen settings at both. The
+candidates were committed at `b68ad2d`, before any fit of check 2.
+
+### Gate 0
+
+The stored setting fitted again gives the trees, the AUC, the PR-AUC and the Brier score of
+`reports/prediction/rolling.json` in every digit in all 16 cells.
+
+### Check 2: the counts and the criterion
+
+One seed on the predictor's own path, against the stored setting on the same path. A gain or a loss
+is wider than the spread of the stored setting's five seeds in the search.
+
+| horizon | setting | role | score | gain | within | loss |
+|---|---|---|---|---|---|---|
+| D-1 | single change | beside it | AUC | 6 of 8 | 1 of 8 | 1 of 8 |
+| D-1 | single change | beside it | Brier | 5 of 8 | 2 of 8 | 1 of 8 |
+| D-1 | chosen | candidate | AUC | 7 of 8 | 1 of 8 | 0 of 8 |
+| D-1 | chosen | candidate | Brier | 7 of 8 | 1 of 8 | 0 of 8 |
+| H-1 | single change | beside it | AUC | 5 of 8 | 2 of 8 | 1 of 8 |
+| H-1 | single change | beside it | Brier | 5 of 8 | 2 of 8 | 1 of 8 |
+| H-1 | chosen | candidate | AUC | 7 of 8 | 1 of 8 | 0 of 8 |
+| H-1 | chosen | candidate | Brier | 7 of 8 | 1 of 8 | 0 of 8 |
+
+| horizon | candidate | criterion |
+|---|---|---|
+| D-1 | chosen | met |
+| H-1 | chosen | met |
+
+The differences to the stored setting over the eight years. Positive is better in every score.
+PR-AUC and log loss have no rule.
+
+| horizon | setting | score | above zero | smallest | mean | largest |
+|---|---|---|---|---|---|---|
+| D-1 | single change | AUC | 7 of 8 | -0.0166 | +0.0017 | +0.0057 |
+| D-1 | single change | PR-AUC | 7 of 8 | -0.0167 | +0.0068 | +0.0140 |
+| D-1 | single change | Brier | 7 of 8 | -0.0030 | +0.0007 | +0.0027 |
+| D-1 | single change | log loss | 7 of 8 | -0.0096 | +0.0018 | +0.0068 |
+| D-1 | chosen | AUC | 8 of 8 | +0.0028 | +0.0062 | +0.0114 |
+| D-1 | chosen | PR-AUC | 8 of 8 | +0.0070 | +0.0137 | +0.0212 |
+| D-1 | chosen | Brier | 8 of 8 | +0.0007 | +0.0022 | +0.0052 |
+| D-1 | chosen | log loss | 8 of 8 | +0.0017 | +0.0055 | +0.0115 |
+| H-1 | single change | AUC | 7 of 8 | -0.0034 | +0.0024 | +0.0077 |
+| H-1 | single change | PR-AUC | 7 of 8 | -0.0058 | +0.0039 | +0.0143 |
+| H-1 | single change | Brier | 6 of 8 | -0.0022 | +0.0006 | +0.0024 |
+| H-1 | single change | log loss | 6 of 8 | -0.0061 | +0.0019 | +0.0073 |
+| H-1 | chosen | AUC | 7 of 8 | -0.0002 | +0.0044 | +0.0090 |
+| H-1 | chosen | PR-AUC | 7 of 8 | -0.0034 | +0.0067 | +0.0177 |
+| H-1 | chosen | Brier | 7 of 8 | -0.0008 | +0.0013 | +0.0032 |
+| H-1 | chosen | log loss | 7 of 8 | -0.0015 | +0.0040 | +0.0084 |
+
+### AUC, cell by cell
+
+| horizon | test year | stored | single change | chosen | single change better by | chosen better by | spread | reading, single change | reading, chosen |
+|---|---|---|---|---|---|---|---|---|---|
+| D-1 | 2006 | 0.7292 | 0.7126 | 0.7378 | -0.0166 | +0.0086 | 0.0046 | loss | gain |
+| D-1 | 2007 | 0.7400 | 0.7439 | 0.7514 | +0.0039 | +0.0114 | 0.0010 | gain | gain |
+| D-1 | 2008 | 0.7276 | 0.7296 | 0.7322 | +0.0021 | +0.0046 | 0.0014 | gain | gain |
+| D-1 | 2009 | 0.7326 | 0.7383 | 0.7377 | +0.0057 | +0.0051 | 0.0015 | gain | gain |
+| D-1 | 2010 | 0.7250 | 0.7302 | 0.7304 | +0.0052 | +0.0053 | 0.0057 | within | within |
+| D-1 | 2011 | 0.7170 | 0.7208 | 0.7198 | +0.0037 | +0.0028 | 0.0017 | gain | gain |
+| D-1 | 2012 | 0.7180 | 0.7227 | 0.7224 | +0.0048 | +0.0044 | 0.0017 | gain | gain |
+| D-1 | 2013 | 0.7175 | 0.7225 | 0.7248 | +0.0049 | +0.0072 | 0.0007 | gain | gain |
+| H-1 | 2006 | 0.8238 | 0.8204 | 0.8237 | -0.0034 | -0.0002 | 0.0016 | loss | within |
+| H-1 | 2007 | 0.8235 | 0.8276 | 0.8299 | +0.0041 | +0.0065 | 0.0021 | gain | gain |
+| H-1 | 2008 | 0.7924 | 0.7946 | 0.7961 | +0.0021 | +0.0037 | 0.0028 | within | gain |
+| H-1 | 2009 | 0.7903 | 0.7981 | 0.7993 | +0.0077 | +0.0090 | 0.0026 | gain | gain |
+| H-1 | 2010 | 0.7928 | 0.7932 | 0.7964 | +0.0003 | +0.0036 | 0.0019 | within | gain |
+| H-1 | 2011 | 0.7781 | 0.7800 | 0.7809 | +0.0019 | +0.0028 | 0.0011 | gain | gain |
+| H-1 | 2012 | 0.7673 | 0.7703 | 0.7713 | +0.0031 | +0.0040 | 0.0008 | gain | gain |
+| H-1 | 2013 | 0.7578 | 0.7613 | 0.7637 | +0.0035 | +0.0059 | 0.0011 | gain | gain |
+
+### Brier, cell by cell
+
+| horizon | test year | stored | single change | chosen | single change better by | chosen better by | spread | reading, single change | reading, chosen |
+|---|---|---|---|---|---|---|---|---|---|
+| D-1 | 2006 | 0.1898 | 0.1927 | 0.1846 | -0.0030 | +0.0052 | 0.0021 | loss | gain |
+| D-1 | 2007 | 0.2064 | 0.2037 | 0.2015 | +0.0027 | +0.0050 | 0.0020 | gain | gain |
+| D-1 | 2008 | 0.1791 | 0.1785 | 0.1766 | +0.0006 | +0.0024 | 0.0013 | within | gain |
+| D-1 | 2009 | 0.1408 | 0.1395 | 0.1395 | +0.0013 | +0.0013 | 0.0004 | gain | gain |
+| D-1 | 2010 | 0.1599 | 0.1587 | 0.1586 | +0.0012 | +0.0013 | 0.0022 | within | within |
+| D-1 | 2011 | 0.1631 | 0.1624 | 0.1624 | +0.0008 | +0.0007 | 0.0004 | gain | gain |
+| D-1 | 2012 | 0.1501 | 0.1490 | 0.1493 | +0.0011 | +0.0008 | 0.0003 | gain | gain |
+| D-1 | 2013 | 0.1233 | 0.1222 | 0.1220 | +0.0011 | +0.0013 | 0.0001 | gain | gain |
+| H-1 | 2006 | 0.1473 | 0.1495 | 0.1481 | -0.0022 | -0.0008 | 0.0015 | loss | within |
+| H-1 | 2007 | 0.1679 | 0.1654 | 0.1647 | +0.0024 | +0.0032 | 0.0011 | gain | gain |
+| H-1 | 2008 | 0.1536 | 0.1531 | 0.1516 | +0.0005 | +0.0019 | 0.0010 | within | gain |
+| H-1 | 2009 | 0.1243 | 0.1221 | 0.1216 | +0.0022 | +0.0027 | 0.0010 | gain | gain |
+| H-1 | 2010 | 0.1384 | 0.1385 | 0.1376 | -0.0000 | +0.0008 | 0.0007 | within | gain |
+| H-1 | 2011 | 0.1437 | 0.1432 | 0.1430 | +0.0004 | +0.0007 | 0.0004 | gain | gain |
+| H-1 | 2012 | 0.1353 | 0.1345 | 0.1342 | +0.0008 | +0.0011 | 0.0003 | gain | gain |
+| H-1 | 2013 | 0.1128 | 0.1122 | 0.1118 | +0.0007 | +0.0010 | 0.0003 | gain | gain |
+
+### What is described, with no rule on it
+
+PR-AUC and log loss by cell are on the page.
+
+**The Brier score against the year's share.** One minus the ratio of the Brier score to that of
+always answering the test year's share of late flights.
+
+| horizon | test year | stored | single change | chosen |
+|---|---|---|---|---|
+| D-1 | 2006 | +0.0993 | +0.0851 | +0.1238 |
+| D-1 | 2007 | +0.1469 | +0.1583 | +0.1675 |
+| D-1 | 2008 | +0.1235 | +0.1263 | +0.1354 |
+| D-1 | 2009 | +0.1363 | +0.1442 | +0.1444 |
+| D-1 | 2010 | +0.1180 | +0.1248 | +0.1251 |
+| D-1 | 2011 | +0.1190 | +0.1232 | +0.1227 |
+| D-1 | 2012 | +0.1097 | +0.1160 | +0.1145 |
+| D-1 | 2013 | +0.0955 | +0.1037 | +0.1052 |
+| H-1 | 2006 | +0.3007 | +0.2905 | +0.2971 |
+| H-1 | 2007 | +0.3064 | +0.3165 | +0.3196 |
+| H-1 | 2008 | +0.2483 | +0.2507 | +0.2577 |
+| H-1 | 2009 | +0.2373 | +0.2511 | +0.2541 |
+| H-1 | 2010 | +0.2365 | +0.2362 | +0.2409 |
+| H-1 | 2011 | +0.2241 | +0.2264 | +0.2277 |
+| H-1 | 2012 | +0.1977 | +0.2022 | +0.2043 |
+| H-1 | 2013 | +0.1721 | +0.1769 | +0.1795 |
+
+**The level.** The mean predicted risk minus the test year's share of late flights.
+
+| horizon | test year | stored | single change | chosen |
+|---|---|---|---|---|
+| D-1 | 2006 | -0.0774 | -0.0784 | -0.0678 |
+| D-1 | 2007 | -0.0632 | -0.0544 | -0.0576 |
+| D-1 | 2008 | +0.0380 | +0.0403 | +0.0282 |
+| D-1 | 2009 | +0.0126 | +0.0024 | +0.0064 |
+| D-1 | 2010 | -0.0219 | -0.0236 | -0.0287 |
+| D-1 | 2011 | +0.0024 | +0.0064 | +0.0043 |
+| D-1 | 2012 | +0.0144 | +0.0137 | +0.0162 |
+| D-1 | 2013 | +0.0107 | +0.0064 | +0.0096 |
+| H-1 | 2006 | -0.0486 | -0.0582 | -0.0514 |
+| H-1 | 2007 | -0.0431 | -0.0375 | -0.0403 |
+| H-1 | 2008 | +0.0197 | +0.0239 | +0.0169 |
+| H-1 | 2009 | +0.0039 | -0.0015 | -0.0028 |
+| H-1 | 2010 | -0.0273 | -0.0342 | -0.0294 |
+| H-1 | 2011 | -0.0021 | -0.0007 | -0.0012 |
+| H-1 | 2012 | +0.0098 | +0.0087 | +0.0082 |
+| H-1 | 2013 | +0.0060 | +0.0042 | +0.0049 |
+
+**The top of the ranking.** The first 10% of the flights. `late` is the share of them that were late,
+`held` the share of all late flights that they hold, and `times` the first divided by the year's
+share. The page has the same table for the first 5% and 20%.
+
+| horizon | test year | share late | late, stored | late, single change | late, chosen | held, stored | held, single change | held, chosen | times, stored | times, single change | times, chosen |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| D-1 | 2006 | 0.3017 | 0.6172 | 0.6007 | 0.6514 | 0.2046 | 0.1991 | 0.2159 | 2.05 | 1.99 | 2.16 |
+| D-1 | 2007 | 0.4106 | 0.7446 | 0.7564 | 0.7717 | 0.1814 | 0.1842 | 0.1879 | 1.81 | 1.84 | 1.88 |
+| D-1 | 2008 | 0.2862 | 0.6243 | 0.6388 | 0.6378 | 0.2182 | 0.2232 | 0.2229 | 2.18 | 2.23 | 2.23 |
+| D-1 | 2009 | 0.2051 | 0.5533 | 0.5594 | 0.5629 | 0.2698 | 0.2728 | 0.2745 | 2.70 | 2.73 | 2.75 |
+| D-1 | 2010 | 0.2379 | 0.5610 | 0.5749 | 0.5768 | 0.2358 | 0.2417 | 0.2425 | 2.36 | 2.42 | 2.42 |
+| D-1 | 2011 | 0.2454 | 0.5739 | 0.5756 | 0.5768 | 0.2339 | 0.2346 | 0.2351 | 2.34 | 2.35 | 2.35 |
+| D-1 | 2012 | 0.2147 | 0.5196 | 0.5277 | 0.5242 | 0.2420 | 0.2458 | 0.2442 | 2.42 | 2.46 | 2.44 |
+| D-1 | 2013 | 0.1628 | 0.4264 | 0.4364 | 0.4393 | 0.2619 | 0.2681 | 0.2698 | 2.62 | 2.68 | 2.70 |
+| H-1 | 2006 | 0.3017 | 0.9056 | 0.9105 | 0.9078 | 0.3002 | 0.3018 | 0.3009 | 3.00 | 3.02 | 3.01 |
+| H-1 | 2007 | 0.4106 | 0.9716 | 0.9720 | 0.9725 | 0.2366 | 0.2367 | 0.2369 | 2.37 | 2.37 | 2.37 |
+| H-1 | 2008 | 0.2862 | 0.8239 | 0.8332 | 0.8387 | 0.2879 | 0.2912 | 0.2931 | 2.88 | 2.91 | 2.93 |
+| H-1 | 2009 | 0.2051 | 0.6909 | 0.7070 | 0.7125 | 0.3369 | 0.3448 | 0.3475 | 3.37 | 3.45 | 3.47 |
+| H-1 | 2010 | 0.2379 | 0.7417 | 0.7463 | 0.7470 | 0.3118 | 0.3137 | 0.3140 | 3.12 | 3.14 | 3.14 |
+| H-1 | 2011 | 0.2454 | 0.7327 | 0.7343 | 0.7362 | 0.2986 | 0.2993 | 0.3000 | 2.99 | 2.99 | 3.00 |
+| H-1 | 2012 | 0.2147 | 0.6505 | 0.6549 | 0.6567 | 0.3030 | 0.3051 | 0.3059 | 3.03 | 3.05 | 3.06 |
+| H-1 | 2013 | 0.1628 | 0.5282 | 0.5331 | 0.5373 | 0.3244 | 0.3275 | 0.3300 | 3.24 | 3.27 | 3.30 |
+
+In 61 of the 144 cuts the last probability taken is shared by flights that were left out. At most 8
+flights share it.
+
+**The trees and the seconds.** No fit ended within 40 rounds of its limit of trees.
+
+| horizon | test year | trees, stored | trees, single change | trees, chosen | seconds, stored | seconds, single change | seconds, chosen |
+|---|---|---|---|---|---|---|---|
+| D-1 | 2006 | 64 | 119 | 266 | 12.0 | 17.3 | 30.2 |
+| D-1 | 2007 | 51 | 53 | 198 | 16.7 | 13.2 | 28.8 |
+| D-1 | 2008 | 78 | 89 | 617 | 18.7 | 19.1 | 83.1 |
+| D-1 | 2009 | 94 | 103 | 316 | 25.3 | 25.3 | 60.0 |
+| D-1 | 2010 | 121 | 127 | 561 | 34.1 | 33.7 | 114.2 |
+| D-1 | 2011 | 103 | 134 | 329 | 44.3 | 43.7 | 93.3 |
+| D-1 | 2012 | 258 | 259 | 470 | 108.6 | 80.9 | 145.4 |
+| D-1 | 2013 | 314 | 458 | 716 | 124.7 | 145.7 | 239.3 |
+| H-1 | 2006 | 63 | 127 | 238 | 12.5 | 21.5 | 34.6 |
+| H-1 | 2007 | 50 | 83 | 239 | 15.1 | 16.8 | 40.9 |
+| H-1 | 2008 | 108 | 181 | 454 | 24.9 | 31.7 | 81.3 |
+| H-1 | 2009 | 204 | 196 | 685 | 43.3 | 41.4 | 141.1 |
+| H-1 | 2010 | 150 | 495 | 1073 | 42.3 | 103.0 | 233.1 |
+| H-1 | 2011 | 153 | 179 | 703 | 64.4 | 54.2 | 212.3 |
+| H-1 | 2012 | 257 | 573 | 960 | 98.0 | 167.6 | 333.2 |
+| H-1 | 2013 | 365 | 711 | 1251 | 144.4 | 239.6 | 491.2 |
+
+### The time
+
+| check | fits | minutes fitting | minutes with scoring | minutes on the clock |
+|---|---|---|---|---|
+| 1 | 20 | 2.5 | 2.8 | 2.8 |
+| 2 | 48 | 70.8 | 72.1 | 72.8 |
+
+After the first test year check 2 was estimated at 1.67 hours. The limit was six.
+
+### Departures
+
+None from the protocol. Two notes on the code:
+
+1. Two functions of `src/airline_delays/prediction/xgboost_tuning.py` took one optional argument each,
+   so that this module could use them: the function that makes a fit, and the names of the stages to
+   time. Without the argument they do what they did, and the report of the search, written again, is
+   the same.
+2. After the fits one blank line was added to the page of readings. The page was written again from
+   the stored fits, and `xgboost_adoption.json` is the same.
 
 ## Discussion
 
