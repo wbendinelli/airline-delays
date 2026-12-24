@@ -325,7 +325,8 @@ before any test year was read. In AUC the chosen ones are better by more than th
 spread of the seeds in 7 of the eight test years on the day ahead, and in 6 with
 the inbound delay known. In Brier they are better by that much in 7 at both
 horizons, and worse by that much in none. The criterion fixed in advance is met at
-both. The predictor still has its stored settings, and the stored run is unchanged.
+both. It does not read PR-AUC, which has one loss, in 2006 with the inbound delay
+known. The predictor still has its stored settings, and the stored run is unchanged.
 Section 10 of the same appendix has the readings.
 <!-- Place of the reviewer's discussion of the tuning -->
 

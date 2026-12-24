@@ -424,15 +424,18 @@ than the spread of the stored setting's five seeds.
 |---|---|---|---|---|
 | day ahead | AUC | 7 | 1 | 0 |
 | day ahead | Brier | 7 | 1 | 0 |
+| day ahead | PR-AUC | 7 | 1 | 0 |
 | inbound delay known | AUC | 6 | 2 | 0 |
 | inbound delay known | Brier | 7 | 1 | 0 |
+| inbound delay known | PR-AUC | 7 | 0 | 1 |
 
 *Test years out of eight (`prediction.tuning.horizons` in `reports/summary.json`).*
 
 The criterion fixed in advance asks for a gain in AUC in more than half of the
-years and a loss in Brier in none. It is met at both horizons. In one of the
-sixteen cells, 2006 with the inbound delay known, the chosen setting has the worse
-mean in both scores, within the spread.
+years and a loss in Brier in none. It is met at both horizons. PR-AUC is not part of
+it. In one of the sixteen cells, 2006 with the inbound delay known, the chosen
+setting has the worse mean in all three scores: within the spread in AUC and in
+Brier, and a loss in PR-AUC.
 
 **The cost.** The chosen settings keep more trees and take longer to fit.
 

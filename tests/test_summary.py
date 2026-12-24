@@ -105,7 +105,7 @@ def test_the_search_over_the_settings_is_what_its_fits_say(built: dict) -> None:
             ]
             for setting in ("stored", "chosen")
             for year in range(2006, 2014)
-            for score in ("auc", "brier")
+            for score in ("auc", "pr_auc", "brier")
         }
         assert {len(values) for values in scores.values()} == {5}
         means = {key: sum(values) / 5 for key, values in scores.items()}
@@ -113,7 +113,7 @@ def test_the_search_over_the_settings_is_what_its_fits_say(built: dict) -> None:
             aucs = [means[setting, year, "auc"] for year in range(2006, 2014)]
             assert entry[setting]["auc_min"] == pytest.approx(min(aucs), abs=1e-12)
             assert entry[setting]["auc_max"] == pytest.approx(max(aucs), abs=1e-12)
-        for score, sign in (("auc", 1), ("brier", -1)):
+        for score, sign in (("auc", 1), ("pr_auc", 1), ("brier", -1)):
             counts = {"gain": 0, "within": 0, "loss": 0}
             for year in range(2006, 2014):
                 stored = scores["stored", year, score]

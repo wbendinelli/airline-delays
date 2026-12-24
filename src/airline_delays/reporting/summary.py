@@ -503,7 +503,7 @@ def _tuning() -> dict[str, Any]:
     `rolling` and come from one seed. `chosen` is the setting the search kept. Each AUC range is
     over the test years, of the mean of the five seeds. The counts say in how many test years the
     chosen setting is better or worse than the stored one by more than the spread of the stored
-    one's seeds. `gate_0` compares seed 0 of `stored` with the stored run.
+    one's seeds; the criterion reads AUC and Brier, not PR-AUC. `gate_0` compares seed 0 of `stored` with the stored run.
     """
     report = _json(paths.PREDICTION_REPORTS / "xgboost_tuning.json")
     horizons: dict[str, Any] = {}
@@ -520,7 +520,7 @@ def _tuning() -> dict[str, Any]:
                 "trees_max": max(trees),
                 "minutes_fitting": sum(cell["seconds"][setting] for cell in cells) / 60,
             }
-        for score in ("auc", "brier"):
+        for score in ("auc", "pr_auc", "brier"):
             entry[score] = {key: reading[score][key] for key in ("gain", "within", "loss")}
         horizons[horizon] = entry | {"criterion_met": reading["criterion_met"]}
     gate = report["gate_0"]

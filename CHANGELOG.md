@@ -134,7 +134,8 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   each before any fit on a test year. On 2006 to 2013, means of five seeds, the
   chosen settings gain on the stored ones in AUC in 7 of the eight years on the day
   ahead and in 6 with the inbound delay known, and lose in Brier in none. The
-  criterion fixed in advance is met at both horizons. The predictor's settings and
+  criterion fixed in advance is met at both horizons. PR-AUC, which it does not
+  read, has one loss, in 2006 with the inbound delay known. The predictor's settings and
   its stored run do not change.
   `src/airline_delays/prediction/xgboost_tuning.py` is the code, `just xgboost-tuning`
   runs it, `reports/prediction/xgboost_tuning.md` has the readings with the choice

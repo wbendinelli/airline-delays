@@ -159,7 +159,8 @@ questions about the predictor. None changes its stored run.
   before any test year was read. Against the stored settings, fitted again under the
   same rule and five seeds, the chosen ones gain in AUC in 7 of the eight test years
   on the day ahead and in 6 with the inbound delay known. They lose in Brier in none.
-  The criterion fixed in advance is met at both horizons. The predictor keeps its
+  The criterion fixed in advance is met at both horizons. PR-AUC, which it does not
+  read, has one loss, in 2006 with the inbound delay known. The predictor keeps its
   stored settings. [Appendix A](appendix-a-delay-prediction.md), section 10, has the
   readings and `docs/notes/xgboost-tuning-2026-12-24.md` the protocol.
 

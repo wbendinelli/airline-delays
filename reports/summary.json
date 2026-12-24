@@ -1911,6 +1911,11 @@
       "within": 1,
       "loss": 0
      },
+     "pr_auc": {
+      "gain": 7,
+      "within": 1,
+      "loss": 0
+     },
      "brier": {
       "gain": 7,
       "within": 1,
@@ -1937,6 +1942,11 @@
       "gain": 6,
       "within": 2,
       "loss": 0
+     },
+     "pr_auc": {
+      "gain": 7,
+      "within": 0,
+      "loss": 1
      },
      "brier": {
       "gain": 7,
@@ -2203,7 +2213,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "fe97651",
+  "git_commit": "293aca5",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

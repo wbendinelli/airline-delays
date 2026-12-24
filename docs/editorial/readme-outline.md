@@ -150,7 +150,7 @@ not the article's estimator; why it scores close to the trees
 rows of the search over the settings, the stored ones fitted again and the chosen
 ones (`prediction.tuning.horizons.{D-1,H-1}.{stored,chosen}.auc_{min,max}`), kept
 apart in words from the stored run; where the settings were chosen, the counts
-(`prediction.tuning.horizons.{D-1,H-1}.{auc,brier}.{gain,loss}`), the criterion, and
+(`prediction.tuning.horizons.{D-1,H-1}.{auc,brier,pr_auc}.{gain,loss}`), the criterion, and
 that the predictor's settings do not change, with Appendix A, section 10; the
 linked
 inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
