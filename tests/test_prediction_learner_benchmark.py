@@ -225,7 +225,18 @@ def test_a_failed_gate0_leaves_gate1_unread() -> None:
     assert "Not read. Gate 0 did not pass" in unread
     assert "LightGBM does not pass" not in unread
     read = lb.render_report(lb.build_report([_gate(True), *records]))
-    assert "LightGBM does not pass" in read
+    assert "- LightGBM does not pass.\n" in read
+
+
+def test_only_a_complete_candidate_has_a_verdict_on_the_page() -> None:
+    records = [
+        *_records("lightgbm", 0.5, 0.25),
+        *(r for r in _records("catboost", 0.5, 0.25)[:-1] if r["learner"] == "catboost"),
+    ]
+    page = lb.render_report(lb.build_report([_gate(True), *records]))
+    assert "- LightGBM does not pass.\n" in page
+    assert "- CatBoost: no reading of gate 1, 3 of 4 cells complete.\n" in page
+    assert "- TabM: not fitted.\n" in page
 
 
 # --------------------------------------------------------------- settings and order

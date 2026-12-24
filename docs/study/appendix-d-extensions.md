@@ -148,9 +148,10 @@ questions about the predictor. None changes its stored run.
   does better by more than XGBoost differs from itself across seeds. The owner
   closed it with 53 of 80 fits made. XGBoost and LightGBM have their five seeds in
   the four cells. LightGBM passes the gate in one of them, and the rule asks for
-  all four. CatBoost has its five seeds in two cells, passes in neither, and has
-  three seeds in a third. TabM, a neural network, was never fitted. XGBoost stays.
-  The decision was taken with those readings in view, as
+  all four. CatBoost has no reading of the gate: two of its four cells are
+  complete, and its mean AUC is below XGBoost's in both. TabM, a neural network,
+  was never fitted. The grid is not complete, so the protocol reads no outcome, and
+  XGBoost stays by the owner's decision. It was taken with those readings in view, as
   `docs/notes/learners-second-protocol-2026-12-23.md` records. The scores are in
   `reports/prediction/learner_benchmark_second.md`.
 

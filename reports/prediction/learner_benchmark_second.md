@@ -67,10 +67,10 @@ larger than XGBoost's spread over its five seeds.
 | CatBoost | `rolling_2006` | H-1 | 5 | -0.008257 | 0.002982 | -0.001888 | 0.001869 | does not pass |
 
 - LightGBM does not pass.
-- CatBoost does not pass.
+- CatBoost: no reading of gate 1, 2 of 4 cells complete.
   - Missing, rolling_2013 D-1: 3 of 5 seeds.
   - Missing, rolling_2013 H-1: 0 of 5 seeds.
-- TabM does not pass.
+- TabM: not fitted.
   - Missing, rolling_2006 D-1: seed 0 was not completed.
   - Missing, rolling_2006 H-1: seed 0 was not completed.
   - Missing, rolling_2013 D-1: seed 0 was not completed.

@@ -1246,6 +1246,16 @@ def _verdict(passed: bool) -> str:
     return "passes" if passed else "does not pass"
 
 
+def _standing(reading: dict[str, Any], cells: Sequence[dict[str, Any]]) -> str:
+    """What gate 1 says of one candidate: a verdict only when no cell is missing."""
+    if not any(cell["seeds"] or cell["no_scored_epoch"] for cell in cells):
+        return ": not fitted"
+    if reading["missing"]:
+        short = {item.split(":")[0] for item in reading["missing"]}
+        return f": no reading of gate 1, {len(cells) - len(short)} of {len(cells)} cells complete"
+    return f" {_verdict(reading['passed'])}"
+
+
 def _settings(entry: dict[str, Any]) -> str:
     """The parameters of one library as code, or the word default."""
     return ", ".join(f"`{name}={value}`" for name, value in entry.items()) or "default"
@@ -1337,7 +1347,8 @@ def render_report(report: dict[str, Any]) -> str:
         lines.append("")
         for name in CANDIDATES:
             reading = report["gate1"][name]
-            lines.append(f"- {LABEL[name]} {_verdict(reading['passed'])}.")
+            own = [cell for cell in report["cells"] if cell["learner"] == name]
+            lines.append(f"- {LABEL[name]}{_standing(reading, own)}.")
             lines += [f"  - Missing, {item}." for item in reading["missing"]]
     lines += [
         "",

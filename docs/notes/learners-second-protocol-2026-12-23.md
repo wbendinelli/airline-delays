@@ -312,13 +312,13 @@ are in `reports/prediction/learner_benchmark_second.md`, written from
   best round, to the last digit.
 - **LightGBM does not pass gate 1.** It has its five seeds in the four cells. It passes in
   one, `rolling_2013` with the inbound delay known, and not in the other three.
-- **CatBoost cannot pass gate 1.** It has its five seeds in the two cells of `rolling_2006`,
-  and its mean AUC is below XGBoost's in both, by 0.004933 and by 0.008257. A candidate has
-  to pass in all four cells.
+- **CatBoost has no reading of gate 1.** Two of its four cells are complete, those of
+  `rolling_2006`, and its mean AUC is below XGBoost's in both, by 0.004933 and by 0.008257.
 - **The reference against itself.** XGBoost's spread over its five seeds runs from 0.001057
   to 0.007219 in AUC over the four cells. The gains of the two tree learners are of that
   size.
-- **XGBoost stays.** No candidate passed, so no further pilot on another tree learner follows.
+- **The protocol reads no outcome,** because the grid is not complete. XGBoost stays by the
+  owner's decision, recorded under the departures below, and not by the decision rule.
 
 ### Departures from the protocol
 
