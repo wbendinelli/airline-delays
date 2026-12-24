@@ -1,29 +1,51 @@
-"""Other learners under the predictor's rolling origin: the second protocol of the pilot.
+r"""Other learners under the predictor's rolling origin: a comparison of libraries, closed.
 
-The protocol is `docs/notes/learners-second-protocol-2026-12-23.md`, written before
-this version of the module and frozen. The first protocol stopped at its gate 0;
-its outputs stay as they are, and the code that wrote them is at commit
-fc89094. The question is whether LightGBM, CatBoost or TabM predicts
-late arrivals better than the predictor's XGBoost by more than that XGBoost
-differs from itself when only its random seed changes.
+**[Extension]** on the flight-level predictor, and a pilot: it is not part of the article and
+reads none of its estimates.
 
-Everything that is not a learner is the predictor's own: the table and its
-category dictionaries (`prediction.dataset`), the folds and the row filter
-(`prediction.split`), the feature lists and the XGBoost fit
-(`prediction.train`) and the scores (`prediction.evaluate`). This module adds
-the three candidates, the order and the budget of the fits, the two gates and
-the report.
+**The question.** Does LightGBM, CatBoost or TabM predict late arrivals better than the
+predictor's XGBoost, by more than that XGBoost differs from itself when only its random seed
+changes?
 
-The candidates are not dependencies of the repository. They are imported only
-when a fit asks for them, so the module loads without them.
+**The two protocols.** `docs/notes/learners-first-protocol-2026-12-23.md` holds the first. It
+stopped at its gate 0. Its outputs, the files named `learner_benchmark`, stay as they are, and the
+code that wrote them is at commit fc89094. `docs/notes/learners-second-protocol-2026-12-23.md`
+holds the second, written before this version of the module, and its results. The owner closed the
+comparison with part of the grid fitted: XGBoost stays, TabM was never fitted, and no fit is added
+to it.
 
-Three stages. The first two resume where they stopped, because each fit is
-appended to a JSON-lines file as soon as it is scored. Both hash the table on the
-disk first, and fit nothing unless it is the table of the stored run::
+**What it does.** Everything that is not a learner is the predictor's own: the table and its
+category dictionaries (`prediction.dataset`), the folds and the row filter (`prediction.split`),
+the feature lists and the XGBoost fit (`prediction.train`) and the scores (`prediction.evaluate`).
+This module adds the three candidates, the order and the budget of the fits, the two gates and the
+report.
 
-    python -m airline_delays.prediction.learner_benchmark gate0 --dataset-dir DIR
-    python -m airline_delays.prediction.learner_benchmark grid --dataset-dir DIR
-    python -m airline_delays.prediction.learner_benchmark report
+**What it reads.** The modelling table under `data/derived/ml/`, whose digest is checked before
+any fit, and `rolling.json` and `dataset.json` of the stored run under `reports/prediction/`.
+
+**What it writes.** `learner_benchmark_second.jsonl`, one line for each fit as it is scored, and
+from it `learner_benchmark_second.json` and `.md`, under `reports/prediction/`.
+
+**The report, in the repository's own environment.** It reads the stored fits and fits nothing::
+
+    uv run python -m airline_delays.prediction.learner_benchmark report
+
+**The fits, in a separate environment.** The candidates are not dependencies of the repository and
+are not in its lock file. They are imported only when a fit asks for them, so the module loads
+without them. The versions are those the stored report records. `ENV` is a folder of your own::
+
+    uv venv --python 3.12 ENV
+    uv export --frozen --no-emit-project --no-hashes > requirements-pilot.txt
+    uv pip install --python ENV/bin/python -r requirements-pilot.txt \
+        lightgbm==4.7.0 catboost==1.2.10 tabm==0.0.3 torch==2.16.0
+    PYTHONPATH=src ENV/bin/python -m airline_delays.prediction.learner_benchmark gate0 \
+        --results OTHER.jsonl
+    PYTHONPATH=src ENV/bin/python -m airline_delays.prediction.learner_benchmark grid \
+        --results OTHER.jsonl
+
+`--results` names a file of your own, because the stored one is closed. Both stages resume where
+they stopped. Both hash the table on the disk first, and fit nothing unless it is the table of the
+stored run.
 """
 
 from __future__ import annotations
@@ -207,6 +229,7 @@ class Control:
     note: str = ""
 
     def as_dict(self) -> dict[str, Any]:
+        """The row as the report stores it."""
         return {
             "control": self.name,
             "xgboost": self.xgboost,
@@ -229,6 +252,7 @@ def controls() -> tuple[Control, ...]:
     rounds = tx.EARLY_STOPPING_ROUNDS
 
     def ref(*names: str) -> dict[str, Any]:
+        """The named controls of the reference, with the predictor's own values."""
         return {name: p[name] for name in names}
 
     return (
@@ -400,6 +424,7 @@ def fit_lightgbm(train: pd.DataFrame, valid: pd.DataFrame, horizon: str, seed: i
     kept = int(booster.best_iteration)
 
     def predict(frame: pd.DataFrame) -> np.ndarray:
+        """The probability of a late arrival, with the trees kept."""
         import numpy as np
 
         return np.asarray(booster.predict(frame[features], num_iteration=kept), dtype="float64")
@@ -441,6 +466,7 @@ def fit_catboost(train: pd.DataFrame, valid: pd.DataFrame, horizon: str, seed: i
     seconds = time.perf_counter() - started
 
     def predict(frame: pd.DataFrame) -> np.ndarray:
+        """The probability of a late arrival, on the integer codes."""
         import numpy as np
 
         matrix = _catboost_matrix(frame, features)
@@ -461,6 +487,7 @@ class TabularEncoder:
 
     @classmethod
     def fit(cls, train: pd.DataFrame, features: Sequence[str]) -> TabularEncoder:
+        """The means, the spreads and the number of levels, from the training years."""
         import numpy as np
 
         numeric = tuple(name for name in features if name not in ds.CATEGORICAL)
@@ -478,6 +505,7 @@ class TabularEncoder:
         return cls(numeric, categorical, mean, scale, cardinalities)
 
     def transform(self, frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+        """The standardised numbers and the integer codes of any part of the fold."""
         import numpy as np
 
         x_num = np.empty((len(frame), len(self.numeric)), dtype="float32")
@@ -492,6 +520,7 @@ class TabularEncoder:
 
 
 def _tabm_model(encoder: TabularEncoder) -> Any:
+    """The library's default model, sized to the columns of the encoder."""
     tabm: Any = importlib.import_module("tabm")
     return tabm.TabM.make(
         n_num_features=len(encoder.numeric),
@@ -547,6 +576,7 @@ def fit_tabm(train: pd.DataFrame, valid: pd.DataFrame, horizon: str, seed: int) 
     deadline = training_started + TABM_FIT_CAP_SECONDS
 
     def out_of_time() -> bool:
+        """Whether the fit has reached its cap."""
         if device == "mps":
             torch.mps.synchronize()  # the queue runs ahead of the clock
         return time.perf_counter() >= deadline
@@ -623,6 +653,7 @@ def fit_tabm(train: pd.DataFrame, valid: pd.DataFrame, horizon: str, seed: int) 
     model.load_state_dict(best_state)
 
     def predict(frame: pd.DataFrame) -> np.ndarray:
+        """The mean of the k probabilities, at the best epoch."""
         out = probabilities(encoder.transform(frame))
         assert out is not None
         return out
@@ -631,6 +662,7 @@ def fit_tabm(train: pd.DataFrame, valid: pd.DataFrame, horizon: str, seed: int) 
 
 
 def _log_loss(y_true: np.ndarray, y_prob: np.ndarray) -> float:
+    """The mean log loss, with the probabilities kept away from 0 and 1."""
     import numpy as np
 
     y_prob = np.clip(y_prob, 1e-7, 1 - 1e-7)
@@ -682,14 +714,17 @@ def append_record(path: Path, record: Record) -> None:
 
 
 def _key(record: Record) -> Key:
+    """What identifies a fit: learner, fold, horizon and seed."""
     return record["learner"], record["fold"], record["horizon"], int(record["seed"])
 
 
 def _fits(records: Iterable[Record]) -> dict[Key, Record]:
+    """The fits among the records, by key."""
     return {_key(record): record for record in records if record["kind"] == "fit"}
 
 
 def _last(records: Iterable[Record], kind: str) -> Record | None:
+    """The latest record of one kind, or None."""
     found = [record for record in records if record["kind"] == kind]
     return found[-1] if found else None
 
@@ -804,6 +839,7 @@ def fit_and_score(job: Job) -> Record:
 
 
 def _announce(record: Record) -> None:
+    """One printed line for a fit that has just been recorded."""
     scores = " ".join(f"{name} {_num(record[name])}" for name in ("auc", "pr_auc", "brier"))
     print(
         f"  {record['learner']} {record['fold']} {record['horizon']} seed {record['seed']}: "
@@ -835,6 +871,7 @@ def gate0_cell(record: Record, stored: Record) -> dict[str, Any]:
 
 
 def _stored_folds(path: Path) -> dict[str, dict[str, Any]]:
+    """The folds of the stored run by name, after checking that its target is this one."""
     document = json.loads(Path(path).read_text(encoding="utf-8"))
     if document["target"] != TARGET:
         raise ValueError(f"{path} holds the target {document['target']!r}, not {TARGET!r}")
@@ -937,11 +974,13 @@ def _run_once(results: Path, job: Job) -> Record:
 
 
 def _tabm_seconds(results: Path) -> float:
+    """The seconds TabM has used so far, which count against its total budget."""
     fits = _fits(read_records(results)).values()
     return sum(float(r["seconds_total"]) for r in fits if r["learner"] == "tabm")
 
 
 def _not_run(learner: str, fold: str, horizon: str, seed: int) -> Record:
+    """The record of a fit that the budget left out."""
     return {
         "kind": "fit",
         "learner": learner,
@@ -1037,10 +1076,12 @@ def _start(dataset_dir: Path, results: Path, stage: str) -> None:
 
 
 def _spread(values: Sequence[float]) -> float:
+    """The largest value minus the smallest: a range, not a standard deviation."""
     return max(values) - min(values)
 
 
 def _mean(values: Sequence[float]) -> float:
+    """The mean, summed without loss of digits."""
     return math.fsum(values) / len(values)
 
 
@@ -1069,6 +1110,7 @@ def read_gate1(
     """
 
     def scored(learner: str, fold: str, horizon: str) -> list[Record]:
+        """The seeds of a learner in a cell that have a score."""
         found = (fits.get((learner, fold, horizon, seed)) for seed in SEEDS)
         return [record for record in found if record and record["status"] in SCORED]
 
@@ -1186,10 +1228,12 @@ def _summarise(fits: Sequence[Record]) -> dict[str, Any]:
 
 
 def _num(value: Any, digits: int = 6) -> str:
+    """A number for the page, or n/a."""
     return "n/a" if value is None else f"{float(value):.{digits}f}"
 
 
 def _triple(entry: dict[str, float] | None, digits: int = 6) -> str:
+    """A mean with the smallest and the largest value beside it, or n/a."""
     if entry is None:
         return "n/a"
     low, high = _num(entry["min"], digits), _num(entry["max"], digits)
@@ -1197,10 +1241,12 @@ def _triple(entry: dict[str, float] | None, digits: int = 6) -> str:
 
 
 def _verdict(passed: bool) -> str:
+    """The words of a gate."""
     return "passes" if passed else "does not pass"
 
 
 def _settings(entry: dict[str, Any]) -> str:
+    """The parameters of one library as code, or the word default."""
     return ", ".join(f"`{name}={value}`" for name, value in entry.items()) or "default"
 
 
@@ -1350,6 +1396,7 @@ def write_report(results: Path, out_dir: Path) -> tuple[Path, Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """The three stages. Exit code 0, 1 if gate 0 does not pass, 2 if a condition stops the run."""
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
     )
