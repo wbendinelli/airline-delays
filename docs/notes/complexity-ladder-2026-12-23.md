@@ -362,7 +362,11 @@ training years and 0.0166 on all 4.0 million [E].
 ### What the numbers do not say
 
 - They do not say that a linear model is as good as XGBoost. From 2009 on the trees are ahead in AUC
-  in every year and at both horizons, by more than any seed spread measured here.
+  in every year and at both horizons, and the lead is wider than every seed spread measured in these
+  diagnostics [F]. The comparison of learners measured a wider spread in one cell, the fold of 2006 on
+  the day before: 0.007219 (`reports/prediction/learner_benchmark_second.md`). The lead of 2010 on the
+  day before, 0.7250 against 0.7218 (`reports/prediction/complexity_ladder.md`), is narrower than that
+  one. (Corrected on 2026-12-24. It replaces "by more than any seed spread measured here".)
 - They do not say that trees are useless for unseen months. In 2011 the full trees keep 0.017 over
   trees of one cut there, so some combinations do carry [I].
 - They do not say how the trees recognise a month. The lagged shares, which have one value for a
