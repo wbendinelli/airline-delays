@@ -6,15 +6,15 @@
    "flights": 465175,
    "base_rate": 0.30170366,
    "D-1": {
-    "auc": 0.72924788,
-    "pr_auc": 0.52156042
+    "auc": 0.73784573,
+    "pr_auc": 0.54279739
    },
    "H-1": {
-    "auc": 0.82383646,
-    "pr_auc": 0.72599103
+    "auc": 0.82365486,
+    "pr_auc": 0.72263054
    },
-   "gain_auc": 0.09458858,
-   "gain_pr_auc": 0.20443061,
+   "gain_auc": 0.08580913,
+   "gain_pr_auc": 0.17983316,
    "linked_share": 0.35069812,
    "inbound_landed_one_hour_before_share": 0.02843976
   },
@@ -22,15 +22,15 @@
    "flights": 477325,
    "base_rate": 0.41060284,
    "D-1": {
-    "auc": 0.74000817,
-    "pr_auc": 0.64281838
+    "auc": 0.75143526,
+    "pr_auc": 0.66291213
    },
    "H-1": {
-    "auc": 0.82347106,
-    "pr_auc": 0.78737535
+    "auc": 0.8299489,
+    "pr_auc": 0.79451671
    },
-   "gain_auc": 0.0834629,
-   "gain_pr_auc": 0.14455698,
+   "gain_auc": 0.07851363,
+   "gain_pr_auc": 0.13160458,
    "linked_share": 0.34313728,
    "inbound_landed_one_hour_before_share": 0.02901928
   },
@@ -38,15 +38,15 @@
    "flights": 574534,
    "base_rate": 0.28618498,
    "D-1": {
-    "auc": 0.72756648,
-    "pr_auc": 0.51748464
+    "auc": 0.7322062,
+    "pr_auc": 0.53257521
    },
    "H-1": {
-    "auc": 0.79241509,
-    "pr_auc": 0.65839499
+    "auc": 0.7961262,
+    "pr_auc": 0.66605041
    },
-   "gain_auc": 0.06484862,
-   "gain_pr_auc": 0.14091036,
+   "gain_auc": 0.06392,
+   "gain_pr_auc": 0.1334752,
    "linked_share": 0.30134161,
    "inbound_landed_one_hour_before_share": 0.02786646
   },
@@ -54,15 +54,15 @@
    "flights": 653213,
    "base_rate": 0.20506328,
    "D-1": {
-    "auc": 0.73263136,
-    "pr_auc": 0.45948813
+    "auc": 0.73771578,
+    "pr_auc": 0.46847686
    },
    "H-1": {
-    "auc": 0.7903428,
-    "pr_auc": 0.57760442
+    "auc": 0.79930836,
+    "pr_auc": 0.59533318
    },
-   "gain_auc": 0.05771145,
-   "gain_pr_auc": 0.11811629,
+   "gain_auc": 0.06159258,
+   "gain_pr_auc": 0.12685633,
    "linked_share": 0.29360867,
    "inbound_landed_one_hour_before_share": 0.05177099
   },
@@ -70,15 +70,15 @@
    "flights": 788869,
    "base_rate": 0.237876,
    "D-1": {
-    "auc": 0.72504553,
-    "pr_auc": 0.45241124
+    "auc": 0.73036844,
+    "pr_auc": 0.46562211
    },
    "H-1": {
-    "auc": 0.79281009,
-    "pr_auc": 0.60938546
+    "auc": 0.79637517,
+    "pr_auc": 0.61504071
    },
-   "gain_auc": 0.06776456,
-   "gain_pr_auc": 0.15697421,
+   "gain_auc": 0.06600673,
+   "gain_pr_auc": 0.1494186,
    "linked_share": 0.29382445,
    "inbound_landed_one_hour_before_share": 0.02978777
   },
@@ -86,15 +86,15 @@
    "flights": 898033,
    "base_rate": 0.24536515,
    "D-1": {
-    "auc": 0.71703506,
-    "pr_auc": 0.46325894
+    "auc": 0.71981887,
+    "pr_auc": 0.4702997
    },
    "H-1": {
-    "auc": 0.77811115,
-    "pr_auc": 0.59989216
+    "auc": 0.78092067,
+    "pr_auc": 0.60296495
    },
-   "gain_auc": 0.06107609,
-   "gain_pr_auc": 0.13663322,
+   "gain_auc": 0.0611018,
+   "gain_pr_auc": 0.13266525,
    "linked_share": 0.28742151,
    "inbound_landed_one_hour_before_share": 0.03192827
   },
@@ -102,15 +102,15 @@
    "flights": 942100,
    "base_rate": 0.21467891,
    "D-1": {
-    "auc": 0.71796851,
-    "pr_auc": 0.42268051
+    "auc": 0.72235095,
+    "pr_auc": 0.4308277
    },
    "H-1": {
-    "auc": 0.76729097,
-    "pr_auc": 0.54592592
+    "auc": 0.77126239,
+    "pr_auc": 0.55246006
    },
-   "gain_auc": 0.04932246,
-   "gain_pr_auc": 0.12324541,
+   "gain_auc": 0.04891144,
+   "gain_pr_auc": 0.12163236,
    "linked_share": 0.24986626,
    "inbound_landed_one_hour_before_share": 0.03854074
   },
@@ -118,23 +118,23 @@
    "flights": 893591,
    "base_rate": 0.16281498,
    "D-1": {
-    "auc": 0.71754682,
-    "pr_auc": 0.35083886
+    "auc": 0.72475129,
+    "pr_auc": 0.36672984
    },
    "H-1": {
-    "auc": 0.75776308,
-    "pr_auc": 0.46723793
+    "auc": 0.76368839,
+    "pr_auc": 0.47633389
    },
-   "gain_auc": 0.04021625,
-   "gain_pr_auc": 0.11639907,
+   "gain_auc": 0.03893711,
+   "gain_pr_auc": 0.10960405,
    "linked_share": 0.19836256,
    "inbound_landed_one_hour_before_share": 0.05470284
   }
  },
- "gain_auc_min": 0.04021625,
- "gain_auc_max": 0.09458858,
- "gain_pr_auc_min": 0.11639907,
- "gain_pr_auc_max": 0.20443061,
+ "gain_auc_min": 0.03893711,
+ "gain_auc_max": 0.08580913,
+ "gain_pr_auc_min": 0.10960405,
+ "gain_pr_auc_max": 0.17983316,
  "inbound_landed_one_hour_before_share_min": 0.02786646,
  "inbound_landed_one_hour_before_share_max": 0.05470284,
  "inbound_landed_one_hour_before_recorded_years": {

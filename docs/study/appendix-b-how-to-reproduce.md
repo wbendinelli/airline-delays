@@ -118,7 +118,7 @@ first author's machine.
 | 5 | panel | `just panel` | fact table → `data/analysis/panel_route_month.parquet` (31,313 × 228), then `docs/dictionary.md` and `datapackage.json` | 7.3 s | `reconstruction.panel.rows`, `panel.columns`, `panel.seconds` |
 | 6 | article panel | `just article-panel` | the authors' final dataset → `data/analysis/article_panel_route_month.parquet` (24,589 × 52), once, on the first author's machine | n/a | `article_panel.rows`, `article_panel.columns` |
 | 7 | estimation | `just estimate` | the article's estimation panel → `reports/replication/` | section 10 | `estimation.seconds` |
-| 8 | prediction | `just predict-dataset`, `just predict` | staged legs → `data/derived/ml/` (10,177,300 rows) → `reports/prediction/` | 27.29 s; 1,658.1 s | `prediction.rows`, `prediction.dataset_build_seconds`, `prediction.runtime_seconds` |
+| 8 | prediction | `just predict-dataset`, `just predict` | staged legs → `data/derived/ml/` (10,177,300 rows) → `reports/prediction/` | 27.72 s; 6,746.2 s | `prediction.rows`, `prediction.dataset_build_seconds`, `prediction.runtime_seconds` |
 | 9 | theory | `just theory` | `src/airline_delays/theory/` → `reports/theory/` (29 identities, 11 figures) | section 10 | `theory.n_identities`, `theory.n_figures` |
 | 10 | reports | `just summary` | the artefacts → `reports/summary.json` | seconds | n/a |
 
@@ -129,25 +129,29 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 
 ### The pilots on the predictor, outside the chain
 
-**[Extension]** Three pilots on the predictor (Appendix A, sections 9 and 10) need the
+**[Extension]** Four pilots on the predictor (Appendix A, sections 9 to 11) need the
 modelling table of stage 8 and are started by hand. Each checks the digest of the
 table first, keeps every fit as it ends, and on a second start fits only what is
 missing. The committed reports are complete, so under the locked versions none of
 these commands fits anything again. The first two add the start to the JSON and
-rewrite the page. The third rewrites its report from the stored fits.
+rewrite the page. The other two rewrite their reports from the stored fits. All four fit
+the settings before ADR-0035 where they mean the predictor's, and read the run of that
+time from `reports/prediction/rolling_before_adr_0035.json`.
 
 ```bash
 just complexity-ladder       # the linear model and the single trees, about 1 h 50 min from nothing
 just ladder-diagnostics      # the nine diagnostics, about two hours from nothing
 just xgboost-tuning report   # the search over the settings: its page from the stored fits
+just xgboost-adoption report # the two checks before the adoption: their page from the stored fits
 ```
 
 From nothing the search has two stages with a commit between them.
 `just xgboost-tuning search` took 78.6 minutes on the clock and writes the choice.
 `just xgboost-tuning final` took 263.6 and does not start until the file of the
-choice is committed.
+choice is committed. The checks have three, `single`, `freeze` and `path`, with a commit
+before the last. Their fits took 2.8 and 72.8 minutes on the clock.
 
-A fourth pilot, the comparison of boosting libraries (Appendix D, section 8), is
+A fifth pilot, the comparison of boosting libraries (Appendix D, section 8), is
 closed. Its page is rebuilt from the stored fits in the repository's own
 environment:
 
@@ -174,8 +178,8 @@ commands for a separate environment.
 | 7. Results and replication | `reports/replication/results.json`, `summary.json`, `sensitivity.json`, `tables.md`; `src/airline_delays/estimation/published.json`; `reports/summary.json` (`estimation`, `published`) | `just estimate`, `just summary` |
 | 8. The reception | no number measured here; the works cited are in [`bibliography.md`](bibliography.md) | n/a |
 | 9. One game for two literatures | `reports/theory/unified.json`, rendered in `unified.md`; `reports/theory/figures/unified_two_concentrations.svg` | `just theory` |
-| Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`). For its section 9, `complexity_ladder.json` and `complexity_ladder_diagnostics.json` in the same directory, each rendered in its `.md`; for its section 10, `xgboost_tuning.json`, rendered in `xgboost_tuning.md` | `just predict-dataset`, `just predict`, `just summary`; for section 9, `just complexity-ladder` and `just ladder-diagnostics`; for section 10, `just xgboost-tuning` |
-| Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`). For the pilots of its section 8, `complexity_ladder.md`, `complexity_ladder_diagnostics.md`, `learner_benchmark_second.md` and `xgboost_tuning.md` under `reports/prediction/` | `just panel`, `just summary`; for the pilots, section 6 |
+| Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`). For its section 9, `complexity_ladder.json` and `complexity_ladder_diagnostics.json` in the same directory, each rendered in its `.md`; for its section 10, `xgboost_tuning.json`, rendered in `xgboost_tuning.md`; for its section 11, `xgboost_adoption.json`, rendered in `xgboost_adoption.md` | `just predict-dataset`, `just predict`, `just summary`; for section 9, `just complexity-ladder` and `just ladder-diagnostics`; for section 10, `just xgboost-tuning`; for section 11, `just xgboost-adoption` |
+| Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`). For the pilots of its section 8, `complexity_ladder.md`, `complexity_ladder_diagnostics.md`, `learner_benchmark_second.md`, `xgboost_tuning.md` and `xgboost_adoption.md` under `reports/prediction/` | `just panel`, `just summary`; for the pilots, section 6 |
 | Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8), `specification_curve.json` (section 9) and `identification.json` (sections 10 to 12) in the same directory; all four rendered in the tables of the appendix. `flexible_controls.json` (section 13), rendered in `flexible_controls.md` | `just robustness`; for section 13, `just flexible-controls` |
 | Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
 | Appendix G | `reports/theory/discussions.json`, rendered in `discussions.md`; `reports/theory/figures/discussion_*.svg`. For the simulation of its section 7, `reports/theory/learning.json` and `punishment.json` | `just theory`; for the simulation, `just learning` and `just punishment` |
@@ -267,11 +271,13 @@ report, give another directory:
 | `reports/prediction/results.md` | `src/airline_delays/prediction/run.py` | `uv run airline-delays predict --render` | yes: re-rendered from the committed JSON; `just predict` also rebuilds that JSON |
 | `reports/prediction/null_actual_by_carrier.csv` | `scripts/null_actual_by_carrier.py` | `uv run python scripts/null_actual_by_carrier.py` | no: `data/staged/` |
 | `reports/prediction/rolling_reading_A.json`, `dataset_reading_A.json` | an earlier run, kept for comparison (`docs/notes/prediction.md`) | none: the current code does not rewrite them | no |
+| `reports/prediction/rolling_before_adr_0035.json`, `dataset_before_adr_0035.json` | the run before the searched settings were adopted (ADR-0035), which the pilots read (Appendix A, section 11) | none: they are copies | no |
 | `reports/prediction/build_comparison.json`, how many rows differ between builds of the modelling table | `scripts/compare_modelling_tables.py` | none: two of its three builds came from code that did not repeat itself (ADR-0033) | no |
-| `reports/prediction/run_comparison.json`, `run_comparison.md`, the stored scores before and after each correction | `scripts/compare_prediction_runs.py` | `uv run python scripts/compare_prediction_runs.py --render` | yes: the page from the JSON; the JSON reads the earlier runs from the git history |
+| `reports/prediction/run_comparison.json`, `run_comparison.md`, the stored scores before and after each refit | `scripts/compare_prediction_runs.py` | `uv run python scripts/compare_prediction_runs.py --render` | yes: the page from the JSON; the JSON reads the earlier runs from the git history |
 | `reports/prediction/complexity_ladder.json` and `complexity_ladder.md`, the ladder of model complexity (Appendix A, section 9) | `src/airline_delays/prediction/complexity_ladder.py` | `just complexity-ladder`, a long run that no other recipe starts | no: `data/staged/` |
 | `reports/prediction/complexity_ladder_diagnostics.json` and `complexity_ladder_diagnostics.md`, why the linear model scores close to the boosted trees (Appendix A, section 9) | `src/airline_delays/prediction/complexity_ladder_diagnostics.py` | `just ladder-diagnostics`, a long run that no other recipe starts | no: `data/staged/` |
 | `reports/prediction/xgboost_tuning_trials.jsonl`, `xgboost_tuning_choice.json`, `xgboost_tuning.json` and `xgboost_tuning.md`, the search over the settings of XGBoost (Appendix A, section 10) | `src/airline_delays/prediction/xgboost_tuning.py` | `just xgboost-tuning search`, a commit, `just xgboost-tuning final`; `just xgboost-tuning report` for the last two files alone | yes: the `.json` and the page, from the `.jsonl` and the choice; the fits need `data/staged/` |
+| `reports/prediction/xgboost_adoption_fits.jsonl`, `xgboost_adoption_candidates.json`, `xgboost_adoption.json` and `xgboost_adoption.md`, the two checks before the searched settings were adopted (Appendix A, section 11) | `src/airline_delays/prediction/xgboost_adoption.py` | `just xgboost-adoption single`, `just xgboost-adoption freeze`, a commit, `just xgboost-adoption path`; `just xgboost-adoption report` rewrites the last two | the report, yes: from the `.jsonl`; the fits, no: `data/staged/` |
 | `reports/prediction/learner_benchmark_second.jsonl`, `learner_benchmark_second.json` and `learner_benchmark_second.md`, the closed comparison of boosting libraries (Appendix D, section 8) | `src/airline_delays/prediction/learner_benchmark.py` | `just learners-report` | yes: the `.json` and the page, from the `.jsonl`; the fits need `data/staged/` and a separate environment |
 | `reports/prediction/learner_benchmark.jsonl`, `learner_benchmark.json` and `learner_benchmark.md`, the first protocol of that comparison | an earlier version of the same module, at commit `fc89094` (`docs/notes/learners-first-protocol-2026-12-23.md`) | none: the current code does not rewrite them | no |
 | `reports/staging_profile.json`, what staging dropped and what stays, by year | `scripts/profile_staged.py` | `uv run python scripts/profile_staged.py` | no: `data/raw/` |
@@ -309,7 +315,7 @@ before each run. The times in sections 3, 4 and 6
 come from inside the programs, on earlier runs, and leave out the start-up. The
 six recipes together take a little less than six minutes at their median
 times. The full chain is longer by its two
-slow stages, the download (17.0 min) and the prediction (1,658.1 s), both in
+slow stages, the download (17.0 min) and the prediction (6,746.2 s), both in
 section 6, each measured in one run.
 
 **Outside the table.** `just learning` and `just punishment`, the simulation
@@ -345,8 +351,8 @@ Python (chapter 7, section 2).
 ## 11. Randomness
 
 The replication draws no random number, and neither do the model, the game and
-the checks of the theory layer. Eight places in the code do: two in the
-prediction layer, the four pilots on the predictor, the pilot of Appendix E,
+the checks of the theory layer. Nine places in the code do: two in the
+prediction layer, the five pilots on the predictor, the pilot of Appendix E,
 section 13, and the carriers that learn of Appendix G, section 7. Each carries
 fixed seeds.
 
@@ -355,11 +361,12 @@ fixed seeds.
 | fact table, panels, reference tables | none | n/a | the same values; `just check-analysis` compares them |
 | Tables 2-7 | none: closed-form estimators | n/a | the same coefficients; the test suite accepts a relative difference of 1e-6, the room that another linear algebra library needs |
 | theory and figures | none | n/a | the same files, byte for byte on the same versions; the identifiers inside the SVGs come from a fixed string, not from a clock |
-| gradient-boosted trees | rows and columns sampled for each tree | 0, key `random_state` of `DEFAULT_PARAMS` in `src/airline_delays/prediction/train.py` | the same modelling table, so the same rows to draw from: see below |
+| gradient-boosted trees | rows and columns sampled for each tree | 0, key `random_state` of `DEFAULT_PARAMS` in `src/airline_delays/prediction/train.py`, which the settings of ADR-0035 leave as it is | the same modelling table, so the same rows to draw from: see below |
 | permutation importance | rows sampled, one column shuffled at a time | 0, argument `seed` of `permutation_importance` in `src/airline_delays/prediction/evaluate.py` | the same modelling table, so the same rows to draw from: see below |
 | the ladder of model complexity (Appendix A, section 9) | rows and columns sampled for the single tree; the linear model draws nothing | 0, that of the predictor | the same scores on the table with the stored digest; the four linear cells fitted twice gave the same scores (`reports/prediction/complexity_ladder.md`, "The linear fits") |
 | the diagnostics of the ladder (Appendix A, section 9) | the days, months and rows held out, the rows of one training sample, and the trees | 0, and 0 to 4 for the spread over seeds, in `src/airline_delays/prediction/complexity_ladder_diagnostics.py` | the refits of the stored cells gave the stored scores (`reports/prediction/complexity_ladder_diagnostics.md`, section A) |
 | the search over the settings of XGBoost (Appendix A, section 10) | the 49 settings drawn, and the rows and columns sampled for each tree | 20261224, `DRAW_SEED`, for the settings and 0 to 4 for the fits, in `src/airline_delays/prediction/xgboost_tuning.py` | the same settings, which `tests/test_prediction_xgboost_tuning.py` holds; with seed 0 the stored settings gave the stored scores in 11 of 16 cells, and the other five keep fewer trees under another stopping rule (`reports/prediction/xgboost_tuning.md`, "Gate 0") |
+| the two checks before the adoption (Appendix A, section 11) | the rows and columns sampled for each tree | 0 to 4 on the search years and 0 on the test years, in `src/airline_delays/prediction/xgboost_adoption.py` | the earlier settings gave the scores of the run stored at the time in 16 of 16 cells (`reports/prediction/xgboost_adoption.md`, "Gate 0"), and the run stored now repeats the fits of the adopted ones, which `tests/test_prediction_settings.py` holds |
 | the comparison of boosting libraries (Appendix D, section 8) | every random stream of each library | 0 to 4, `SEEDS` in `src/airline_delays/prediction/learner_benchmark.py` | XGBoost with seed 0 gave the stored scores to the last digit (`reports/prediction/learner_benchmark_second.md`, "Gate 0") |
 | the controls entered flexibly (Appendix E, section 13) | the folds of routes, the trees and the forest, the signs of the simulated panels | 2016001 to 2016020, `SEEDS`, and 20161222, `SIMULATION_SEED`, in `src/airline_delays/estimation/flexible_controls.py` | the same estimate for the same seed, which `tests/test_flexible_controls.py` holds on a small panel; the committed report is one run |
 | carriers that learn (Appendix G, section 7) | the exploration of each learner and the ties between its actions | 0 to 99, `SEEDS` in `src/airline_delays/theory/learning.py`, one generator for each seed and number of carriers | the same run for the same seed, which `tests/test_theory_learning.py` holds on short runs; each committed report is one run of the grid |
@@ -378,11 +385,12 @@ because records that tie on a scheduled minute were read in either order. The
 rule of ADR-0033 settles those ties, `tests/test_prediction_ties.py` holds it,
 and `table_sha256` in `data/derived/ml/manifest.json` lets two builds be
 compared. The scores committed in `reports/prediction/` are those of the run of
-2026-12-23, fitted on a table with both changes and without the repeated records
-(ADR-0034), whose digest is in `reports/prediction/dataset.json`. Two earlier
-runs had the same settings and the same seed on earlier tables. The AUC of a
-rolling cell moved by up to 0.0019 with the first two changes and by up to 0.0057
-with the third (`reports/prediction/run_comparison.md`). Read the scores of Appendix A as one
+2026-12-24, fitted on a table with both changes and without the repeated records
+(ADR-0034), whose digest is in `reports/prediction/dataset.json`. Three earlier
+runs had the same seed and the settings before ADR-0035, the last of them on the same table. The AUC of a
+rolling cell moved by up to 0.0019 with the first two changes, by up to 0.0057
+with the third, and by up to 0.0114 with the settings of ADR-0035
+(`reports/prediction/run_comparison.md`). Read the scores of Appendix A as one
 draw. A new fit needs `data/staged/`, which is not in git. Where the table built
 from it has the stored digest, `uv run pytest -k refit_repeats` fits the first
 fold again at both horizons and requires the stored AUC, PR-AUC, Brier score and

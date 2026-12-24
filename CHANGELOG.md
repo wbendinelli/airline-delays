@@ -9,6 +9,51 @@ yet (`ROADMAP.md`).
 
 ## [Unreleased]
 
+### Changed
+
+- **The predictor takes the settings chosen by the search, for arrivals more than 15
+  minutes late (ADR-0035).** There is one set for each horizon, in the rolling origin and
+  in the fixed split. The other three targets of the fixed split keep the earlier settings,
+  and their scores do not move. `train.ADOPTED_CHANGES` holds what changed,
+  `train.settings_for` gives the settings of a target and a horizon, and a fit must now be
+  given its settings in full. `rolling.json` and `fixed.json` record the settings used.
+- **The stored run of the predictor is refitted with them**, on the same table. The 16
+  cells of the rolling origin repeat the fits of the second check in every digit. Old and
+  new values, over the eight test years (`reports/prediction/run_comparison.md`, section 3):
+
+  | | before | after |
+  |---|---|---|
+  | AUC, day ahead | 0.717-0.740 | 0.720-0.751 |
+  | AUC, inbound delay known | 0.758-0.824 | 0.764-0.830 |
+  | AUC of the fixed split, day ahead | 0.719 | 0.725 |
+  | AUC of the fixed split, inbound delay known | 0.764 | 0.768 |
+  | seconds, the whole run | 1,658.1 | 6,746.2 |
+
+  The gain is small, and its evidence is the search. The second check has one seed and is
+  no independent confirmation. In 2006, with the inbound delay known, the new settings are
+  behind in every score. ADR-0035 and Appendix A, section 11, have the limits.
+- **The run replaced is kept** as `reports/prediction/rolling_before_adr_0035.json`, with
+  `dataset_before_adr_0035.json`. The ladder, its diagnostics, the comparison of libraries,
+  the search and the checks read it as the stored run of their time, and their reports do
+  not change. The table of reading A against reading B in `reports/prediction/results.md`
+  reads it too, because it has the settings of the run under reading A.
+- **`reports/summary.json` has a block `prediction.adoption`**: the counts of the two
+  checks, the ranges of AUC before and after, and the share of the distance from the rule
+  to the boosted trees that the linear model covers against the new run.
+
+### Added
+
+- **Two checks before the searched settings of XGBoost are adopted**, a pilot marked
+  **[Extension]**. On 2002 to 2005, one-hot splits alone are not level with the settings
+  the search chose, at either horizon, so the chosen settings are the candidate at both.
+  Fitted by the predictor's own code on the eight test years, one seed, the candidate gains
+  on the stored setting in AUC in 7 years at each horizon and loses in Brier in none. The
+  criterion fixed in advance is met at both horizons. The stored setting fitted again
+  repeats the stored run of the time in every cell. `src/airline_delays/prediction/xgboost_adoption.py` is the code,
+  `just xgboost-adoption` runs it, `reports/prediction/xgboost_adoption.md` has the
+  readings and `docs/notes/xgboost-adoption-checks-2026-12-24.md` the protocol and the
+  results.
+
 ## [2.1.0] - 2026-12-24
 
 This edition keeps the article's estimator as it is and shows what was tried

@@ -170,8 +170,8 @@ has the dates.
 | A simple rule | how far does last month's late share of the route go? | 0.608-0.673 | `docs/study/appendix-a-delay-prediction.md`, section 9 |
 | A linear model | what do all the columns add, with one weight each? | 0.700-0.745 | the same section |
 | One tree | what does one set of cuts do in place of weights? | 0.690-0.727 | the same section |
-| Boosted trees, the stored run | what do many trees add? | 0.717-0.740 | the same appendix, section 4 |
-| Boosted trees, settings from a search | what do other settings give, chosen on early years only? | 0.720-0.750, each year the mean of five seeds | the same appendix, section 10 |
+| Boosted trees, the run before the search | what do many trees add? | 0.717-0.740 | the same section |
+| Boosted trees, settings from a search, the stored run | what do other settings give, chosen on early years only? | 0.720-0.751 | the same appendix, sections 4, 10 and 11 |
 
 ## What is here
 
@@ -239,7 +239,7 @@ commands behind the recipes are in `uv run airline-delays --help`.
 | Estimation | `just estimate` | article panel -> `reports/replication/` | under a minute |
 | Other choices, an extension | `just robustness` | article panel -> `reports/replication/`, Appendix E | under a minute |
 | Entry as an event, an extension | `just event-study` | reconstruction panel -> `reports/extensions/` | see Appendix B |
-| Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 27 s, then 1,658 s |
+| Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 28 s, then 6,746 s |
 | Theory | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | see Appendix B |
 | Reporting | `just exhibits`, `just summary` | the artefacts -> `reports/exhibits/`, `reports/summary.json` | seconds |
 | Pilots, extensions run by hand | `just flexible-controls`, `just learning`, `just punishment`, `just complexity-ladder`, `just ladder-diagnostics`, `just xgboost-tuning` | each its own page under `reports/` | long, see Appendix B |
@@ -305,43 +305,37 @@ delay of the inbound leg.
 | Simple rule: the route's late share of the month before | 0.608-0.673 | 0.608-0.673 |
 | Linear model | 0.700-0.745 | 0.738-0.819 |
 | One tree | 0.690-0.727 | 0.729-0.814 |
-| Boosted trees (XGBoost), the stored run | 0.717-0.740 | 0.758-0.824 |
-| The same settings fitted again in the search, mean of five seeds | 0.716-0.740 | 0.758-0.825 |
-| Settings chosen by the search, mean of five seeds | 0.720-0.750 | 0.764-0.830 |
+| Boosted trees (XGBoost), the run before the search | 0.717-0.740 | 0.758-0.824 |
+| Boosted trees, settings from the search: the stored run | 0.720-0.751 | 0.764-0.830 |
 
 The linear model is a logistic regression on the predictor's own columns, not the
 article's estimator. It covers 0.927 of the distance in AUC from the rule to the
-boosted trees. The columns already hold the recent past as late shares, and adding
-those up takes a model most of the way. In the two test years the diagnostics read,
-on the day ahead, the trees learn more than that, but most of it is tied to the
-months they were trained on, and the test is always a later year. Appendix A,
-section 9, `docs/study/appendix-a-delay-prediction.md`, shows the readings and
-their limits.
+boosted trees of the earlier run, and 0.890 of the distance to the stored one. The
+columns already hold the recent past as late shares, and adding those up takes a
+model most of the way. In the two test years the diagnostics read, on the day ahead,
+the trees learn more than that, but most of it is tied to the months they were
+trained on. Appendix A, section 9, `docs/study/appendix-a-delay-prediction.md`, shows
+the readings and their limits.
 
-The last two rows come from a search over the settings of XGBoost, and they are
-compared with each other. The stored run has one seed and another stopping score,
-so its row differs a little. The settings were chosen on 2002 to 2005 and frozen
-before any test year was read. In AUC the chosen ones are better by more than the
-spread of the seeds in 7 of the eight test years on the day ahead, and in 6 with
-the inbound delay known. In Brier they are better by that much in 7 at both
-horizons, and worse by that much in none. The criterion fixed in advance is met at
-both. It does not read PR-AUC, which has one loss, in 2006 with the inbound delay
-known. The predictor still has its stored settings, and the stored run is unchanged.
-Section 10 of the same appendix has the readings.
+The settings of the last row were chosen on 2002 to 2005 only, by a search with five
+seeds, which is the evidence for the gain. Two checks followed. On the search years,
+one change alone, in how the trees split categories, was not level with the full
+set. In the predictor's own code, with one seed, the full set gains in AUC by more
+than the spread of the seeds in 7 of the eight test years at each horizon, and loses
+in Brier in none. ADR-0035 then adopted it for this target.
 
-By the pilot's own rule the difference is wider than the noise of the seeds in most
-test years, and it is small. The search points at one setting above the others, how
-the trees split categories such as the airline and the airport, and that is evidence
-from the search years only. Adopting the chosen settings is a separate decision, and
-the reviewer of the pilot would make two checks before it, named in
-`docs/notes/xgboost-tuning-2026-12-24.md`.
+The mean gain in AUC is 0.006 on the day ahead and 0.004 with the inbound delay
+known, small beside what that delay adds. The second check repeats fits of the search,
+so it is no independent confirmation, and its test years had been read before. In 2006,
+with the inbound delay known, the new settings are behind in every score. The level of
+the probabilities is not repaired. Appendix A, sections 10 and 11, has the readings.
 
 The second horizon is named for what it knows, not for a clock (ADR-0026). In the
 test years the inbound leg had landed an hour before departure in only 2.8% to
 5.5% of the links with a readable arrival. The column measures what the inbound
 delay is worth once known, not a forecast issued one hour ahead. A linked inbound
 leg exists for 20-35% of the flights, and on those the stored run reaches
-0.87-0.93. That run passed 5 leakage checks, which test what a feature's values may
+0.87-0.94. That run passed 5 leakage checks, which test what a feature's values may
 know, and 6 integrity checks on names, keys, targets and the calendar.
 
 ## Data availability
@@ -437,9 +431,7 @@ The game of chapter 9 and its extensions are exposition and derivation, not
 estimates. Every number on this page is printed by `airline-delays summary` into
 `reports/summary.json`.
 
-The predictor leaves six things for later. The first is the decision on the chosen
-settings, after two checks: the change in how categories are split, fitted alone on
-the search years, and the chosen settings fitted through the predictor's own code.
-The others are a neural network, with its training and tuning designed first;
+The predictor leaves six things for later: settings for its other targets, which keep
+the earlier ones; a neural network, with its training and tuning designed first;
 boosting libraries beyond the closed comparison; calibrated probabilities; drift
 between years; and a second implementation of the pipeline in another language.

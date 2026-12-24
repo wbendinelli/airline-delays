@@ -1,7 +1,7 @@
 # airline-delays: task runner. `just` lists the recipes by pipeline stage.
 # `just pipeline` runs stages 3-9 from data/staged/ (no network, nothing
 # refitted, about two minutes); `just pipeline-full` adds the download, the
-# parse and the 28-minute prediction step. Every recipe is a thin wrapper over
+# parse and the prediction step of almost two hours. Every recipe is a thin wrapper over
 # `uv run airline-delays <stage>`; see `uv run airline-delays --help`.
 
 default:
@@ -10,8 +10,8 @@ default:
 # Stages 3-9 from data/staged/: reference, fact, panel, estimate, robustness, event-study, theory, exhibits, summary, check.
 pipeline: reference fact panel estimate robustness event-study theory exhibits summary check-analysis
 
-# Everything, from ANAC's servers to the numbers manifest (17 minutes of download and 28 of
-# prediction, plus the stages between, Appendix B of the study, section 6).
+# Everything, from ANAC's servers to the numbers manifest (17 minutes of download and almost
+# two hours of prediction, plus the stages between, Appendix B of the study, section 6).
 pipeline-full: fetch stage reference fact panel estimate robustness event-study predict theory exhibits summary
 
 [group('1-ingest')]
@@ -76,7 +76,7 @@ predict-dataset:
     uv run airline-delays predict-dataset
 
 [group('7-prediction')]
-[doc('Rolling-origin XGBoost, both horizons, about 28 minutes -> reports/prediction/')]
+[doc('Rolling-origin XGBoost, both horizons, about 1 h 50 min in its last run -> reports/prediction/')]
 predict *args:
     uv run airline-delays predict --rebuild {{args}}
 
@@ -94,6 +94,11 @@ complexity-ladder *args:
 [doc('[Extension] A search over the settings of XGBoost, chosen on 2002 to 2005 and read on 2006 to 2013: search, then a commit of the choice, then final; makes only the fits the file of fits lacks -> reports/prediction/')]
 xgboost-tuning *args:
     uv run python -m airline_delays.prediction.xgboost_tuning {{args}}
+
+[group('7-prediction')]
+[doc('[Extension] Two checks before the searched settings are adopted: single, freeze, then a commit of the candidates, then path, about 75 minutes in all; makes only the fits the file of fits lacks -> reports/prediction/')]
+xgboost-adoption *args:
+    uv run python -m airline_delays.prediction.xgboost_adoption {{args}}
 
 [group('7-prediction')]
 [doc('[Extension] Why the linear model of the ladder scores close to XGBoost, nine diagnostics, about two hours; fits only what the JSON lacks -> reports/prediction/')]

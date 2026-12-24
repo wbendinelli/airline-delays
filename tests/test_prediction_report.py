@@ -81,6 +81,24 @@ def test_the_page_names_the_horizons_for_what_they_know(tmp_path: Path) -> None:
     assert headers and not any("H-1" in line or "D-1" in line for line in headers)
 
 
+def test_the_two_readings_are_compared_under_the_same_settings(tmp_path: Path) -> None:
+    """The run under reading A has the settings before ADR-0035, so its B side has them too."""
+    page = _rendered(tmp_path)
+    block = page.split("## Sensitivity: reading A against reading B (ADR-0017)")[1].split("\n## ")[
+        0
+    ]
+    side_a, side_b = (
+        json.loads((REPORT_DIR / name).read_text(encoding="utf-8"))
+        for name in (prediction_run.READING_A_NAME, prediction_run.BEFORE_ADR_0035_NAME)
+    )
+    assert side_a["meta"]["params"] == side_b["meta"]["params"]
+    for fold in side_b["folds"]:
+        row = next(
+            line for line in block.splitlines() if line.startswith(f"| {fold['test_years'][0]} |")
+        )
+        assert all(f"| {model['auc']:.4f} |" in row for model in fold["models"].values())
+
+
 def test_the_comparison_of_two_runs_ends_at_the_committed_run() -> None:
     """The later side is the committed run, the page is its rendering, the pages quote its size."""
     script = REPORT_DIR.parents[1] / "scripts" / "compare_prediction_runs.py"

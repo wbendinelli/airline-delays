@@ -68,7 +68,7 @@ def test_the_headline_values_are_what_the_artefacts_say(built: dict) -> None:
 
 
 def test_the_ladder_stands_on_the_stored_run(built: dict) -> None:
-    """Its two ends are the stored run's, so the pages can set the four steps side by side."""
+    """Its two ends are those of the run before ADR-0035, so the pages can set the steps together."""
     path = ROOT / "reports" / "prediction" / "complexity_ladder.json"
     report = json.loads(path.read_text(encoding="utf-8"))["summary"]
     prediction = built["prediction"]
@@ -81,8 +81,8 @@ def test_the_ladder_stands_on_the_stored_run(built: dict) -> None:
         boosted = report[horizon]["steps"]["boosted_trees"]["auc"]
         rule = report[horizon]["steps"]["rule"]["auc"]
         rolling = prediction["rolling"]
-        assert boosted["min"] == rolling["horizons"][horizon]["auc_min"]
-        assert boosted["max"] == rolling["horizons"][horizon]["auc_max"]
+        before = prediction["adoption"]["horizons"][horizon]["before"]
+        assert before == {"auc_min": boosted["min"], "auc_max": boosted["max"]}
         assert rule["min"] == rolling["baselines"]["route_prevalence_l1"]["auc_min"]
         assert rule["max"] == rolling["baselines"]["route_prevalence_l1"]["auc_max"]
     share = report["all"]["share"]["auc"]["value"]
@@ -124,6 +124,55 @@ def test_the_search_over_the_settings_is_what_its_fits_say(built: dict) -> None:
         assert entry["criterion_met"] == (entry["auc"]["gain"] >= 5 and entry["brier"]["loss"] == 0)
     gate = tuning["gate_0"]
     assert gate["same_trees"] + gate["fewer_trees"] == gate["cells"]
+
+
+def test_the_adoption_is_what_the_checks_and_the_two_runs_say(built: dict) -> None:
+    """Counts, criterion, ranges and the share of the linear model, worked out again."""
+    reports = ROOT / "reports" / "prediction"
+    read = {
+        name: json.loads((reports / f"{name}.json").read_text(encoding="utf-8"))
+        for name in ("xgboost_adoption", "rolling_before_adr_0035", "rolling", "complexity_ladder")
+    }
+    checks, prediction = read["xgboost_adoption"], built["prediction"]
+    adoption = prediction["adoption"]
+    assert adoption["target"] == "late15_arr"
+    assert adoption["fits"] == {"check_1": 20, "check_2": 48}
+    assert {h: e["setting"] for h, e in adoption["horizons"].items()} == {
+        "D-1": "trial-18",
+        "H-1": "trial-11",
+    }
+    covered = whole = 0.0
+    for horizon, entry in adoption["horizons"].items():
+        assert entry["candidate"] == "chosen"
+        assert entry["check_1"]["single_change_is_level"] is False
+        first = entry["check_1"]
+        assert first["lead_of_chosen_log_loss"] > first["larger_spread_log_loss"]
+        verdicts = [
+            cell["against_stored"]["chosen"]
+            for cell in checks["cells"]
+            if cell["horizon"] == horizon
+        ]
+        for score in ("auc", "brier"):
+            found = [verdict[score]["verdict"] for verdict in verdicts]
+            counts = {name: found.count(name) for name in ("gain", "within", "loss")}
+            assert entry["check_2"][score] == counts
+        assert entry["check_2"]["criterion_met"] is True
+        gains = [verdict["auc"]["better_by"] for verdict in verdicts]
+        assert entry["check_2"]["mean_gain_auc"] == pytest.approx(sum(gains) / 8, abs=1e-12)
+        for side, name in (("before", "rolling_before_adr_0035"), ("after", "rolling")):
+            aucs = [fold["models"][horizon]["auc"] for fold in read[name]["folds"]]
+            assert entry[side] == {"auc_min": min(aucs), "auc_max": max(aucs)}
+        assert entry["after"]["auc_max"] == prediction["rolling"]["horizons"][horizon]["auc_max"]
+        trees = {
+            fold["test_years"][0]: fold["models"][horizon]["auc"]
+            for fold in read["rolling"]["folds"]
+        }
+        for cell in read["complexity_ladder"]["cells"]:
+            if cell["horizon"] == horizon:
+                rule = cell["steps"]["rule"]["auc"]
+                covered += cell["steps"]["linear"]["auc"] - rule
+                whole += trees[cell["test_year"]] - rule
+    assert adoption["linear_share_of_auc_gain"] == pytest.approx(covered / whole, abs=1e-12)
 
 
 def test_a_file_recorded_later_does_not_stretch_the_download_time() -> None:

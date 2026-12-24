@@ -6,10 +6,14 @@ cores, and native categorical support is what lets ``origin_icao`` (about 150
 levels) and ``airline`` (about 90) enter as themselves rather than as a
 one-hot block wider than the rest of the table put together.
 
+**Two sets of settings.** `DEFAULT_PARAMS` holds the settings before ADR-0035 and is the base of
+every other. `settings_for` gives what the predictor fits: those settings with the changes of
+ADR-0035 where it adopted some, and those settings alone for every other target.
+
 **Early stopping reads the validation year and nothing else.** Every fold has
 one: ``y-1`` for the rolling origin, 2011 for the fixed split. The number of
 trees is therefore chosen on data the model never fitted and never scores,
-which is the only reason a 1,200-tree ceiling is safe to set.
+which is the only reason a ceiling of 1,200 or 3,000 trees is safe to set.
 
 **Both horizons train on every row of the fold.** The H-1 columns are null for
 the 20-39% of flights with no linked inbound leg, and XGBoost's default
@@ -22,6 +26,7 @@ gain of the horizon actually lives.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -66,16 +71,69 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "eval_metric": "logloss",
     "random_state": 0,
 }
-"""Deliberately unremarkable settings.
+"""The settings before ADR-0035, and the base of every setting.
 
-The headline of this phase is the evaluation design, not a tuned model, so the
-hyperparameters are the ones that would be reached without tuning and are held
-fixed across all folds and both horizons. `max_bin=128` halves the histogram
-build with no measurable cost on ten million rows; `min_child_weight=20` is the
-only concession to the long tail of tiny routes.
+They are deliberately unremarkable, the ones that would be reached without tuning. Until ADR-0035
+they were the predictor's only settings, and the pilots made until then fitted them. They still fit
+every target that `ADOPTED_CHANGES` does not name. `max_bin=128` halves the histogram build with no
+measurable cost on ten million rows; `min_child_weight=20` is the only concession to the long tail
+of tiny routes.
+
+Every setting of the predictor is fixed across folds. For `late15_arr` there is one setting for
+each horizon.
+"""
+
+ADOPTED_CHANGES: dict[str, dict[str, dict[str, Any]]] = {
+    "late15_arr": {
+        "D-1": {
+            "n_estimators": 3000,
+            "max_depth": 8,
+            "min_child_weight": 1241.0,
+            "learning_rate": 0.04035,
+            "subsample": 0.7584,
+            "colsample_bytree": 0.3029,
+            "reg_lambda": 3.236,
+            "gamma": 5.414,
+            "max_cat_to_onehot": 1000,
+        },
+        "H-1": {
+            "n_estimators": 3000,
+            "max_depth": 9,
+            "min_child_weight": 56.45,
+            "learning_rate": 0.03024,
+            "subsample": 0.9155,
+            "colsample_bytree": 0.3377,
+            "reg_lambda": 1.765,
+            "gamma": 5.549,
+            "max_cat_to_onehot": 1000,
+        },
+    },
+}
+"""What ADR-0035 changes in `DEFAULT_PARAMS`, by target and then by horizon.
+
+A search over the settings chose these values on the years 2002 to 2005
+(`docs/notes/xgboost-tuning-2026-12-24.md`: `trial-18` for D-1, `trial-11` for H-1), and two checks
+came before their adoption (`docs/notes/xgboost-adoption-checks-2026-12-24.md`). They are the
+`changes` of `reports/prediction/xgboost_adoption_candidates.json`. The search and the checks read
+`late15_arr` only, so no other target is here.
 """
 
 EARLY_STOPPING_ROUNDS = 40
+
+
+def settings_for(target: str, horizon: str) -> dict[str, Any]:
+    """The predictor's full settings for a target and a horizon (ADR-0035)."""
+    if horizon not in HORIZONS:
+        raise KeyError(f"unknown horizon {horizon!r}; expected one of {sorted(HORIZONS)}")
+    return {**DEFAULT_PARAMS, **ADOPTED_CHANGES.get(target, {}).get(horizon, {})}
+
+
+def settings_before_adr_0035(changes: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """The full settings the predictor had before ADR-0035, with these changes on top.
+
+    For the pilots made before that decision, whose records are fits of these settings.
+    """
+    return {**DEFAULT_PARAMS, **(changes or {})}
 
 
 @dataclass
@@ -116,20 +174,28 @@ def train(
     valid_frame: pd.DataFrame,
     *,
     horizon: str,
+    params: Mapping[str, Any],
     target: str = "late15_arr",
     learner: str = "xgboost",
-    params: dict[str, Any] | None = None,
     n_jobs: int = 8,
 ) -> Fitted:
-    """Fit one model for one horizon, early-stopping on `valid_frame`."""
+    """Fit one model for one horizon, early-stopping on `valid_frame`.
+
+    `params` is the full settings, from `settings_for` or `settings_before_adr_0035`. There is no
+    default, and settings that miss a key of `DEFAULT_PARAMS` are refused, an empty one included,
+    so that no caller gets one set of settings while meaning the other.
+    """
     import time
 
     if horizon not in HORIZONS:
         raise KeyError(f"unknown horizon {horizon!r}; expected one of {sorted(HORIZONS)}")
     if learner not in LEARNERS:
         raise KeyError(f"unknown learner {learner!r}; expected one of {LEARNERS}")
+    missing = sorted(set(DEFAULT_PARAMS) - set(params or {}))
+    if missing:
+        raise ValueError(f"`params` is not a full set of settings: it misses {missing}")
     features = HORIZONS[horizon]
-    settings = {**DEFAULT_PARAMS, **(params or {}), "n_jobs": n_jobs}
+    settings = {**params, "n_jobs": n_jobs}
     started = time.time()
     x_train, y_train = train_frame[list(features)], train_frame[target].to_numpy("float32")
     x_valid, y_valid = valid_frame[list(features)], valid_frame[target].to_numpy("float32")
@@ -183,6 +249,7 @@ def gain_importance(fitted: Fitted) -> dict[str, float]:
 
 
 __all__ = [
+    "ADOPTED_CHANGES",
     "DEFAULT_PARAMS",
     "EARLY_STOPPING_ROUNDS",
     "HORIZONS",
@@ -191,5 +258,7 @@ __all__ = [
     "Fitted",
     "gain_importance",
     "predict_proba",
+    "settings_before_adr_0035",
+    "settings_for",
     "train",
 ]

@@ -297,7 +297,7 @@ class TestHorizons:
     def test_an_unknown_horizon_is_refused(self, ml_dataset) -> None:
         frame = ml_dataset["frame"]
         with pytest.raises(KeyError, match="unknown horizon"):
-            tx.train(frame, frame, horizon="D-3")
+            tx.train(frame, frame, horizon="D-3", params=tx.DEFAULT_PARAMS)
 
     def test_a_model_trains_and_scores_on_the_fixture(self, ml_dataset) -> None:
         """End to end on 6,000 rows: fit, early-stop, predict a probability."""
@@ -313,7 +313,7 @@ class TestHorizons:
             train_frame,
             test_frame,
             horizon="D-1",
-            params={"n_estimators": 30, "max_depth": 3},
+            params=tx.settings_before_adr_0035({"n_estimators": 30, "max_depth": 3}),
             n_jobs=2,
         )
         predicted = fitted.predict(test_frame)

@@ -31,6 +31,8 @@ FOLDS = (
     sp.Fold("rolling_2012", "rolling", (2004, 2005), 2009, (2012,)),
 )
 FIXED = sp.Fold("fixed", "fixed", (2004, 2005), 2009, (2012, 2013))
+ADOPTED = {"late15_arr": {"D-1": {"n_estimators": 6}, "H-1": {"max_depth": 2, "gamma": 0.5}}}
+"""Changes in the shape of ADR-0035, small enough for the fixture."""
 
 
 @pytest.fixture(scope="module")
@@ -44,6 +46,7 @@ def on_fixture(built, staged_tree: Path):
         patch.setattr(
             tx, "DEFAULT_PARAMS", {**tx.DEFAULT_PARAMS, "n_estimators": 8, "max_depth": 3}
         )
+        patch.setattr(tx, "ADOPTED_CHANGES", ADOPTED)
         yield
 
 
@@ -97,6 +100,23 @@ def test_the_fixed_split_covers_the_four_targets(artefacts, ml_dataset) -> None:
     # `cancelled` is defined on every scheduled flight, so it is scored on more rows.
     scheduled = int(ml_dataset["frame"]["year"].isin(FIXED.test_years).sum())
     assert entries["cancelled"]["n_test"] == scheduled > entries["late15_arr"]["n_test"]
+
+
+def test_the_run_records_the_settings_it_used(artefacts, on_fixture) -> None:
+    """By horizon in the rolling origin, by target too in the fixed split, and on the page."""
+    base = prediction_run._reported(tx.DEFAULT_PARAMS)
+    adopted = {horizon: base | changes for horizon, changes in ADOPTED["late15_arr"].items()}
+    assert artefacts["rolling.json"]["meta"]["params"] == adopted
+    fixed = artefacts["fixed.json"]["meta"]["params"]
+    assert set(fixed) == set(prediction_run.FIXED_TARGETS)
+    for target, used in fixed.items():
+        expected = adopted if target == "late15_arr" else dict.fromkeys(tx.HORIZONS, base)
+        assert used == expected, target
+    page = (artefacts["dir"] / "results.md").read_text(encoding="utf-8")
+    assert "| `n_estimators` | 6 | 8 | 8 |" in page
+    assert "| `gamma` | library default | 0.5 | library default |" in page
+    stored = json.dumps([artefacts["rolling.json"]["folds"], artefacts["fixed.json"]["folds"]])
+    assert '"params"' not in stored
 
 
 def test_the_importance_is_of_the_last_fold(artefacts) -> None:

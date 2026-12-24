@@ -21,7 +21,8 @@ This module adds the three candidates, the order and the budget of the fits, the
 report.
 
 **What it reads.** The modelling table under `data/derived/ml/`, whose digest is checked before
-any fit, and `rolling.json` and `dataset.json` of the stored run under `reports/prediction/`.
+any fit, and `rolling_before_adr_0035.json` and `dataset_before_adr_0035.json` under
+`reports/prediction/`: the stored run of the time, which ADR-0035 replaced.
 
 **What it writes.** `learner_benchmark_second.jsonl`, one line for each fit as it is scored, and
 from it `learner_benchmark_second.json` and `.md`, under `reports/prediction/`.
@@ -74,6 +75,7 @@ from airline_delays.prediction import dataset as ds
 from airline_delays.prediction import evaluate as ev
 from airline_delays.prediction import split as sp
 from airline_delays.prediction import train as tx
+from airline_delays.prediction.run import BEFORE_ADR_0035_NAME, dataset_beside
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import numpy as np
@@ -81,7 +83,8 @@ if TYPE_CHECKING:  # pragma: no cover - typing only
 
 REPO_ROOT = paths.REPO_ROOT
 REPORT_DIR = REPO_ROOT / "reports" / "prediction"
-REFERENCE_PATH = REPORT_DIR / "rolling.json"
+REFERENCE_PATH = REPORT_DIR / BEFORE_ADR_0035_NAME
+"""The stored run of the time of the protocol: the one ADR-0035 replaced, kept as a copy."""
 PROTOCOL = "docs/notes/learners-second-protocol-2026-12-23.md"
 RESULTS_NAME = "learner_benchmark_second.jsonl"
 REPORT_NAME = "learner_benchmark_second"
@@ -241,14 +244,14 @@ class Control:
 
 
 def controls() -> tuple[Control, ...]:
-    """The mapping of the reference's controls, read from the predictor's own code.
+    """The mapping of the reference's controls: the predictor's settings before ADR-0035.
 
     This is the only place the candidates' values are written: the parameters
     handed to each library are assembled from these rows. An empty entry means
     that the library has no such control, or that it stays at its default; the
     note says which.
     """
-    p = tx.DEFAULT_PARAMS
+    p = tx.settings_before_adr_0035()
     depth = int(p["max_depth"])
     rounds = tx.EARLY_STOPPING_ROUNDS
 
@@ -389,7 +392,7 @@ def fit_xgboost(train: pd.DataFrame, valid: pd.DataFrame, horizon: str, seed: in
         valid,
         horizon=horizon,
         target=TARGET,
-        params={"random_state": seed},
+        params=tx.settings_before_adr_0035({"random_state": seed}),
         n_jobs=THREADS,
     )
     seconds = time.perf_counter() - started
@@ -776,7 +779,7 @@ class Outcome:
 def _conditions() -> dict[str, Any]:
     """The values a fit runs under, handed to its process so that both hold the same."""
     names = ("THREADS", "TABM_MODEL", "TABM_TRAINING", "TABM_FIT_CAP_SECONDS")
-    return {name: globals()[name] for name in names} | {"params": tx.DEFAULT_PARAMS}
+    return {name: globals()[name] for name in names} | {"params": tx.settings_before_adr_0035()}
 
 
 def _work(job: Job, conditions: dict[str, Any]) -> Outcome:
@@ -888,7 +891,7 @@ def run_gate0(
     """XGBoost with seed 0 in the four cells, against the stored run."""
     folds = comparison_folds() if folds is None else folds
     stored = _stored_folds(reference)
-    described = Path(reference).with_name("dataset.json")
+    described = dataset_beside(reference)
     fitted_on = json.loads(described.read_text(encoding="utf-8"))["table_sha256"]
     if fitted_on != TABLE_SHA256:
         raise Refused(

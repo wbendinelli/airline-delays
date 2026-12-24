@@ -5,12 +5,13 @@
 **What it follows.** The section "Diagnostics after the ladder" of
 `docs/notes/complexity-ladder-2026-12-23.md`, which names readings A to G and was committed
 before any fit here. Readings H and I were added there after A to G were read, and
-before their own fits. Both models keep the settings of the ladder. What varies is the number of
+before their own fits. Both models keep the settings of the ladder, and "the predictor's settings"
+are those before ADR-0035 (`train.settings_before_adr_0035`). What varies is the number of
 trees, the rows, the seed, or one named setting. A test year is read to describe and never to
 choose: trees are counted on a validation year or on days held out of the training years.
 
 **What it reads.** The modelling table under `data/derived/ml/`, checked against the digest of
-the protocol; `reports/prediction/rolling.json`, the stored boosted trees; and
+the protocol; `reports/prediction/rolling_before_adr_0035.json`, the stored boosted trees; and
 `reports/prediction/complexity_ladder.json`, the linear fits of the ladder.
 
 **What it writes.** `complexity_ladder_diagnostics.json` and `.md` under `reports/prediction/`.
@@ -294,7 +295,7 @@ def fit_rounds(
     features = list(tx.HORIZONS[horizon])
     model = xgb.XGBClassifier(
         **{
-            **tx.DEFAULT_PARAMS,
+            **tx.settings_before_adr_0035(),
             "n_estimators": settings["rounds"],
             **params,
             "eval_metric": ["auc", "logloss"],
@@ -420,7 +421,7 @@ def seeds(root: Path, year: int, horizon: str, settings: Record) -> Record:
             train,
             valid,
             horizon=horizon,
-            params={"random_state": seed},
+            params=tx.settings_before_adr_0035({"random_state": seed}),
             n_jobs=settings["threads"],
         )
         fits.append(
@@ -518,7 +519,13 @@ def window(root: Path, year: int, horizon: str, settings: Record) -> Record:
     record: Record = {}
     for name, train in frames.items():
         fitted, (p,) = fit_linear(train, horizon, settings["linear"], [test])
-        trees = tx.train(train, valid, horizon=horizon, n_jobs=settings["threads"])
+        trees = tx.train(
+            train,
+            valid,
+            horizon=horizon,
+            params=tx.settings_before_adr_0035(),
+            n_jobs=settings["threads"],
+        )
         record[name] = {
             "linear": fitted | {"test": scores(_y(test), p)},
             "trees": {
@@ -542,7 +549,7 @@ def probes(root: Path, year: int, horizon: str, settings: Record) -> Record:
             train,
             valid,
             horizon=horizon,
-            params=changed,
+            params=tx.settings_before_adr_0035(changed),
             n_jobs=settings["threads"],
         )
         record[name] = {
@@ -589,7 +596,7 @@ def logged(root: Path, year: int, horizon: str, settings: Record) -> Record:
     }
     kept = {"logged": _rules(history), "predicted": _rules(predicted)}
     trees = kept["logged"]["log_loss_patience_40"]
-    options = {"enable_categorical": True, "max_bin": tx.DEFAULT_PARAMS["max_bin"]}
+    options = {"enable_categorical": True, "max_bin": tx.settings_before_adr_0035()["max_bin"]}
     reference = xgb.QuantileDMatrix(train[features], _y(train), **options)
     binned = model.get_booster().predict(
         xgb.QuantileDMatrix(valid[features], y, ref=reference, **options),

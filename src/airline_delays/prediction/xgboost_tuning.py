@@ -1,7 +1,9 @@
 """A search over the settings of the predictor's XGBoost, chosen on early years only.
 
 **[Extension]** on the flight-level predictor, and a pilot. It estimates nothing of the article
-and changes no setting of `prediction.train`.
+and changes no setting of `prediction.train`. ADR-0035 adopted what it chose, later. "Stored" here
+means the settings and the run before that decision: `train.settings_before_adr_0035` and the copy
+`rolling_before_adr_0035.json`.
 
 **What it follows.** The protocol is `docs/notes/xgboost-tuning-2026-12-24.md`, committed before
 this module and before any fit. "Section" in the comments below is a heading of that note.
@@ -15,7 +17,8 @@ this module and before any fit. "Section" in the comments below is a heading of 
 3. `report` reads the kept fits and writes the readings. `final` ends with it.
 
 **What it reads.** The modelling table under `data/derived/ml/`, whose digest is checked before
-any fit, and `rolling.json`, the stored run, under `reports/prediction/`.
+any fit, and `rolling_before_adr_0035.json`, the stored run of the time, under
+`reports/prediction/`.
 
 **What it writes**, under `reports/prediction/`: `xgboost_tuning_trials.jsonl`, one line for each
 fit, added as the fit ends, so that a second start makes only the missing ones;
@@ -37,7 +40,7 @@ import multiprocessing
 import os
 import subprocess
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -209,14 +212,14 @@ def fit_one(
 ) -> Record:
     """Fit one setting, stop it on `stop` and score it on `scored`.
 
-    `params` is what changes in the predictor's settings, the seed included. The record keeps the
+    `params` is what changes in the settings before ADR-0035, the seed included. The record keeps the
     trees kept and grown, the log loss on the stop year as the rule saw it, how far a plain
     prediction is from it at the kept round, the scores and the seconds of the fit.
     """
     import xgboost as xgb
 
     features = list(tx.HORIZONS[horizon])
-    settings = {**tx.DEFAULT_PARAMS, **params, "n_jobs": threads, "verbosity": 0}
+    settings = {**tx.settings_before_adr_0035(params), "n_jobs": threads, "verbosity": 0}
     started = time.perf_counter()
     stopper = make_stopper(stop[features], cd._y(stop))
     model = xgb.XGBClassifier(**settings, callbacks=[stopper])
@@ -257,10 +260,18 @@ class Task:
         return f"{self.stage} {self.horizon} {year} {self.setting} seed-{self.seed}"
 
 
-def _batch(tasks: Sequence[Task], root: Path, path: Path, start: Record, threads: int) -> None:
+def _batch(
+    tasks: Sequence[Task],
+    root: Path,
+    path: Path,
+    start: Record,
+    threads: int,
+    fit: Callable[..., Record] = fit_one,
+) -> None:
     """Read one fold once and make its fits, one line added to the file after each.
 
-    Runs in a process of its own, which gives the memory back.
+    `fit` is the function that makes one, called as `fit_one` is. Runs in a process of its own,
+    which gives the memory back.
     """
     fold, horizon = tasks[0].fold, tasks[0].horizon
     train, stop, scored = cd._frames(
@@ -269,9 +280,7 @@ def _batch(tasks: Sequence[Task], root: Path, path: Path, start: Record, threads
     for task in tasks:
         began = time.perf_counter()
         params = dict(task.params)
-        record = fit_one(
-            train, stop, scored, horizon, {**params, "random_state": task.seed}, threads
-        )
+        record = fit(train, stop, scored, horizon, {**params, "random_state": task.seed}, threads)
         line = {
             "key": task.key,
             "stage": task.stage,
@@ -308,7 +317,13 @@ def read_fits(path: Path) -> list[Record]:
     return fits
 
 
-def make(tasks: Sequence[Task], root: Path, path: Path, start: Record) -> list[Record]:
+def make(
+    tasks: Sequence[Task],
+    root: Path,
+    path: Path,
+    start: Record,
+    fit: Callable[..., Record] = fit_one,
+) -> list[Record]:
     """Make the tasks the file does not hold, one fold and horizon at a time, and read it back."""
     done = {fit["key"] for fit in read_fits(path)}
     groups: dict[tuple[str, str], list[Task]] = {}
@@ -318,7 +333,7 @@ def make(tasks: Sequence[Task], root: Path, path: Path, start: Record) -> list[R
     context = multiprocessing.get_context("spawn")
     for group in groups.values():
         with ProcessPoolExecutor(max_workers=1, mp_context=context) as pool:
-            pool.submit(_batch, group, root, path, start, cl.THREADS).result()
+            pool.submit(_batch, group, root, path, start, cl.THREADS, fit).result()
     return read_fits(path)
 
 
@@ -438,7 +453,7 @@ def choose(fits: Sequence[Record], stored: Record) -> Record:
         "target": cl.TARGET,
         "table_sha256": cl.TABLE_SHA256,
         "versions": cl._versions(),
-        "stored_settings": tx.DEFAULT_PARAMS,
+        "stored_settings": tx.settings_before_adr_0035(),
         "space": SPACE,
         "draw_seed": DRAW_SEED,
         "steps": [
@@ -494,7 +509,7 @@ def run_search(root: Path, out_dir: Path) -> Record:
 
 
 def _stored() -> Record:
-    """The stored run of the predictor."""
+    """The stored run of the time of the search, which ADR-0035 replaced."""
     return json.loads(cl.REFERENCE_PATH.read_text(encoding="utf-8"))
 
 
@@ -627,10 +642,10 @@ def gate(fits: Sequence[Record], stored: Record) -> list[Record]:
     ]
 
 
-def clock(fits: Sequence[Record]) -> Record:
+def clock(fits: Sequence[Record], names: Sequence[str] = ("search", "final")) -> Record:
     """The time of each stage: the fits, the fits with scoring, and the clock from start to end."""
     stages: Record = {}
-    for stage in ("search", "final"):
+    for stage in names:
         own = [fit for fit in fits if fit["stage"] == stage]
         ends: dict[str, str] = {}
         for fit in own:

@@ -84,7 +84,7 @@ def test_the_settings_are_those_of_the_protocol() -> None:
     assert cl.TREE_PARAMS["one_tree"] == {"n_estimators": 1, "learning_rate": 1.0}
     assert cl.TREE_PARAMS["first_round"] == {"n_estimators": 1}
     assert cl.TABLE_SHA256 in (ROOT / cl.PROTOCOL).read_text(encoding="utf-8")
-    stored = json.loads((cl.REPORT_DIR / "dataset.json").read_text(encoding="utf-8"))
+    stored = json.loads(prediction_run.dataset_beside(cl.REFERENCE_PATH).read_text("utf-8"))
     assert stored["table_sha256"] == cl.TABLE_SHA256
 
 
@@ -94,6 +94,7 @@ def ladder(ml_dataset: Any, tmp_path_factory: pytest.TempPathFactory) -> Any:
     out = tmp_path_factory.mktemp("ladder")
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(cl, "TABLE_SHA256", cl.table_on_disk(ml_dataset["dir"]))
+        patch.setattr(tx, "ADOPTED_CHANGES", {})  # the run of the pilot's time, before ADR-0035
         entries = [
             prediction_run.run_fold(
                 fold,

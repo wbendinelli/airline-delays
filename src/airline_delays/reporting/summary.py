@@ -475,8 +475,8 @@ def _curve_counts() -> dict[str, Any]:
 LADDER: dict[str, tuple[str, ...]] = {"complexity_ladder.json": ("linear", "one_tree")}
 """The steps the pages quote from each report under `reports/prediction/`.
 
-The simple rule and the boosted trees are not here: they are the stored run's own, under
-`rolling.baselines` and `rolling.horizons`. The search over the settings of XGBoost has a report of
+The simple rule and the boosted trees are not here. The rule is under `rolling.baselines`, and the
+boosted trees of the time are the run before ADR-0035, under `adoption.horizons.*.before`. The search over the settings of XGBoost has a report of
 another shape, which `_tuning` reads.
 """
 
@@ -499,8 +499,8 @@ def _tuning() -> dict[str, Any]:
     """The readings of the search over the settings of XGBoost, from `xgboost_tuning.json`.
 
     `stored` is the predictor's setting fitted again by the search, five seeds for each test year
-    under the search's own stopping rule. It is not the stored run, whose scores are under
-    `rolling` and come from one seed. `chosen` is the setting the search kept. Each AUC range is
+    under the search's own stopping rule. It is not the stored run of the time, whose scores are
+    under `adoption.horizons.*.before` and come from one seed. `chosen` is the setting the search kept. Each AUC range is
     over the test years, of the mean of the five seeds. The counts say in how many test years the
     chosen setting is better or worse than the stored one by more than the spread of the stored
     one's seeds; the criterion reads AUC and Brier, not PR-AUC. `gate_0` compares seed 0 of `stored` with the stored run.
@@ -535,6 +535,65 @@ def _tuning() -> dict[str, Any]:
             "same_trees": sum(cell["trees_here"] == cell["trees_stored"] for cell in gate),
             "fewer_trees": sum(cell["trees_here"] < cell["trees_stored"] for cell in gate),
         },
+    }
+
+
+def _adoption(rolling: dict[str, Any]) -> dict[str, Any]:
+    """ADR-0035: the two checks, and the range of AUC of the stored run before and after.
+
+    `check_1` and `check_2` are read from `xgboost_adoption.json`. The counts say in how many test
+    years the candidate is better or worse than the setting before it by more than the spread of
+    that setting's seeds in the search. `before` is the run that ADR-0035 replaced and `after` is
+    `rolling`, the run stored now; each is one seed. `linear_share_of_auc_gain` is that of
+    `_ladder`, computed the same way with the boosted trees of `rolling` in the place of those of
+    the ladder's time.
+    """
+    from airline_delays.prediction.complexity_ladder import share
+    from airline_delays.prediction.run import BEFORE_ADR_0035_NAME
+
+    report = _json(paths.PREDICTION_REPORTS / "xgboost_adoption.json")
+    earlier = _json(paths.PREDICTION_REPORTS / BEFORE_ADR_0035_NAME)
+    horizons: dict[str, Any] = {}
+    for horizon, judged in report["judged"].items():
+        first = report["check_1"][horizon]
+        kept = judged["candidate"]
+        counts = judged["counts"][kept]
+        entry: dict[str, Any] = {
+            "candidate": kept,
+            "setting": first["settings"][kept]["trial"],
+            "check_1": {
+                "single_change_is_level": first["single_is_level"],
+                "lead_of_chosen_log_loss": first["lead_of_chosen"],
+                "larger_spread_log_loss": max(
+                    first["settings"][name]["spread"] for name in ("single", "chosen")
+                ),
+            },
+            "check_2": {
+                "criterion_met": judged["criterion_met"],
+                "mean_gain_auc": counts["auc"]["mean"],
+                **{
+                    score: {key: counts[score][key] for key in ("gain", "within", "loss")}
+                    for score in ("auc", "brier")
+                },
+            },
+        }
+        for side, run in (("before", earlier), ("after", rolling)):
+            aucs = [fold["models"][horizon]["auc"] for fold in run["folds"]]
+            entry[side] = {"auc_min": min(aucs), "auc_max": max(aucs)}
+        horizons[horizon] = entry
+    models = {fold["test_years"][0]: fold["models"] for fold in rolling["folds"]}
+    cells = [
+        {"steps": {**cell["steps"], "boosted_trees": models[cell["test_year"]][cell["horizon"]]}}
+        for cell in _json(paths.PREDICTION_REPORTS / "complexity_ladder.json")["cells"]
+    ]
+    return {
+        "target": report["target"],
+        "horizons": horizons,
+        "fits": {
+            "check_1": report["seconds"]["search"]["fits"],
+            "check_2": report["seconds"]["path"]["fits"],
+        },
+        "linear_share_of_auc_gain": share("auc", cells),
     }
 
 
@@ -604,6 +663,7 @@ def _prediction() -> dict[str, Any]:
         },
         "ladder": _ladder(),
         "tuning": _tuning(),
+        "adoption": _adoption(rolling),
         "fixed": fixed_folds,
         "inbound_landed_one_hour_before": {
             "years": [min(known_h1), max(known_h1)],

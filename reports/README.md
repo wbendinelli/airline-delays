@@ -17,10 +17,11 @@ compiled: Markdown is the only format (`DECISIONS.md`, ADR-0023).
 | Replication | `replication/tables.md` | `replication/{results,summary,sensitivity}.json` | `just estimate` |
 | Replication, other inference choices (extension) | `replication/robustness.md` | `replication/robustness.json` | `just robustness` |
 | Replication, the controls entered flexibly (extension, a pilot that stopped at its first stage) | `replication/flexible_controls.md` | `replication/flexible_controls.json` | `just flexible-controls` |
-| Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` and `rolling_reading_A.json` | `just predict` |
+| Prediction | `prediction/results.md` | `prediction/{rolling,fixed,calibration,importance,dataset,leakage}.json` `rolling_before_adr_0035.json` and `rolling_reading_A.json` | `just predict` |
 | Prediction, a ladder of model complexity (extension, a pilot) | `prediction/complexity_ladder.md` | `prediction/complexity_ladder.json` | `just complexity-ladder` |
 | Prediction, why the linear model of the ladder scores close to the boosted trees (extension) | `prediction/complexity_ladder_diagnostics.md` | `prediction/complexity_ladder_diagnostics.json` | `just ladder-diagnostics` |
 | Prediction, a search over the settings of XGBoost (extension, a pilot) | `prediction/xgboost_tuning.md` | `prediction/xgboost_tuning.json`, `prediction/xgboost_tuning_choice.json`, `prediction/xgboost_tuning_trials.jsonl` | `just xgboost-tuning report`, from the stored fits; the stages `search` and `final` make them |
+| Prediction, two checks before the searched settings are adopted (extension, a pilot) | `prediction/xgboost_adoption.md` | `prediction/xgboost_adoption.json`, `prediction/xgboost_adoption_candidates.json`, `prediction/xgboost_adoption_fits.jsonl` | `just xgboost-adoption report`, from the stored fits; the stages `single`, `freeze` and `path` make them |
 | Prediction, a comparison of boosting libraries (extension, a pilot closed with part of its fits) | `prediction/learner_benchmark_second.md` | `prediction/learner_benchmark_second.{json,jsonl}` | `just learners-report`, from the stored fits; the fits need a separate environment |
 | Evidence exhibits | `exhibits/results.md` | `exhibits/{delay_by_year,magnitudes,prediction_horizons,prediction_calibration,market_structure}.json`, `exhibits/figures/*.svg` | `just exhibits` |
 | Extension: low-cost entry as an event | `extensions/entry_event_study.md` | `extensions/entry_event_study.json`, `extensions/figures/entry_event_study.svg` | `just event-study` |
@@ -50,14 +51,18 @@ matplotlib in the SAPIANS figure style
   targets), `calibration.json`, `importance.json`, `dataset.json` (the
   per-year accounting of the modelling table), `leakage.json` (the
   checks run against the real dataset), the sensitivity files
-  `rolling_reading_A.json` and `dataset_reading_A.json`,
+  `rolling_reading_A.json` and `dataset_reading_A.json`, the run before the
+  searched settings were adopted (ADR-0035), kept as
+  `rolling_before_adr_0035.json` and `dataset_before_adr_0035.json`,
   `null_actual_by_carrier.csv` and `results.md`. Written by
-  `airline-delays predict`, except the CSV, which `just null-actual-by-carrier`
-  writes from `data/staged/`. Two comparisons sit beside them:
+  `airline-delays predict`, except the four files of earlier runs, which are
+  copies that no code rewrites, and the CSV, which `just null-actual-by-carrier`
+  writes from `data/staged/`. The pilots read the copy of the run before
+  ADR-0035, because that is the run they were compared with. Two comparisons sit beside them:
   `build_comparison.json`, two builds of the modelling table (ADR-0033),
   written by `scripts/compare_modelling_tables.py`; and
   `run_comparison.json` with `run_comparison.md`, the stored run before
-  and after it was refitted, written by `scripts/compare_prediction_runs.py`.
+  and after each time it was refitted, written by `scripts/compare_prediction_runs.py`.
   The pilots on the predictor, each an **[Extension]**, write their own files
   and change none of the above. `complexity_ladder.json` keeps each fit of the
   linear model and of the single trees, and `complexity_ladder_diagnostics.json`
@@ -65,6 +70,9 @@ matplotlib in the SAPIANS figure style
   `xgboost_tuning_trials.jsonl` keeps one line for each fit of the search over
   the settings, `xgboost_tuning_choice.json` the choice as frozen before any test
   year, and `xgboost_tuning.{json,md}` the readings.
+  `xgboost_adoption_fits.jsonl` keeps one line for each fit of the two checks
+  that followed the search, `xgboost_adoption_candidates.json` the candidates as
+  frozen before the second check, and `xgboost_adoption.{json,md}` the readings.
   `learner_benchmark.{jsonl,json,md}` are the record of the first protocol of
   the comparison of libraries, which stopped at its gate 0, and
   `learner_benchmark_second.{jsonl,json,md}` that of the second. In both the

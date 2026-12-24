@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """What moved each time the stored run of the predictor was replaced: before, after, difference.
 
-A run replaces the files of the one before it. For each correction of `CORRECTIONS`, this script
+A run replaces the files of the one before it. For each change of `CORRECTIONS`, this script
 reads the earlier files from the history, with `git show`, and the later ones from the history or,
 for the last one, from the working tree. It writes every score of the 16 rolling cells and of the
 fixed split side by side, with every value of `reports/summary.json` that comes from the predictor
@@ -35,10 +35,19 @@ CORRECTIONS = (
     {
         "name": "Repeated records kept once (ADR-0034)",
         "before": "929bd36",
+        "after": "22abdfd",
+    },
+    {
+        "name": "The settings chosen by the search are adopted (ADR-0035)",
+        "before": "86acfae",
         "after": None,
+        "new_settings": True,
     },
 )
-"""Each correction, oldest first, by the revisions that hold its two runs; `None` is the tree."""
+"""Each change, oldest first, by the revisions that hold its two runs; `None` is the tree.
+
+Between two runs the settings of the learner are the same, unless the change is one of settings.
+"""
 
 METRICS = ("auc", "pr_auc", "brier", "best_iteration")
 HORIZONS = {"D-1": "day ahead", "H-1": "inbound delay known"}
@@ -72,14 +81,45 @@ def describe(revision: str | None) -> dict[str, Any]:
     }
 
 
-def cells(name: str, earlier: str, later: str | None) -> list[dict[str, Any]]:
+def settings_of(name: str, revision: str | None) -> dict[str, Any]:
+    """The settings a run records, by `target horizon`.
+
+    A run before ADR-0035 records one set of settings for all of its fits. A later one records them
+    by horizon, and in the fixed split by target and then by horizon.
+    """
+    document = load(name, revision)
+    params = document["meta"]["params"]
+    out = {}
+    for target in dict.fromkeys(fold["target"] for fold in document["folds"]):
+        own = params.get(target, params)
+        out |= {f"{target} {horizon}": own.get(horizon, own) for horizon in HORIZONS}
+    return out
+
+
+def changed_settings(name: str, earlier: str, later: str | None) -> dict[str, Any]:
+    """Each setting that differs between two runs, by `target horizon`."""
+    before, after = settings_of(name, earlier), settings_of(name, later)
+    found = {
+        key: {
+            setting: {"before": before[key].get(setting), "after": value}
+            for setting, value in after[key].items()
+            if before[key].get(setting) != value
+        }
+        for key in after
+    }
+    return {key: changes for key, changes in found.items() if changes}
+
+
+def cells(
+    name: str, earlier: str, later: str | None, new_settings: bool = False
+) -> list[dict[str, Any]]:
     """One entry per fold, target and horizon, with each metric before and after."""
-    settings = [
-        {key: load(name, side)["meta"][key] for key in ("params", "early_stopping_rounds")}
-        for side in (earlier, later)
-    ]
-    if settings[0] != settings[1]:
-        raise ValueError(f"the two runs do not use the same settings: {settings}")
+    rounds = [load(name, side)["meta"]["early_stopping_rounds"] for side in (earlier, later)]
+    if rounds[0] != rounds[1]:
+        raise ValueError(f"the two runs do not stop by the same rule: {rounds}")
+    changes = changed_settings(name, earlier, later)
+    if changes and not new_settings:
+        raise ValueError(f"the two runs do not use the same settings: {changes}")
     pairs = zip(load(name, earlier)["folds"], load(name, later)["folds"], strict=True)
     out = []
     for before, after in pairs:
@@ -96,7 +136,10 @@ def cells(name: str, earlier: str, later: str | None) -> list[dict[str, Any]]:
 
 
 def summary_changes(earlier: str, later: str | None) -> dict[str, dict[str, Any]]:
-    """The values of `reports/summary.json` that come from the predictor and differ."""
+    """The values of `reports/summary.json` that come from the predictor and differ.
+
+    A key that the earlier file did not have is new and has not moved, so it is left out.
+    """
     sides = []
     for side in (load("summary.json", earlier), load("summary.json", later)):
         found = leaves(side["prediction"], "prediction")
@@ -106,7 +149,7 @@ def summary_changes(earlier: str, later: str | None) -> dict[str, dict[str, Any]
     return {
         key: {"before": before.get(key), "after": value}
         for key, value in after.items()
-        if before.get(key) != value
+        if key in before and before[key] != value
     }
 
 
@@ -117,15 +160,19 @@ def largest_moves(rows: list[dict[str, Any]]) -> dict[str, float]:
     }
 
 
-def compare(name: str, before: str, after: str | None) -> dict[str, Any]:
-    rolling = cells("prediction/rolling.json", before, after)
+def compare(
+    name: str, before: str, after: str | None, new_settings: bool = False
+) -> dict[str, Any]:
+    rolling = cells("prediction/rolling.json", before, after, new_settings)
+    settings = {"settings": changed_settings("prediction/fixed.json", before, after)}
     return {
         "name": name,
         "before": describe(before),
         "after": describe(after),
+        **(settings if new_settings else {}),
         "largest_move_rolling": largest_moves(rolling),
         "rolling": rolling,
-        "fixed": cells("prediction/fixed.json", before, after),
+        "fixed": cells("prediction/fixed.json", before, after, new_settings),
         "summary": summary_changes(before, after),
     }
 
@@ -154,12 +201,12 @@ def table(rows: list[dict[str, Any]], first: str) -> list[str]:
 
 def render(document: dict[str, Any]) -> str:
     lines = [
-        "# The stored run of the predictor, before and after each correction",
+        "# The stored run of the predictor, before and after each change",
         "",
         "Generated by `scripts/compare_prediction_runs.py` from the files of the runs. In every",
-        "comparison the folds, the learner's settings and the seed are the same. `trees` is the",
-        "round that early stopping kept. The seconds are what each run measured on one machine, not",
-        "a promise.",
+        "comparison the folds and the seed are the same, and so are the learner's settings unless the",
+        "section lists the ones that changed. `trees` is the round that early stopping kept. The",
+        "seconds are what each run measured on one machine, not a promise.",
     ]
     for number, correction in enumerate(document["corrections"], 1):
         lines += ["", *section(number, correction)]
@@ -186,6 +233,22 @@ def section(number: int, document: dict[str, Any]) -> list[str]:
             f"{run[key]:,}" if isinstance(run[key], float) else run[key] for run in (before, after)
         )
         lines.append(f"| {label} | " + " | ".join(str(c or "not recorded") for c in cells_) + " |")
+    if "settings" in document:
+        lines += [
+            "",
+            "The settings that changed. Every other setting, and every target that is not here, is as",
+            "it was.",
+            "",
+            "| target | horizon | setting | before | after |",
+            "|---|---|---|---|---|",
+        ]
+        for key, changes in document["settings"].items():
+            target, horizon = key.split(" ")
+            for setting, value in changes.items():
+                old = "library default" if value["before"] is None else value["before"]
+                lines.append(
+                    f"| `{target}` | {HORIZONS[horizon]} | `{setting}` | {old} | {value['after']} |"
+                )
     lines += [
         "",
         f"### {number}.1 Rolling origin",
