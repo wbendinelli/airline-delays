@@ -311,10 +311,11 @@ delay of the inbound leg.
 The linear model is a logistic regression on the predictor's own columns, not the
 article's estimator. It covers 0.927 of the distance in AUC from the rule to the
 boosted trees. The columns already hold the recent past as late shares, and adding
-those up takes a model most of the way. The trees learn more than that, but most of
-it is tied to the months they were trained on, and the test is always a later year.
-Appendix A, section 9, `docs/study/appendix-a-delay-prediction.md`, shows the
-readings.
+those up takes a model most of the way. In the two test years the diagnostics read,
+on the day ahead, the trees learn more than that, but most of it is tied to the
+months they were trained on, and the test is always a later year. Appendix A,
+section 9, `docs/study/appendix-a-delay-prediction.md`, shows the readings and
+their limits.
 
 The second horizon is named for what it knows, not for a clock (ADR-0026). In the
 test years the inbound leg had landed an hour before departure in only 2.8% to
