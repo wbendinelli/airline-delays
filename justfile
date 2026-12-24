@@ -91,6 +91,11 @@ complexity-ladder *args:
     uv run python -m airline_delays.prediction.complexity_ladder {{args}}
 
 [group('7-prediction')]
+[doc('[Extension] A search over the settings of XGBoost, chosen on 2002 to 2005 and read on 2006 to 2013: search, then a commit of the choice, then final; makes only the fits the file of fits lacks -> reports/prediction/')]
+xgboost-tuning *args:
+    uv run python -m airline_delays.prediction.xgboost_tuning {{args}}
+
+[group('7-prediction')]
 [doc('[Extension] Why the linear model of the ladder scores close to XGBoost, nine diagnostics, about two hours; fits only what the JSON lacks -> reports/prediction/')]
 ladder-diagnostics:
     uv run python -m airline_delays.prediction.complexity_ladder_diagnostics
