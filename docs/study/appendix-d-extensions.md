@@ -130,6 +130,32 @@ month; in the subset with a linked inbound leg, the second horizon reaches 0.869
 does not support a national panel) and the audit of the code-share legs of the
 non-operating carrier, a candidate for ADR-0018.
 
+**What was done since.** Three pieces of work, each an **[Extension]**, ask
+questions about the predictor. None changes its stored run.
+
+- **[Extension] A ladder of model complexity.** A linear model and one tree were
+  fitted between the simple rule and XGBoost. The linear model covers 0.927 of
+  the distance in AUC (`reports/prediction/complexity_ladder.md`). It is a
+  logistic regression on the predictor's columns, not the article's estimator.
+  [Appendix A](appendix-a-delay-prediction.md), section 9, reads it.
+- **[Extension] Why the linear model scores close to the boosted trees.** Nine
+  diagnostics
+  (`reports/prediction/complexity_ladder_diagnostics.md`). Most of what the trees
+  learn beyond the line is tied to the months of the training years. The
+  discussion is in `docs/notes/complexity-ladder-2026-12-23.md`.
+- **[Extension] A comparison of boosting libraries, closed.** The question was
+  whether another library, at settings matched to XGBoost's and with no tuning,
+  does better by more than XGBoost differs from itself across seeds. The owner
+  closed it with 53 of 80 fits made. XGBoost and LightGBM have their five seeds in
+  the four cells. LightGBM passes the gate in one of them, and the rule asks for
+  all four. CatBoost has its five seeds in two cells, passes in neither, and has
+  three seeds in a third. TabM, a neural network, was never fitted. XGBoost stays.
+  The decision was taken with those readings in view, as
+  `docs/notes/learners-second-protocol-2026-12-23.md` records. The scores are in
+  `reports/prediction/learner_benchmark_second.md`.
+
+<!-- Place of the tuning of XGBoost: a fourth item in the list above, and "Three pieces" becomes "Four". -->
+
 ## 9. The question of the 2013 monograph
 
 **What already exists.** The unit of the author's undergraduate monograph (USP,
@@ -177,6 +203,9 @@ can be run on both panels.
 - `reports/summary.json`: `reconstruction.article_columns_missing`,
   `external.capacity`, `external.slots`, `external.monograph_airports`,
   `prediction.rolling`.
+- `reports/prediction/complexity_ladder.md`,
+  `reports/prediction/complexity_ladder_diagnostics.md` and
+  `reports/prediction/learner_benchmark_second.md`: the three pilots of section 8.
 - `docs/data-availability.md`: sources 3, 4, 6, 9 and 13, with holder, form of
   access and what depends on each one.
 - `ROADMAP.md`, "Open items": the state of each open item.

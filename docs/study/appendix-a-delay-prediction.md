@@ -12,7 +12,8 @@ and the same definitions, and answers another question: will this flight be
 delayed? Every number comes from `reports/summary.json` (block `prediction`)
 or from `reports/prediction/*.json`, written by `airline-delays predict`; the
 research note is `docs/notes/prediction.md` and the generated page is
-`reports/prediction/results.md`.
+`reports/prediction/results.md`. Section 9 alone reads two other pages, which it
+names, written by two pilots.
 
 ## 1. The unit and the targets
 
@@ -317,6 +318,73 @@ The flight-level table, `data/derived/ml/`, is regenerated and not versioned
 (ADR-0004); its 65 columns (`registry.columns_by_layer.ml`) are declared in
 `src/airline_delays/schema/columns.py` and rendered in `docs/dictionary.md`.
 
+## 9. A ladder of model complexity
+
+**[Extension]** The predictor goes from a rule with one column straight to
+boosted trees. A pilot put two steps between them, on the same flights, the same
+eight test years and the same two horizons, and read how much of the distance
+each step covers. It has no gate and chooses no model, and the stored run does
+not change.
+
+The linear step is a logistic regression on the predictor's own columns. **It is
+not the estimator of the article.** The article's two-step GMM, on route-months,
+explains how delays move with concentration. It predicts no flight, so it has no
+place in the table below, and nothing in this section speaks for or against it.
+
+| Step | AUC, day ahead | Brier, day ahead | AUC, inbound delay known | Brier, inbound delay known |
+|---|---|---|---|---|
+| 0, simple rule: the route's late share of the month before | 0.6079 to 0.6728 | 0.1335 to 0.2273 | 0.6079 to 0.6728 | 0.1335 to 0.2273 |
+| 1, linear model | 0.7003 to 0.7455 | 0.1243 to 0.2008 | 0.7378 to 0.8188 | 0.1166 to 0.1692 |
+| 2, one tree | 0.6898 to 0.7266 | 0.1273 to 0.2092 | 0.7285 to 0.8142 | 0.1183 to 0.1740 |
+| 3, boosted trees, the stored run | 0.7170 to 0.7400 | 0.1233 to 0.2064 | 0.7578 to 0.8238 | 0.1128 to 0.1679 |
+
+*The smallest and the largest of the eight test years
+(`reports/prediction/complexity_ladder.md`, "The ladder over the test years").*
+
+**The linear model covers most of the distance.** Over the sixteen cells it
+covers 0.927 of the way from the rule to the boosted trees in AUC, and 0.922 in
+Brier (same page, "The share the linear model covers"). On the day ahead it has the
+higher AUC in 2007 and 2008, and with the inbound delay known in 2008. From 2009
+on the boosted trees are ahead in AUC in every year, at both horizons. One tree is
+not a step up from the linear model: on the day ahead its AUC is higher in three
+of the eight years.
+
+### Why the two score close
+
+Nine diagnostics followed, on a few test years picked with the scores in view.
+The one that says most fits both models once and scores them on three sets of
+flights: some from days or months held out of the training years, and some from
+the later test year.
+
+| Day ahead, AUC on | Linear, 2008 | Trees, 2008 | Linear, 2011 | Trees, 2011 |
+|---|---|---|---|---|
+| days held out of the training years (reading D) | 0.7535 | 0.8048 | 0.7629 | 0.8104 |
+| months held out of the training years (reading I) | 0.7285 | 0.7319 | 0.7493 | 0.7675 |
+| the later test year, from the fits of reading I | 0.7357 | 0.7185 | 0.6997 | 0.7042 |
+
+*`reports/prediction/complexity_ladder_diagnostics.md`, sections D and I. Each
+column is one test year of the rolling origin.*
+
+The trees learn much more than the line, and most of it is worth something only
+in months they have seen. On held-out days, whose months are in the training
+rows, they are far ahead. On whole months held out most of the lead is gone, and
+the next year has other months again. The columns already hold the recent past of
+the route, the airline, the airport and the flight number as late shares, and
+adding those up takes a model most of the way.
+
+Three other explanations were read. Both models, fitted again on one frame,
+return the stored scores, so the rows and the columns are the same (section A).
+Four rules for the number of trees give nearly the same test AUC, so the stopping
+rule is not the handicap (section B). Changing one setting of XGBoost at a time
+moves the test AUC a little (section G), which is a probe and not a search.
+
+These readings do not say that a linear model is as good as XGBoost. The table is of
+the day ahead only, few months were held out, and that noise was not measured. The
+discussion, with each explanation and its standing, is in
+`docs/notes/complexity-ladder-2026-12-23.md`.
+
+<!-- Place of the tuning of XGBoost: a short section 10 here, and a pointer to it from the paragraph on section G above and from section 4 ("not a tuned model"). -->
+
 ## Scope and next steps
 
 The predictor covers 2000-2013 and what the VRA allows one to know on the day
@@ -362,6 +430,10 @@ before and once the inbound delay is known. Four limits of scope, each with its 
   `dataset_reading_A.json`, the sensitivity under the superseded reading.
 - `reports/prediction/run_comparison.md`: the scores before and after
   each correction of the stored run.
+- `reports/prediction/complexity_ladder.md` and
+  `reports/prediction/complexity_ladder_diagnostics.md`: every value of section 9,
+  each with its JSON beside it, written by `just complexity-ladder` and
+  `just ladder-diagnostics`.
 - `reports/exhibits/prediction_horizons.json`: the values of Exhibit 3, copied
   from `rolling.json` and `dataset.json` by `airline-delays exhibits`.
 - `reports/exhibits/prediction_calibration.json`: the values of Exhibit 4 and of
