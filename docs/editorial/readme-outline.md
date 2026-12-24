@@ -96,8 +96,8 @@ To predict, **[Extension]**, the ladder, each with its AUC range of the day ahea
 2. the linear model (`prediction.ladder.horizons.D-1.linear.*`);
 3. one tree (`prediction.ladder.horizons.D-1.one_tree.*`);
 4. boosted trees, the stored run (`prediction.rolling.horizons.D-1.*`);
-5. boosted trees with tuned settings: an HTML comment marks its place here and in
-   Prediction until its report is in the repository.
+5. boosted trees with settings from a search, each year the mean of five seeds
+   (`prediction.tuning.horizons.D-1.chosen.auc_{min,max}`).
 
 ## What is here
 
@@ -146,7 +146,12 @@ over the rolling folds at each horizon
 `prediction.ladder.horizons.{D-1,H-1}.{linear,one_tree}.*`,
 `prediction.rolling.horizons.{D-1,H-1}.auc_{min,max}`); that the linear model is
 not the article's estimator; why it scores close to the trees
-(`prediction.ladder.linear_share_of_auc_gain`), with Appendix A, section 9; the
+(`prediction.ladder.linear_share_of_auc_gain`), with Appendix A, section 9; the two
+rows of the search over the settings, the stored ones fitted again and the chosen
+ones (`prediction.tuning.horizons.{D-1,H-1}.{stored,chosen}.auc_{min,max}`), kept
+apart in words from the stored run; where the settings were chosen, the counts
+(`prediction.tuning.horizons.{D-1,H-1}.{auc,brier}.{gain,loss}`), the criterion, and
+that the predictor's settings do not change, with Appendix A, section 10; the
 linked
 inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
 `prediction.rolling.linked_share_min/max`); the horizon named for what it

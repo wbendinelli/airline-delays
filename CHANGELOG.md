@@ -129,6 +129,18 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   them, `just ladder-diagnostics` runs it and
   `reports/prediction/complexity_ladder_diagnostics.json` and `.md` hold them.
   No setting of the predictor changes.
+- **A search over the settings of the predictor's XGBoost**, a pilot marked
+  **[Extension]**. It tried 50 settings at each horizon on 2002 to 2005 and froze one for
+  each before any fit on a test year. On 2006 to 2013, means of five seeds, the
+  chosen settings gain on the stored ones in AUC in 7 of the eight years on the day
+  ahead and in 6 with the inbound delay known, and lose in Brier in none. The
+  criterion fixed in advance is met at both horizons. The predictor's settings and
+  its stored run do not change.
+  `src/airline_delays/prediction/xgboost_tuning.py` is the code, `just xgboost-tuning`
+  runs it, `reports/prediction/xgboost_tuning.md` has the readings with the choice
+  and every fit beside it, `docs/notes/xgboost-tuning-2026-12-24.md` is the note and
+  Appendix A, section 10, reads it. `reports/summary.json` has the ranges, the
+  counts and the cost under `prediction.tuning`.
 - **A comparison of boosting libraries, closed by the owner's decision**, marked
   **[Extension]**. The first protocol stopped at its gate 0. Under the second,
   53 of 80 fits were made: XGBoost and LightGBM in full, CatBoost in part, and

@@ -171,8 +171,7 @@ has the dates.
 | A linear model | what do all the columns add, with one weight each? | 0.700-0.745 | the same section |
 | One tree | what does one set of cuts do in place of weights? | 0.690-0.727 | the same section |
 | Boosted trees, the stored run | what do many trees add? | 0.717-0.740 | the same appendix, section 4 |
-
-<!-- Place of the tuning of XGBoost: the last row of the table above, "Boosted trees, tuned settings". -->
+| Boosted trees, settings from a search | what do other settings give, chosen on early years only? | 0.720-0.750, each year the mean of five seeds | the same appendix, section 10 |
 
 ## What is here
 
@@ -243,7 +242,7 @@ commands behind the recipes are in `uv run airline-delays --help`.
 | Prediction | `just predict-dataset`, `just predict` | staged legs -> `data/derived/ml/` -> `reports/prediction/` | 27 s, then 1,658 s |
 | Theory | `just theory` | `src/airline_delays/theory/` -> `reports/theory/` | see Appendix B |
 | Reporting | `just exhibits`, `just summary` | the artefacts -> `reports/exhibits/`, `reports/summary.json` | seconds |
-| Pilots, extensions run by hand | `just flexible-controls`, `just learning`, `just punishment`, `just complexity-ladder`, `just ladder-diagnostics` | each its own page under `reports/` | long, see Appendix B |
+| Pilots, extensions run by hand | `just flexible-controls`, `just learning`, `just punishment`, `just complexity-ladder`, `just ladder-diagnostics`, `just xgboost-tuning` | each its own page under `reports/` | long, see Appendix B |
 
 Appendix B of the study, `docs/study/appendix-b-how-to-reproduce.md`, lists the
 program behind every table and figure, and the time and memory each offline
@@ -307,8 +306,8 @@ delay of the inbound leg.
 | Linear model | 0.700-0.745 | 0.738-0.819 |
 | One tree | 0.690-0.727 | 0.729-0.814 |
 | Boosted trees (XGBoost), the stored run | 0.717-0.740 | 0.758-0.824 |
-
-<!-- Place of the tuning of XGBoost: the last row of the table above, and one sentence at the end of the next paragraph. -->
+| The same settings fitted again in the search, mean of five seeds | 0.716-0.740 | 0.758-0.825 |
+| Settings chosen by the search, mean of five seeds | 0.720-0.750 | 0.764-0.830 |
 
 The linear model is a logistic regression on the predictor's own columns, not the
 article's estimator. It covers 0.927 of the distance in AUC from the rule to the
@@ -318,6 +317,17 @@ on the day ahead, the trees learn more than that, but most of it is tied to the
 months they were trained on, and the test is always a later year. Appendix A,
 section 9, `docs/study/appendix-a-delay-prediction.md`, shows the readings and
 their limits.
+
+The last two rows come from a search over the settings of XGBoost, and they are
+compared with each other. The stored run has one seed and another stopping score,
+so its row differs a little. The settings were chosen on 2002 to 2005 and frozen
+before any test year was read. In AUC the chosen ones are better by more than the
+spread of the seeds in 7 of the eight test years on the day ahead, and in 6 with
+the inbound delay known. In Brier they are better by that much in 7 at both
+horizons, and worse by that much in none. The criterion fixed in advance is met at
+both. The predictor still has its stored settings, and the stored run is unchanged.
+Section 10 of the same appendix has the readings.
+<!-- Place of the reviewer's discussion of the tuning -->
 
 The second horizon is named for what it knows, not for a clock (ADR-0026). In the
 test years the inbound leg had landed an hour before departure in only 2.8% to
