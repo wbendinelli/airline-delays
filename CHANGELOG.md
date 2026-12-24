@@ -258,6 +258,13 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   that recorded the most files, and not the span of every date in
   `data/raw/manifest.json`, which one file recorded later would stretch to
   months. The value stays 17.0.
+- **The times of the offline recipes are measured with the tests of the pilots
+  on the predictor in the suite**, on 2026-12-24. At the median of three runs
+  `just test` goes from 163.8 s to 241.4 s, `just estimate` from 36.3 s to
+  37.0 s, `just robustness` from 42.5 s to 43.1 s, `just demo` from 1.1 s to
+  1.9 s, `just event-study` from 7.8 s to 8.6 s and `just theory` from 18.6 s
+  to 18.8 s. Appendix B, section 10, follows, and `estimation.seconds` of
+  `reports/summary.json` with it.
 - **The times of the offline recipes are measured with the tests of the two
   pilots in the suite**, on 2026-12-23. At the median of three runs
   `just test` goes from 159.7 s to 163.8 s, `just estimate` from 39.8 s to

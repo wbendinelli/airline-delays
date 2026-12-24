@@ -349,7 +349,7 @@
    "max_abs_correlation_difference": 0.012330873335682085
   },
   "bandwidth": 4,
-  "seconds": 36.3
+  "seconds": 37.0
  },
  "robustness": {
   "table3_col2": {
@@ -2203,7 +2203,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "9780413",
+  "git_commit": "fe97651",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",

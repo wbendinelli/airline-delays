@@ -290,24 +290,24 @@ This section says what the offline recipes need. Every value is measured by
 `scripts/measure_requirements.py` and stored in `reports/requirements.json`.
 
 **Time and memory.** Three runs of each recipe, one after the other, on
-2026-12-23. The time is the wall time of the whole command, start-up
+2026-12-24. The time is the wall time of the whole command, start-up
 included, once the environment exists. The memory is the largest resident set of
 any single process.
 
 | Recipe | What it does | Median time | Range | Peak memory |
 |---|---|---|---|---|
-| `just demo` | fixture to Table 2 | 1.1 s | 1.1 to 1.7 s | 710 MB |
-| `just estimate` | Tables 2-7 and the sensitivity grid | 36.3 s | 36.2 to 36.5 s | 2,623 MB |
-| `just robustness` | Appendix E: the columns under other choices | 42.5 s | 42.4 to 42.7 s | 1,686 MB |
-| `just event-study` | the low-cost carrier's arrival as an event | 7.8 s | 7.8 to 7.9 s | 1,034 MB |
-| `just theory` | the model, the game, its extensions and its discussions, with their figures | 18.6 s | 18.5 to 18.9 s | 183 MB |
-| `just test` | the test suite | 163.8 s | 157.6 to 166.9 s | 2,739 MB |
+| `just demo` | fixture to Table 2 | 1.9 s | 1.9 to 1.9 s | 743 MB |
+| `just estimate` | Tables 2-7 and the sensitivity grid | 37.0 s | 36.8 to 37.2 s | 2,557 MB |
+| `just robustness` | Appendix E: the columns under other choices | 43.1 s | 43.1 to 43.2 s | 1,650 MB |
+| `just event-study` | the low-cost carrier's arrival as an event | 8.6 s | 8.5 to 8.6 s | 1,050 MB |
+| `just theory` | the model, the game, its extensions and its discussions, with their figures | 18.8 s | 18.8 to 18.9 s | 183 MB |
+| `just test` | the test suite | 241.4 s | 240.9 to 241.5 s | 3,080 MB |
 
 The keys are `recipes.<name>.median_seconds`, `runs` and `max_peak_memory_mb`.
 No other job was started on the machine, and `runs` keeps the load average
 before each run. The times in sections 3, 4 and 6
 come from inside the programs, on earlier runs, and leave out the start-up. The
-six recipes together take about four and a half minutes at their median
+six recipes together take a little less than six minutes at their median
 times. The full chain is longer by its two
 slow stages, the download (17.0 min) and the prediction (1,658.1 s), both in
 section 6, each measured in one run.
@@ -322,8 +322,8 @@ it too. Their pages, under `reports/prediction/`, give the seconds of their fits
 (`machine`). Continuous integration runs the suite on Linux. Windows is not
 tested.
 
-**Storage.** The tracked files take 53 MB and the Python environment
-628 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
+**Storage.** The tracked files take 55 MB and the Python environment
+606 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
 (`reconstruction.raw.gigabytes`), and the tables built from them.
 
 **Software.** Python 3.12.13, uv 0.11.26 and just 1.59.0. `uv sync` installs the
