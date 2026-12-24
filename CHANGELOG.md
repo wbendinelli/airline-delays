@@ -4,10 +4,21 @@ All notable changes to this repository are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This
 project does not follow semantic-version releases (tier C, no package
 consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
-`v1.1.0`, `v2.0.0` and `v2.1.0` are publication tags. None is archived on Zenodo
-yet (`ROADMAP.md`).
+`v1.1.0`, `v2.0.0`, `v2.1.0` and `v2.2.0` are publication tags. None is archived
+on Zenodo yet (`ROADMAP.md`).
 
 ## [Unreleased]
+
+## [2.2.0] - 2026-12-24
+
+This edition has one change, on the track that predicts. Two checks, under a
+rule fixed before any fit, came before a decision the search had left open, and
+ADR-0035 gives the predictor the searched settings for arrivals more than 15
+minutes late. The stored run is refitted and the run it replaces is kept. The
+gain is small, and its limits are in ADR-0035 and Appendix A, section 11. It
+follows `v2.1.0` on the same day so that the version cited and the numbers of
+the entry pages are the same. The article's estimator and its tables are as
+they were. The release notes on GitHub give the short account.
 
 ### Changed
 

@@ -25,8 +25,8 @@ runs everything from ANAC's servers to the numbers manifest.
 
 ## Next milestone: publication
 
-1. **The Zenodo archive.** `v1.0.0`, `v1.1.0`, `v2.0.0` and `v2.1.0` are
-   publication tags released on GitHub (ADR-0028 on `v2.0.0`), and none has a
+1. **The Zenodo archive.** `v1.0.0`, `v1.1.0`, `v2.0.0`, `v2.1.0` and `v2.2.0`
+   are publication tags released on GitHub (ADR-0028 on `v2.0.0`), and none has a
    Zenodo record: `CITATION.cff` carries no `doi:`.
    Enabling the GitHub-Zenodo integration for this repository is the owner's
    action. The first release cut after that, once CI is green and
