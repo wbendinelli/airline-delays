@@ -1889,6 +1889,77 @@
    },
    "linear_share_of_auc_gain": 0.9272913562042864
   },
+  "tuning": {
+   "horizons": {
+    "D-1": {
+     "stored": {
+      "auc_min": 0.716194988412746,
+      "auc_max": 0.7400237553193838,
+      "trees_min": 45,
+      "trees_max": 288,
+      "minutes_fitting": 26.119666666666667
+     },
+     "chosen": {
+      "auc_min": 0.7198653464269552,
+      "auc_max": 0.7498921103531594,
+      "trees_min": 152,
+      "trees_max": 1334,
+      "minutes_fitting": 71.47216666666667
+     },
+     "auc": {
+      "gain": 7,
+      "within": 1,
+      "loss": 0
+     },
+     "brier": {
+      "gain": 7,
+      "within": 1,
+      "loss": 0
+     },
+     "criterion_met": true
+    },
+    "H-1": {
+     "stored": {
+      "auc_min": 0.7581772375939609,
+      "auc_max": 0.8248021089572213,
+      "trees_min": 50,
+      "trees_max": 397,
+      "minutes_fitting": 34.102
+     },
+     "chosen": {
+      "auc_min": 0.763633247979205,
+      "auc_max": 0.8295760616523632,
+      "trees_min": 238,
+      "trees_max": 1549,
+      "minutes_fitting": 120.33533333333334
+     },
+     "auc": {
+      "gain": 6,
+      "within": 2,
+      "loss": 0
+     },
+     "brier": {
+      "gain": 7,
+      "within": 1,
+      "loss": 0
+     },
+     "criterion_met": true
+    }
+   },
+   "fits": {
+    "search": 296,
+    "final": 160
+   },
+   "minutes_on_the_clock": {
+    "search": 78.61666666666666,
+    "final": 263.6333333333333
+   },
+   "gate_0": {
+    "cells": 16,
+    "same_trees": 11,
+    "fewer_trees": 5
+   }
+  },
   "fixed": {
    "late15_arr": {
     "D-1": 0.7193787016371453,
@@ -2132,7 +2203,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "9232228",
+  "git_commit": "9780413",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -2143,7 +2214,7 @@
    "src/airline_delays/estimation/published.json",
    "reports/requirements.json",
    "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
-   "reports/prediction/{dataset,rolling,fixed,leakage,complexity_ladder}.json",
+   "reports/prediction/{dataset,rolling,fixed,leakage,complexity_ladder,xgboost_tuning}.json",
    "reports/theory/{model,figures,unified,extensions,discussions}.json",
    "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
    "reports/extensions/entry_event_study.json",
