@@ -123,7 +123,7 @@ in ADR-0009 and described in
 headline numbers (`reports/summary.json`, block `prediction.rolling`): AUC of
 0.717 to 0.740 on the day ahead and of 0.758 to 0.824 with the inbound delay
 known, a bound on what that feature adds, over the eight folds, against 0.608 to 0.673 for the route's prevalence in the previous
-month; in the subset with a linked inbound leg, the second horizon reaches 0.869-0.934.
+month; in the subset with a linked inbound leg, the second horizon reaches 0.870-0.934.
 
 **What is missing.** Meteorology (section 4), declared capacity by airport
 (`data/external/capacity.csv` has one row, `external.capacity`, and one row

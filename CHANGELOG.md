@@ -125,6 +125,9 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Fixed
 
+- **Appendix D, section 8, gave 0.869 as the lowest AUC of the second horizon on
+  the flights with a linked inbound leg.** The stored run has 0.870
+  (`prediction.rolling.horizons.H-1.linked_subset_auc_min`), as Appendix A says.
 - **Everything built from the staged flights is built again without the
   repeated records** (ADR-0034). `data/raw/` holds 13,652,322 records. Staging
   now keeps 13,618,329: 25,651 repeats inside a file and 8,342 of an earlier
