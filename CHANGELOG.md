@@ -4,10 +4,17 @@ All notable changes to this repository are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This
 project does not follow semantic-version releases (tier C, no package
 consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
-`v1.1.0` and `v2.0.0` are publication tags. None is archived on Zenodo yet
-(`ROADMAP.md`).
+`v1.1.0`, `v2.0.0` and `v2.1.0` are publication tags. None is archived on Zenodo
+yet (`ROADMAP.md`).
 
 ## [Unreleased]
+
+## [2.1.0] - 2026-12-24
+
+This edition adds, on the track that predicts, a ladder of model complexity for
+the flight predictor and a search over the settings of its boosted trees, each
+with a reviewer's discussion, and rewrites the main page around how the work
+evolved. The release notes on GitHub give the short account.
 
 ### Added
 

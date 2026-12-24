@@ -105,9 +105,9 @@ proves that they are the same.
 
 ## What goes to Zenodo
 
-The deposit has not been made: none of `v1.0.0`, `v1.1.0` and `v2.0.0` has a
-Zenodo record (`ROADMAP.md`). It will archive the first release cut after the GitHub-Zenodo
-integration is enabled, with the versioned tables: the two panels, the fact
+The deposit has not been made: none of `v1.0.0`, `v1.1.0`, `v2.0.0` and `v2.1.0`
+has a Zenodo record (`ROADMAP.md`). It will archive the first release cut after
+the GitHub-Zenodo integration is enabled, with the versioned tables: the two panels, the fact
 table, the two city projections, the tables of `data/external/` and the
 manifests, that is, what `datapackage.json` describes as a resource. The heavy
 layers (`data/raw/`, `data/staged/` and `data/derived/`) do not go: they are
