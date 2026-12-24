@@ -67,6 +67,28 @@ def test_the_headline_values_are_what_the_artefacts_say(built: dict) -> None:
     assert built["registry"]["columns_by_layer"]["article_panel"] == 52
 
 
+def test_the_ladder_stands_on_the_stored_run(built: dict) -> None:
+    """Its two ends are the stored run's, so the pages can set the four steps side by side."""
+    path = ROOT / "reports" / "prediction" / "complexity_ladder.json"
+    report = json.loads(path.read_text(encoding="utf-8"))["summary"]
+    prediction = built["prediction"]
+    assert set(prediction["ladder"]["horizons"]) == set(prediction["rolling"]["horizons"])
+    for horizon, steps in prediction["ladder"]["horizons"].items():
+        assert set(steps) == {"linear", "one_tree"}
+        for step, entry in steps.items():
+            stored = report[horizon]["steps"][step]["auc"]
+            assert entry == {"auc_min": stored["min"], "auc_max": stored["max"]}
+        boosted = report[horizon]["steps"]["boosted_trees"]["auc"]
+        rule = report[horizon]["steps"]["rule"]["auc"]
+        rolling = prediction["rolling"]
+        assert boosted["min"] == rolling["horizons"][horizon]["auc_min"]
+        assert boosted["max"] == rolling["horizons"][horizon]["auc_max"]
+        assert rule["min"] == rolling["baselines"]["route_prevalence_l1"]["auc_min"]
+        assert rule["max"] == rolling["baselines"]["route_prevalence_l1"]["auc_max"]
+    share = report["all"]["share"]["auc"]["value"]
+    assert prediction["ladder"]["linear_share_of_auc_gain"] == share
+
+
 def test_a_file_recorded_later_does_not_stretch_the_download_time() -> None:
     first_run = [f"2026-09-05T04:{minute:02d}:00+00:00" for minute in range(18)]
     assert _fetch_minutes(first_run) == 17.0

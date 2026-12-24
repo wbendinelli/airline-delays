@@ -472,6 +472,29 @@ def _curve_counts() -> dict[str, Any]:
     }
 
 
+LADDER: dict[str, tuple[str, ...]] = {"complexity_ladder.json": ("linear", "one_tree")}
+"""The steps the pages quote from each report under `reports/prediction/`.
+
+The simple rule and the boosted trees are not here: they are the stored run's own, under
+`rolling.baselines` and `rolling.horizons`. A report that gives `summary.<horizon>.steps.<step>.auc`
+with a `min` and a `max` enters with one more line.
+"""
+
+
+def _ladder() -> dict[str, Any]:
+    """The AUC range of each fitted step of the ladder, and the share the linear model covers."""
+    horizons: dict[str, Any] = {}
+    for name, steps in LADDER.items():
+        summary = _json(paths.PREDICTION_REPORTS / name)["summary"]
+        for horizon in (key for key in summary if key != "all"):
+            for step in steps:
+                auc = summary[horizon]["steps"][step]["auc"]
+                entry = {"auc_min": auc["min"], "auc_max": auc["max"]}
+                horizons.setdefault(horizon, {})[step] = entry
+    whole = _json(paths.PREDICTION_REPORTS / "complexity_ladder.json")["summary"]["all"]
+    return {"horizons": horizons, "linear_share_of_auc_gain": whole["share"]["auc"]["value"]}
+
+
 def _prediction() -> dict[str, Any]:
     from airline_delays.prediction.leakage import FAMILY
 
@@ -536,6 +559,7 @@ def _prediction() -> dict[str, Any]:
             "inbound_landed_one_hour_before_share_max": max(known_h1_test),
             "learner": rolling["meta"]["learner"],
         },
+        "ladder": _ladder(),
         "fixed": fixed_folds,
         "inbound_landed_one_hour_before": {
             "years": [min(known_h1), max(known_h1)],
@@ -711,7 +735,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "src/airline_delays/estimation/published.json",
             "reports/requirements.json",
             "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
-            "reports/prediction/{dataset,rolling,fixed,leakage}.json",
+            "reports/prediction/{dataset,rolling,fixed,leakage,complexity_ladder}.json",
             "reports/theory/{model,figures,unified,extensions,discussions}.json",
             "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
             "reports/extensions/entry_event_study.json",

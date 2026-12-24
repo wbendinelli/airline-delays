@@ -1864,6 +1864,31 @@
    "inbound_landed_one_hour_before_share_max": 0.054702840745449066,
    "learner": "xgboost"
   },
+  "ladder": {
+   "horizons": {
+    "D-1": {
+     "linear": {
+      "auc_min": 0.7003102921324353,
+      "auc_max": 0.7454848856516284
+     },
+     "one_tree": {
+      "auc_min": 0.6898384836416758,
+      "auc_max": 0.7265604321998966
+     }
+    },
+    "H-1": {
+     "linear": {
+      "auc_min": 0.7377960972024799,
+      "auc_max": 0.8188314429523769
+     },
+     "one_tree": {
+      "auc_min": 0.7285300609061588,
+      "auc_max": 0.8141628362228781
+     }
+    }
+   },
+   "linear_share_of_auc_gain": 0.9272913562042864
+  },
   "fixed": {
    "late15_arr": {
     "D-1": 0.7193787016371453,
@@ -2107,7 +2132,7 @@
  },
  "meta": {
   "generated_by": "airline-delays summary",
-  "git_commit": "1f15d80",
+  "git_commit": "9232228",
   "inputs": [
    "data/raw/manifest.json",
    "data/staged/manifest.json (when present)",
@@ -2118,7 +2143,7 @@
    "src/airline_delays/estimation/published.json",
    "reports/requirements.json",
    "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
-   "reports/prediction/{dataset,rolling,fixed,leakage}.json",
+   "reports/prediction/{dataset,rolling,fixed,leakage,complexity_ladder}.json",
    "reports/theory/{model,figures,unified,extensions,discussions}.json",
    "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
    "reports/extensions/entry_event_study.json",
