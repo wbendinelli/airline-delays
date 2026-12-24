@@ -22,17 +22,18 @@ profile of the docs lint requires.
 
 ## Overview
 
-Three paragraphs: the two literatures and what each leaves out; the article
-that puts both concentrations in one equation; what the repository gathers
-around it, with the rule that whatever goes beyond the article says so.
+Three paragraphs: the two literatures and why their predictions have opposite
+signs; the article that puts both concentrations in one equation, cited in full;
+what the repository gathers around it, with the two labels, **[Extension]** and
+**[Formalisation]** (ADR-0027), and who publishes it.
 
 ### The finding: concentration cuts both ways
 The figure `reports/exhibits/figures/magnitudes.svg`, labelled as an extension
 (the article reports log-odds, not points). The mean share of late flights
 (`exhibits.mean_share_late`) and the points that a typical rise in each
-concentration goes with, on the published coefficients
-(`exhibits.concentration_pp.rthhi.within_route_sd.published.points`,
-`exhibits.concentration_pp.maxcthhi.within_route_sd.published.points`). The
+concentration goes with, on the re-estimated coefficients that the figure draws
+and then on the published ones
+(`exhibits.concentration_pp.{rthhi,maxcthhi}.within_route_sd.{re_estimated,published}.points`). The
 two-row table, Table 3 column (2) (2SGMM) against Table 6 column (2) (OLS):
 `published.table3.col2.{rthhi,maxcthhi,lcc,maxalccfu}.{b,se,stars}` and
 `published.table6.col2.*`, with `n_obs`. How the article reads the two
@@ -57,9 +58,45 @@ section. Three rows of the baseline re-estimated here
 `weak_kp_f`). The signs under all seven choices; the specification curve
 (`robustness.specification_curve.n_specifications`,
 `robustness.specification_curve.{rthhi,maxcthhi}.instrumented.{n,articles_sign,articles_sign_5pct}`).
-No verdict word (ADR-0027, item 2). One closing sentence on section 13 of
-Appendix E, with no number: the question, the protocol, and that no coefficient
-was estimated (ADR-0031).
+Then one paragraph on the instruments: the Anderson-Rubin sets, the instrument
+the minutes column rests on, and the route-months the log-odds drops
+(`robustness.identification.dropped_route_months.share_is_0_or_1`). No verdict
+word (ADR-0027, item 2).
+
+## How the work evolved
+
+First the two tracks, said once and before any score: the article's two-step GMM,
+on route-months, explains and is never given a prediction score; the model of
+single flights predicts and says nothing about the article's coefficients. Then one
+table, a row for each step, in reading order and not by date (`CHANGELOG.md` has
+the dates): the step, the question it asks, what it gave (one value or range of the
+summary, or none), where to read it. No column compares the two tracks.
+
+To explain:
+
+1. the article's estimator and the replication
+   (`estimation.totals.{sign_agreement,coefficients}`);
+2. the record rebuilt in the open, a recorded rule for each data problem
+   (`reconstruction.panel.rows`, `reconstruction.staged.rows`);
+3. the two signs under other choices, **[Extension]**
+   (`robustness.specification_curve.{rthhi,maxcthhi}.instrumented.n`);
+4. the controls entered flexibly, **[Extension]**: no number, no coefficient was
+   estimated (ADR-0031);
+5. one game for the two literatures, **[Formalisation]** (`theory.unified.n_checks`);
+6. its three extensions, **[Extension]** (`theory.extensions.n_checks`);
+7. the five discussions first written by language models, **[Extension]**
+   (`theory.discussions.n_checks`, ADR-0029 and ADR-0030);
+8. the carriers that learn, **[Extension]**: no number, the protocol closed it
+   (ADR-0032).
+
+To predict, **[Extension]**, the ladder, each with its AUC range of the day ahead:
+
+1. the simple rule (`prediction.rolling.baselines.route_prevalence_l1.*`);
+2. the linear model (`prediction.ladder.horizons.D-1.linear.*`);
+3. one tree (`prediction.ladder.horizons.D-1.one_tree.*`);
+4. boosted trees, the stored run (`prediction.rolling.horizons.D-1.*`);
+5. boosted trees with tuned settings: an HTML comment marks its place here and in
+   Prediction until its report is in the repository.
 
 ## What is here
 
@@ -85,7 +122,8 @@ The pipeline table: stage · `just` recipe · reads -> writes · wall time
 (`reconstruction.raw.fetch_minutes`, `reconstruction.fact.seconds`,
 `reconstruction.panel.seconds`, `prediction.runtime_seconds`). Stages: fetch,
 stage, reference, fact, panel, article-panel, estimate, robustness,
-event-study, predict-dataset / predict, theory, exhibits / summary. The times
+event-study, predict-dataset / predict, theory, exhibits / summary, and one row
+for the pilots that are run by hand. The times
 of the offline recipes are not on this page: they are measured in
 `reports/requirements.json` and shown in Appendix B. Machine line (16 GB, 10
 cores, year by year). `uv run airline-delays --help`.
@@ -100,12 +138,15 @@ least twice the follower's flights, the leader's toll
 (`theory.leader_toll_share_linear`) and the single toll of two thirds; then,
 labelled **[Extension]**, the five discussions of Appendix G
 (`theory.discussions.n_checks`, ADR-0029 and ADR-0030) and the archive of
-their sessions under `discussions/`; one closing sentence, with no number, on
-the simulation of carriers that learn and the protocol that closed it
-(ADR-0032).
-(c) Prediction: horizon · AUC range over the rolling folds
-(`prediction.rolling.horizons.D-1/H-1.auc_min/auc_max`) · route-prevalence
-baseline (`prediction.rolling.baselines.route_prevalence_l1.*`); the linked
+their sessions under `discussions/`.
+(c) Prediction, labelled **[Extension]**: the ladder as a table, model · AUC range
+over the rolling folds at each horizon
+(`prediction.rolling.baselines.route_prevalence_l1.*`,
+`prediction.ladder.horizons.{D-1,H-1}.{linear,one_tree}.*`,
+`prediction.rolling.horizons.{D-1,H-1}.auc_{min,max}`); that the linear model is
+not the article's estimator; why it scores close to the trees
+(`prediction.ladder.linear_share_of_auc_gain`), with Appendix A, section 9; the
+linked
 inbound-leg subset (`prediction.rolling.horizons.H-1.linked_subset_auc_*`,
 `prediction.rolling.linked_share_min/max`); the horizon named for what it
 knows (ADR-0026).
@@ -145,7 +186,7 @@ Ativo (VRA), via dados.gov.br".
 
 ## Use and limits
 
-Scope, not confession: a research dataset for 2000-2013; not a live predictor;
+Scope, in plain terms: a research dataset for 2000-2013; not a live predictor;
 the IAC 1504 taxonomy retired around 2020; the reconstruction panel does not
 carry the article's passenger-weighted concentration terms, the codeshare
 dummy, the declared-capacity congestion counts or the instruments

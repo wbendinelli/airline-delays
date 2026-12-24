@@ -11,6 +11,17 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Added
 
+- **A new main page.** Every section of `README.md` is rewritten, still led by
+  the unification of the two literatures (ADR-0028). A new section, "How the work
+  evolved", states the two tracks, one that explains and one that predicts, and
+  gives each step its question, what it gave and where to read it. "Prediction"
+  shows the ladder as a table. `docs/editorial/readme-outline.md` and
+  `docs/editorial/number-keys.toml` follow, and `README.pt-BR.md` has the two
+  tracks in a paragraph.
+- **The ladder in `reports/summary.json`**, under `prediction.ladder`: the AUC
+  range of the linear model and of one tree at each horizon, and the share of the
+  distance in AUC that the linear model covers, read from
+  `reports/prediction/complexity_ladder.json`.
 - **Appendix G of the study, five discussions of what the game leaves out**
   (`docs/study/appendix-g-discussions-of-the-game.md`, ADR-0029 and ADR-0030),
   marked **[Extension]**. It takes the five items of chapter 9's list (airlines
