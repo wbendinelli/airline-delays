@@ -4,10 +4,22 @@ All notable changes to this repository are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This
 project does not follow semantic-version releases (tier C, no package
 consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
-`v1.1.0` and `v2.0.0` are publication tags. None is archived on Zenodo yet
-(`ROADMAP.md`).
+`v1.1.0`, `v2.0.0` and `v2.1.0` are publication tags. None is archived on Zenodo
+yet (`ROADMAP.md`).
 
 ## [Unreleased]
+
+## [2.1.0] - 2026-12-24
+
+This edition keeps the article's estimator as it is and shows what was tried
+after it. On the game it adds five discussions of what the game leaves out and
+two pilots on carriers that learn (Appendix G). On the estimates it records a
+pilot on flexible controls that stopped at its first gate (Appendix E, section
+13). On the data it keeps once a record repeated in every field (ADR-0034), and
+the stored run of the predictor is refitted. On the track that predicts it adds
+a ladder of model complexity and a search over the settings of the boosted
+trees, each with a reviewer's discussion. The main page is rewritten around how
+the work evolved. The release notes on GitHub give the short account.
 
 ### Added
 

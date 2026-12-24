@@ -1,6 +1,6 @@
 [project]
 name = "airline-delays"
-version = "2.0.0"
+version = "2.1.0"
 description = "Two literatures on airline delays, one equation, one game: congestion internalised at the airport, competition on the route. Brazil's scheduled domestic flights 2000-2013: open data, code, theory."
 readme = "README.md"
 license = { text = "MIT" }
