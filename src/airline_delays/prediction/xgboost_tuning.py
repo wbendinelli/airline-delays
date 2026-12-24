@@ -37,7 +37,7 @@ import multiprocessing
 import os
 import subprocess
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -155,7 +155,7 @@ def make_stopper(stop: pd.DataFrame, y: np.ndarray) -> Any:
     import numpy as np
     import xgboost as xgb
 
-    class Stopper(xgb.callback.TrainingCallback):  # type: ignore[misc]
+    class Stopper(xgb.callback.TrainingCallback):
         """Early stopping on a running sum of one-tree predictions."""
 
         def __init__(self) -> None:
@@ -331,7 +331,7 @@ def new_start(root: Path) -> Record:
 
 
 def search_tasks(
-    trials: dict[str, Record], names: dict[str, Sequence[str]], seeds: Sequence[int]
+    trials: dict[str, Record], names: Mapping[str, Sequence[str]], seeds: Sequence[int]
 ) -> list[Task]:
     """The fits of the search for the named trials of each horizon, under each seed."""
     return [
