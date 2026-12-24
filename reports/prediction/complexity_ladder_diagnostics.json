@@ -54,6 +54,15 @@
         5.87,
         5.78
       ]
+    },
+    {
+      "started_at": "2026-12-24T00:16:20+0100",
+      "git_commit": "cb8d7e5",
+      "load_average": [
+        5.01,
+        6.74,
+        6.66
+      ]
     }
   ],
   "tasks": {
@@ -2844,6 +2853,300 @@
         }
       },
       "seconds_total": 209.05
+    },
+    "hold_out_months 2008 D-1": {
+      "n": {
+        "train": 1484264,
+        "stop_months": 277302,
+        "held_out_months": 463884,
+        "held_out_rows": 78337,
+        "test_year": 574534
+      },
+      "linear": {
+        "n_train": 1484264,
+        "seconds": 71.45,
+        "iterations": 780,
+        "converged": true,
+        "held_out_months": {
+          "n": 463884,
+          "auc": 0.728525510670504,
+          "pr_auc": 0.44277795941355585,
+          "brier": 0.14320802190850154,
+          "log_loss": 0.4514824013906899,
+          "late": 0.20625414974433262,
+          "mean_predicted": 0.2248371389699492,
+          "within_month": 0.7322698564341553
+        },
+        "held_out_rows": {
+          "n": 78337,
+          "auc": 0.7437784514422374,
+          "pr_auc": 0.4918642580930388,
+          "brier": 0.15450127980047862,
+          "log_loss": 0.47668096767525153,
+          "late": 0.23763994025811558,
+          "mean_predicted": 0.23806768774750287,
+          "within_month": 0.7330489311425777
+        },
+        "test_year": {
+          "n": 574534,
+          "auc": 0.7356819685701896,
+          "pr_auc": 0.5374280276307623,
+          "brier": 0.1771487394822737,
+          "log_loss": 0.5286996062536772,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.32405882142388204,
+          "within_month": 0.7458791958285286
+        }
+      },
+      "stumps": {
+        "trees": 83,
+        "seconds": 48.13,
+        "held_out_months": {
+          "n": 463884,
+          "auc": 0.7307333112684109,
+          "pr_auc": 0.43482933745566726,
+          "brier": 0.14376374857778362,
+          "log_loss": 0.4515665318400572,
+          "late": 0.20625414974433262,
+          "mean_predicted": 0.22658229207018385,
+          "within_month": 0.7310880167261968
+        },
+        "held_out_rows": {
+          "n": 78337,
+          "auc": 0.7463586537052068,
+          "pr_auc": 0.49527667215959537,
+          "brier": 0.15384468864390602,
+          "log_loss": 0.47436161106971303,
+          "late": 0.23763994025811558,
+          "mean_predicted": 0.23773686531451096,
+          "within_month": 0.7325738983386476
+        },
+        "test_year": {
+          "n": 574534,
+          "auc": 0.7257959710230628,
+          "pr_auc": 0.5299267398292111,
+          "brier": 0.17918748499030376,
+          "log_loss": 0.5347874916559316,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.32853908816869826,
+          "within_month": 0.7398137145349378
+        }
+      },
+      "trees": {
+        "trees": 33,
+        "seconds": 99.93,
+        "held_out_months": {
+          "n": 463884,
+          "auc": 0.7318803197818795,
+          "pr_auc": 0.43464927685456295,
+          "brier": 0.14335703296994934,
+          "log_loss": 0.4501618810248912,
+          "late": 0.20625414974433262,
+          "mean_predicted": 0.22086238976296918,
+          "within_month": 0.7367398771090117
+        },
+        "held_out_rows": {
+          "n": 78337,
+          "auc": 0.7723646513370687,
+          "pr_auc": 0.5459137070461367,
+          "brier": 0.1475871943422279,
+          "log_loss": 0.4581969538641218,
+          "late": 0.23763994025811558,
+          "mean_predicted": 0.23810405569703605,
+          "within_month": 0.7556317568411689
+        },
+        "test_year": {
+          "n": 574534,
+          "auc": 0.7185252943089271,
+          "pr_auc": 0.5060635415638007,
+          "brier": 0.17984176579182753,
+          "log_loss": 0.5360042438267378,
+          "late": 0.28618497773848023,
+          "mean_predicted": 0.314466695769488,
+          "within_month": 0.7393388331815228
+        }
+      },
+      "seconds_total": 225.79
+    },
+    "hold_out_months 2011 D-1": {
+      "n": {
+        "train": 2737643,
+        "stop_months": 355542,
+        "held_out_months": 771722,
+        "held_out_rows": 143952,
+        "test_year": 898033
+      },
+      "linear": {
+        "n_train": 2737643,
+        "seconds": 173.98,
+        "iterations": 782,
+        "converged": true,
+        "held_out_months": {
+          "n": 771722,
+          "auc": 0.7493324821570466,
+          "pr_auc": 0.4999281399850274,
+          "brier": 0.1517218821507061,
+          "log_loss": 0.4699704766610469,
+          "late": 0.23475163336019966,
+          "mean_predicted": 0.2364591203414197,
+          "within_month": 0.7384287878927089
+        },
+        "held_out_rows": {
+          "n": 143952,
+          "auc": 0.7531265495799435,
+          "pr_auc": 0.5353388031274271,
+          "brier": 0.15984766014830948,
+          "log_loss": 0.4890968523924134,
+          "late": 0.25869039679893296,
+          "mean_predicted": 0.2570465737433785,
+          "within_month": 0.7384114010147473
+        },
+        "test_year": {
+          "n": 898033,
+          "auc": 0.6997141531139455,
+          "pr_auc": 0.44763305702461437,
+          "brier": 0.16633981989087582,
+          "log_loss": 0.5100498842050222,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.24701613529462235,
+          "within_month": 0.6990139212492332
+        }
+      },
+      "stumps": {
+        "trees": 578,
+        "seconds": 66.44,
+        "held_out_months": {
+          "n": 771722,
+          "auc": 0.7506000473390129,
+          "pr_auc": 0.4962644186488692,
+          "brier": 0.1517714140003619,
+          "log_loss": 0.4690850534143068,
+          "late": 0.23475163336019966,
+          "mean_predicted": 0.23431149992922742,
+          "within_month": 0.7400307388248333
+        },
+        "held_out_rows": {
+          "n": 143952,
+          "auc": 0.7629185044338648,
+          "pr_auc": 0.5488539902894574,
+          "brier": 0.1571823935109491,
+          "log_loss": 0.4815533450638651,
+          "late": 0.25869039679893296,
+          "mean_predicted": 0.2569167984762008,
+          "within_month": 0.7419437672847645
+        },
+        "test_year": {
+          "n": 898033,
+          "auc": 0.7093800527591665,
+          "pr_auc": 0.4456933777571933,
+          "brier": 0.16527488158046375,
+          "log_loss": 0.5051961340183992,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.2500352290412146,
+          "within_month": 0.707352194235543
+        }
+      },
+      "trees": {
+        "trees": 514,
+        "seconds": 158.41,
+        "held_out_months": {
+          "n": 771722,
+          "auc": 0.7675410621863434,
+          "pr_auc": 0.5316387519574505,
+          "brier": 0.14684957933225207,
+          "log_loss": 0.45641687260211594,
+          "late": 0.23475163336019966,
+          "mean_predicted": 0.23229499053114228,
+          "within_month": 0.7565961777546367
+        },
+        "held_out_rows": {
+          "n": 143952,
+          "auc": 0.8120286971073195,
+          "pr_auc": 0.6381699540883298,
+          "brier": 0.1413595858284314,
+          "log_loss": 0.4395982822833635,
+          "late": 0.25869039679893296,
+          "mean_predicted": 0.256900854804959,
+          "within_month": 0.7903874504146411
+        },
+        "test_year": {
+          "n": 898033,
+          "auc": 0.7042270311508477,
+          "pr_auc": 0.42731754322763255,
+          "brier": 0.16890089143323955,
+          "log_loss": 0.5160629503695803,
+          "late": 0.24536514805135223,
+          "mean_predicted": 0.25490658659386545,
+          "within_month": 0.7025470976598737
+        }
+      },
+      "seconds_total": 415.26
+    },
+    "logged 2008 D-1": {
+      "seconds": 80.54,
+      "trees_kept": {
+        "logged": {
+          "log_loss_patience_40": 78,
+          "log_loss_best_of_all": 78,
+          "auc_patience_40": 89,
+          "auc_best_of_all": 89
+        },
+        "predicted": {
+          "log_loss_patience_40": 78,
+          "log_loss_best_of_all": 78,
+          "auc_patience_40": 89,
+          "auc_best_of_all": 89
+        }
+      },
+      "at_the_stored_rule": {
+        "trees": 78,
+        "log_loss_logged": 0.5844604541985186,
+        "log_loss_predicted": 0.5816982390170122,
+        "log_loss_binned_copy": 0.5844604542356864,
+        "auc_logged": 0.7394804767153793,
+        "auc_predicted": 0.7435741804259365
+      },
+      "largest_gap_log_loss": 0.0032998265964077067,
+      "flights": {
+        "all": 477325,
+        "new": 4426,
+        "differ": 4426,
+        "differ_and_new": 4426
+      },
+      "seconds_total": 262.47
+    },
+    "logged 2011 H-1": {
+      "seconds": 209.19,
+      "trees_kept": {
+        "logged": {
+          "log_loss_patience_40": 153,
+          "log_loss_best_of_all": 245,
+          "auc_patience_40": 153,
+          "auc_best_of_all": 153
+        },
+        "predicted": {
+          "log_loss_patience_40": 153,
+          "log_loss_best_of_all": 153,
+          "auc_patience_40": 153,
+          "auc_best_of_all": 153
+        }
+      },
+      "at_the_stored_rule": {
+        "trees": 153,
+        "log_loss_logged": 0.4256171359690476,
+        "log_loss_predicted": 0.42624861575047157,
+        "log_loss_binned_copy": 0.4256171360100467,
+        "auc_logged": 0.8006460739816879,
+        "auc_predicted": 0.7999249149357598
+      },
+      "largest_gap_log_loss": 0.001987624644645969,
+      "flights": {
+        "all": 788869,
+        "new": 6456,
+        "differ": 6447,
+        "differ_and_new": 6447
+      },
+      "seconds_total": 1725.46
     }
   },
   "checks": [
@@ -2942,8 +3245,8 @@
     }
   ],
   "seconds": {
-    "fits": 41,
-    "fitting": 3969.67,
-    "total": 4201.12
+    "fits": 49,
+    "fitting": 4877.74,
+    "total": 6830.1
   }
 }

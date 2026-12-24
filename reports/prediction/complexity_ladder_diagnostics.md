@@ -172,10 +172,45 @@ The first row of each cell is the stored setting.
 | 2011 D-1 | depth4 | 85 | 0.7344 | 0.4840 | 0.7155 | 0.1635 | 31.4 |
 | 2011 D-1 | slow | 260 | 0.7354 | 0.4834 | 0.7173 | 0.1630 | 114.6 |
 
+## H. The validation score the stopping rule reads
+
+The library logs a validation score at each round, and the rule reads it. The same trees
+are then asked for their predictions on the same flights. A flight is new when one of its
+categories has a level that no training flight has.
+
+| cell | trees kept, logged | trees kept, predictions | log loss there: logged | predictions | binned copy | AUC there: logged | predictions | flights | new | predicted apart | apart and new |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2008 D-1 | 78 | 78 | 0.5845 | 0.5817 | 0.5845 | 0.7395 | 0.7436 | 477,325 | 4,426 | 4,426 | 4,426 |
+| 2011 H-1 | 153 | 153 | 0.4256 | 0.4262 | 0.4256 | 0.8006 | 0.7999 | 788,869 | 6,456 | 6,447 | 6,447 |
+
+## I. Whole months held out
+
+As D, with whole months held out in place of days. The second table is the AUC inside
+months, which leaves out the order between them.
+
+| cell | model | trees | held out months | held out rows | test year | Brier, held out months | Brier, held out rows | Brier, test year |
+|---|---|---|---|---|---|---|---|---|
+| 2008 D-1 | linear | none | 0.7285 | 0.7438 | 0.7357 | 0.1432 | 0.1545 | 0.1771 |
+| 2008 D-1 | stumps | 83 | 0.7307 | 0.7464 | 0.7258 | 0.1438 | 0.1538 | 0.1792 |
+| 2008 D-1 | trees | 33 | 0.7319 | 0.7724 | 0.7185 | 0.1434 | 0.1476 | 0.1798 |
+| 2011 D-1 | linear | none | 0.7493 | 0.7531 | 0.6997 | 0.1517 | 0.1598 | 0.1663 |
+| 2011 D-1 | stumps | 578 | 0.7506 | 0.7629 | 0.7094 | 0.1518 | 0.1572 | 0.1653 |
+| 2011 D-1 | trees | 514 | 0.7675 | 0.8120 | 0.7042 | 0.1468 | 0.1414 | 0.1689 |
+
+| cell | model | inside months, held out months | inside months, test year |
+|---|---|---|---|
+| 2008 D-1 | linear | 0.7323 | 0.7459 |
+| 2008 D-1 | stumps | 0.7311 | 0.7398 |
+| 2008 D-1 | trees | 0.7367 | 0.7393 |
+| 2011 D-1 | linear | 0.7384 | 0.6990 |
+| 2011 D-1 | stumps | 0.7400 | 0.7074 |
+| 2011 D-1 | trees | 0.7566 | 0.7025 |
+
 ## Conditions
 
 - Table `270bb0bb2bff30f81f6011b61b57588b7d2a5d8bb5b7a89336480cf84177f0fb`.
-- 41 fits, 66.2 minutes of fitting and 70.0 minutes with reading and scoring.
+- 49 fits, 81.3 minutes of fitting and 113.8 minutes with reading and scoring.
 - `max_cat_threshold`, not set by the predictor, is 64 in the fitted model.
 - python 3.12.13, scikit-learn 1.9.0, xgboost 3.4.1, scipy 1.18.1, numpy 2.5.2, pandas 2.3.3, pyarrow 25.0.1.
 - Started 2026-12-23T23:05:25+0100 at commit `b092c0f`, load average 4.38.
+- Started 2026-12-24T00:16:20+0100 at commit `cb8d7e5`, load average 5.01.

@@ -297,3 +297,143 @@ would find none.
 
 The code is `src/airline_delays/prediction/complexity_ladder_diagnostics.py`. The readings are
 `complexity_ladder_diagnostics.json` and `.md` under `reports/prediction/`.
+
+## Discussion
+
+Written on 2026-12-24 by the data science specialist of this work, from
+`reports/prediction/complexity_ladder.json` and
+`reports/prediction/complexity_ladder_diagnostics.json`. The tables behind each sentence are in
+`reports/prediction/complexity_ladder_diagnostics.md`, under the letter given in brackets.
+
+### The short answer
+
+**The trees do learn much more than the line. Most of it is worth something only in months they
+have seen.** In months held out of the same years most of the lead is gone, and in a later year
+more of it goes. The ladder scores later years only, so it shows two models that look alike.
+
+| Day before, AUC of the trees minus AUC of the linear model | 2008 | 2011 |
+|---|---|---|
+| held-out days inside the training years [D] | +0.051 | +0.048 |
+| held-out rows, from the fit that also held out months [I] | +0.029 | +0.059 |
+| held-out months inside the training years [I] | +0.003 | +0.018 |
+| the later test year, the same fits as the two rows above [I] | -0.017 | +0.005 |
+| the later test year, the fits of the ladder [A] | -0.010 | +0.017 |
+
+### Three questions, in plain words
+
+**What is this linear model?** A logistic regression. It takes the same 46 or 49 columns that
+XGBoost reads, multiplies each by one weight, adds them up and turns the sum into a probability
+that one flight arrives more than 15 minutes late. It is judged only by how well it does on flights
+of a later year.
+
+It is not the linear model of the article. That one is a two-step GMM regression with instruments,
+on one row for each route and month. It asks how much the late share moves when concentration
+moves, with the other things held still, and it is built so that this coefficient can be read. It
+does not predict flights, and it has no score to set beside these. The two share the word
+"linear" and nothing in the ladder speaks for or against the article.
+
+**Is a better XGBoost missing?** A somewhat better one, probably. One that opens a wide gap,
+nothing here suggests. The stopping rule is not the handicap. Stopping on AUC in place of log loss,
+or reading all 600 rounds before choosing, raises the validation AUC by at most 0.0006 and the test
+AUC by at most 0.0003. No number of trees in the grid would have given a test AUC more than 0.0017
+above the one kept, and at 600 trees it is lower than at the stop in all six cells [B]. Of three settings changed one at a time, one-hot splits for the categories gave the
+better validation score in both folds, and test AUC went from 0.7276 to 0.7296 in 2008 and from
+0.7170 to 0.7208 in 2011, with one seed [G]. That is worth a proper search. It does not reach the linear model's
+0.7372 in 2008.
+
+**Why are the two so close?** Because the test is always a later year. The columns already hold the
+recent history of the route, the airline, the airport and the flight number as late shares, and
+adding those up takes a model most of the way. The trees also learn combinations. Most of what
+those are worth is tied to the months of the training years, and the next year has other months.
+More rows do not change this: in 2011 the gap is 0.0160 on 1.2 million rows drawn from all the
+training years and 0.0166 on all 4.0 million [E].
+
+### What each explanation is left with
+
+| Explanation | Reading | Standing |
+|---|---|---|
+| 1. The comparison is not like for like | Both models were fitted again on one frame, in one process, and gave the stored scores in every digit. Same rows, same columns, same target [A] | Ruled out for rows, columns and target. A leak shared by both models would not show here |
+| 2a. The stopping rule cuts XGBoost short | Four rules were compared, and none raises the test AUC by more than 0.0003 [B] | Ruled out in the six cells read |
+| 2b. Its settings hold it back | On the validation log loss, one-hot splits gain 0.0063 and 0.0014, the slow rate 0.0022 and 0.0005, and depth 4 gains 0.0003 and loses 0.0001 [G] | Stands, and is small: at most 0.004 of test AUC in the probes |
+| 3. The signal is additive | Trees of one cut, which cannot combine columns, stay within 0.010 of the linear model inside the years, and the full trees go 0.04 beyond them on held-out days [D]. On held-out months the full trees go 0.001 beyond them in 2008 and 0.017 in 2011 [I] | False for the months seen. Close to true for unseen months in 2008, and only partly in 2011 |
+| 4. What trees learn does not carry to later years | The table above. The trees fitted to stop inside the years fall from 0.8048 to 0.7236 in 2008, and the linear model from 0.7535 to 0.7368 [D] | Stands, and is the strongest. Reading I splits it: 0.048 and 0.029 of the lead on held-out days are gone on held-out months, and 0.021 and 0.014 more on the later year |
+| 5. The two rank alike, or tie by accident | Rank correlation of 0.88 to 0.92. On the tenth of flights where they part most, the linear model is better in 2008 (0.628 against 0.570) and the trees in 2011 (0.634 against 0.512) [C] | Mostly alike. Who wins is decided in a minority of flights, and it is not the same model each year |
+
+### What the numbers do not say
+
+- They do not say that a linear model is as good as XGBoost. From 2009 on the trees are ahead in AUC
+  in every year and at both horizons, by more than any seed spread measured here.
+- They do not say that trees are useless for unseen months. In 2011 the full trees keep 0.017 over
+  trees of one cut there, so some combinations do carry [I].
+- They do not say how the trees recognise a month. The lagged shares, which have one value for a
+  route or an airline in a month, are the likely way. That is an inference, and no fit here removed
+  them.
+- They do not say that the same split holds with the inbound delay known. Readings D and I were made
+  on the day before only. There the trees gain where the inbound leg is linked: 0.881 against 0.860
+  in 2011 and 0.910 against 0.897 in 2008 [C].
+- The folds were picked knowing the scores. Months held out are few, 12 in 2008 and 20 in 2011,
+  so the third row of the table above carries noise that was not measured.
+
+### Traps, and how each was handled
+
+- **Leakage.** The design of the linear model takes its means, spreads and levels from training
+  rows only, and its test covers that. The features are those of the predictor, which has its own
+  leakage checks. Nothing here repeats them.
+- **Seed noise.** In 2007 and 2008 on the day before, the linear lead is real against the seeds:
+  0.7455 against at most 0.7404, and 0.7372 against at most 0.7288. In 2008 with the inbound delay
+  known it is not: 0.7938 lies inside the five seeds, 0.7924 to 0.7944 [F].
+- **Calibration against ranking.** In Brier score the linear model's 2008 lead on the day before is
+  inside the seed spread [F]. With both models moved to the observed level the linear model keeps
+  its lead there, 0.1746 against 0.1769, so that lead is in the order and not in the level. In the
+  other three cells the trees are ahead at the observed level [C].
+- **The order of the months.** Inside months, the linear lead in 2008 falls from 0.010 to 0.005 [C].
+  Half of it came from ranking whole months better.
+- **Drift.** The late share of the validation year of 2008 is 0.411, against 0.231 in training and
+  0.286 in the test year [B]. That moves the level of the predictions. It did not move the stopping
+  point to a worse place.
+- **The library's own score.** XGBoost logs a validation score during the fit, and the stopping rule
+  reads it. It is not the score of the model's own predictions. In 2008 on the day before the two
+  part on 4,426 flights of 477,325, and those are exactly the flights with an airport, an airline or
+  another level that training never had. The log loss is 0.5845 as logged and 0.5817 as predicted.
+  In 2011 with the inbound delay known it is 6,447 flights of 788,869, all of them with such a
+  level, and 0.4256 against 0.4262. The rule keeps the same number of trees on either score, 78 and
+  153, so this does not explain the tie. It should be known before any search reads that score [H].
+- **Fairness.** Neither side was tuned. The trees read the validation year to stop, and the linear
+  model reads it for nothing. The linear model is told of missing values by flags. No unfair
+  advantage of the linear model was found in the ladder.
+
+### Departures from what was announced
+
+1. The fits took 81.3 minutes, and 113.8 with reading and scoring, more than the hour intended. The linear fits on millions of rows
+   took most of it.
+2. Readings H and I were added after the first ones were read. The text says so where they are stated.
+3. In reading D the trees reached the limit of 600 rounds in both folds, and the one-cut trees too.
+   Their scores inside the years could still rise, which would widen that gap and not close it.
+4. Everyday applications were open on the laptop. That bears on the seconds and not on the scores.
+
+### Proposal for the tuning of XGBoost, not run
+
+**[Proposal]** Nothing below has been run, and no setting above is adopted.
+
+**What to change, and on which evidence.** Keep log loss and 40 rounds: no other rule did better [B].
+Add the handling of categories to the search [G]. Search towards models that remember less: shallower
+trees, heavier leaves, fewer columns for each tree, a stronger penalty [D, I]. Score each trial on a
+later year and never on held-out rows, which would reward the memory of months [I].
+
+| Item | Proposal |
+|---|---|
+| search space | `max_depth` 3 to 10; `min_child_weight` 20 to 5000, log scale; `learning_rate` 0.02 to 0.15, log scale; `subsample` 0.5 to 1; `colsample_bytree` 0.3 to 1; `reg_lambda` 0.1 to 100, log scale; `gamma` 0 to 10; `max_cat_to_onehot` 4 or 1000; `max_cat_threshold` 16 to 256, read only with 4 |
+| trials | 50 for each horizon. The first is the stored setting, the others are drawn at random from the space with a fixed seed. The environment has no search library, and none is needed |
+| how a trial stops | at most 3000 trees, 40 rounds without gain in log loss on the year after its training years, computed from the predictions and not read from the library's log [H] |
+| where it is chosen | inside 2002 to 2005 only, all before the first test year. Two forward steps: train on 2002, stop on 2003, score 2004; train on 2002 and 2003, stop on 2004, score 2005. The mean log loss of the two scored years ranks the trials. The best five are fitted again with seeds 0 to 4 on the same steps, and the best mean of those is kept |
+| then | one setting for each horizon, frozen and committed, and fitted once on the eight test years with seeds 0 to 4, beside the stored setting with the same seeds |
+| how the gain is judged | cell by cell, mean over seeds against mean over seeds. A gain counts where it is wider than the spread of the stored setting's five seeds in that cell. The tuned setting is proposed for the predictor if it gains in AUC in more than half of the eight years, and loses by more than the spread in Brier in none |
+| cost | The stored fits on the fold of 2006, with more rows than any trial, took 11.2 and 12.1 seconds, and the slow rate took 56.3 seconds where the stored one took 17.8. A trial is two smaller fits, so 100 trials are about 40 minutes at the stored speed and two hours at the slow one. The sixteen stored fits took 729 seconds, so five seeds of two settings are about two hours, and about four if the chosen rate is slow |
+
+The price of this design is that the settings are chosen on early, smaller years and used until 2013.
+The alternative, a search again before each test year, multiplies the search by eight. The first is
+recommended, because it keeps every test year out of every choice.
+
+**What to expect.** The probes moved test AUC by between -0.0015 and +0.0037. A search over more
+settings may do better. A gap several times wider than today's would be a surprise, and should be
+checked for leakage before it is believed.
