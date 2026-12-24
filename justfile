@@ -85,6 +85,29 @@ predict *args:
 null-actual-by-carrier:
     uv run python scripts/null_actual_by_carrier.py
 
+[group('7-prediction')]
+[doc('[Extension] A ladder of model complexity for the predictor, a pilot: a linear model and one tree between the simple rule and XGBoost, about 1 h 50 min; fits only what the JSON lacks -> reports/prediction/')]
+complexity-ladder *args:
+    uv run python -m airline_delays.prediction.complexity_ladder {{args}}
+
+[group('7-prediction')]
+[doc('[Extension] A search over the settings of XGBoost, chosen on 2002 to 2005 and read on 2006 to 2013: search, then a commit of the choice, then final; makes only the fits the file of fits lacks -> reports/prediction/')]
+xgboost-tuning *args:
+    uv run python -m airline_delays.prediction.xgboost_tuning {{args}}
+
+[group('7-prediction')]
+[doc('[Extension] Why the linear model of the ladder scores close to XGBoost, nine diagnostics, about two hours; fits only what the JSON lacks -> reports/prediction/')]
+ladder-diagnostics:
+    uv run python -m airline_delays.prediction.complexity_ladder_diagnostics
+
+# The fits of the comparison are closed and have no recipe. They need LightGBM and CatBoost,
+# which uv.lock does not have; the docstring of learner_benchmark.py gives the commands for a
+# separate environment.
+[group('7-prediction')]
+[doc('[Extension] The closed comparison of boosting libraries: its page from the stored fits, a few seconds, no fit; the fits need a separate environment -> reports/prediction/')]
+learners-report:
+    uv run python -m airline_delays.prediction.learner_benchmark report
+
 [group('8-theory')]
 [doc('The congestion model, the game of chapter 9, its three extensions and five discussions, derived and checked, with their figures -> reports/theory/')]
 theory:

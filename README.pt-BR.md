@@ -6,6 +6,9 @@ Esta é a única página em português do repositório: um resumo para o leitor
 brasileiro. Todo o resto está em inglês, a começar pela página principal,
 `README.md`. A decisão está em `DECISIONS.md`, ADR-0024.
 
+A página do estudo, em inglês e pensada para quem chega pela primeira vez,
+está em [studies.sapians.com.br/airline-delays](https://studies.sapians.com.br/airline-delays/).
+
 ## O que é
 
 Duas literaturas estudavam o atraso aéreo em separado. Uma olha o aeroporto: a
@@ -31,6 +34,13 @@ as tabelas reestimadas, o jogo que o argumento descreve e o que foi construído
 além dele. O que vai além do artigo vem marcado como extensão na própria
 página. Quem publica é o primeiro autor.
 
+O trabalho corre em duas trilhas. O modelo do artigo, estimado por rota e mês,
+explica como o atraso acompanha a concentração, e nunca recebe nota de previsão.
+Um segundo modelo, voo a voo, prevê quem vai atrasar, e foi montado em degraus:
+uma regra simples, um modelo linear, uma árvore e muitas árvores combinadas
+(XGBoost). O modelo linear já cobre a maior parte do caminho entre a regra e as
+árvores combinadas, e a página principal mostra os números.
+
 ## O que há aqui
 
 | Produto | Onde |
@@ -46,6 +56,7 @@ página. Quem publica é o primeiro autor.
 | O painel reconstruído a partir dos registros da ANAC | `data/analysis/panel_route_month.parquet` |
 | O modelo, com as identidades verificadas e as figuras | `reports/theory/results.md` |
 | O preditor de atraso por voo (XGBoost) | `reports/prediction/results.md` |
+| Os degraus do preditor, e por que o modelo linear chega perto | `docs/study/appendix-a-delay-prediction.md` |
 | A arquitetura do código | `docs/architecture.md` |
 | As decisões e as notas de pesquisa por trás delas | `DECISIONS.md`, `docs/notes/` |
 

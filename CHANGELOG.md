@@ -11,6 +11,22 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
 
 ### Added
 
+- **The study page is cited.** `README.md` and `README.pt-BR.md` link the study
+  page that SAPIANS publishes at <https://studies.sapians.com.br/airline-delays/>: a main page on
+  the article and three chapters, on the game, the other choices and the
+  predictor. The page is built outside this repository from the stored results,
+  so it adds no file here (ADR-0023 keeps the repository in Markdown).
+- **A new main page.** Every section of `README.md` is rewritten, still led by
+  the unification of the two literatures (ADR-0028). A new section, "How the work
+  evolved", states the two tracks, one that explains and one that predicts, and
+  gives each step its question, what it gave and where to read it. "Prediction"
+  shows the ladder as a table. `docs/editorial/readme-outline.md` and
+  `docs/editorial/number-keys.toml` follow, and `README.pt-BR.md` has the two
+  tracks in a paragraph.
+- **The ladder in `reports/summary.json`**, under `prediction.ladder`: the AUC
+  range of the linear model and of one tree at each horizon, and the share of the
+  distance in AUC that the linear model covers, read from
+  `reports/prediction/complexity_ladder.json`.
 - **Appendix G of the study, five discussions of what the game leaves out**
   (`docs/study/appendix-g-discussions-of-the-game.md`, ADR-0029 and ADR-0030),
   marked **[Extension]**. It takes the five items of chapter 9's list (airlines
@@ -99,9 +115,57 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   a second record of the same scheduled leg that differs in some field).
   Chapter 5, section 1, has the table by year and `docs/notes/staging.md`,
   section 4.4, the totals. Nothing in it is dropped.
+- **A ladder of model complexity for the flight-level predictor**, a pilot
+  marked **[Extension]**: a simple rule, a linear model (a logistic regression
+  on the predictor's own columns), one tree and the stored XGBoost, on the eight
+  test years and both horizons. `src/airline_delays/prediction/complexity_ladder.py`
+  fits the two middle steps, `just complexity-ladder` runs it,
+  `reports/prediction/complexity_ladder.json` and `.md` hold the readings and
+  `docs/notes/complexity-ladder-2026-12-23.md` the protocol, committed before
+  the code. Appendix A, section 9, reads it. The stored run does not change.
+- **Diagnostics of why the linear model scores close to the boosted trees**,
+  marked **[Extension]**: nine readings, with a written discussion in the same
+  note. `src/airline_delays/prediction/complexity_ladder_diagnostics.py` makes
+  them, `just ladder-diagnostics` runs it and
+  `reports/prediction/complexity_ladder_diagnostics.json` and `.md` hold them.
+  No setting of the predictor changes.
+- **A search over the settings of the predictor's XGBoost**, a pilot marked
+  **[Extension]**. It tried 50 settings at each horizon on 2002 to 2005 and froze one for
+  each before any fit on a test year. On 2006 to 2013, means of five seeds, the
+  chosen settings gain on the stored ones in AUC in 7 of the eight years on the day
+  ahead and in 6 with the inbound delay known, and lose in Brier in none. The
+  criterion fixed in advance is met at both horizons. PR-AUC, which it does not
+  read, has one loss, in 2006 with the inbound delay known. The predictor's settings and
+  its stored run do not change.
+  `src/airline_delays/prediction/xgboost_tuning.py` is the code, `just xgboost-tuning`
+  runs it, `reports/prediction/xgboost_tuning.md` has the readings with the choice
+  and every fit beside it. `docs/notes/xgboost-tuning-2026-12-24.md` is the note, with
+  the protocol, four departures and a reviewer's discussion, which names two checks to
+  make before the settings are adopted. Appendix A, section 10, reads it. `reports/summary.json` has the ranges, the
+  counts and the cost under `prediction.tuning`.
+- **A comparison of boosting libraries, closed by the owner's decision**, marked
+  **[Extension]**. The first protocol stopped at its gate 0. Under the second,
+  53 of 80 fits were made: XGBoost and LightGBM in full, CatBoost in part, and
+  TabM not at all. XGBoost stays. `src/airline_delays/prediction/learner_benchmark.py`
+  is the code, `just learners-report` writes its page from the stored fits,
+  `docs/notes/learners-first-protocol-2026-12-23.md` and
+  `docs/notes/learners-second-protocol-2026-12-23.md` the notes, and the
+  readings are under `reports/prediction/`. The other libraries are not
+  dependencies of the repository, and `uv.lock` does not change.
 
 ### Fixed
 
+- **`README.md` linked a sibling repository that does not open.** The address
+  `github.com/wbendinelli/sapians-research` answers 404 to a reader who is not
+  signed in (checked on 2026-12-24). The link is removed from "Learn more" and
+  from the outline, which now name `citation-audit` alone.
+- **Appendix D, section 8, gave 0.869 as the lowest AUC of the second horizon on
+  the flights with a linked inbound leg.** The stored run has 0.870
+  (`prediction.rolling.horizons.H-1.linked_subset_auc_min`), as Appendix A says.
+- **`ROADMAP.md` gave 5.6% as the largest yearly share of inbound legs landed
+  one hour before departure.** The stored run has 5.5%
+  (`prediction.inbound_landed_one_hour_before.share_max`), as Appendix A says.
+  The lower bound, 2.0%, stays.
 - **Everything built from the staged flights is built again without the
   repeated records** (ADR-0034). `data/raw/` holds 13,652,322 records. Staging
   now keeps 13,618,329: 25,651 repeats inside a file and 8,342 of an earlier
@@ -196,6 +260,13 @@ consumed by another repository; see `.sapians-repo.yml`): `v1.0.0`,
   that recorded the most files, and not the span of every date in
   `data/raw/manifest.json`, which one file recorded later would stretch to
   months. The value stays 17.0.
+- **The times of the offline recipes are measured with the tests of the pilots
+  on the predictor in the suite**, on 2026-12-24. At the median of three runs
+  `just test` goes from 163.8 s to 241.4 s, `just estimate` from 36.3 s to
+  37.0 s, `just robustness` from 42.5 s to 43.1 s, `just demo` from 1.1 s to
+  1.9 s, `just event-study` from 7.8 s to 8.6 s and `just theory` from 18.6 s
+  to 18.8 s. Appendix B, section 10, follows, and `estimation.seconds` of
+  `reports/summary.json` with it.
 - **The times of the offline recipes are measured with the tests of the two
   pilots in the suite**, on 2026-12-23. At the median of three runs
   `just test` goes from 159.7 s to 163.8 s, `just estimate` from 39.8 s to

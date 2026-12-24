@@ -79,7 +79,7 @@ runs everything from ANAC's servers to the numbers manifest.
   (`docs/notes/review-panel-adr0012.md`).
 - **`prev_arr_known_h1` is low in every year.** The second horizon is named
   for what it knows, the inbound delay, and not for a clock (ADR-0026): the
-  inbound leg had landed one hour before departure in 2.0% to 5.6% of the links
+  inbound leg had landed one hour before departure in 2.0% to 5.5% of the links
   with a readable arrival, 2000-2013 (`reports/prediction/results.md`, by
   year). The result is reported as a bound on what that feature adds, and the
   feature is not repaired. A model retrained on arrivals landed by a stated

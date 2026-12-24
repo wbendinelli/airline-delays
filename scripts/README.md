@@ -49,3 +49,12 @@ tools around it, not stages of it:
 The pipeline itself is the `airline-delays` command line (`uv run
 airline-delays --help`), one command per stage, and the `justfile` wraps it;
 the documented way to run anything is `just <recipe>`.
+
+The pilots on the delay predictor are neither scripts nor stages. They are
+modules of `src/airline_delays/prediction/`, run with `python -m`:
+`complexity_ladder.py` (`just complexity-ladder`),
+`complexity_ladder_diagnostics.py` (`just ladder-diagnostics`),
+`xgboost_tuning.py` (`just xgboost-tuning`) and
+`learner_benchmark.py` (`just learners-report`). The last recipe only writes the
+page from the stored fits: the comparison is closed, and its fits need libraries
+that the repository does not install. Its docstring gives the commands.

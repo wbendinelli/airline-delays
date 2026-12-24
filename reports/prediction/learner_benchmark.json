@@ -1,0 +1,824 @@
+{
+  "meta": {
+    "target": "late15_arr",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "runs": [
+      {
+        "stage": "gate0",
+        "started_at": "2026-12-23T05:53:39+0100",
+        "dataset": {
+          "path": "../airline-delays/data/derived/ml",
+          "rows": 10200560,
+          "generated_at": "2026-12-23T04:10:07+00:00",
+          "git_commit": "fc910ae"
+        },
+        "versions": {
+          "python": "3.12.13",
+          "xgboost": "3.4.1",
+          "lightgbm": "4.7.0",
+          "catboost": "1.2.10",
+          "tabm": "0.0.3",
+          "torch": "2.16.0",
+          "numpy": "2.5.2",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.9.0",
+          "pyarrow": "25.0.1"
+        },
+        "platform": "macOS-27.4-arm64-arm-64bit",
+        "cpu_count": 10,
+        "threads": 8,
+        "git_commit": "4716598"
+      }
+    ],
+    "settings": [
+      {
+        "control": "loss and stopping metric",
+        "xgboost": {
+          "objective": "binary:logistic",
+          "eval_metric": "logloss"
+        },
+        "lightgbm": {
+          "objective": "binary",
+          "metric": "binary_logloss"
+        },
+        "catboost": {
+          "loss_function": "Logloss",
+          "eval_metric": "Logloss"
+        },
+        "note": ""
+      },
+      {
+        "control": "trees, at most",
+        "xgboost": {
+          "n_estimators": 1200
+        },
+        "lightgbm": {
+          "num_iterations": 1200
+        },
+        "catboost": {
+          "iterations": 1200
+        },
+        "note": ""
+      },
+      {
+        "control": "rounds without improvement",
+        "xgboost": {
+          "early_stopping_rounds": 40
+        },
+        "lightgbm": {
+          "early_stopping_round": 40
+        },
+        "catboost": {
+          "early_stopping_rounds": 40
+        },
+        "note": ""
+      },
+      {
+        "control": "learning rate",
+        "xgboost": {
+          "learning_rate": 0.08
+        },
+        "lightgbm": {
+          "learning_rate": 0.08
+        },
+        "catboost": {
+          "learning_rate": 0.08
+        },
+        "note": ""
+      },
+      {
+        "control": "depth",
+        "xgboost": {
+          "max_depth": 7
+        },
+        "lightgbm": {
+          "max_depth": 7,
+          "num_leaves": 127
+        },
+        "catboost": {
+          "depth": 7
+        },
+        "note": "XGBoost grows level by level, LightGBM leaf by leaf, CatBoost symmetric trees."
+      },
+      {
+        "control": "row sampling per tree",
+        "xgboost": {
+          "subsample": 0.8
+        },
+        "lightgbm": {
+          "bagging_fraction": 0.8,
+          "bagging_freq": 1
+        },
+        "catboost": {
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "sampling_frequency": "PerTree"
+        },
+        "note": "LightGBM samples only if bagging_freq is above 0. CatBoost's default on a CPU is MVS at each level."
+      },
+      {
+        "control": "column sampling per tree",
+        "xgboost": {
+          "colsample_bytree": 0.8
+        },
+        "lightgbm": {
+          "feature_fraction": 0.8
+        },
+        "catboost": {
+          "rsm": 0.8
+        },
+        "note": "CatBoost has no control per tree: rsm samples at each level."
+      },
+      {
+        "control": "L2 penalty",
+        "xgboost": {
+          "reg_lambda": 1.0
+        },
+        "lightgbm": {
+          "lambda_l2": 1.0
+        },
+        "catboost": {
+          "l2_leaf_reg": 1.0
+        },
+        "note": "LightGBM adds cat_l2, default 10, on categorical splits."
+      },
+      {
+        "control": "minimum child weight",
+        "xgboost": {
+          "min_child_weight": 20.0
+        },
+        "lightgbm": {
+          "min_sum_hessian_in_leaf": 20.0
+        },
+        "catboost": {},
+        "note": "No counterpart in CatBoost: min_data_in_leaf counts rows, default 1, and applies to other growing policies only. LightGBM also keeps min_data_in_leaf, default 20."
+      },
+      {
+        "control": "bins",
+        "xgboost": {
+          "max_bin": 128
+        },
+        "lightgbm": {
+          "max_bin": 128
+        },
+        "catboost": {
+          "border_count": 127
+        },
+        "note": "CatBoost counts borders, one fewer than bins."
+      },
+      {
+        "control": "categories",
+        "xgboost": {
+          "enable_categorical": true,
+          "max_cat_to_onehot": 4
+        },
+        "lightgbm": {},
+        "catboost": {},
+        "note": "Each library's own handling at its defaults: LightGBM splits on sets of levels of the pandas category (max_cat_to_onehot 4, cat_smooth 10); CatBoost uses target statistics (one_hot_max_size 2)."
+      },
+      {
+        "control": "tree builder",
+        "xgboost": {
+          "tree_method": "hist"
+        },
+        "lightgbm": {},
+        "catboost": {},
+        "note": "Both candidates build on binned features by default."
+      }
+    ],
+    "tabm": {
+      "documentation": {
+        "read_from": [
+          "https://github.com/yandex-research/tabm/blob/v0.0.3/README.md (sections Training, Inference, Default model, Default optimizer)",
+          "https://github.com/yandex-research/tabm/blob/v0.0.3/example.ipynb",
+          "the source of TabM.make in the installed package"
+        ],
+        "read_on": "2026-12-23",
+        "version_read": "0.0.3",
+        "default_model": {
+          "constructor": "TabM.make(n_num_features, cat_cardinalities, d_out=1)",
+          "arch_type": "tabm",
+          "k": 32,
+          "n_blocks": 3,
+          "d_block": 512,
+          "dropout": 0.1,
+          "activation": "ReLU",
+          "start_scaling_init": "random-signs",
+          "num_embeddings": null,
+          "categorical_features": "one-hot, inside the model"
+        },
+        "default_optimiser": {
+          "class": "torch.optim.AdamW",
+          "lr": 0.002,
+          "weight_decay": 0.0003
+        },
+        "training": "mean of the k losses, never the loss of the mean; the k members share batches",
+        "inference": "mean of the k predicted probabilities"
+      },
+      "training": {
+        "batch_size": 4096,
+        "max_epochs": 30,
+        "patience": 3
+      },
+      "fit_cap_seconds": 4500.0,
+      "total_cap_seconds": 14400.0
+    },
+    "readings_of_the_protocol": [
+      "TabM, architecture. The README's section on the default model builds it without embeddings of the numeric features, and that is the model fitted. The same README says that embeddings usually do better.",
+      "TabM, gradient clipping. The example notebook names a clipping norm of 1.0, but calls it before the backward pass, where there is no gradient to clip, and the README's default optimiser does not mention it. No clipping is applied.",
+      "TabM, missing values. The library takes none and the protocol does not say. A missing numeric value becomes the mean of the training years, zero after standardising, with no indicator column, so the feature list stays that of the reference. A missing category is a level of its own.",
+      "TabM, numeric features. Every feature that the predictor does not declare categorical is standardised, the 0/1 flags included.",
+      "TabM, budget. A fit that starts before the four hours are used may run to its own cap of 75 minutes, so the total can pass four hours by at most one fit. The hours count reading, preparing, training and scoring. The cap of one fit counts training and the validation passes that choose the epoch. A capped fit that was scored counts as a completed seed.",
+      "TabM, cap inside an epoch. The epoch under way is dropped, and the fit is scored at the best epoch that finished. A fit that reaches the cap before its first epoch ends has no epoch to score and does not count as completed.",
+      "CatBoost, column sampling. The library samples columns at each level of a tree and has no control per tree; `rsm` is set to 0.8 as the nearest control.",
+      "CatBoost, minimum child weight. The library has no control on the sum of the Hessian, and its minimum row count does not apply to symmetric trees. It stays at the default.",
+      "CatBoost, bins. `border_count` counts borders, and 128 bins have 127 borders.",
+      "Categorical handling. The protocol gives categories to each library's own handling, so the reference's one-hot threshold is not copied. LightGBM's default has the same value, 4; CatBoost's is 2.",
+      "Threads. The stored run does not record its thread count. Eight is the default of the code that wrote it.",
+      "Seconds. The time of a fit covers the learner's own data preparation (binning, target statistics, standardising) and training, as the predictor's own timer does. It excludes reading the table and scoring the test year. Each fit runs in a process of its own."
+    ]
+  },
+  "gate0": {
+    "passed": false,
+    "tolerance": {
+      "auc": 0.002,
+      "brier": 0.001
+    },
+    "cells": [
+      {
+        "fold": "rolling_2006",
+        "horizon": "D-1",
+        "auc": 0.7305621618467183,
+        "auc_stored": 0.7275858713258572,
+        "auc_difference": 0.0029762905208611246,
+        "brier": 0.18959987052308486,
+        "brier_stored": 0.19057403167584042,
+        "brier_difference": -0.0009741611527555594,
+        "passed": false,
+        "rows": {
+          "n_train": {
+            "here": 1383718,
+            "stored": 1383718
+          },
+          "n_valid": {
+            "here": 455094,
+            "stored": 455094
+          },
+          "n_test": {
+            "here": 465175,
+            "stored": 465175
+          }
+        }
+      },
+      {
+        "fold": "rolling_2006",
+        "horizon": "H-1",
+        "auc": 0.8204149537592582,
+        "auc_stored": 0.8209167962909387,
+        "auc_difference": -0.0005018425316805075,
+        "brier": 0.14903384583409768,
+        "brier_stored": 0.1483314221374204,
+        "brier_difference": 0.000702423696677279,
+        "passed": true,
+        "rows": {
+          "n_train": {
+            "here": 1383718,
+            "stored": 1383718
+          },
+          "n_valid": {
+            "here": 455094,
+            "stored": 455094
+          },
+          "n_test": {
+            "here": 465175,
+            "stored": 465175
+          }
+        }
+      },
+      {
+        "fold": "rolling_2013",
+        "horizon": "D-1",
+        "auc": 0.714662148945416,
+        "auc_stored": 0.7149273965850342,
+        "auc_difference": -0.00026524763961821574,
+        "brier": 0.12352378688379362,
+        "brier_stored": 0.12356417144574293,
+        "brier_difference": -4.038456194931095e-05,
+        "passed": true,
+        "rows": {
+          "n_train": {
+            "here": 5715733,
+            "stored": 5715733
+          },
+          "n_valid": {
+            "here": 942102,
+            "stored": 942102
+          },
+          "n_test": {
+            "here": 893670,
+            "stored": 893670
+          }
+        }
+      },
+      {
+        "fold": "rolling_2013",
+        "horizon": "H-1",
+        "auc": 0.7563295313544731,
+        "auc_stored": 0.7567742990192701,
+        "auc_difference": -0.0004447676647969523,
+        "brier": 0.11318778026014578,
+        "brier_stored": 0.1131640659271952,
+        "brier_difference": 2.37143329505779e-05,
+        "passed": true,
+        "rows": {
+          "n_train": {
+            "here": 5715733,
+            "stored": 5715733
+          },
+          "n_valid": {
+            "here": 942102,
+            "stored": 942102
+          },
+          "n_test": {
+            "here": 893670,
+            "stored": 893670
+          }
+        }
+      }
+    ]
+  },
+  "cells": [
+    {
+      "fold": "rolling_2006",
+      "horizon": "D-1",
+      "learner": "xgboost",
+      "seeds": [
+        0
+      ],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": {
+        "mean": 0.7305621618467183,
+        "min": 0.7305621618467183,
+        "max": 0.7305621618467183
+      },
+      "pr_auc": {
+        "mean": 0.5224067456511332,
+        "min": 0.5224067456511332,
+        "max": 0.5224067456511332
+      },
+      "brier": {
+        "mean": 0.18959987052308486,
+        "min": 0.18959987052308486,
+        "max": 0.18959987052308486
+      },
+      "seconds": {
+        "mean": 11.73,
+        "min": 11.73,
+        "max": 11.73
+      },
+      "kept": {
+        "mean": 45.0,
+        "min": 45.0,
+        "max": 45.0
+      }
+    },
+    {
+      "fold": "rolling_2006",
+      "horizon": "D-1",
+      "learner": "lightgbm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2006",
+      "horizon": "D-1",
+      "learner": "catboost",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2006",
+      "horizon": "D-1",
+      "learner": "tabm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2006",
+      "horizon": "H-1",
+      "learner": "xgboost",
+      "seeds": [
+        0
+      ],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": {
+        "mean": 0.8204149537592582,
+        "min": 0.8204149537592582,
+        "max": 0.8204149537592582
+      },
+      "pr_auc": {
+        "mean": 0.7211212742273747,
+        "min": 0.7211212742273747,
+        "max": 0.7211212742273747
+      },
+      "brier": {
+        "mean": 0.14903384583409768,
+        "min": 0.14903384583409768,
+        "max": 0.14903384583409768
+      },
+      "seconds": {
+        "mean": 14.71,
+        "min": 14.71,
+        "max": 14.71
+      },
+      "kept": {
+        "mean": 81.0,
+        "min": 81.0,
+        "max": 81.0
+      }
+    },
+    {
+      "fold": "rolling_2006",
+      "horizon": "H-1",
+      "learner": "lightgbm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2006",
+      "horizon": "H-1",
+      "learner": "catboost",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2006",
+      "horizon": "H-1",
+      "learner": "tabm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "D-1",
+      "learner": "xgboost",
+      "seeds": [
+        0
+      ],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": {
+        "mean": 0.714662148945416,
+        "min": 0.714662148945416,
+        "max": 0.714662148945416
+      },
+      "pr_auc": {
+        "mean": 0.3499177922981918,
+        "min": 0.3499177922981918,
+        "max": 0.3499177922981918
+      },
+      "brier": {
+        "mean": 0.12352378688379362,
+        "min": 0.12352378688379362,
+        "max": 0.12352378688379362
+      },
+      "seconds": {
+        "mean": 113.07,
+        "min": 113.07,
+        "max": 113.07
+      },
+      "kept": {
+        "mean": 296.0,
+        "min": 296.0,
+        "max": 296.0
+      }
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "D-1",
+      "learner": "lightgbm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "D-1",
+      "learner": "catboost",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "D-1",
+      "learner": "tabm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "H-1",
+      "learner": "xgboost",
+      "seeds": [
+        0
+      ],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": {
+        "mean": 0.7563295313544731,
+        "min": 0.7563295313544731,
+        "max": 0.7563295313544731
+      },
+      "pr_auc": {
+        "mean": 0.4643165381858819,
+        "min": 0.4643165381858819,
+        "max": 0.4643165381858819
+      },
+      "brier": {
+        "mean": 0.11318778026014578,
+        "min": 0.11318778026014578,
+        "max": 0.11318778026014578
+      },
+      "seconds": {
+        "mean": 174.73,
+        "min": 174.73,
+        "max": 174.73
+      },
+      "kept": {
+        "mean": 388.0,
+        "min": 388.0,
+        "max": 388.0
+      }
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "H-1",
+      "learner": "lightgbm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "H-1",
+      "learner": "catboost",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    },
+    {
+      "fold": "rolling_2013",
+      "horizon": "H-1",
+      "learner": "tabm",
+      "seeds": [],
+      "capped": [],
+      "not_run": [],
+      "no_scored_epoch": [],
+      "auc": null,
+      "pr_auc": null,
+      "brier": null,
+      "seconds": null,
+      "kept": null
+    }
+  ],
+  "gate1": {
+    "lightgbm": {
+      "cells": [],
+      "missing": [
+        "rolling_2006 D-1: XGBoost has 1 of 5 seeds",
+        "rolling_2006 D-1: 0 of 5 seeds",
+        "rolling_2006 H-1: XGBoost has 1 of 5 seeds",
+        "rolling_2006 H-1: 0 of 5 seeds",
+        "rolling_2013 D-1: XGBoost has 1 of 5 seeds",
+        "rolling_2013 D-1: 0 of 5 seeds",
+        "rolling_2013 H-1: XGBoost has 1 of 5 seeds",
+        "rolling_2013 H-1: 0 of 5 seeds"
+      ],
+      "passed": false,
+      "attempted": false
+    },
+    "catboost": {
+      "cells": [],
+      "missing": [
+        "rolling_2006 D-1: XGBoost has 1 of 5 seeds",
+        "rolling_2006 D-1: 0 of 5 seeds",
+        "rolling_2006 H-1: XGBoost has 1 of 5 seeds",
+        "rolling_2006 H-1: 0 of 5 seeds",
+        "rolling_2013 D-1: XGBoost has 1 of 5 seeds",
+        "rolling_2013 D-1: 0 of 5 seeds",
+        "rolling_2013 H-1: XGBoost has 1 of 5 seeds",
+        "rolling_2013 H-1: 0 of 5 seeds"
+      ],
+      "passed": false,
+      "attempted": false
+    },
+    "tabm": {
+      "cells": [],
+      "missing": [
+        "rolling_2006 D-1: XGBoost has 1 of 5 seeds",
+        "rolling_2006 D-1: seed 0 was not completed",
+        "rolling_2006 H-1: XGBoost has 1 of 5 seeds",
+        "rolling_2006 H-1: seed 0 was not completed",
+        "rolling_2013 D-1: XGBoost has 1 of 5 seeds",
+        "rolling_2013 D-1: seed 0 was not completed",
+        "rolling_2013 H-1: XGBoost has 1 of 5 seeds",
+        "rolling_2013 H-1: seed 0 was not completed"
+      ],
+      "passed": false,
+      "attempted": false
+    }
+  },
+  "decision": "Gate 0 did not pass. Nothing else runs, and no comparison is read: the differences are reported as they are.",
+  "fits": [
+    {
+      "kind": "fit",
+      "learner": "xgboost",
+      "fold": "rolling_2006",
+      "horizon": "D-1",
+      "seed": 0,
+      "status": "ok",
+      "target": "late15_arr",
+      "n_features": 46,
+      "n_train": 1383718,
+      "n_valid": 455094,
+      "n_test": 465175,
+      "base_rate_train": 0.19914895296096802,
+      "base_rate_valid": 0.2564217448234558,
+      "base_rate_test": 0.301703659912936,
+      "kept": 45,
+      "seconds": 11.73,
+      "detail": {
+        "best_iteration_from_zero": 44
+      },
+      "auc": 0.7305621618467183,
+      "pr_auc": 0.5224067456511332,
+      "brier": 0.18959987052308486,
+      "seconds_total": 15.17,
+      "finished_at": "2026-12-23T05:53:54+0100"
+    },
+    {
+      "kind": "fit",
+      "learner": "xgboost",
+      "fold": "rolling_2006",
+      "horizon": "H-1",
+      "seed": 0,
+      "status": "ok",
+      "target": "late15_arr",
+      "n_features": 49,
+      "n_train": 1383718,
+      "n_valid": 455094,
+      "n_test": 465175,
+      "base_rate_train": 0.19914895296096802,
+      "base_rate_valid": 0.2564217448234558,
+      "base_rate_test": 0.301703659912936,
+      "kept": 81,
+      "seconds": 14.71,
+      "detail": {
+        "best_iteration_from_zero": 80
+      },
+      "auc": 0.8204149537592582,
+      "pr_auc": 0.7211212742273747,
+      "brier": 0.14903384583409768,
+      "seconds_total": 16.03,
+      "finished_at": "2026-12-23T05:54:10+0100"
+    },
+    {
+      "kind": "fit",
+      "learner": "xgboost",
+      "fold": "rolling_2013",
+      "horizon": "D-1",
+      "seed": 0,
+      "status": "ok",
+      "target": "late15_arr",
+      "n_features": 46,
+      "n_train": 5715733,
+      "n_valid": 942102,
+      "n_test": 893670,
+      "base_rate_train": 0.25223448872566223,
+      "base_rate_valid": 0.21467845141887665,
+      "base_rate_test": 0.16280394329002876,
+      "kept": 296,
+      "seconds": 113.07,
+      "detail": {
+        "best_iteration_from_zero": 295
+      },
+      "auc": 0.714662148945416,
+      "pr_auc": 0.3499177922981918,
+      "brier": 0.12352378688379362,
+      "seconds_total": 116.44,
+      "finished_at": "2026-12-23T05:56:07+0100"
+    },
+    {
+      "kind": "fit",
+      "learner": "xgboost",
+      "fold": "rolling_2013",
+      "horizon": "H-1",
+      "seed": 0,
+      "status": "ok",
+      "target": "late15_arr",
+      "n_features": 49,
+      "n_train": 5715733,
+      "n_valid": 942102,
+      "n_test": 893670,
+      "base_rate_train": 0.25223448872566223,
+      "base_rate_valid": 0.21467845141887665,
+      "base_rate_test": 0.16280394329002876,
+      "kept": 388,
+      "seconds": 174.73,
+      "detail": {
+        "best_iteration_from_zero": 387
+      },
+      "auc": 0.7563295313544731,
+      "pr_auc": 0.4643165381858819,
+      "brier": 0.11318778026014578,
+      "seconds_total": 178.66,
+      "finished_at": "2026-12-23T05:59:05+0100"
+    }
+  ]
+}

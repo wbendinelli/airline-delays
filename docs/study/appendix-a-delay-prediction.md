@@ -12,7 +12,8 @@ and the same definitions, and answers another question: will this flight be
 delayed? Every number comes from `reports/summary.json` (block `prediction`)
 or from `reports/prediction/*.json`, written by `airline-delays predict`; the
 research note is `docs/notes/prediction.md` and the generated page is
-`reports/prediction/results.md`.
+`reports/prediction/results.md`. Section 9 alone reads two other pages, which it
+names, written by two pilots.
 
 ## 1. The unit and the targets
 
@@ -158,7 +159,8 @@ $`y`$: eight folds (`prediction.rolling.folds`, `test_years`). The learner is
 XGBoost (`prediction.rolling.learner`) with `hist` trees and native
 categoricals; the hyperparameters are identical in all folds and at both
 horizons (`reports/prediction/rolling.json`, `meta.params`). The result is the
-evaluation design, not a tuned model. The target is `late15_arr`.
+evaluation design, not a tuned model. Section 10 reads a search over those
+settings, which leaves this run as it is. The target is `late15_arr`.
 
 | Horizon | Information | AUC over the eight folds | Median AUC | Median PR-AUC | Median Brier |
 |---|---|---|---|---|---|
@@ -317,6 +319,228 @@ The flight-level table, `data/derived/ml/`, is regenerated and not versioned
 (ADR-0004); its 65 columns (`registry.columns_by_layer.ml`) are declared in
 `src/airline_delays/schema/columns.py` and rendered in `docs/dictionary.md`.
 
+## 9. A ladder of model complexity
+
+**[Extension]** The predictor goes from a rule with one column straight to
+boosted trees. A pilot put two steps between them, on the same flights, the same
+eight test years and the same two horizons, and read how much of the distance
+each step covers. It has no gate and chooses no model, and the stored run does
+not change.
+
+The linear step is a logistic regression on the predictor's own columns. **It is
+not the estimator of the article.** The article's two-step GMM, on route-months,
+explains how delays move with concentration. It predicts no flight, so it has no
+place in the table below, and nothing in this section speaks for or against it.
+
+| Step | AUC, day ahead | Brier, day ahead | AUC, inbound delay known | Brier, inbound delay known |
+|---|---|---|---|---|
+| 0, simple rule: the route's late share of the month before | 0.6079 to 0.6728 | 0.1335 to 0.2273 | 0.6079 to 0.6728 | 0.1335 to 0.2273 |
+| 1, linear model | 0.7003 to 0.7455 | 0.1243 to 0.2008 | 0.7378 to 0.8188 | 0.1166 to 0.1692 |
+| 2, one tree | 0.6898 to 0.7266 | 0.1273 to 0.2092 | 0.7285 to 0.8142 | 0.1183 to 0.1740 |
+| 3, boosted trees, the stored run | 0.7170 to 0.7400 | 0.1233 to 0.2064 | 0.7578 to 0.8238 | 0.1128 to 0.1679 |
+
+*The smallest and the largest of the eight test years
+(`reports/prediction/complexity_ladder.md`, "The ladder over the test years").*
+
+**The linear model covers most of the distance.** Over the sixteen cells it
+covers 0.927 of the way from the rule to the boosted trees in AUC, and 0.922 in
+Brier (same page, "The share the linear model covers"). On the day ahead it has the
+higher AUC in 2007 and 2008, and with the inbound delay known in 2008. From 2009
+on the boosted trees are ahead in AUC in every year, at both horizons. One tree is
+not a step up from the linear model: on the day ahead its AUC is higher in three
+of the eight years.
+
+### Why the two score close
+
+Nine diagnostics followed, on a few test years picked with the scores in view.
+The one that says most fits both models once and scores them on three sets of
+flights: some from days or months held out of the training years, and some from
+the later test year.
+
+| Day ahead, AUC on | Linear, 2008 | Trees, 2008 | Linear, 2011 | Trees, 2011 |
+|---|---|---|---|---|
+| days held out of the training years (reading D) | 0.7535 | 0.8048 | 0.7629 | 0.8104 |
+| months held out of the training years (reading I) | 0.7285 | 0.7319 | 0.7493 | 0.7675 |
+| the later test year, from the fits of reading I | 0.7357 | 0.7185 | 0.6997 | 0.7042 |
+
+*`reports/prediction/complexity_ladder_diagnostics.md`, sections D and I. Each
+column is one test year of the rolling origin.*
+
+The trees learn much more than the line, and most of it is worth something only
+in months they have seen. On held-out days, whose months are in the training
+rows, they are far ahead. On whole months held out most of the lead is gone, and
+the next year has other months again. The columns already hold the recent past of
+the route, the airline, the airport and the flight number as late shares, and
+adding those up takes a model most of the way.
+
+Three other explanations were read. Both models, fitted again on one frame,
+return the stored scores, so the rows and the columns are the same (section A).
+Four rules for the number of trees give nearly the same test AUC, so the stopping
+rule is not the handicap (section B). Changing one setting of XGBoost at a time
+moves the test AUC a little (section G), which is a probe and not a search. The
+search came after, and section 10 reads it.
+
+These readings do not say that a linear model is as good as XGBoost. The table is of
+the day ahead only, few months were held out, and that noise was not measured. The
+discussion, with each explanation and its standing, is in
+`docs/notes/complexity-ladder-2026-12-23.md`.
+
+## 10. A search over the settings of XGBoost
+
+**[Extension]** The settings of the predictor were set by hand. A pilot searched
+nine of them, under a protocol committed before its code
+(`docs/notes/xgboost-tuning-2026-12-24.md`).
+
+**The search.** It tried 50 settings at each horizon, the stored one and 49 drawn at
+random. Each was fitted on 2002, and then on 2002 and 2003, and scored two years
+later, on 2004 and 2005. The best five and the stored one were fitted again under
+five seeds, and the lowest mean log loss was kept, one setting for each horizon. No
+test year entered the choice. It was committed before any fit on one.
+
+**The comparison.** The stored and the chosen settings were then fitted on the
+eight test years, with the same code, the same stopping rule and five seeds each.
+
+| Boosted trees | Fits behind each year | AUC, day ahead | AUC, inbound delay known |
+|---|---|---|---|
+| the stored run of section 4 | one seed | 0.7170 to 0.7400 | 0.7578 to 0.8238 |
+| the stored settings, fitted again here | mean of five seeds | 0.7162 to 0.7400 | 0.7582 to 0.8248 |
+| the chosen settings | mean of five seeds | 0.7199 to 0.7499 | 0.7636 to 0.8296 |
+
+*The smallest and the largest of the eight test years. First row:
+`reports/prediction/rolling.json`. The others: `reports/prediction/xgboost_tuning.md`,
+"AUC, cell by cell".*
+
+The last two rows are the ones to compare. The first differs from the second in
+two things: it has one seed, and its number of trees follows the library's own
+stopping score, where the pilot reads the log loss of the model's own predictions.
+With seed 0 the pilot returns the stored scores in 11 of the 16 cells. In the other
+five it keeps fewer trees, and the largest difference in AUC is 0.0015 (same page,
+"Gate 0").
+
+**The counts.** A year counts as a gain or a loss when the two means differ by more
+than the spread of the stored setting's five seeds.
+
+| Horizon | Score | Gain | Within the spread | Loss |
+|---|---|---|---|---|
+| day ahead | AUC | 7 | 1 | 0 |
+| day ahead | Brier | 7 | 1 | 0 |
+| day ahead | PR-AUC | 7 | 1 | 0 |
+| inbound delay known | AUC | 6 | 2 | 0 |
+| inbound delay known | Brier | 7 | 1 | 0 |
+| inbound delay known | PR-AUC | 7 | 0 | 1 |
+
+*Test years out of eight (`prediction.tuning.horizons` in `reports/summary.json`).*
+
+The criterion fixed in advance asks for a gain in AUC in more than half of the
+years and a loss in Brier in none. It is met at both horizons. PR-AUC is not part of
+it. In one of the sixteen cells, 2006 with the inbound delay known, the chosen
+setting has the worse mean in all three scores: within the spread in AUC and in
+Brier, and a loss in PR-AUC.
+
+**The cost.** The chosen settings keep more trees and take longer to fit.
+
+| Horizon | Settings | Trees kept | Minutes of fitting, 40 fits |
+|---|---|---|---|
+| day ahead | stored | 45 to 288 | 26.1 |
+| day ahead | chosen | 152 to 1334 | 71.5 |
+| inbound delay known | stored | 50 to 397 | 34.1 |
+| inbound delay known | chosen | 238 to 1549 | 120.3 |
+
+*`prediction.tuning.horizons`, `trees_min`, `trees_max` and `minutes_fitting`. The
+search itself took 78.6 minutes on the clock and the final fits 263.6.*
+
+The note lists four departures from the protocol ("Departures"). Two came before any
+final fit: the ceiling on their duration went from five hours to six, and the module
+changed in that ceiling and in two type annotations. Two came after the readings: a
+table that splits the search by the handling of categories was added to the report,
+and the PR-AUC readings, stored from the start, were printed late. No stored number
+changed.
+
+Two limits bear on the counts. The eight test years share most of their training
+years, so they are not eight independent readings. The spread of five seeds
+measures the noise of the fit, not that of the year. The chosen settings are not the
+predictor's: the stored run and every score in the other sections are unchanged.
+
+### The reviewer's reading
+
+A separate reviewer read the stored files and wrote the discussion in the note. What
+follows is a short account of it. It is the reviewer's judgement and not a reading of
+the files, except where a page is named.
+
+**How sure.** The gain is small, and it is not seed noise: the mean over the test years is +0.0065 in
+AUC on the day ahead and +0.0042 with the inbound delay known
+(`reports/prediction/xgboost_tuning.md`, "The counts"). The reviewer is confident of
+the direction on the day ahead, and a little less with the inbound delay known.
+
+**What carries it.** The stored settings let a split put any group of airlines or
+airports on one side. Both chosen settings separate one level from all the others, a
+one-hot split. In the first pass of the search the 25 trials with one-hot splits rank
+ahead of the 24 random trials without them, at both horizons and with no overlap. The
+reviewer takes this as the main carrier, confidently for the search years and only fairly
+confidently for the test years. There only the whole bundle of settings was compared,
+so the final fits cannot say what any one part is worth. Which of the other settings
+matter, and how much, is open.
+
+**The ladder of section 9.** Its readings stand, because they describe the stored
+settings. Part of the near tie with the linear model came from those settings, more
+than the ladder's probes suggested. The linear model is still ahead of the chosen
+settings in two cells, both on the day ahead: AUC in 2008 (0.7372 against 0.7320) and
+Brier in 2007 (0.2008 against 0.2023). In Brier in 2010 the two are level.
+
+**Gate 0.** The eleven equal cells show that the data and the model are the same. The
+other five are consistent with the one intended change, the score the stopping rule
+reads. The stored run must therefore not be subtracted from the chosen scores: that
+mixes the settings, the stopping rule, and one seed against a mean of five. The
+chosen settings have never been fitted under the predictor's own stopping rule, so
+their scores there are unknown.
+
+**The size.** Information is worth more than settings. In 2013 the stored settings
+go from 0.7182 to 0.7582 in AUC when the inbound delay is known, and no setting here
+comes near that. Nobody would notice the gain on a single flight. The level of the
+probabilities is still off when the share of late flights jumps, as in 2007.
+
+**The cost.** Training takes roughly two to five times as long, depending on the cell,
+which the reviewer finds acceptable for a model refitted once a year. The size of the
+model on disk and its time to score were not measured.
+
+**Limits the review found.**
+
+- Some chosen values sit at the edge of the search space: the share of columns at both
+  horizons, and the learning rate with the inbound delay known. Better values may lie
+  outside.
+- One target was searched. Nothing here speaks for the predictor's other targets.
+- The gain is not split by airline, airport or month, nor by whether the inbound leg is
+  linked.
+- The eight test years are now used. A later choice between settings made on these
+  scores would no longer be a clean test.
+
+**The recommendation.** The reviewer would propose the chosen settings to the owner, at
+both horizons, as a separate recorded decision, with the loss in PR-AUC in 2006 stated
+beside the second. Two checks come first:
+
+1. One-hot splits alone: the stored settings with that single change, five seeds, on
+   the two steps of the search. If it comes level with the chosen settings, the single
+   change is the one to propose. This is decided on the search years. A run on the test
+   years may then describe the result and must not choose.
+2. The predictor's own path: decide which score the stopping rule reads, raise the
+   limit of 1200 trees, fit the chosen settings through
+   `src/airline_delays/prediction/train.py`, and compare them with the scores here.
+
+If the change is adopted, the stored run and every page that quotes it must be
+produced again together. Until then the stored settings remain the predictor's.
+
+**What must not be claimed from this pilot:**
+
+- that these are the best settings for this predictor: they are the best of 50 trials;
+- that the gain comes from depth, leaf weight, learning rate or any other single
+  setting: one-hot splits have strong support on the search years only;
+- that boosted trees beat linear models in general: one side was searched and the
+  other was not;
+- that the probabilities are now right in level;
+- that the gain holds for other targets, or for years after 2013;
+- anything about the article: it asks another question, and no score here can be set
+  beside its estimates.
+
 ## Scope and next steps
 
 The predictor covers 2000-2013 and what the VRA allows one to know on the day
@@ -362,6 +586,14 @@ before and once the inbound delay is known. Four limits of scope, each with its 
   `dataset_reading_A.json`, the sensitivity under the superseded reading.
 - `reports/prediction/run_comparison.md`: the scores before and after
   each correction of the stored run.
+- `reports/prediction/complexity_ladder.md` and
+  `reports/prediction/complexity_ladder_diagnostics.md`: every value of section 9,
+  each with its JSON beside it, written by `just complexity-ladder` and
+  `just ladder-diagnostics`.
+- `reports/prediction/xgboost_tuning.md`: every value of section 10, with its JSON,
+  the frozen choice (`xgboost_tuning_choice.json`) and the fits
+  (`xgboost_tuning_trials.jsonl`) beside it, written by `just xgboost-tuning`; the
+  block `prediction.tuning` of `reports/summary.json` has the ranges and the counts.
 - `reports/exhibits/prediction_horizons.json`: the values of Exhibit 3, copied
   from `rolling.json` and `dataset.json` by `airline-delays exhibits`.
 - `reports/exhibits/prediction_calibration.json`: the values of Exhibit 4 and of

@@ -19,6 +19,17 @@ Five modules, in the order they run:
     the committed fixture.
 
 `run` drives all five and writes `reports/prediction/`.
+
+Three pilots stand beside them. Each is an **[Extension]** with a protocol under
+`docs/notes/`, and `run` starts none of them:
+
+`complexity_ladder`
+    A simple rule, a linear model, one tree and the stored XGBoost, on the same folds.
+`complexity_ladder_diagnostics`
+    Why the linear model of that ladder scores close to the boosted trees.
+`learner_benchmark`
+    XGBoost against other boosting libraries, closed. The other libraries are not
+    dependencies of the repository.
 """
 
 from __future__ import annotations

@@ -81,6 +81,23 @@
     "robustness.specification_curve.maxcthhi.instrumented.",
     "robustness.identification.dropped_route_months.share_is_0_or_1",
 ]
+"How the work evolved" = [
+    "estimation.totals.sign_agreement",
+    "estimation.totals.coefficients",
+    "reconstruction.panel.rows",
+    "reconstruction.staged.rows",
+    "robustness.specification_curve.rthhi.instrumented.n",
+    "robustness.specification_curve.maxcthhi.instrumented.n",
+    "theory.unified.n_checks",
+    "theory.extensions.n_checks",
+    "theory.discussions.n_checks",
+    "prediction.rolling.baselines.route_prevalence_l1.",
+    "prediction.rolling.horizons.D-1.auc_min",
+    "prediction.rolling.horizons.D-1.auc_max",
+    "prediction.ladder.horizons.D-1.",
+    "prediction.tuning.horizons.D-1.chosen.auc_min",
+    "prediction.tuning.horizons.D-1.chosen.auc_max",
+]
 "What is here" = [
     "article_panel.rows",
     "article_panel.columns",

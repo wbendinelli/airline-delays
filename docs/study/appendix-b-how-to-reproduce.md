@@ -127,6 +127,39 @@ first author's machine.
 `data/raw/`, `data/staged/` and `data/derived/` are regenerated and do not
 enter git beyond their `README.md` files and `data/raw/manifest.json`.
 
+### The pilots on the predictor, outside the chain
+
+**[Extension]** Three pilots on the predictor (Appendix A, sections 9 and 10) need the
+modelling table of stage 8 and are started by hand. Each checks the digest of the
+table first, keeps every fit as it ends, and on a second start fits only what is
+missing. The committed reports are complete, so under the locked versions none of
+these commands fits anything again. The first two add the start to the JSON and
+rewrite the page. The third rewrites its report from the stored fits.
+
+```bash
+just complexity-ladder       # the linear model and the single trees, about 1 h 50 min from nothing
+just ladder-diagnostics      # the nine diagnostics, about two hours from nothing
+just xgboost-tuning report   # the search over the settings: its page from the stored fits
+```
+
+From nothing the search has two stages with a commit between them.
+`just xgboost-tuning search` took 78.6 minutes on the clock and writes the choice.
+`just xgboost-tuning final` took 263.6 and does not start until the file of the
+choice is committed.
+
+A fourth pilot, the comparison of boosting libraries (Appendix D, section 8), is
+closed. Its page is rebuilt from the stored fits in the repository's own
+environment:
+
+```bash
+just learners-report
+```
+
+Its fits need LightGBM and CatBoost, which `uv.lock` does not have and `uv sync`
+does not install. The docstring of
+`src/airline_delays/prediction/learner_benchmark.py` gives the versions and the
+commands for a separate environment.
+
 ## 7. Where each number of the study comes from
 
 | Chapter | Artefact | Command |
@@ -141,8 +174,8 @@ enter git beyond their `README.md` files and `data/raw/manifest.json`.
 | 7. Results and replication | `reports/replication/results.json`, `summary.json`, `sensitivity.json`, `tables.md`; `src/airline_delays/estimation/published.json`; `reports/summary.json` (`estimation`, `published`) | `just estimate`, `just summary` |
 | 8. The reception | no number measured here; the works cited are in [`bibliography.md`](bibliography.md) | n/a |
 | 9. One game for two literatures | `reports/theory/unified.json`, rendered in `unified.md`; `reports/theory/figures/unified_two_concentrations.svg` | `just theory` |
-| Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`) | `just predict-dataset`, `just predict`, `just summary` |
-| Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`) | `just panel`, `just summary` |
+| Appendix A | `reports/prediction/*.json`; `reports/summary.json` (`prediction`). For its section 9, `complexity_ladder.json` and `complexity_ladder_diagnostics.json` in the same directory, each rendered in its `.md`; for its section 10, `xgboost_tuning.json`, rendered in `xgboost_tuning.md` | `just predict-dataset`, `just predict`, `just summary`; for section 9, `just complexity-ladder` and `just ladder-diagnostics`; for section 10, `just xgboost-tuning` |
+| Appendix D | `docs/dictionary.md`; `reports/summary.json` (`reconstruction.article_columns_missing`, `external`, `prediction`). For the pilots of its section 8, `complexity_ladder.md`, `complexity_ladder_diagnostics.md`, `learner_benchmark_second.md` and `xgboost_tuning.md` under `reports/prediction/` | `just panel`, `just summary`; for the pilots, section 6 |
 | Appendix E | `reports/replication/robustness.json`, rendered in `robustness.md`; `exclusion.json` (section 8), `specification_curve.json` (section 9) and `identification.json` (sections 10 to 12) in the same directory; all four rendered in the tables of the appendix. `flexible_controls.json` (section 13), rendered in `flexible_controls.md` | `just robustness`; for section 13, `just flexible-controls` |
 | Appendix F | `reports/theory/figures.json` and `reports/theory/figures/` (Figures 2, 3, 4, 5 and 8) | `just theory` |
 | Appendix G | `reports/theory/discussions.json`, rendered in `discussions.md`; `reports/theory/figures/discussion_*.svg`. For the simulation of its section 7, `reports/theory/learning.json` and `punishment.json` | `just theory`; for the simulation, `just learning` and `just punishment` |
@@ -236,6 +269,11 @@ report, give another directory:
 | `reports/prediction/rolling_reading_A.json`, `dataset_reading_A.json` | an earlier run, kept for comparison (`docs/notes/prediction.md`) | none: the current code does not rewrite them | no |
 | `reports/prediction/build_comparison.json`, how many rows differ between builds of the modelling table | `scripts/compare_modelling_tables.py` | none: two of its three builds came from code that did not repeat itself (ADR-0033) | no |
 | `reports/prediction/run_comparison.json`, `run_comparison.md`, the stored scores before and after each correction | `scripts/compare_prediction_runs.py` | `uv run python scripts/compare_prediction_runs.py --render` | yes: the page from the JSON; the JSON reads the earlier runs from the git history |
+| `reports/prediction/complexity_ladder.json` and `complexity_ladder.md`, the ladder of model complexity (Appendix A, section 9) | `src/airline_delays/prediction/complexity_ladder.py` | `just complexity-ladder`, a long run that no other recipe starts | no: `data/staged/` |
+| `reports/prediction/complexity_ladder_diagnostics.json` and `complexity_ladder_diagnostics.md`, why the linear model scores close to the boosted trees (Appendix A, section 9) | `src/airline_delays/prediction/complexity_ladder_diagnostics.py` | `just ladder-diagnostics`, a long run that no other recipe starts | no: `data/staged/` |
+| `reports/prediction/xgboost_tuning_trials.jsonl`, `xgboost_tuning_choice.json`, `xgboost_tuning.json` and `xgboost_tuning.md`, the search over the settings of XGBoost (Appendix A, section 10) | `src/airline_delays/prediction/xgboost_tuning.py` | `just xgboost-tuning search`, a commit, `just xgboost-tuning final`; `just xgboost-tuning report` for the last two files alone | yes: the `.json` and the page, from the `.jsonl` and the choice; the fits need `data/staged/` |
+| `reports/prediction/learner_benchmark_second.jsonl`, `learner_benchmark_second.json` and `learner_benchmark_second.md`, the closed comparison of boosting libraries (Appendix D, section 8) | `src/airline_delays/prediction/learner_benchmark.py` | `just learners-report` | yes: the `.json` and the page, from the `.jsonl`; the fits need `data/staged/` and a separate environment |
+| `reports/prediction/learner_benchmark.jsonl`, `learner_benchmark.json` and `learner_benchmark.md`, the first protocol of that comparison | an earlier version of the same module, at commit `fc89094` (`docs/notes/learners-first-protocol-2026-12-23.md`) | none: the current code does not rewrite them | no |
 | `reports/staging_profile.json`, what staging dropped and what stays, by year | `scripts/profile_staged.py` | `uv run python scripts/profile_staged.py` | no: `data/raw/` |
 | `reports/repeated_records.json`, the records equal in every field, before the rule of ADR-0034 | `scripts/measure_repeated_records.py` | `uv run python scripts/measure_repeated_records.py` | no: `data/raw/` and `data/staged/` |
 | `reports/requirements.json`, the measurements of section 10 | `scripts/measure_requirements.py` | `uv run python scripts/measure_requirements.py` | yes |
@@ -252,24 +290,24 @@ This section says what the offline recipes need. Every value is measured by
 `scripts/measure_requirements.py` and stored in `reports/requirements.json`.
 
 **Time and memory.** Three runs of each recipe, one after the other, on
-2026-12-23. The time is the wall time of the whole command, start-up
+2026-12-24. The time is the wall time of the whole command, start-up
 included, once the environment exists. The memory is the largest resident set of
 any single process.
 
 | Recipe | What it does | Median time | Range | Peak memory |
 |---|---|---|---|---|
-| `just demo` | fixture to Table 2 | 1.1 s | 1.1 to 1.7 s | 710 MB |
-| `just estimate` | Tables 2-7 and the sensitivity grid | 36.3 s | 36.2 to 36.5 s | 2,623 MB |
-| `just robustness` | Appendix E: the columns under other choices | 42.5 s | 42.4 to 42.7 s | 1,686 MB |
-| `just event-study` | the low-cost carrier's arrival as an event | 7.8 s | 7.8 to 7.9 s | 1,034 MB |
-| `just theory` | the model, the game, its extensions and its discussions, with their figures | 18.6 s | 18.5 to 18.9 s | 183 MB |
-| `just test` | the test suite | 163.8 s | 157.6 to 166.9 s | 2,739 MB |
+| `just demo` | fixture to Table 2 | 1.9 s | 1.9 to 1.9 s | 743 MB |
+| `just estimate` | Tables 2-7 and the sensitivity grid | 37.0 s | 36.8 to 37.2 s | 2,557 MB |
+| `just robustness` | Appendix E: the columns under other choices | 43.1 s | 43.1 to 43.2 s | 1,650 MB |
+| `just event-study` | the low-cost carrier's arrival as an event | 8.6 s | 8.5 to 8.6 s | 1,050 MB |
+| `just theory` | the model, the game, its extensions and its discussions, with their figures | 18.8 s | 18.8 to 18.9 s | 183 MB |
+| `just test` | the test suite | 241.4 s | 240.9 to 241.5 s | 3,080 MB |
 
 The keys are `recipes.<name>.median_seconds`, `runs` and `max_peak_memory_mb`.
 No other job was started on the machine, and `runs` keeps the load average
 before each run. The times in sections 3, 4 and 6
 come from inside the programs, on earlier runs, and leave out the start-up. The
-six recipes together take about four and a half minutes at their median
+six recipes together take a little less than six minutes at their median
 times. The full chain is longer by its two
 slow stages, the download (17.0 min) and the prediction (1,658.1 s), both in
 section 6, each measured in one run.
@@ -277,14 +315,15 @@ section 6, each measured in one run.
 **Outside the table.** `just learning` and `just punishment`, the simulation
 of Appendix G, section 7, are long runs on several processes, and no other
 recipe starts them. Each report keeps its own duration and its number of
-processes under `meta.run`.
+processes under `meta.run`. The pilots on the predictor (section 6) are outside
+it too. Their pages, under `reports/prediction/`, give the seconds of their fits.
 
 **Machine.** Apple M5 (arm64), 10 cores, 16 GB of memory, macOS 27.4
 (`machine`). Continuous integration runs the suite on Linux. Windows is not
 tested.
 
-**Storage.** The tracked files take 53 MB and the Python environment
-628 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
+**Storage.** The tracked files take 55 MB and the Python environment
+606 MB (`storage`). The full chain adds ANAC's files, 2.17 GB
 (`reconstruction.raw.gigabytes`), and the tables built from them.
 
 **Software.** Python 3.12.13, uv 0.11.26 and just 1.59.0. `uv sync` installs the
@@ -306,9 +345,10 @@ Python (chapter 7, section 2).
 ## 11. Randomness
 
 The replication draws no random number, and neither do the model, the game and
-the checks of the theory layer. Four places in the code do: two in the
-prediction layer, the pilot of Appendix E, section 13, and the carriers that
-learn of Appendix G, section 7. Each carries a fixed seed.
+the checks of the theory layer. Eight places in the code do: two in the
+prediction layer, the four pilots on the predictor, the pilot of Appendix E,
+section 13, and the carriers that learn of Appendix G, section 7. Each carries
+fixed seeds.
 
 | Part | Random draws | Seed | What to expect from a second run |
 |---|---|---|---|
@@ -317,6 +357,10 @@ learn of Appendix G, section 7. Each carries a fixed seed.
 | theory and figures | none | n/a | the same files, byte for byte on the same versions; the identifiers inside the SVGs come from a fixed string, not from a clock |
 | gradient-boosted trees | rows and columns sampled for each tree | 0, key `random_state` of `DEFAULT_PARAMS` in `src/airline_delays/prediction/train.py` | the same modelling table, so the same rows to draw from: see below |
 | permutation importance | rows sampled, one column shuffled at a time | 0, argument `seed` of `permutation_importance` in `src/airline_delays/prediction/evaluate.py` | the same modelling table, so the same rows to draw from: see below |
+| the ladder of model complexity (Appendix A, section 9) | rows and columns sampled for the single tree; the linear model draws nothing | 0, that of the predictor | the same scores on the table with the stored digest; the four linear cells fitted twice gave the same scores (`reports/prediction/complexity_ladder.md`, "The linear fits") |
+| the diagnostics of the ladder (Appendix A, section 9) | the days, months and rows held out, the rows of one training sample, and the trees | 0, and 0 to 4 for the spread over seeds, in `src/airline_delays/prediction/complexity_ladder_diagnostics.py` | the refits of the stored cells gave the stored scores (`reports/prediction/complexity_ladder_diagnostics.md`, section A) |
+| the search over the settings of XGBoost (Appendix A, section 10) | the 49 settings drawn, and the rows and columns sampled for each tree | 20261224, `DRAW_SEED`, for the settings and 0 to 4 for the fits, in `src/airline_delays/prediction/xgboost_tuning.py` | the same settings, which `tests/test_prediction_xgboost_tuning.py` holds; with seed 0 the stored settings gave the stored scores in 11 of 16 cells, and the other five keep fewer trees under another stopping rule (`reports/prediction/xgboost_tuning.md`, "Gate 0") |
+| the comparison of boosting libraries (Appendix D, section 8) | every random stream of each library | 0 to 4, `SEEDS` in `src/airline_delays/prediction/learner_benchmark.py` | XGBoost with seed 0 gave the stored scores to the last digit (`reports/prediction/learner_benchmark_second.md`, "Gate 0") |
 | the controls entered flexibly (Appendix E, section 13) | the folds of routes, the trees and the forest, the signs of the simulated panels | 2016001 to 2016020, `SEEDS`, and 20161222, `SIMULATION_SEED`, in `src/airline_delays/estimation/flexible_controls.py` | the same estimate for the same seed, which `tests/test_flexible_controls.py` holds on a small panel; the committed report is one run |
 | carriers that learn (Appendix G, section 7) | the exploration of each learner and the ties between its actions | 0 to 99, `SEEDS` in `src/airline_delays/theory/learning.py`, one generator for each seed and number of carriers | the same run for the same seed, which `tests/test_theory_learning.py` holds on short runs; each committed report is one run of the grid |
 | test suite | synthetic panels | fixed in each test, for example `SEED` in `tests/test_estimation_kp.py` | the same verdicts |

@@ -472,6 +472,72 @@ def _curve_counts() -> dict[str, Any]:
     }
 
 
+LADDER: dict[str, tuple[str, ...]] = {"complexity_ladder.json": ("linear", "one_tree")}
+"""The steps the pages quote from each report under `reports/prediction/`.
+
+The simple rule and the boosted trees are not here: they are the stored run's own, under
+`rolling.baselines` and `rolling.horizons`. The search over the settings of XGBoost has a report of
+another shape, which `_tuning` reads.
+"""
+
+
+def _ladder() -> dict[str, Any]:
+    """The AUC range of each fitted step of the ladder, and the share the linear model covers."""
+    horizons: dict[str, Any] = {}
+    for name, steps in LADDER.items():
+        summary = _json(paths.PREDICTION_REPORTS / name)["summary"]
+        for horizon in (key for key in summary if key != "all"):
+            for step in steps:
+                auc = summary[horizon]["steps"][step]["auc"]
+                entry = {"auc_min": auc["min"], "auc_max": auc["max"]}
+                horizons.setdefault(horizon, {})[step] = entry
+    whole = _json(paths.PREDICTION_REPORTS / "complexity_ladder.json")["summary"]["all"]
+    return {"horizons": horizons, "linear_share_of_auc_gain": whole["share"]["auc"]["value"]}
+
+
+def _tuning() -> dict[str, Any]:
+    """The readings of the search over the settings of XGBoost, from `xgboost_tuning.json`.
+
+    `stored` is the predictor's setting fitted again by the search, five seeds for each test year
+    under the search's own stopping rule. It is not the stored run, whose scores are under
+    `rolling` and come from one seed. `chosen` is the setting the search kept. Each AUC range is
+    over the test years, of the mean of the five seeds. The counts say in how many test years the
+    chosen setting is better or worse than the stored one by more than the spread of the stored
+    one's seeds; the criterion reads AUC and Brier, not PR-AUC. `gate_0` compares seed 0 of `stored` with the stored run.
+    """
+    report = _json(paths.PREDICTION_REPORTS / "xgboost_tuning.json")
+    horizons: dict[str, Any] = {}
+    for horizon, reading in report["summary"].items():
+        cells = [cell for cell in report["cells"] if cell["horizon"] == horizon]
+        entry: dict[str, Any] = {}
+        for setting in ("stored", "chosen"):
+            aucs = [cell["scores"]["auc"][setting] for cell in cells]
+            trees = [kept for cell in cells for kept in cell["trees"][setting]]
+            entry[setting] = {
+                "auc_min": min(aucs),
+                "auc_max": max(aucs),
+                "trees_min": min(trees),
+                "trees_max": max(trees),
+                "minutes_fitting": sum(cell["seconds"][setting] for cell in cells) / 60,
+            }
+        for score in ("auc", "pr_auc", "brier"):
+            entry[score] = {key: reading[score][key] for key in ("gain", "within", "loss")}
+        horizons[horizon] = entry | {"criterion_met": reading["criterion_met"]}
+    gate = report["gate_0"]
+    return {
+        "horizons": horizons,
+        "fits": {stage: clock["fits"] for stage, clock in report["seconds"].items()},
+        "minutes_on_the_clock": {
+            stage: clock["minutes_on_the_clock"] for stage, clock in report["seconds"].items()
+        },
+        "gate_0": {
+            "cells": len(gate),
+            "same_trees": sum(cell["trees_here"] == cell["trees_stored"] for cell in gate),
+            "fewer_trees": sum(cell["trees_here"] < cell["trees_stored"] for cell in gate),
+        },
+    }
+
+
 def _prediction() -> dict[str, Any]:
     from airline_delays.prediction.leakage import FAMILY
 
@@ -536,6 +602,8 @@ def _prediction() -> dict[str, Any]:
             "inbound_landed_one_hour_before_share_max": max(known_h1_test),
             "learner": rolling["meta"]["learner"],
         },
+        "ladder": _ladder(),
+        "tuning": _tuning(),
         "fixed": fixed_folds,
         "inbound_landed_one_hour_before": {
             "years": [min(known_h1), max(known_h1)],
@@ -711,7 +779,7 @@ def build(previous: dict[str, Any] | None = None) -> dict[str, Any]:
             "src/airline_delays/estimation/published.json",
             "reports/requirements.json",
             "reports/replication/{summary,results,robustness,exclusion,identification,specification_curve}.json",
-            "reports/prediction/{dataset,rolling,fixed,leakage}.json",
+            "reports/prediction/{dataset,rolling,fixed,leakage,complexity_ladder,xgboost_tuning}.json",
             "reports/theory/{model,figures,unified,extensions,discussions}.json",
             "reports/exhibits/{delay_by_year,magnitudes,prediction_horizons}.json",
             "reports/extensions/entry_event_study.json",

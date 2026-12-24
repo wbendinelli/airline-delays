@@ -123,12 +123,48 @@ in ADR-0009 and described in
 headline numbers (`reports/summary.json`, block `prediction.rolling`): AUC of
 0.717 to 0.740 on the day ahead and of 0.758 to 0.824 with the inbound delay
 known, a bound on what that feature adds, over the eight folds, against 0.608 to 0.673 for the route's prevalence in the previous
-month; in the subset with a linked inbound leg, the second horizon reaches 0.869-0.934.
+month; in the subset with a linked inbound leg, the second horizon reaches 0.870-0.934.
 
 **What is missing.** Meteorology (section 4), declared capacity by airport
 (`data/external/capacity.csv` has one row, `external.capacity`, and one row
 does not support a national panel) and the audit of the code-share legs of the
 non-operating carrier, a candidate for ADR-0018.
+
+**What was done since.** Four pieces of work, each an **[Extension]**, ask
+questions about the predictor. None changes its stored run.
+
+- **[Extension] A ladder of model complexity.** A linear model and one tree were
+  fitted between the simple rule and XGBoost. The linear model covers 0.927 of
+  the distance in AUC (`reports/prediction/complexity_ladder.md`). It is a
+  logistic regression on the predictor's columns, not the article's estimator.
+  [Appendix A](appendix-a-delay-prediction.md), section 9, reads it.
+- **[Extension] Why the linear model scores close to the boosted trees.** Nine
+  diagnostics
+  (`reports/prediction/complexity_ladder_diagnostics.md`). Most of what the trees
+  learn beyond the line is tied to the months of the training years. The
+  discussion is in `docs/notes/complexity-ladder-2026-12-23.md`.
+- **[Extension] A comparison of boosting libraries, closed.** The question was
+  whether another library, at settings matched to XGBoost's and with no tuning,
+  does better by more than XGBoost differs from itself across seeds. The owner
+  closed it with 53 of 80 fits made. XGBoost and LightGBM have their five seeds in
+  the four cells. LightGBM passes the gate in one of them, and the rule asks for
+  all four. CatBoost has no reading of the gate: two of its four cells are
+  complete, and its mean AUC is below XGBoost's in both. TabM, a neural network,
+  was never fitted. The grid is not complete, so the protocol reads no outcome, and
+  XGBoost stays by the owner's decision. It was taken with those readings in view, as
+  `docs/notes/learners-second-protocol-2026-12-23.md` records. The scores are in
+  `reports/prediction/learner_benchmark_second.md`.
+- **[Extension] A search over the settings of XGBoost.** Settings were drawn at
+  random, one was chosen for each horizon on 2002 to 2005, and the choice was frozen
+  before any test year was read. Against the stored settings, fitted again under the
+  same rule and five seeds, the chosen ones gain in AUC in 7 of the eight test years
+  on the day ahead and in 6 with the inbound delay known. They lose in Brier in none.
+  The criterion fixed in advance is met at both horizons. PR-AUC, which it does not
+  read, has one loss, in 2006 with the inbound delay known. The predictor keeps its
+  stored settings. The pilot's reviewer would propose the change as a separate decision,
+  after two checks. [Appendix A](appendix-a-delay-prediction.md), section 10, has the
+  readings, the checks and what must not be claimed, and
+  `docs/notes/xgboost-tuning-2026-12-24.md` the protocol and the discussion.
 
 ## 9. The question of the 2013 monograph
 
@@ -177,6 +213,10 @@ can be run on both panels.
 - `reports/summary.json`: `reconstruction.article_columns_missing`,
   `external.capacity`, `external.slots`, `external.monograph_airports`,
   `prediction.rolling`.
+- `reports/prediction/complexity_ladder.md`,
+  `reports/prediction/complexity_ladder_diagnostics.md`,
+  `reports/prediction/learner_benchmark_second.md` and
+  `reports/prediction/xgboost_tuning.md`: the four pilots of section 8.
 - `docs/data-availability.md`: sources 3, 4, 6, 9 and 13, with holder, form of
   access and what depends on each one.
 - `ROADMAP.md`, "Open items": the state of each open item.
