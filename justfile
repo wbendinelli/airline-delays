@@ -96,6 +96,11 @@ xgboost-tuning *args:
     uv run python -m airline_delays.prediction.xgboost_tuning {{args}}
 
 [group('7-prediction')]
+[doc('[Extension] Two checks before the searched settings are adopted: single, freeze, then a commit of the candidates, then path; makes only the fits the file of fits lacks -> reports/prediction/')]
+xgboost-adoption *args:
+    uv run python -m airline_delays.prediction.xgboost_adoption {{args}}
+
+[group('7-prediction')]
 [doc('[Extension] Why the linear model of the ladder scores close to XGBoost, nine diagnostics, about two hours; fits only what the JSON lacks -> reports/prediction/')]
 ladder-diagnostics:
     uv run python -m airline_delays.prediction.complexity_ladder_diagnostics

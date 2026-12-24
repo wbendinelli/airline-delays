@@ -37,7 +37,7 @@ import multiprocessing
 import os
 import subprocess
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -257,10 +257,18 @@ class Task:
         return f"{self.stage} {self.horizon} {year} {self.setting} seed-{self.seed}"
 
 
-def _batch(tasks: Sequence[Task], root: Path, path: Path, start: Record, threads: int) -> None:
+def _batch(
+    tasks: Sequence[Task],
+    root: Path,
+    path: Path,
+    start: Record,
+    threads: int,
+    fit: Callable[..., Record] = fit_one,
+) -> None:
     """Read one fold once and make its fits, one line added to the file after each.
 
-    Runs in a process of its own, which gives the memory back.
+    `fit` is the function that makes one, called as `fit_one` is. Runs in a process of its own,
+    which gives the memory back.
     """
     fold, horizon = tasks[0].fold, tasks[0].horizon
     train, stop, scored = cd._frames(
@@ -269,9 +277,7 @@ def _batch(tasks: Sequence[Task], root: Path, path: Path, start: Record, threads
     for task in tasks:
         began = time.perf_counter()
         params = dict(task.params)
-        record = fit_one(
-            train, stop, scored, horizon, {**params, "random_state": task.seed}, threads
-        )
+        record = fit(train, stop, scored, horizon, {**params, "random_state": task.seed}, threads)
         line = {
             "key": task.key,
             "stage": task.stage,
@@ -308,7 +314,13 @@ def read_fits(path: Path) -> list[Record]:
     return fits
 
 
-def make(tasks: Sequence[Task], root: Path, path: Path, start: Record) -> list[Record]:
+def make(
+    tasks: Sequence[Task],
+    root: Path,
+    path: Path,
+    start: Record,
+    fit: Callable[..., Record] = fit_one,
+) -> list[Record]:
     """Make the tasks the file does not hold, one fold and horizon at a time, and read it back."""
     done = {fit["key"] for fit in read_fits(path)}
     groups: dict[tuple[str, str], list[Task]] = {}
@@ -318,7 +330,7 @@ def make(tasks: Sequence[Task], root: Path, path: Path, start: Record) -> list[R
     context = multiprocessing.get_context("spawn")
     for group in groups.values():
         with ProcessPoolExecutor(max_workers=1, mp_context=context) as pool:
-            pool.submit(_batch, group, root, path, start, cl.THREADS).result()
+            pool.submit(_batch, group, root, path, start, cl.THREADS, fit).result()
     return read_fits(path)
 
 
@@ -627,10 +639,10 @@ def gate(fits: Sequence[Record], stored: Record) -> list[Record]:
     ]
 
 
-def clock(fits: Sequence[Record]) -> Record:
+def clock(fits: Sequence[Record], names: Sequence[str] = ("search", "final")) -> Record:
     """The time of each stage: the fits, the fits with scoring, and the clock from start to end."""
     stages: Record = {}
-    for stage in ("search", "final"):
+    for stage in names:
         own = [fit for fit in fits if fit["stage"] == stage]
         ends: dict[str, str] = {}
         for fit in own:
