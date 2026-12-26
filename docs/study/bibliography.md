@@ -105,7 +105,7 @@ Bendinelli, W. E.; Bettini, H. F. A. J.; Oliveira, A. V. M. (2016). Airline dela
 
 Besanko, D. et al. (2012). *A Economia da Estratégia*. 5. ed. São Paulo: Bookman. 608 p.
 
-Bilotkach, V.; Lakew, P. A. (2014). Causes and Effects of Air Traffic Delays: Evidence From Aggregated Data. Working paper.
+Bilotkach, V.; Lakew, P. A. (2014). Causes and Effects of Air Traffic Delays: Evidence From Aggregated Data. Working paper. Published later in *Journal of Transport Economics and Policy*, 56(2), 103-128 (2022), DOI `10.3828/jtep.2022.56.2.103`.
 
 Boguslaski, C.; Ito, H.; Lee, D. (2004). Entry Patterns in the Southwest Airlines Route System. *Review of Industrial Organization*, 25(3), 317-350. DOI `10.1007/s11151-004-1970-5`.
 
@@ -131,7 +131,7 @@ Button, K. (2012). Low-Cost Airlines: A Failed Business Model? *Transportation J
 
 Callaway, B.; Sant'Anna, P. H. C. (2021). Difference-in-Differences with multiple time periods. *Journal of Econometrics*, 225(2), 200-230. DOI `10.1016/j.jeconom.2020.12.001`.
 
-Calzada, J.; Fageda, X. (2023). Airport dominance, route network design and flight delays. *Transportation Research Part E: Logistics and Transportation Review*, 170, 103000. DOI `10.1016/j.tre.2022.103000`.
+Calzada, J.; Fageda, X. (2023). Airport dominance, route network design and flight delays. *Transportation Research Part E: Logistics and Transportation Review*, 170, 103000. DOI `10.1016/j.tre.2022.103000`. Open copy of the published version, read on 2026-12-26: https://hdl.handle.net/2445/193698.
 
 Cameron, A. C.; Gelbach, J. B.; Miller, D. L. (2011). Robust Inference With Multiway Clustering. *Journal of Business & Economic Statistics*, 29(2), 238-249. DOI `10.1198/jbes.2010.07136`.
 
@@ -193,7 +193,7 @@ Greenfield, D. (2014). Competition and service quality: New evidence from the ai
 
 Gudmundsson, S. V.; Paleari, S.; Redondi, R. (2014). Spillover effects of the development constraints in London Heathrow Airport. *Journal of Transport Geography*, 35, 64-74. DOI `10.1016/j.jtrangeo.2014.01.011`.
 
-Guo, H.; Jiang, C.; Wan, Y. (2018). Can airfares tell? An alternative empirical strategy for airport congestion internalization. *Transportation Research Part A: Policy and Practice*, 118, 648-661. DOI `10.1016/j.tra.2018.10.012`.
+Guo, H.; Jiang, C.; Wan, Y. (2018). Can airfares tell? An alternative empirical strategy for airport congestion internalization. *Transportation Research Part A: Policy and Practice*, 118, 648-661. DOI `10.1016/j.tra.2018.10.012`. Open copy of the accepted manuscript, read on 2026-12-26: https://ira.lib.polyu.edu.hk/handle/10397/98293.
 
 Hausman, J. A. (1996). Valuation of new goods under perfect and imperfect competition. In: Gordon, R. J.; Bresnahan, T. F. (eds.), *The Economics of New Goods*. Chicago: University of Chicago Press, 207-248.
 
@@ -243,7 +243,7 @@ Roth, J. (2022). Pretest with Caution: Event-Study Estimates after Testing for P
 
 Roucolle, C.; Seregina, T.; Urdanoz, M. (2020). Network development and excess travel time. *Transport Policy*, 94, 139-152. DOI `10.1016/j.tranpol.2020.04.013`.
 
-Rupp, N. G. (2009). Do carriers internalize congestion costs? Empirical evidence on the internalization question. *Journal of Urban Economics*, 65(1), 24-37. DOI `10.1016/j.jue.2008.07.003`.
+Rupp, N. G. (2009). Do carriers internalize congestion costs? Empirical evidence on the internalization question. *Journal of Urban Economics*, 65(1), 24-37. DOI `10.1016/j.jue.2008.07.003`. Working-paper version of 1 November 2007 (East Carolina University), read on 2026-12-26: https://economics.ecu.edu/wp-content/pv-uploads/sites/165/2019/07/ecu0713.pdf.
 
 Rupp, N. G.; Owens, D.; Plumly, L. (2006). Does competition influence airline on-time performance. *Adv. Airl. Econ.*, 1, 251-272.
 
@@ -284,6 +284,9 @@ monograph itself: Besanko et al. (2012), Czerny (2006), de Neufville and Odoni
 Seven of the article's references have none either, and are listed as the
 article's reference list gives them, abbreviations included. Three are working
 papers: Bilotkach and Lakew (2014), Molnar (2013) and Villemeur et al. (2014).
+The first was published in 2022. Its entry gives that record, from the
+Crossref query of 2026-12-26, and stays under the year and the form in which
+the article cites it.
 One is a book chapter, Hausman (1996): the Crossref query returns a 1994
 working paper of the same title, `10.3386/w4970`, which is a different item
 and is not used. For three published works the query of 2026-12-22 returned no
@@ -390,7 +393,7 @@ reading, without discussing them.
 | Prince and Simon (2015) | 04, 07, 09; extension `docs/extensions/low-cost-entry-as-an-event.md`; extension `docs/extensions/entry-in-two-stages.md` |
 | Romera-Paredes et al. (2023) | appendix G |
 | Roth (2022) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
-| Roucolle, Seregina and Urdanoz (2020) | 08 |
+| Roucolle, Seregina and Urdanoz (2020) | 04, 08 |
 | Rupp (2009) | 01, 04 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |

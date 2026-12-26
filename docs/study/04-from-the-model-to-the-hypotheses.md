@@ -82,15 +82,15 @@ necessary only at the less dominated airports (article, Section 2.1).
 The evidence the article reports is mostly favourable and not unanimous.
 Brueckner (2002) finds it in a sample of 25 airports of the United States in
 1999; Mayer and Sinai (2003) and Ater (2012) confirm it with panels of the
-early 2000s, and Santos and Robin (2010) with European airports from 2000 to
-2004. Daniel and Harback (2008), Rupp (2009) and, in part, Bilotkach and Lakew
-(2014) find no internalisation, and so keep a role for congestion pricing.
-Molnar (2013) finds that internalisation depends on how the airline weighs
-the gains from connections and from the hours passengers prefer against the
-cost of congestion, with entry deterrence prevailing at hubs (article,
-Section 2.1). The regressor is passenger
-concentration at the more concentrated endpoint city of the route, `maxcthhi`,
-and H1 expects a negative sign.
+United States market, and Santos and Robin (2010) with European airports from
+2000 to 2004. Daniel and Harback (2008), Rupp (2009) and, in part, Bilotkach
+and Lakew (2014) find no internalisation, and so keep a role for congestion
+pricing. Molnar (2013) finds that internalisation depends on how the airline
+weighs the gains from connections and from the hours passengers prefer against
+the cost of congestion, with entry deterrence prevailing at hubs (article,
+Section 2.1). The regressor is passenger concentration at the more
+concentrated endpoint city of the route, `maxcthhi`, and H1 expects a negative
+sign.
 
 **Where the game stands.** H1 is the one hypothesis the game of chapter 3
 speaks to in closed form. That game is a standard model of this literature and
@@ -174,6 +174,19 @@ else. The article calls this a strong assumption, given what the first
 literature had already found. Two papers, Mazzeo (2003) and Bubalo and Gaggero
 (2015), do carry an airport variable next to the route one, but neither reads
 it as a test of internalisation.
+
+**[here]** One more work can be set beside those two, from the other side.
+Rupp (2009), which the article cites for the airport (section 1.1), tests
+internalisation and carries a route variable too. In its working-paper version
+of November 2007, the delay equation has an indicator of monopoly routes among
+the economic factors, next to airport concentration and the hub variables, and
+the text reports what it finds for those routes. The question of the paper,
+from its title on, is internalisation. Roucolle, Seregina and Urdanoz (2020)
+later name Rupp (2009) and the article together as the works that treat delay
+both as an externality and as an indicator of quality. So the two levels had
+shared an equation before; what the article adds is to state the two
+hypotheses, each with its own concentration and its own expected sign, and to
+test them together. The published text of Rupp (2009) was not read here.
 
 **The article drops both assumptions.** It does not impose symmetry, and it
 allows internalisation to operate in parallel with the management of service
@@ -498,6 +511,13 @@ The key of each number in the text, in order. All are in
 - The article, Sections 1 and 2 (the two literatures, H1, H2, H3 and Fig. 1),
   3.3 and 3.4 (the variables and the instruments) and 4 (the reading of the
   results).
+- Section 1.3, Rupp (2009): the working paper of 1 November 2007 (East Carolina
+  University; the address is in the bibliography), read on 2026-12-26. The
+  monopoly route indicator is in the text before equation (6), on page 16 of
+  the file, and in Table 6; what the paper finds for those routes is on page
+  24 of the file. The sentence of Roucolle, Seregina and Urdanoz (2020) is read
+  in the citing sentences that the Semantic Scholar record of the article
+  gives for that work, on the same date. Both are outside documents.
 - `reports/theory/model.json`: `bridge.rows` (hypotheses, expected signs,
   objects of the game), `bridge.tables.table3` and `bridge.tables.table6`
   (published coefficients by column and sign pattern), `tolls`,
