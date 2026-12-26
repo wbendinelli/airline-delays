@@ -943,7 +943,8 @@ time. The reception of the article, where this reading is recorded as an open
 hypothesis, is chapter 8 ([08-reception.md](08-reception.md)).
 
 **What this means for the article.** The article measured internalisation in
-delay, controlling for airport traffic; 2018 measured it in price. They are
+delay, with the route's flights in congested and in uncongested hours as
+controls; 2018 measured it in price. They are
 different margins of the same theoretical object, and the comparison between
 them is the natural extension that Appendix D lists
 ([appendix-d-extensions.md](appendix-d-extensions.md)).

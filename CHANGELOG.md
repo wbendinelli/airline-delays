@@ -9,6 +9,35 @@ on Zenodo yet (`ROADMAP.md`).
 
 ## [Unreleased]
 
+### Changed
+
+- **The reception chapter says what later work makes of the joint design, and where.**
+  Chapter 8 now records that Calzada and Fageda (2023) describe the article as a single
+  model that tests both effects, that Roucolle, Seregina and Urdanoz (2020) follow it in
+  controlling at both levels, and that the introduction of Guo, Jiang and Wan (2018)
+  credits it with reconciling the two strands. In what was read, none of the works of
+  the chapter argues against testing the two levels in one equation; the dispute among
+  them is internalisation at the airport. "Where to check" gives the page of each
+  sentence, read on 2026-12-26 in open copies that the bibliography names.
+- **Chen and Lin (2021) are described as a different result in another market**, in place
+  of "the evidence against". What they found is stated as before.
+- **Rupp (2009) is set beside the two earlier works that carried both levels**, in chapter
+  4, section 1.3, marked [here]: its working paper of November 2007 has an indicator of
+  monopoly routes next to airport concentration. The article names Mazzeo (2003) and
+  Bubalo and Gaggero (2015); the paragraph adds to that list and says what the article
+  adds to all three.
+- **The traffic controls are described as the article defines them.** Chapter 8, section
+  2, sets the article's definition (flights of the city pair in congested and in
+  uncongested hours) beside the description of Guo, Jiang and Wan (traffic at the airport
+  level), and chapters 3 and 8 no longer say "controlling for airport traffic" in the
+  study's own voice.
+- **Chapter 4 no longer repeats a period for the panels of Mayer and Sinai (2003) and of
+  Ater (2012).** It keeps what the article says of them: panels of the United States
+  market that find internalisation.
+- **Bibliography.** Bilotkach and Lakew (2014) carries its later publication (2022, from
+  Crossref); Rupp (2009), Guo, Jiang and Wan (2018) and Calzada and Fageda (2023) carry
+  the open copy that was read.
+
 ## [2.2.0] - 2026-12-24
 
 This edition has one change, on the track that predicts. Two checks, under a

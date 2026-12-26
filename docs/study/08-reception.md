@@ -27,7 +27,12 @@ expected signs and an identification design for both (chapters 4 and
 (section 2), because it converts
 the question of the internalisation debate that chapter 1 reviews (who
 internalises, and how much) into something that can be estimated with
-operational data.
+operational data. Later work describes it in the same terms. Calzada and
+Fageda (2023) present the article as a single econometric model that tests
+both the internalisation effect and the competition-quality effect, and their
+own equation carries the route index next to the airline's share at each
+airport. Roucolle, Seregina and Urdanoz (2020) follow the article in
+controlling for concentration at the airport and at the market level.
 
 **Internalisation measured in delay.** The negative and significant coefficient
 of `maxcthhi` in the 2SGMM (chapter 7,
@@ -60,7 +65,11 @@ of this repository; for that reason this chapter does not transcribe them.
 
 Guo, Jiang and Wan (2018, *Transportation Research Part A* 118, 648-661)
 build explicitly on the separation of section 1 and move the test elsewhere:
-from delay to the fare. Their model in the notation of this study, the
+from delay to the fare. Their introduction credits the article with
+reconciling the two strands of the literature, by separating concentration at
+the market level from concentration at the airport level, and their fare
+equation follows it in keeping airport delay apart from market delay. Their
+model in the notation of this study, the
 US data of 2014-2015 and the published coefficients are in
 chapter 3, section 13
 ([03-the-congestion-game.md](03-the-congestion-game.md)); what
@@ -76,8 +85,17 @@ effect, the part of internalisation that operates through traffic reduction via
 a higher price; what is left, measured in delay, is the rescheduling of flight
 times.
 
+**[here]** The two texts describe that control differently, and this study
+records both. In the article, the two traffic variables count the daily
+flights of the city pair that operate in congested and in uncongested hours,
+an hour being congested when its operations, arrivals plus departures, exceed
+the declared capacity (article, Section 3.3). Guo, Jiang and Wan describe them
+as traffic at the airport level. The reservation is about what a delay
+regression can show of internalisation. It is not about testing the two levels
+in one equation, which their own model keeps.
+
 Read alongside the article, the result forces a rereading of "Pressuposição 3".
-The article measured internalisation in delay, controlling for airport traffic;
+The article measured internalisation in delay, with those traffic controls;
 2018 measured it in the price. Chapter 3, section 12, proposes, as a reading of
 this repository, marked **[here]**, that "internalising" has at least three
 margins: rescheduling flight times without changing the number of flights (Ater
@@ -95,7 +113,10 @@ that calls for fares.
 The works below bear on the three findings of section 1. All of them cite the
 article except Goolsbee and Syverson (2008), which is earlier. What each one
 found is taken from its abstract, read on 2026-12-22; none is re-estimated
-here, and no coefficient is transcribed. They are outside documents.
+here, and no coefficient is transcribed. Two were read further on 2026-12-26,
+in an open copy of the text: Guo, Jiang and Wan (2018), in the accepted
+manuscript, and Calzada and Fageda (2023), in the published version. They are
+outside documents.
 
 **Internalisation at the airport.** Three later works test it. Miranda and
 Oliveira (2018) return to the Brazilian domestic market with airport slots:
@@ -107,11 +128,11 @@ find fewer delays for network airlines with a large presence at the
 destination airport, in line with internalisation, and a higher likelihood of
 delay for low-cost airlines with a dominant presence there, which, they
 suggest, could come from the route configuration of those airlines and from
-their few connecting passengers. Chen and Lin (2021)
-are the evidence against: for East Asian airports in the second half of 2017
-they do not observe the internalisation and hub effects that earlier work
-reports, and they find that slot control and route attributes relate to delays
-differently inside and outside China and on domestic and international routes.
+their few connecting passengers. Chen and Lin (2021) report a different result
+in another market: for East Asian airports in the second half of 2017 they do
+not observe the internalisation and hub effects that earlier work reports, and
+they find that slot control and route attributes relate to delays differently
+inside and outside China and on domestic and international routes.
 
 **Competition on the route and the threat of entry.** Gil and Kim (2021) use,
 in the United States, mergers between airlines that were each present at a
@@ -147,6 +168,17 @@ article, is one that the airline may partly manage. None of these works
 re-estimates the article's equation: the comparison is of findings, not of
 coefficients.
 
+**[here]** What these works disagree about is internalisation at the airport,
+and that debate was already divided before the article (chapter 4, section
+1.1). The joint design is another matter. In what was read of them, none of
+the works of this chapter argues against testing the two levels in one
+equation, and three use the design or credit it: Guo, Jiang and Wan (2018),
+Roucolle, Seregina and Urdanoz (2020) and Calzada and Fageda (2023). The one
+reservation is that of section 2. This is a statement about what was read,
+abstracts for most of these works, and not about everything that cites the
+article; the sister project of section 1 is where the stance of each citing
+work is recorded.
+
 ## 4. What remains open
 
 Each open question has, in
@@ -173,19 +205,33 @@ comparison of definitions and becomes a comparison of estimates.
 
 This chapter describes the reception of the article, not that of this
 repository, which is new. It does not count citations and does not re-estimate
-anything; what it states about the field is what the previous chapters allow to
-be stated about what the article left, and what it states about 2018 is what is
-published, marked as an outside document. What it states about the later
-works of section 3 is what their abstracts state. The next step is Appendix D,
-in the order of the table in section 4, and, before it, Appendix B
-([appendix-b-how-to-reproduce.md](appendix-b-how-to-reproduce.md)), which says
-from which artefact and from which command each number of the study comes.
+anything; what it states about the field is what the previous chapters allow
+to be stated about what the article left, and what it states about 2018 is
+what is published, marked as an outside document. What it states about the
+later works of section 3 is what their abstracts state and, for the two read
+in an open copy, what the pages named in "Where to check" state. The next step
+is Appendix D, in the order of the table in section 4, and, before it,
+Appendix B ([appendix-b-how-to-reproduce.md](appendix-b-how-to-reproduce.md)),
+which says from which artefact and from which command each number of the study
+comes.
 
 ## Where to check
 
 - No number in this chapter. The coefficients of Guo, Jiang and Wan (2018)
   are in chapter 3, section 13, transcribed from Table 4 of that article and
   marked as an outside document.
+- Sections 1 and 2, what later work says of the design, read on 2026-12-26.
+  Calzada and Fageda (2023), published version: Section 2, page 3 of the file,
+  for the single model; footnote 14, page 10, for the endogeneity of market
+  structure; Table 4, page 11, for their equation. Guo, Jiang and Wan (2018),
+  accepted manuscript: the Introduction, page 4 of the file, for the credit,
+  pages 4 and 5 for the reservation, and page 6 for what they take from the
+  article; the text before Model (6), page 11, for what they follow. Roucolle,
+  Seregina and Urdanoz (2020): the citing sentences that the Semantic Scholar
+  record of the article gives for that work. The open copies are named in the
+  bibliography.
+- Section 2, the article's traffic controls: the article, Section 3.3, the
+  definitions under equation (1).
 - Section 3: the abstract of each work, by the DOI in the bibliography, read
   on 2026-12-22. That each later work cites the article is read on the same
   date in the `referenced_works` of its OpenAlex record and in the reference
