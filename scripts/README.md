@@ -36,6 +36,10 @@ tools around it, not stages of it:
   (the 38 airports of the author's 2013 undergraduate monograph) to
   `data/external/nodes.csv` and prints the three counts that
   `docs/notes/monograph-2013.md` quotes.
+- `count_later_works.py`: the levels that later works on market structure and
+  delay carry in their models, with what each finds, counted from the tables of
+  `docs/notes/later-works-2026-12-26.md`; writes `reports/later_works.json`,
+  which chapter 8 of the study quotes.
 - `measure_requirements.py`: wall time and peak memory of `just demo`,
   `just estimate`, `just robustness`, `just event-study`, `just theory` and
   `just test`, the machine described

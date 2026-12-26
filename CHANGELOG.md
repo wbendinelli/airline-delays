@@ -9,7 +9,24 @@ on Zenodo yet (`ROADMAP.md`).
 
 ## [Unreleased]
 
+### Added
+
+- **What later work does with the two levels, counted.** `docs/notes/later-works-2026-12-26.md`
+  records 21 independent journal articles from 2017 on, found without regard to whether
+  they cite the article, with the levels that each model carries and the page it was read
+  on. `scripts/count_later_works.py` counts them into `reports/later_works.json`: of the 19
+  whose model could be read, ten carry both levels, and two of the ten keep one idea for
+  each level, as the article does. The note also says what each work finds and whether it
+  cites the article. Chapter 8, section 3, states the counts and reads why the route goes
+  on alone more often than the airport.
+
 ### Changed
+
+- **Chapter 8 reports what Roucolle, Seregina and Urdanoz (2020) find at the airport.** It
+  gave their result on the route alone. They also find longer excess travel time where the
+  airline has a larger share of the airport, and read it as no internalisation. The chapter
+  now rests on the text, and not on the abstract, for that work, for Chen and Lin (2021) and
+  for Gil and Kim (2021), and counts Chen and Lin among the works that use the joint design.
 
 - **The reception chapter says what later work makes of the joint design, and where.**
   Chapter 8 now records that Calzada and Fageda (2023) describe the article as a single

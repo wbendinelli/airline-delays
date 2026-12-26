@@ -87,6 +87,11 @@ article was not read in full. Appendix G also cites five works that were
 already in the List: Singh and Vives (1984), Mazzeo (2003), Greenfield (2014),
 Mayer and Sinai (2003) and Calzada and Fageda (2023).
 
+Two entries belong to the note on later works,
+`docs/notes/later-works-2026-12-26.md`: Bubalo and Gaggero (2021), which chapter
+8 also cites, and van Montfort and van den Berg (2019). Both were resolved at
+Crossref on 2026-12-26. The note gives the DOI of the other works it counts.
+
 ## List
 
 Anderson, T. W.; Rubin, H. (1949). Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations. *The Annals of Mathematical Statistics*, 20(1), 46-63. DOI `10.1214/aoms/1177730090`.
@@ -126,6 +131,8 @@ Brueckner, J. K.; Lee, D.; Singer, E. (2014). City-Pairs Versus Airport-Pairs: A
 Brueckner, J. K.; Van Dender, K. (2008). Atomistic congestion tolls at concentrated airports? Seeking a unified view in the internalization debate. *Journal of Urban Economics*, 64(2), 288-295. DOI `10.1016/j.jue.2008.02.002`.
 
 Bubalo, B.; Gaggero, A. A. (2015). Low-cost carrier competition and airline service quality in Europe. *Transport Policy*, 43, 23-31. DOI `10.1016/j.tranpol.2015.05.015`.
+
+Bubalo, B.; Gaggero, A. A. (2021). Flight delays in European airline networks. *Research in Transportation Business & Management*, 41, 100631. DOI `10.1016/j.rtbm.2021.100631`.
 
 Button, K. (2012). Low-Cost Airlines: A Failed Business Model? *Transportation Journal*, 51(2), 197-219. DOI `10.5325/transportationj.51.2.0197`.
 
@@ -265,6 +272,8 @@ Suzuki, Y. (2000). The relationship between on-time performance and airline mark
 
 Trinh, T. H.; Wu, Y.; Le, Q. V.; He, H.; Luong, T. (2024). Solving olympiad geometry without human demonstrations. *Nature*, 625(7995), 476-482. DOI `10.1038/s41586-023-06747-5`.
 
+van Montfort, J.; van den Berg, V. A. C. (2019). The Total Size of an Airline and Flight Delays. *Journal of Transport Economics and Policy*, 53(2), 150-174. DOI `10.3828/jtep.2019.53.2.150`.
+
 Villemeur, E.; Billette, D.; Ivaldi, M.; Quinet, E.; Urdanoz, M. (2014). The Social Cost of Air Traffic Delays. Toulouse School of Economics Working Paper, 14-545.
 
 Waltman, L.; Kaymak, U. (2008). [Q]-learning agents in a Cournot oligopoly model. *Journal of Economic Dynamics and Control*, 32(10), 3275-3293. DOI `10.1016/j.jedc.2008.01.003`.
@@ -336,6 +345,7 @@ reading, without discussing them.
 | Brueckner, Lee and Singer (2014) | 04 |
 | Brueckner and Van Dender (2008) | 01, 02, 03, 09; appendix G; extension `docs/extensions/implications-for-policy.md`; extension `docs/extensions/carriers-and-a-fringe.md` |
 | Bubalo and Gaggero (2015) | 04, 09; extension `docs/extensions/entry-in-two-stages.md` |
+| Bubalo and Gaggero (2021) | 08; note `docs/notes/later-works-2026-12-26.md` |
 | Button (2012) | 01 |
 | Callaway and Sant'Anna (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Calzada and Fageda (2023) | 08; appendix G; extension `docs/extensions/implications-for-policy.md` |
@@ -394,7 +404,7 @@ reading, without discussing them.
 | Romera-Paredes et al. (2023) | appendix G |
 | Roth (2022) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Roucolle, Seregina and Urdanoz (2020) | 04, 08 |
-| Rupp (2009) | 01, 04 |
+| Rupp (2009) | 01, 04, 08 |
 | Rupp, Owens and Plumly (2006) | 04 |
 | Rupp and Sayanak (2008) | 04 |
 | Salant, Switzer and Reynolds (1983) | appendix G; extension `docs/extensions/carriers-and-a-fringe.md` |
@@ -405,6 +415,7 @@ reading, without discussing them.
 | Sun and Abraham (2021) | extension `docs/extensions/low-cost-entry-as-an-event.md` |
 | Suzuki (2000) | 04, 09 |
 | Trinh et al. (2024) | appendix G |
+| van Montfort and van den Berg (2019) | note `docs/notes/later-works-2026-12-26.md` |
 | Villemeur et al. (2014) | 04 |
 | Waltman and Kaymak (2008) | note `docs/notes/learning-punishment-2026-12-22.md` |
 | Weitzman (1974) | 01, observation of this repository |
