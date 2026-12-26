@@ -105,6 +105,10 @@ matplotlib in the SAPIANS figure style
   and what counting each once would move. Written by
   `scripts/measure_repeated_records.py` and read in
   `docs/notes/repeated-records.md`.
+- `later_works.json`: 21 later works on market structure and delay, with the
+  levels that each model carries, what it finds, whether it cites the article,
+  and the counts. Written by `scripts/count_later_works.py` from the tables of
+  `docs/notes/later-works-2026-12-26.md` and read in chapter 8.
 - `staging_profile.json`: what staging read, dropped and kept, by year of the
   source file. Written by `scripts/profile_staged.py` and read in chapter 5
   and in `docs/notes/staging.md`.

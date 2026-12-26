@@ -515,9 +515,9 @@ The key of each number in the text, in order. All are in
   University; the address is in the bibliography), read on 2026-12-26. The
   monopoly route indicator is in the text before equation (6), on page 16 of
   the file, and in Table 6; what the paper finds for those routes is on page
-  24 of the file. The sentence of Roucolle, Seregina and Urdanoz (2020) is read
-  in the citing sentences that the Semantic Scholar record of the article
-  gives for that work, on the same date. Both are outside documents.
+  24 of the file. The sentence of Roucolle, Seregina and Urdanoz (2020) is on
+  page 140 of the published version, read on the same date. Both are outside
+  documents.
 - `reports/theory/model.json`: `bridge.rows` (hypotheses, expected signs,
   objects of the game), `bridge.tables.table3` and `bridge.tables.table6`
   (published coefficients by column and sign pattern), `tolls`,
